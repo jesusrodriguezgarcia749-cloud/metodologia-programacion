@@ -6,6 +6,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/fireba
 import { getFirestore, doc, getDoc, getDocFromServer, setDoc, collection, getDocs, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
 import { MATERIA } from "./materia.js";
+import { PERFIL } from "./perfil.js?v=2026123001";
 import { ENFOQUES, PREGUNTAS_ENFOQUE, ALCANCES, BUSCADORES, INSTRUMENTOS, TIPOS_RESPUESTA, TIPOS_HIPOTESIS, EJ_HIPOTESIS, EJ_VARIABLE, EJ_ITEM, EJ_ITEM_CUALI, EJ_OBJETIVO, EJ_PREGUNTA, EJ_REF } from "./protocolo-datos.js?v=2026123001";
 import { rutaDe, estadoPunto, estadoPaso, avance, vacio, oracionObjetivo, verbosPara, revisarVerbo, revisarPregunta, sugerirPregunta, refAPA, refCompleta, protocoloHTML, wordProtocolo, palabras, esc, md } from "./protocolo-motor.js?v=2026123001";
 
@@ -153,6 +154,14 @@ function pintarRuta() {
 }
 const etiquetaPaso = p => (p.num ? `Paso ${p.num}. ` : '') + p.titulo;
 
+function aportaHTML(P) {
+  const ids = (PERFIL.aportes || {})[P.id] || [];
+  const caps = ids.map(id => (PERFIL.capacidades.find(c => c[0] === id) || [])[1]).filter(Boolean);
+  return caps.length ? `<p class="pr-aporta"><strong>Este paso aporta a tu perfil de egreso:</strong> ${caps.map(esc).join(' ')}</p>` : '';
+}
+function ideasHTML() {
+  return `<div class="pr-ideas"><p>¿No sabes por dónde empezar? Ideas de temas para tu carrera:</p><ul>${(PERFIL.ideas || []).map(([t]) => `<li>${esc(t)}</li>`).join('')}</ul></div>`;
+}
 function repasoHTML() {
   const R = ruta(), previos = R.slice(0, paso).filter(p => p.tipoPaso !== 'cierre');
   if (!previos.length) return '';
@@ -167,6 +176,7 @@ function pintarPaso() {
     <p class="eyebrow">${esc(P.num ? 'Paso ' + P.num : 'Decisión')}${T.enfoque ? ' · Ruta ' + RUTA_F[T.enfoque] : ''}</p>
     <h2>${esc(P.titulo)}</h2>
     <p class="pr-intro">${md(P.intro)}</p>
+    ${aportaHTML(P)}
     ${punto === 0 ? repasoHTML() : ''}
     <div class="pr-puntos" role="tablist">${pts.map((x, i) => { const st = estadoPunto(T, x, MATERIA); return `<button type="button" class="pr-pt ${i === punto ? 'on' : ''} ${st.completo ? 'ok' : ''}" data-pt="${i}"><span>${st.completo ? '✓' : i + 1}</span>${esc(x.titulo)}<small>${x.tipo === 'ubica' ? 'Para ubicarte' : 'Construyes'}</small></button>`; }).join('')}</div>
     <article class="pr-punto" id="pr-punto"></article>
@@ -211,6 +221,7 @@ function pintarPunto() {
   if (x.tipo === 'variables') h += variablesHTML(x);
   if (x.tipo === 'items') h += itemsHTML(x);
   if (x.elige) h += eligeHTML(x);
+  if (x.id === 'idea-tema') h += ideasHTML();
   if (x.campos) h += x.campos.map(cp => campoHTML(cp)).join('');
   h += `<div class="pr-falta" id="pr-falta"></div>`;
   c.innerHTML = h;
