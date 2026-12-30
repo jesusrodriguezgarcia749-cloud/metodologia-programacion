@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<script src="js/recordar.js?v=2026111301"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compendio — Metodología de la Investigación</title>
+<meta name="theme-color" content="#231E4D">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:image" content="https://jesusrodriguezgarcia749-cloud.github.io/metodologia-programacion/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jesusrodriguezgarcia749-cloud.github.io/metodologia-programacion/assets/og-image.png">
+<script>try{var t=localStorage.getItem('aula_tema');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Compendio — Metodología de la Investigación">
+<meta property="og:locale" content="es_MX">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css?v=2026102602">
+<link rel="stylesheet" href="css/compendio.css?v=2026102602">
+<link rel="stylesheet" href="css/index.css?v=2026102602">
+<link rel="stylesheet" href="css/extra.css?v=2026111904">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">MI</span>
+      <span class="brand-text">Metodología de la Investigación</span>
+    </a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="compendio.html" aria-current="page">Compendio</a>
+      <a href="glosario.html">Glosario</a>
+      <a href="diapositivas/">Diapositivas</a>
+      <a href="calendario.html">Calendario</a>
+      <a href="proyecto.html">Proyecto</a>
+      <a href="actividades.html">Actividades</a>
+      <a href="tareas.html">Tareas</a>
+      <a href="biblioteca.html">Biblioteca</a>
+      <a href="examen.html">Examen</a>
+      <a href="mi-progreso.html">Mi progreso</a>
+      <a href="admin.html" class="nav-admin">Panel docente</a>
+    </nav>
+    <div class="header-tools">
+      <button class="theme-toggle" type="button" aria-label="Cambiar a modo oscuro" title="Modo claro / oscuro">🌙</button>
+      <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="comp-hero">
+  <div class="wrap">
+    <p class="eyebrow">Compendio</p>
+    <h1>Elige un subtema</h1>
+    <p class="hero-sub-light">Toca cualquier subtema para abrir su contenido completo en una página aparte.</p>
+  </div>
+</section>
+
+<section class="search-band">
+  <div class="wrap">
+    <form class="search-form" id="tema-search-form" role="search" aria-label="Buscar en el compendio">
+      <label for="tema-search-input" class="sr-only">Buscar subtema</label>
+      <input id="tema-search-input" type="search" placeholder="Buscar: variable, hipótesis, enfoque cuantitativo…" autocomplete="off">
+      <button type="submit">Buscar</button>
+    </form>
+    <p class="search-hint">Busca por subtema exacto del programa o por palabra clave.</p>
+  </div>
+</section>
+
+<main class="wrap comp-main">
+  <div id="compendio-vacio" class="no-results" hidden>
+    <p>No encontramos coincidencias. Prueba con otra palabra.</p>
+  </div>
+  <div id="compendio-root"><!-- se rellena por JS --></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Aula Virtual · Metodología de la Investigación · LudoMente Studio</p>
+  </div>
+</footer>
+
+<audio id="bg-music" loop preload="none">
+  <source src="https://commons.wikimedia.org/wiki/Special:FilePath/Gymnopedie_No._1..ogg" type="audio/ogg">
+</audio>
+<button id="bg-music-toggle" class="music-toggle" aria-label="Activar música de fondo" aria-pressed="false">🎵</button>
+
+<script src="js/app.js?v=2026120102"></script>
+<script src="js/compendio.js"></script>
+</body>
+</html>

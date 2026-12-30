@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<script src="js/recordar.js?v=2026111301"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi progreso — Metodología de la Investigación</title>
+<meta name="theme-color" content="#231E4D">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:image" content="https://jesusrodriguezgarcia749-cloud.github.io/metodologia-programacion/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jesusrodriguezgarcia749-cloud.github.io/metodologia-programacion/assets/og-image.png">
+<script>try{var t=localStorage.getItem('aula_tema');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mi progreso — Metodología de la Investigación">
+<meta property="og:locale" content="es_MX">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css?v=2026102602">
+<link rel="stylesheet" href="css/admin.css?v=2026111103">
+<link rel="stylesheet" href="css/progreso.css?v=2026102602">
+<link rel="stylesheet" href="css/index.css?v=2026102602">
+<link rel="stylesheet" href="css/extra.css?v=2026111904">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">MI</span>
+      <span class="brand-text">Metodología de la Investigación</span>
+    </a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="compendio.html">Compendio</a>
+      <a href="glosario.html">Glosario</a>
+      <a href="diapositivas/">Diapositivas</a>
+      <a href="calendario.html">Calendario</a>
+      <a href="proyecto.html">Proyecto</a>
+      <a href="actividades.html">Actividades</a>
+      <a href="tareas.html">Tareas</a>
+      <a href="biblioteca.html">Biblioteca</a>
+      <a href="examen.html">Examen</a>
+      <a href="mi-progreso.html" aria-current="page">Mi progreso</a>
+      <a href="admin.html" class="nav-admin">Panel docente</a>
+    </nav>
+    <div class="header-tools">
+      <button class="theme-toggle" type="button" aria-label="Cambiar a modo oscuro" title="Modo claro / oscuro">🌙</button>
+      <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section id="prog-login" class="admin-wrap">
+  <div class="login-card">
+    <h1>Mi progreso</h1>
+    <p class="login-sub">Entra con los mismos datos que usa tu docente para registrarte.</p>
+    <form id="form-login-prog">
+      <label for="pg-grupo" class="sr-only">Grupo</label>
+      <select id="pg-grupo"><option value="">— Elige tu grupo —</option></select>
+      <label for="pg-nombre" class="sr-only">Nombre</label>
+      <input id="pg-nombre" type="text" placeholder="Tu nombre completo" required>
+      <label for="pg-pin" class="sr-only">PIN</label>
+      <input id="pg-pin" type="text" inputmode="numeric" placeholder="PIN (4 dígitos)" required>
+      <button type="submit" class="btn btn-primary">Entrar</button>
+      <p id="pg-error" class="login-error" hidden></p>
+    </form>
+  </div>
+</section>
+
+<section id="prog-app" class="admin-wrap" hidden>
+  <div class="admin-topbar">
+    <span id="pg-whoami" style="font-family:'Fraunces',serif; font-weight:600; font-size:1.1rem;"></span>
+    <button id="pg-salir" class="btn-logout">Salir</button>
+  </div>
+
+  <div id="prog-avisos"></div>
+
+  <h2 class="section-title">Calificación por parcial</h2>
+  <div id="prog-parciales"></div>
+
+  <h2 class="section-title">Resumen del cuatrimestre</h2>
+  <div id="prog-resumen"></div>
+</section>
+
+<footer class="site-footer">
+  <div class="wrap"><p>Aula Virtual · Metodología de la Investigación · LudoMente Studio</p></div>
+</footer>
+
+<audio id="bg-music" loop preload="none">
+  <source src="https://commons.wikimedia.org/wiki/Special:FilePath/Gymnopedie_No._1..ogg" type="audio/ogg">
+</audio>
+<button id="bg-music-toggle" class="music-toggle" aria-label="Activar música de fondo" aria-pressed="false">🎵</button>
+
+<script src="js/app.js?v=2026120102"></script>
+<script type="module" src="js/mi-progreso.js?v=2026120701"></script>
+</body>
+</html>

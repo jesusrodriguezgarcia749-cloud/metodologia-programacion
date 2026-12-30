@@ -1,0 +1,150 @@
+{
+  "inicio": "2027-01-06",
+  "fin": "2027-02-17",
+  "sesiones": [
+    {
+      "n": 1,
+      "horas": 3,
+      "fecha": "2027-01-06",
+      "fechaTexto": "Mié 6 de enero",
+      "hora": "7:00 a 10:00",
+      "tema": "Contenido por definir",
+      "titulo": "Tema por definir",
+      "subtemas": [],
+      "docente": [],
+      "independiente": [],
+      "proyecto": [],
+      "evaluacion": []
+    },
+    {
+      "n": 2,
+      "horas": 3,
+      "fecha": "2027-01-13",
+      "fechaTexto": "Mié 13 de enero",
+      "hora": "7:00 a 10:00",
+      "tema": "Contenido por definir",
+      "titulo": "Tema por definir",
+      "subtemas": [],
+      "docente": [],
+      "independiente": [],
+      "proyecto": [],
+      "evaluacion": []
+    },
+    {
+      "n": 3,
+      "horas": 3,
+      "fecha": "2027-01-20",
+      "fechaTexto": "Mié 20 de enero",
+      "hora": "7:00 a 10:00",
+      "tema": "Contenido por definir",
+      "titulo": "Examen Parcial 1 · fecha por confirmar",
+      "subtemas": [],
+      "docente": [],
+      "independiente": [],
+      "proyecto": [],
+      "evaluacion": [
+        "Examen Parcial 1 (40 % del parcial)"
+      ]
+    },
+    {
+      "n": 4,
+      "horas": 3,
+      "fecha": "2027-01-27",
+      "fechaTexto": "Mié 27 de enero",
+      "hora": "7:00 a 10:00",
+      "tema": "Contenido por definir",
+      "titulo": "Tema por definir",
+      "subtemas": [],
+      "docente": [],
+      "independiente": [],
+      "proyecto": [],
+      "evaluacion": []
+    },
+    {
+      "n": 5,
+      "horas": 3,
+      "fecha": "2027-02-03",
+      "fechaTexto": "Mié 3 de febrero",
+      "hora": "7:00 a 10:00",
+      "tema": "Contenido por definir",
+      "titulo": "Tema por definir",
+      "subtemas": [],
+      "docente": [],
+      "independiente": [],
+      "proyecto": [],
+      "evaluacion": []
+    },
+    {
+      "n": 6,
+      "horas": 3,
+      "fecha": "2027-02-10",
+      "fechaTexto": "Mié 10 de febrero",
+      "hora": "7:00 a 10:00",
+      "tema": "Contenido por definir",
+      "titulo": "Tema por definir",
+      "subtemas": [],
+      "docente": [],
+      "independiente": [],
+      "proyecto": [],
+      "evaluacion": []
+    },
+    {
+      "n": 7,
+      "horas": 3,
+      "fecha": "2027-02-17",
+      "fechaTexto": "Mié 17 de febrero",
+      "hora": "7:00 a 10:00",
+      "tema": "Contenido por definir",
+      "titulo": "Examen Final · fecha por confirmar",
+      "subtemas": [],
+      "docente": [],
+      "independiente": [],
+      "proyecto": [],
+      "evaluacion": [
+        "Examen Final (40 % del Examen Final)"
+      ]
+    }
+  ],
+  "eventos": [
+    {
+      "tipo": "examen",
+      "fecha": "2027-01-20",
+      "titulo": "Examen Parcial 1",
+      "detalle": "Semana de exámenes parciales del turno ejecutivo: del 18 al 22 de enero. Fecha por confirmar con la coordinación.",
+      "fechaTexto": "Miércoles 20 de enero (por confirmar)"
+    },
+    {
+      "tipo": "descanso",
+      "fecha": "2027-02-01",
+      "titulo": "Día de descanso obligatorio · sin clase",
+      "fechaTexto": "Lunes 1 de febrero"
+    },
+    {
+      "tipo": "descanso",
+      "fecha": "2027-02-08",
+      "titulo": "Descanso · sin clase",
+      "fechaTexto": "Lunes 8 de febrero"
+    },
+    {
+      "tipo": "descanso",
+      "fecha": "2027-02-09",
+      "titulo": "Descanso · sin clase",
+      "fechaTexto": "Martes 9 de febrero"
+    },
+    {
+      "tipo": "examen",
+      "fecha": "2027-02-17",
+      "titulo": "Examen Final",
+      "detalle": "Semana de exámenes finales del turno ejecutivo: del 15 al 19 de febrero. Fecha por confirmar con la coordinación.",
+      "fechaTexto": "Miércoles 17 de febrero (por confirmar)"
+    }
+  ],
+  "proyecto": {
+    "nombre": "Protocolo de investigación",
+    "lema": "Del tema a la pregunta, de la pregunta al método.",
+    "descripcion": "El proyecto del curso se construye paso a paso en la plataforma. Los detalles se publicarán al iniciar el cuatrimestre.",
+    "peso": "Se evalúa dentro del Parcial y del Final.",
+    "entregas": []
+  },
+  "rubricas": []
+}

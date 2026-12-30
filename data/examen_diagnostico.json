@@ -1,0 +1,8 @@
+{
+  "config": {
+    "minutos": 40,
+    "preguntasPorExamen": 20
+  },
+  "texto_lectura": "",
+  "reactivos": []
+}

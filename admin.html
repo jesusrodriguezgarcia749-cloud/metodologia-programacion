@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel docente — Metodología de la Investigación</title>
+<meta name="theme-color" content="#231E4D">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:image" content="https://jesusrodriguezgarcia749-cloud.github.io/metodologia-programacion/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jesusrodriguezgarcia749-cloud.github.io/metodologia-programacion/assets/og-image.png">
+<script>try{var t=localStorage.getItem('aula_tema');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Panel docente — Metodología de la Investigación">
+<meta property="og:locale" content="es_MX">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css?v=2026102602">
+<link rel="stylesheet" href="css/admin.css?v=2026120702">
+<link rel="stylesheet" href="css/progreso.css?v=2026102602">
+<link rel="stylesheet" href="css/index.css?v=2026102602">
+<link rel="stylesheet" href="css/extra.css?v=2026111904">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">MI</span>
+      <span class="brand-text">Metodología de la Investigación</span>
+    </a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="compendio.html">Compendio</a>
+      <a href="glosario.html">Glosario</a>
+      <a href="diapositivas/">Diapositivas</a>
+      <a href="calendario.html">Calendario</a>
+      <a href="proyecto.html">Proyecto</a>
+      <a href="actividades.html">Actividades</a>
+      <a href="tareas.html">Tareas</a>
+      <a href="biblioteca.html">Biblioteca</a>
+      <a href="examen.html">Examen</a>
+      <a href="mi-progreso.html">Mi progreso</a>
+      <a href="admin.html" class="nav-admin" aria-current="page">Panel docente</a>
+    </nav>
+    <div class="header-tools">
+      <button class="theme-toggle" type="button" aria-label="Cambiar a modo oscuro" title="Modo claro / oscuro">🌙</button>
+      <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<section id="login-screen" class="admin-wrap">
+  <div class="login-card">
+    <h1>Panel docente</h1>
+    <p class="login-sub">Acceso restringido — solo cuenta institucional.</p>
+    <form id="login-form">
+      <label for="login-email" class="sr-only">Correo</label>
+      <input id="login-email" type="email" placeholder="tu-correo@itesrenedescartes.edu.mx" required autocomplete="email">
+      <label for="login-pass" class="sr-only">Contraseña</label>
+      <input id="login-pass" type="password" placeholder="Contraseña" required autocomplete="current-password">
+      <button type="submit" class="btn btn-primary">Entrar</button>
+      <p id="login-error" class="login-error" hidden></p>
+    </form>
+  </div>
+</section>
+
+<section id="app-screen" class="admin-wrap" hidden>
+
+  <div class="admin-topbar">
+    <div class="group-select-wrap">
+      <label for="grupo-select" class="sr-only">Grupo activo</label>
+      <select id="grupo-select"><option value="">— Elige un grupo —</option></select>
+      <button id="btn-nuevo-grupo" class="btn-icon" title="Nuevo grupo">+ grupo</button>
+      <button id="btn-eliminar-grupo" class="btn-icon btn-icon-peligro" title="Eliminar grupo">🗑</button>
+    </div>
+    <button id="btn-logout" class="btn-logout">Salir</button>
+  </div>
+
+  <nav class="admin-tabs" aria-label="Secciones del panel">
+    <button class="tab-btn active" data-tab="alumnos">Alumnos</button>
+    <button class="tab-btn" data-tab="tareas">Tareas</button>
+    <button class="tab-btn" data-tab="concentrado">📂 Concentrado de trabajos</button>
+    <button class="tab-btn" data-tab="participacion">Participación</button>
+    <button class="tab-btn" data-tab="equipos">👥 Equipos</button>
+    <button class="tab-btn" data-tab="monitor">🟢 Monitor en vivo</button>
+    <button class="tab-btn" data-tab="proyecto" hidden>Proyecto</button>
+    <button class="tab-btn" data-tab="asistencia">Asistencia</button>
+    <button class="tab-btn" data-tab="uniformes">Uniformes</button>
+    <button class="tab-btn" data-tab="practico" hidden>Parcial 1 (capturado)</button>
+    <button class="tab-btn" data-tab="enlinea">Examen en línea</button>
+    <button class="tab-btn" data-tab="historial">Historial</button>
+    <button class="tab-btn" data-tab="avisos">Avisos</button>
+  </nav>
+
+  <!-- ===== ALUMNOS ===== -->
+  <div id="tab-alumnos" class="tab-panel active">
+    <form id="form-alumno" class="inline-form">
+      <input id="input-alumno-nombre" type="text" placeholder="Nombre completo del alumno" required>
+      <button type="submit" class="btn btn-primary">Agregar</button>
+    </form>
+    <details class="bloques-activos-card" id="carga-masiva">
+      <summary class="section-title" style="cursor:pointer;margin:0;">Agregar varios alumnos a la vez (pegar lista)</summary>
+      <p class="field-hint">Pega un nombre completo por renglón. A cada alumno se le asigna su PIN automáticamente; los que ya estén registrados se omiten.</p>
+      <textarea id="carga-masiva-texto" rows="8" placeholder="Ana Claudia Álvarez Osorio&#10;Lizzet Abigail Aké Blanco&#10;…"></textarea>
+      <button id="btn-carga-masiva" type="button" class="btn btn-primary btn-block">Agregar todos</button>
+      <div id="carga-masiva-resultado"></div>
+    </details>
+    <ul id="lista-alumnos" class="student-list"></ul>
+    <p id="alumnos-empty" class="empty-state" hidden>Aún no hay alumnos en este grupo.</p>
+  </div>
+
+  <!-- ===== TAREAS ===== -->
+  <div id="tab-tareas" class="tab-panel">
+    <div class="bloques-activos-card td-card">
+      <h3 class="section-title" style="margin-top:0;">📌 Tareas digitales</h3>
+      <p class="field-hint">Las actividades de la página <a href="tareas.html" target="_blank" rel="noopener">Tareas</a>. Cada una, al <b>agregarla al catálogo</b>, cuenta como una tarea más del Parcial 2 (quien no la entregue tiene cero). Puedes <b>cerrarla</b> para que ya no se hagan cambios, elegir con qué <b>👥 equipos</b> se hace y <b>calificarla</b> con la sugerencia según qué tan completo está el trabajo.</p>
+      <div class="prueba-caja">
+        <p><b>🧪 Probar como alumno</b> · Abre Tareas ya dentro como «Docente (prueba)» en el grupo elegido: juega, entra a la Arena o al Tribunal, llena cuadros o únete a un equipo. No apareces en la lista, ni en calificaciones, reportes o podios.</p>
+        <div class="eq-acciones"><button type="button" class="btn btn-primary" id="prueba-abrir">🧪 Probar como alumno</button><button type="button" class="btn" id="prueba-borrar">🧹 Borrar mi rastro de prueba</button></div>
+        <p class="field-hint" id="prueba-msg" hidden></p>
+      </div>
+      <div id="td-lista"></div>
+      <div id="td-calificar" hidden></div>
+    </div>
+    <label for="tareas-parcial" class="field-label">Parcial</label>
+    <select id="tareas-parcial">
+      <option value="p1">Parcial 1</option>
+      <option value="final">Examen Final (Tareas y Participación)</option>
+    </select>
+    <div class="bloques-activos-card">
+      <h3 class="section-title" style="margin-top:0;">Nueva tarea</h3>
+      <label for="tarea-nombre" class="field-label">Nombre de la tarea</label>
+      <input id="tarea-nombre" type="text" placeholder="Ej. Mapa conceptual — tipos de investigación">
+      <label for="tarea-fecha" class="field-label">Fecha</label>
+      <input id="tarea-fecha" type="date">
+      <button id="btn-agregar-tarea" class="btn btn-primary btn-block">Agregar tarea</button>
+      <p id="tarea-nueva-msg" class="save-msg" hidden></p>
+    </div>
+    <h3 class="section-title">Tareas de este parcial</h3>
+    <div id="tareas-catalogo-lista" class="asis-list"></div>
+    <p id="tareas-catalogo-empty" class="empty-state" hidden>Elige un grupo primero.</p>
+    <div id="tarea-calificar" hidden>
+      <h3 class="section-title" id="tarea-calificar-titulo">Calificar tarea</h3>
+      <p class="field-hint">Captura la calificación de 0 a 10 de cada alumno.</p>
+      <div id="tarea-calificar-lista"></div>
+      <button id="btn-guardar-tarea-calif" class="btn btn-primary btn-block">Guardar calificaciones</button>
+      <p id="tarea-calif-msg" class="save-msg" hidden></p>
+    </div>
+  </div>
+
+  <!-- ===== PARTICIPACIÓN ===== -->
+  <div id="tab-equipos" class="tab-panel">
+    <p class="field-hint">Aquí formas los equipos para las tareas en equipo. Cada vez que armas equipos queda una <b>formación</b> con sus códigos QR. Cada tarea usa una formación: puedes repetir los mismos equipos en varias tareas o formar nuevos solo para una (en Tareas → Tareas digitales, botón 👥 de cada tarea). Lo que trabaja un equipo se queda guardado con ese equipo.</p>
+    <div class="mon-chips eq-formaciones" id="eq-formaciones"></div>
+    <div class="bloques-activos-card eq-nueva" id="eq-nueva" hidden></div>
+    <div class="bloques-activos-card">
+      <div id="eq-f-cab"></div>
+      <div class="eq-acciones">
+        <button type="button" class="btn" id="eq-abierto" aria-pressed="true">🔓 Inscripciones abiertas</button>
+        <button type="button" class="btn" id="eq-proyectar">📽️ Proyectar códigos</button>
+        <button type="button" class="btn" id="eq-imprimir">🖨️ Imprimir tarjetas</button>
+      </div>
+      <div class="eq-generar">
+        <span>Agregar</span><input id="eq-n" type="number" min="1" max="20" value="1" aria-label="Número de equipos"><span>equipo(s) de máximo</span><input id="eq-max" type="number" min="1" max="15" value="4" aria-label="Máximo de integrantes"><span>integrantes</span>
+        <button type="button" class="btn" id="eq-generar">Generar con QR</button>
+      </div>
+      <p class="field-hint" id="eq-sin">Sin equipo en esta formación: <span id="eq-sin-lista"></span></p>
+      <div id="equipos-lista"></div>
+      <h4 class="eq-sub">Armar o editar un equipo a mano</h4>
+      <form id="equipo-form" class="equipo-form">
+        <input type="hidden" id="equipo-id">
+        <label class="field-label" for="equipo-nombre">Nombre del equipo</label>
+        <input id="equipo-nombre" type="text" maxlength="40" placeholder="Ejemplo: Los Hipotéticos">
+        <p class="field-label" style="margin-top:10px">Integrantes</p>
+        <div id="equipo-alumnos" class="equipo-alumnos"></div>
+        <div class="equipo-botones"><button type="submit" class="btn btn-primary" id="equipo-guardar">Crear equipo</button><button type="button" class="btn" id="equipo-cancelar" hidden>Cancelar</button></div>
+        <p id="equipo-msg" class="save-msg" hidden></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="tab-monitor" class="tab-panel">
+    <div class="bloques-activos-card cielo-admin">
+      <h3 class="section-title" style="margin-top:0">🌌 El cielo del grupo</h3>
+      <p class="field-hint">Cada acierto de tus alumnos en ¿Quién lo dijo?, ¿Qué paradigma es? y la Arena enciende la estrella de ese autor en la Constelación del Laboratorio. Proyéctalo en vivo: cada estrella brilla según cuántos alumnos la encendieron, con el ranking de exploradores y las estrellas que nadie ha encendido.</p>
+      <label class="field-label" for="cielo-mision">🔭 Misión de la semana (los autores que se estudian ahora, con su gancho)</label>
+      <select id="cielo-mision"><option value="auto">Automática por fecha (Tema 3 hasta el lunes 26; Tema 4 desde el martes 27)</option><option value="t3">Tema 3 · Los paradigmas y la ciencia clásica (8 autores)</option><option value="t4">Tema 4 · La ciencia en debate (6 autores)</option></select>
+      <p class="field-hint" id="cielo-mision-msg" hidden></p>
+      <button type="button" class="btn btn-primary" id="cielo-proyectar" style="margin-top:10px">🌌 Proyectar el cielo del grupo</button>
+    </div>
+    <div class="bloques-activos-card" id="jv-card">
+      <h3 class="section-title" style="margin-top:0">🎮 Juegos de práctica en vivo</h3>
+      <p class="field-hint">Quién entró al juego del día, en qué pregunta va, cuántos aciertos lleva y quién ya terminó. Proyecta el <b>ranking en vivo</b> (los 10 primeros) para que se motiven mientras juegan. No cuenta para calificación.</p>
+      <button type="button" class="btn btn-primary" id="mon-juegos">🎮 Ver los juegos en vivo</button>
+      <div id="jv" class="jv" hidden style="margin-top:12px"></div>
+    </div>
+    <p class="field-hint">Lo que los equipos y los alumnos están escribiendo en los cuadros, en vivo. Elige la actividad; ahí mismo liberas la clave cuando terminen. Toca una tarjeta para ver todo lo que escribieron y quién escribió cada celda.</p>
+    <div class="mon-chips mon-act" id="mon-act"></div>
+    <p class="mon-resumen" id="mon-resumen"></p>
+    <div class="mon-grid" id="mon-grid"></div>
+    <p class="field-hint" id="mon-sin"></p>
+  </div>
+
+  <div id="tab-arena" class="tab-panel">
+    <p class="vivo-volver"><button type="button" class="btn btn-ghost-dark btn-small" data-volver-tareas>← Volver a Tareas</button> <span class="field-hint">La Arena se abre desde su actividad del día en <b>Tareas → Tareas digitales</b>.</span></p>
+    <div id="ar-panel"></div>
+  </div>
+
+  <div id="tab-tribunal" class="tab-panel">
+    <p class="vivo-volver"><button type="button" class="btn btn-ghost-dark btn-small" data-volver-tareas>← Volver a Tareas</button> <span class="field-hint">El Tribunal se abre desde su actividad del día en <b>Tareas → Tareas digitales</b>.</span></p>
+    <div id="tr-panel"></div>
+  </div>
+
+  <div id="tab-coev" class="tab-panel">
+    <div id="co-panel"></div>
+  </div>
+
+  <!-- ===== CONCENTRADO DE TRABAJOS ===== -->
+  <div id="tab-concentrado" class="tab-panel">
+    <p class="field-hint">Todos los trabajos que generan Word, alumno por alumno. <b>Toca una celda</b> para ver el trabajo y calificarlo (con «Guardar y siguiente» recorres al grupo sin salir de aquí); el botón <b>⬇</b> descarga su Word. ✓ = entregado (con fecha) · ✎ = lo empezó, sin entregar · 👥 = trabajo de equipo.</p>
+    <div class="ct-barra">
+      <input type="search" id="ct-busca" placeholder="Buscar alumno…" aria-label="Buscar alumno" autocomplete="off">
+      <label class="ct-orden"><input type="checkbox" id="ct-recientes" checked> Lo más reciente primero</label>
+      <span class="field-hint" id="ct-estado"></span>
+    </div>
+    <div id="ct-tabla" class="ct-wrap"></div>
+    <p id="ct-zip-msg" class="field-hint"></p>
+  </div>
+  <dialog id="ct-dlg" class="ct-dlg" aria-labelledby="ct-dlg-tit"><div id="ct-dlg-cuerpo"></div></dialog>
+
+  <div id="tab-participacion" class="tab-panel">
+    <label for="part-parcial" class="field-label">Parcial</label>
+    <select id="part-parcial">
+      <option value="p1">Parcial 1</option>
+      <option value="final">Examen Final (Tareas y Participación)</option>
+    </select>
+    <div class="bloques-activos-card">
+      <h3 class="section-title" style="margin-top:0;">Nueva actividad de participación</h3>
+      <label for="part-nombre" class="field-label">Nombre de la actividad</label>
+      <input id="part-nombre" type="text" placeholder="Ej. Debate — ¿cuantitativo o cualitativo?">
+      <label for="part-fecha" class="field-label">Fecha</label>
+      <input id="part-fecha" type="date">
+      <button id="btn-agregar-part" class="btn btn-primary btn-block">Agregar actividad</button>
+      <p id="part-nueva-msg" class="save-msg" hidden></p>
+    </div>
+    <h3 class="section-title">Actividades de este parcial</h3>
+    <div id="part-catalogo-lista" class="asis-list"></div>
+    <p id="part-catalogo-empty" class="empty-state" hidden>Elige un grupo primero.</p>
+    <div id="part-calificar" hidden>
+      <h3 class="section-title" id="part-calificar-titulo">Calificar actividad</h3>
+      <p class="field-hint">Captura la calificación de 0 a 10 de cada alumno.</p>
+      <div id="part-calificar-lista"></div>
+      <button id="btn-guardar-part-calif" class="btn btn-primary btn-block">Guardar calificaciones</button>
+      <p id="part-calif-msg" class="save-msg" hidden></p>
+    </div>
+  </div>
+
+  <!-- ===== PROYECTO ===== -->
+  <div id="tab-proyecto" class="tab-panel">
+    <p class="field-hint">El proyecto del curso (protocolo de investigación) vale 40 de los 100 puntos del Examen Final. Las entregas se ajustan al definir el proyecto.</p>
+    <div class="bloques-activos-card">
+      <h3 class="section-title" style="margin-top:0;">Avance en el Taller del investigador</h3>
+      <p class="field-hint">Avance de cada alumno en su protocolo (se activa con el constructor del protocolo).</p>
+      <div id="taller-avance" class="taller-avance"></div>
+    </div>
+    <div class="bloques-activos-card">
+      <h3 class="section-title" style="margin-top:0;">Entrega 1 · vale 15 pts</h3>
+      <div id="proyecto-entrega1-lista"></div>
+      <button id="btn-guardar-entrega1" class="btn btn-primary btn-block">Guardar Entrega 1</button>
+      <p id="entrega1-msg" class="save-msg" hidden></p>
+    </div>
+    <div class="bloques-activos-card">
+      <h3 class="section-title" style="margin-top:0;">Entrega 2 · vale 15 pts</h3>
+      <div id="proyecto-entrega2-lista"></div>
+      <button id="btn-guardar-entrega2" class="btn btn-primary btn-block">Guardar Entrega 2</button>
+      <p id="entrega2-msg" class="save-msg" hidden></p>
+    </div>
+    <div class="bloques-activos-card">
+      <h3 class="section-title" style="margin-top:0;">Entrega final · vale 10 pts</h3>
+      <div id="proyecto-entregaFinal-lista"></div>
+      <button id="btn-guardar-entregaFinal" class="btn btn-primary btn-block">Guardar Entrega final</button>
+      <p id="entregaFinal-msg" class="save-msg" hidden></p>
+    </div>
+    <p id="proyecto-empty" class="empty-state" hidden>Elige un grupo primero.</p>
+  </div>
+
+  <!-- ===== ASISTENCIA ===== -->
+  <div id="tab-asistencia" class="tab-panel">
+    <label for="asis-parcial" class="field-label">Parcial</label>
+    <select id="asis-parcial">
+      <option value="p1">Parcial 1</option>
+      <option value="final">Examen Final</option>
+    </select>
+    <label for="asis-fecha" class="field-label">Fecha</label>
+    <input id="asis-fecha" type="date">
+    <p class="field-hint">Todos inician como <strong>presente</strong>. Toca a un alumno para ciclar: Presente → Retardo → Justificado → Falta.</p>
+    <div id="asistencia-lista" class="asis-list"></div>
+    <p id="asistencia-empty" class="empty-state" hidden>Elige un grupo primero.</p>
+    <button id="btn-guardar-asistencia" class="btn btn-primary btn-block">Guardar asistencia del día</button>
+    <p id="asis-msg" class="save-msg" hidden></p>
+    <h3 class="section-title">Listas guardadas</h3>
+    <p class="field-hint">Si te equivocaste de fecha, cambia la lista de día o elimínala. La asistencia cuenta para el parcial según su fecha: hasta el 24 de noviembre, Parcial 2; después, Examen Final.</p>
+    <div id="asis-listas"></div>
+  </div>
+
+  <!-- ===== UNIFORMES ===== -->
+  <div id="tab-uniformes" class="tab-panel">
+    <label for="unif-parcial" class="field-label">Parcial</label>
+    <select id="unif-parcial">
+      <option value="p1">Parcial 1</option>
+    </select>
+    <p class="field-hint">Número de faltas de uniforme en el parcial. 2 o más faltas = 0% automático en este rubro.</p>
+    <div id="uniformes-lista"></div>
+    <p id="uniformes-empty" class="empty-state" hidden>Elige un grupo primero.</p>
+    <button id="btn-guardar-uniformes" class="btn btn-primary btn-block">Guardar uniformes</button>
+    <p id="unif-msg" class="save-msg" hidden></p>
+  </div>
+
+  <!-- ===== PARCIAL 1 CAPTURADO (docente del primer bloque) ===== -->
+  <div id="tab-practico" class="tab-panel">
+    <p class="field-hint">El Parcial 1 lo calificó el docente del primer bloque. Captura aquí la calificación final de cada alumno (0 a 10); sustituye el cálculo por rubros del Parcial 1.</p>
+    <div id="practico-lista"></div>
+    <p id="practico-empty" class="empty-state" hidden>Elige un grupo primero.</p>
+    <button id="btn-guardar-practico" class="btn btn-primary btn-block">Guardar Parcial 1</button>
+    <p id="practico-msg" class="save-msg" hidden></p>
+  </div>
+
+  <!-- ===== EXAMEN EN LÍNEA ===== -->
+  <div id="tab-enlinea" class="tab-panel">
+    <div class="bloques-activos-card">
+      <h3 class="section-title" style="margin-top:0;">Exámenes abiertos</h3>
+      <p class="field-hint">Mientras un examen esté cerrado, los alumnos no pueden abrirlo. El Diagnóstico no tiene valor oficial en la calificación.</p>
+      <div id="examenes-abiertos-lista" class="asis-list"></div>
+      <button id="btn-guardar-examenes-abiertos" class="btn btn-primary btn-block">Guardar</button>
+      <p id="abiertos-msg" class="save-msg" hidden></p>
+    </div>
+    <label for="enlinea-parcial" class="field-label">Ver intentos de</label>
+    <select id="enlinea-parcial">
+      <option value="diag">Examen Diagnóstico</option>
+      <option value="p1">Parcial 1</option>
+      <option value="final">Examen Final</option>
+    </select>
+    <p class="field-hint">Aquí ves quién va en curso, quién entregó y a quién se le cerró el examen por salir de la pantalla. A los que se salieron les aparece el botón <b>Reabrir</b>; si ya lo habían entregado, <b>Reabrir</b> también está junto a su PDF.</p>
+    <div id="intentos-lista"></div>
+    <p id="intentos-empty" class="empty-state" hidden>Elige un grupo primero.</p>
+  </div>
+
+  <!-- ===== HISTORIAL ===== -->
+  <div id="tab-historial" class="tab-panel">
+    <div class="bloques-activos-card rs-card">
+      <h3 class="section-title" style="margin-top:0;">📈 Resumen de la semana</h3>
+      <p class="field-hint">Para revisar cada viernes: quién va en riesgo en el parcial, quién no entregó lo de estos siete días, quién lleva una semana sin entregar nada, las faltas de la semana y qué temas de repaso faltan. Tarda unos segundos porque revisa a cada alumno.</p>
+      <button id="btn-resumen-semana" class="btn btn-primary">Ver resumen de la semana</button>
+      <div id="rsem-cont"></div>
+    </div>
+    <div class="bloques-activos-card rs-card">
+      <h3 class="section-title" style="margin-top:0;">📊 Resumen general de tareas</h3>
+      <p class="field-hint">De todo el grupo: quién entregó, quién no, qué ya calificaste y qué te falta calificar, por tarea y por alumno. Tarda unos segundos porque revisa el trabajo de cada alumno.</p>
+      <button id="btn-resumen-general" class="btn btn-primary">Ver resumen general</button>
+      <div id="rs-cont"></div>
+    </div>
+    <div class="bloques-activos-card rs-card">
+      <h3 class="section-title" style="margin-top:0;">📚 Curso de APA 7</h3>
+      <p class="field-hint">Avance de cada alumno: lecciones aprobadas y su mejor calificación en el Reto final. <a href="curso-apa.html" target="_blank" rel="noopener">Abrir el curso</a> (el enlace para tus alumnos es la página «curso-apa.html» del Aula Virtual).</p>
+      <div class="rs-cab"><button id="btn-apa-avance" class="btn btn-primary">Ver avance</button><button id="btn-apa-cat" class="btn btn-small btn-ghost-dark">Pasar el Reto final al catálogo</button><a class="btn btn-small btn-ghost-dark" href="curso-apa.html?docente" target="_blank" rel="noopener">Abrir el curso como docente</a><span class="field-hint" id="apa-msg"></span></div>
+      <div id="apa-cont"></div>
+    </div>
+    <div class="bloques-activos-card">
+      <h3 class="section-title" style="margin-top:0;">Generar reporte</h3>
+      <label for="hist-modo" class="field-label">¿De quién?</label>
+      <select id="hist-modo">
+        <option value="grupo">Todo el grupo</option>
+        <option value="alumno">Por alumno</option>
+      </select>
+      <div id="hist-alumno-wrap" hidden>
+        <label for="hist-alumno-select" class="field-label">Alumno</label>
+        <select id="hist-alumno-select"><option value="">— Elige un alumno —</option></select>
+      </div>
+      <label class="field-label">Parciales a incluir (solo aplica a "Todo el grupo")</label>
+      <div id="hist-parciales" class="asis-list"></div>
+      <div class="reporte-botones">
+        <button id="btn-pdf" class="btn btn-primary">Reporte PDF</button>
+        <button id="btn-exportar" class="btn btn-ghost-dark">Excel (CSV)</button>
+      </div>
+      <p id="export-msg" class="save-msg" hidden></p>
+    </div>
+    <div class="bloques-activos-card">
+      <h3 class="section-title" style="margin-top:0;">Redondeos por decidir</h3>
+      <p class="field-hint">Regla: reprobatoria (menos de 6) baja; punto .50 o menos baja; punto .60 o más sube. Entre .51 y .59 (como 9.52) decides tú si sube o se queda. El cuatrimestre se saca con los bloques ya redondeados.</p>
+      <div id="hist-redondeos"><p class="empty-inline">Elige un grupo primero.</p></div>
+    </div>
+    <h3 class="section-title">Resumen por alumno</h3>
+    <p class="field-hint">Toca un alumno para ver su desglose completo del cuatrimestre.</p>
+    <div id="hist-lista-alumnos" class="asis-list"></div>
+    <p id="historial-empty" class="empty-state" hidden>Elige un grupo primero.</p>
+    <div id="hist-resumen" hidden></div>
+  </div>
+
+  <!-- ===== AVISOS ===== -->
+  <div id="tab-avisos" class="tab-panel">
+    <p class="field-hint">Indicaciones y recordatorios para el grupo. Todos se ven en «Mi progreso»; el <b>destacado</b> además aparece arriba de todas las páginas hasta la fecha que elijas (solo uno a la vez: el más reciente).</p>
+    <label for="aviso-titulo" class="field-label">Título</label>
+    <input id="aviso-titulo" type="text" placeholder="Ej. Fecha del Examen Parcial 1">
+    <label for="aviso-texto" class="field-label">Contenido</label>
+    <textarea id="aviso-texto" rows="5" placeholder="Escribe aquí el aviso…"></textarea>
+    <div class="aviso-dest-opc"><label><input type="checkbox" id="aviso-destacar" checked> 📣 <b>Destacar</b>: mostrarlo en una franja arriba de <b>todas las páginas</b> de la plataforma, con botón «Enterado ✓»</label>
+      <label class="aviso-hasta">hasta el <input type="date" id="aviso-hasta"></label></div>
+    <button id="btn-publicar-aviso" class="btn btn-primary btn-block">Publicar aviso</button>
+    <p id="aviso-msg" class="save-msg" hidden></p>
+    <h3 class="section-title">Avisos publicados</h3>
+    <div id="avisos-lista"></div>
+    <p id="avisos-empty" class="empty-state" hidden>Aún no has publicado avisos en este grupo.</p>
+  </div>
+
+</section>
+
+<footer class="site-footer">
+  <div class="wrap"><p>Panel docente · Metodología de la Investigación · Acceso restringido.</p></div>
+</footer>
+
+<audio id="bg-music" loop preload="none">
+  <source src="https://commons.wikimedia.org/wiki/Special:FilePath/Gymnopedie_No._1..ogg" type="audio/ogg">
+</audio>
+<button id="bg-music-toggle" class="music-toggle" aria-label="Activar música de fondo" aria-pressed="false">🎵</button>
+
+<div id="mon-detalle" class="mon-detalle" hidden role="dialog" aria-modal="true" aria-labelledby="mon-det-titulo">
+  <div class="mon-det-caja">
+    <div class="mon-det-cab"><div><h2 id="mon-det-titulo"></h2><p id="mon-det-sub"></p></div><button type="button" class="btn" id="mon-det-cerrar">Cerrar ✕</button></div>
+    <div class="mon-det-cuerpo" id="mon-det-cuerpo"></div>
+  </div>
+</div>
+<div id="qr-proyeccion" class="qr-proyeccion" hidden>
+  <div class="qr-cab"><div><b id="qr-tit">Únete a tu equipo</b><span id="qr-sub"></span></div><button type="button" class="btn" id="qr-cerrar">Cerrar ✕</button></div>
+  <div class="qr-grid" id="qr-grid"></div>
+</div>
+<div id="ar-proy" class="qr-proyeccion ar-proy" hidden>
+  <button type="button" class="btn ar-proy-cerrar" id="ar-proy-cerrar">Cerrar ✕</button>
+  <div id="ar-proy-cuerpo"></div>
+</div>
+<div id="tr-proy" class="qr-proyeccion ar-proy tr-proy" hidden>
+  <button type="button" class="btn ar-proy-cerrar" id="tr-proy-cerrar">Cerrar ✕</button>
+  <div id="tr-proy-cuerpo"></div>
+</div>
+<div id="co-proy" class="qr-proyeccion ar-proy" hidden>
+  <button type="button" class="btn ar-proy-cerrar" id="co-proy-cerrar">Cerrar ✕</button>
+  <div id="co-proy-cuerpo"></div>
+</div>
+<script src="js/vendor/qrcode.js"></script>
+<script src="js/app.js?v=2026120102"></script>
+<div id="jv-proy" class="qr-proyeccion jv-proy" hidden role="dialog" aria-label="Ranking del juego"></div>
+<script type="module" src="js/admin.js?v=2026120706"></script>
+</body>
+</html>

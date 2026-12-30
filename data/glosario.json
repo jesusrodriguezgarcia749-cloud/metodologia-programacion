@@ -1,0 +1,12 @@
+{
+  "publicado": false,
+  "categorias": {
+    "concepto": "💡 Concepto",
+    "metodo": "🔬 Método",
+    "apa": "📝 Escritura y APA"
+  },
+  "temas": {
+    "1": "Tema 1"
+  },
+  "terminos": []
+}

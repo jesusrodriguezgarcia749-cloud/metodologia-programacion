@@ -1,0 +1,9 @@
+{
+  "parcial": "p1",
+  "titulo": "Examen Parcial 1",
+  "config": {
+    "preguntasPorExamen": 30,
+    "minutos": 60
+  },
+  "reactivos": []
+}

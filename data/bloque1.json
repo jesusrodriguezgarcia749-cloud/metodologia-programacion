@@ -1,0 +1,17 @@
+{
+  "bloque": 1,
+  "nombre": "Contenido en preparación",
+  "descripcion": "El compendio se publicará cuando llegue el programa oficial de la asignatura.",
+  "subtemas": [
+    {
+      "id": "1.1",
+      "titulo": "Muy pronto",
+      "contenido": [
+        {
+          "tipo": "p",
+          "texto": "Aquí aparecerán los temas del curso."
+        }
+      ]
+    }
+  ]
+}

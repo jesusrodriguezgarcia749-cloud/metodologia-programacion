@@ -1,0 +1,9 @@
+{
+  "parcial": "final",
+  "titulo": "Examen Final",
+  "config": {
+    "preguntasPorExamen": 30,
+    "minutos": 60
+  },
+  "reactivos": []
+}
