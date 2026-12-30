@@ -68,13 +68,13 @@ export const PERFIL = {
       "oportunidades"
     ]
   ],
-  "mision": "Responder a las necesidades de la sociedad mediante la formación de profesionistas altamente capacitados para incorporarse en los sectores económicos y productivos.",
+  "mision": "Nuestra Institución busca formar nuevas generaciones que cuenten con un nivel profesional sobresaliente, con capacidad de liderazgo, con valores éticos universales, que estén comprometidos con la sociedad, su Estado y su País.",
   "vision": "Ser una Institución líder Nacional en la transformación del conocimiento empleando las herramientas y los procesos educativos modernos, ubicándonos a la vanguardia, tanto por la calidad de la docencia y de la investigación que en ella se practique.",
   "valores": [
-    "Compromiso",
-    "Actitud de servicio",
-    "Respeto",
-    "Superación continua"
+    "compromiso",
+    "actitud de servicio",
+    "respeto",
+    "superación continua"
   ],
   "aportes": {
     "idea": [
