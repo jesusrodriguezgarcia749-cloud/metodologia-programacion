@@ -5,6 +5,12 @@ export const MATERIA = {
   id: 'metodologia-programacion',
   nombre: 'Metodología de la Investigación',
   grupo: '8.º cuatrimestre · Programación · turno ejecutivo',
+  area: 'programacion',
+  prefijo: 'mp',
+  carrera: 'Programación',
+  // Constructor del protocolo: true = ruta completa (con aplicación, análisis y reporte);
+  // false = hasta el diseño del instrumento, sin aplicarlo.
+  protocoloCompleto: false,
   turno: 'ejecutivo',
   parciales: ["p1", "final"],
   // Clases hasta esta fecha (inclusive) cuentan para ese parcial; después, para el Examen Final.
