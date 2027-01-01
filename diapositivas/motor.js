@@ -35,12 +35,12 @@
   .reveal ul.puntos li b{color:var(--marino)}
   /* Dos columnas con imagen */
   .con-imagen{display:grid;grid-template-columns:1.6fr 1fr;gap:36px;align-items:center}
-  .con-imagen ul.puntos{font-size:.92em}
+  .con-imagen ul.puntos{font-size:1em}
   .con-imagen.sin-imagen{grid-template-columns:1fr}
   .obs{display:grid;grid-template-columns:1fr 1.3fr;gap:36px;align-items:center}
   .obs img{width:100%;height:600px;object-fit:cover;object-position:var(--encuadre,50% 50%);margin:0;border:0}
   .obs .completa img{height:auto;max-height:600px;object-fit:contain}
-  .obs ul.puntos{font-size:.74em}
+  .obs ul.puntos{font-size:.88em}
   .obs ul.puntos li{margin:.38em 0}
   .obs h2{font-size:1.15em;margin-bottom:.35em}
   .con-imagen img,.d-imagen img{width:100%;max-height:520px;object-fit:cover;margin:0;border:0;box-shadow:0 0 0 1px var(--arena)}
@@ -64,7 +64,7 @@
   .d-dato .texto{font-size:1.05em;max-width:24em;margin:0 auto;color:var(--marino)}
   .d-dato .fuente{font-size:.6em;color:var(--gris);margin-top:1.2em}
   /* Tabla */
-  .reveal table.tabla{width:100%;border-collapse:collapse;font-size:.78em;margin:0}
+  .reveal table.tabla{width:100%;border-collapse:collapse;font-size:.9em;margin:0}
   .reveal table.tabla th{background:var(--marino);color:#fff;text-align:left;padding:.55em .8em;border:0;font-weight:600}
   .reveal table.tabla td{padding:.6em .8em;border:0;border-bottom:1px solid var(--arena);vertical-align:top;line-height:1.35}
   .reveal table.tabla tr:nth-child(even) td{background:#E9EDF3}
@@ -475,79 +475,26 @@
   }
 
 
-  // ---------------------------------------------------------------- MODO PROYECTOR
-  // Cada paso que aparece con «siguiente» se abre en grande, a toda la pantalla, para leerlo desde el fondo del salón.
-  // Con otro «siguiente» se abre el paso que sigue; después del último, se cierra y se ve la diapositiva completa.
-  // Tecla G: prende o apaga el modo proyector (se recuerda en este navegador).
+  // ---------------------------------------------------------------- PASO ACTUAL, SUAVE
+  // Cada paso que aparece con «siguiente» sube desde abajo y se queda resaltado (fondo claro y una barra de color)
+  // mientras es el último en aparecer; al llegar el siguiente, el anterior vuelve a la normalidad. Sin ventanas encima.
   function activarFoco() {
-    let on = true; try { on = localStorage.getItem('diap_foco') !== '0'; } catch (e) { /* */ }
     const st = document.createElement('style');
-    st.textContent = `.foco{position:fixed;inset:0;z-index:99990;background:rgba(10,14,25,.93);display:flex;align-items:center;justify-content:center;padding:3vh 3vw;cursor:pointer;animation:focoIn .25s ease-out}
-      @keyframes focoIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
-      .foco-c{background:#FFFDF8;color:#16213A;border-radius:18px;border-top:16px solid var(--c,#C0503F);max-width:94vw;max-height:92vh;overflow:auto;padding:4vh 4.5vw;box-shadow:0 20px 60px rgba(0,0,0,.45);font-family:"Public Sans",Calibri,Arial,sans-serif;font-size:clamp(28px,4.4vw,72px);line-height:1.3;text-align:left}
-      .foco-c .foco-t{font-size:.42em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6B7280;margin:0 0 .6em}
-      .foco-c h3{font-family:"Fraunces",Georgia,serif;font-size:1.15em;margin:0 0 .35em;color:#16213A}
-      .foco-c p{margin:.25em 0}.foco-c .num{font-size:.5em;font-weight:700;color:var(--c,#C0503F)}
-      .foco-c .preg{font-weight:700}.foco-c .resp,.foco-c .a{display:block;margin-top:.5em;color:#1F4E8C}
-      .foco-c table{border-collapse:collapse;width:100%;font-size:.8em}.foco-c td,.foco-c th{padding:.35em .5em;border-bottom:2px solid #E5E1D8;text-align:left;vertical-align:top}.foco-c th{color:#6B7280;font-size:.6em;text-transform:uppercase;letter-spacing:.06em}
-      .foco-c .fragment,.foco-c .pz,.foco-c .pz-tarjeta{opacity:1!important;visibility:visible!important;transform:none!important;position:static!important;box-shadow:none!important;border:0!important;padding:0!important;margin:0!important;background:none!important}
-      .foco-c .gl{border:0!important}.foco-aviso{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99995;background:#16213A;color:#fff;font:600 18px "Public Sans",sans-serif;padding:.5em 1.1em;border-radius:999px}`;
+    st.textContent = `.reveal .slides section ul.puntos li.fragment,.reveal .slides section .plat li.fragment,.reveal .slides section .rep li.fragment,.reveal .slides section p.fragment,.reveal .slides section .ej-resp.fragment{transform:translateY(34px);transition:opacity .5s ease,transform .6s cubic-bezier(.22,1.2,.36,1),background-color .5s,box-shadow .5s}
+      .reveal .slides section .fragment.visible{transform:none}
+      .reveal .slides section tr.fragment{transition:opacity .5s ease,background-color .5s}
+      .reveal .slides section .reciente{background:#FFF4DE;box-shadow:inset 7px 0 0 var(--rojo);border-radius:8px}
+      .reveal .slides section ul.puntos li.reciente{padding-top:.12em;padding-bottom:.12em;margin-left:-.35em;padding-left:1.5em}
+      .reveal .slides section ul.puntos li.reciente::before{left:.35em}
+      .reveal .slides section tr.reciente td{background:#FFF4DE}`;
     document.head.appendChild(st);
-    const cerrar = () => { const f = document.querySelector('.foco'); if (f) f.remove(); };
-    const avisar = t => { const a = document.createElement('div'); a.className = 'foco-aviso'; a.textContent = t; document.body.appendChild(a); setTimeout(() => a.remove(), 1600); };
-    const mostrar = el => {
-      if (!el) return;
-      cerrar();
-      const sec = Reveal.getCurrentSlide(), h2 = sec && sec.querySelector('h2');
-      const f = document.createElement('div'); f.className = 'foco'; f.title = 'Toca o presiona «siguiente» para continuar';
-      const c = document.createElement('div'); c.className = 'foco-c';
-      const col = el.style && el.style.getPropertyValue('--c'); if (col) c.style.setProperty('--c', col);
-      if (h2) { const t = document.createElement('p'); t.className = 'foco-t'; t.textContent = h2.textContent; c.appendChild(t); }
-      let k;
-      if (el.tagName === 'TR') {
-        const tabla = el.closest('table'), cab = tabla ? [...tabla.querySelectorAll('thead th')].map(x => x.textContent) : [];
-        k = document.createElement('table');
-        [...el.children].forEach((td, i) => {
-          const cl = td.cloneNode(true); cl.querySelectorAll('.pz:not(.pz-on), .gl-pop').forEach(n => n.remove());
-          const r = document.createElement('tr'); r.innerHTML = `<th>${cab[i] || ''}</th><td>${cl.innerHTML}</td>`; k.appendChild(r);
-        });
-      } else {
-        k = el.cloneNode(true);
-        k.querySelectorAll('.fragment:not(.visible), .pz:not(.pz-on), .pz-tick, .gl-pop').forEach(n => n.remove());
-      }
-      c.appendChild(k); f.appendChild(c); document.body.appendChild(f);
-      f.addEventListener('click', e => { e.stopPropagation(); cerrar(); });
+    const marcar = () => {
+      const sec = Reveal.getCurrentSlide(); if (!sec) return;
+      sec.querySelectorAll('.reciente').forEach(x => x.classList.remove('reciente'));
+      const vis = [...sec.querySelectorAll('.fragment.visible:not(.pz-tick):not(.a)')];
+      const ult = vis.pop(); if (ult && !ult.classList.contains('gl-ficha')) ult.classList.add('reciente');
     };
-    Reveal.on('fragmentshown', ev => {
-      if (!on) return;
-      const fr = ev.fragment; if (!fr) return;
-      const sec = Reveal.getCurrentSlide();
-      if (fr.classList.contains('pz-tick')) {
-        // Diagrama paso a paso: se abre la tarjeta del paso que se acaba de encender.
-        // En una tabla que se llena por filas, se abre la fila que se acaba de llenar.
-        setTimeout(() => {
-          const t = [...sec.querySelectorAll('.pz-tarjeta.pz-on')].pop();
-          if (t) { mostrar(t); return; }
-          const fila = [...sec.querySelectorAll('.pz-tabla tbody tr')].filter(tr => tr.querySelector('.pz-fade.pz-on')).pop();
-          if (fila) mostrar(fila);
-        }, 60);
-        return;
-      }
-      if (fr.classList.contains('a')) { mostrar(fr.closest('li')); return; }   // repaso: pregunta y respuesta juntas
-      mostrar(fr);
-    });
-    Reveal.on('fragmenthidden', cerrar);
-    Reveal.on('slidechanged', cerrar);
-    document.addEventListener('keydown', e => {
-      if (e.key === 'g' || e.key === 'G') { on = !on; try { localStorage.setItem('diap_foco', on ? '1' : '0'); } catch (x) { /* */ } cerrar(); avisar(on ? 'Modo proyector: encendido' : 'Modo proyector: apagado'); return; }
-      const abierto = document.querySelector('.foco'); if (!abierto) return;
-      const sig = ['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'n', 'N', 'Enter'].includes(e.key);
-      const ant = ['ArrowLeft', 'ArrowUp', 'PageUp', 'p', 'P'].includes(e.key);
-      if (e.key === 'Escape' || ant || (sig && !Reveal.availableFragments().next)) {
-        // Después del último paso, el primer «siguiente» cierra la tarjeta y deja ver la diapositiva completa.
-        e.preventDefault(); e.stopImmediatePropagation(); cerrar();
-      }
-    }, true);
+    ['fragmentshown', 'fragmenthidden', 'slidechanged'].forEach(ev => Reveal.on(ev, marcar));
   }
 
   function script(src) {
@@ -559,7 +506,7 @@
   }
 
   function iniciar() {
-    script(new URL("pasos.js?v=2026111003", AQUI).href).catch(() => console.warn("No se pudo cargar pasos.js"))
+    script(new URL("pasos.js?v=2026123104", AQUI).href).catch(() => console.warn("No se pudo cargar pasos.js"))
       .then(() => { construir(); script(new URL("../js/siglos.js?v=2026111201", AQUI).href).catch(() => {}); return script(REVEAL + "dist/reveal.js"); })
       .then(() => script(REVEAL + "plugin/notes/notes.js").catch(() => {}))
       .then(() => {
@@ -598,12 +545,12 @@
         const remedir = () => { document.querySelectorAll('.reveal .slides section').forEach(x => { delete x.dataset.medida; }); luego(); };
         // Letras más grandes en los diagramas y mapas, y lupa: un clic en una imagen o diagrama lo abre a pantalla completa.
         const st = document.createElement('style');
-        st.textContent = `.pz-dp{grid-template-columns:1.5fr 1fr!important;gap:.7em!important}
+        st.textContent = `.pz-dp{grid-template-columns:1.15fr 1fr!important;gap:.7em!important}
           .pz-fig svg{max-height:600px!important}
           .pz-lt-ev{width:140px!important}.pz-lt-ev .fe{font-size:19px!important}.pz-lt-ev .ico{font-size:32px!important}
           .d-lineaTiempo .pz-tarjeta h3{font-size:1.05em!important}.d-lineaTiempo .pz-tarjeta .num,.d-lineaTiempo .pz-tarjeta .fecha{font-size:.6em!important}
           .d-lineaTiempo .pz-tarjeta p,.d-lineaTiempo .pz-tarjeta .resp p{font-size:.78em!important}.d-lineaTiempo .pz-tarjeta .ej,.d-lineaTiempo .pz-tarjeta .preg{font-size:.7em!important}
-          .pz-tarjeta p,.pz-tarjeta .resp p{font-size:.62em}.pz-tarjeta .ej{font-size:.56em}
+          .pz-tarjeta p,.pz-tarjeta .resp p{font-size:.82em}.pz-tarjeta .ej{font-size:.74em}
           .pz-mapa{grid-template-columns:1.7fr 1fr!important}
           .pz-mapa .lugar text{font-size:14px!important}.pz-mapa .rot{font-size:12px!important}
           .reveal .slides img,.reveal .slides svg,.reveal .slides table.tabla{cursor:zoom-in}

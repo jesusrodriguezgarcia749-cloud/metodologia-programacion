@@ -37,16 +37,16 @@
   .pz-trazo.pz-on{stroke-dashoffset:0}
   /* tarjetas que caen */
   .pz-tarjetas{display:grid;align-items:start}
-  .pz-tarjeta{grid-area:1/1;background:#fff;border:2px solid var(--arena);border-top:10px solid var(--c,var(--marino));padding:.6em .8em;box-shadow:0 10px 24px rgba(0,0,0,.12);text-align:left;opacity:0;visibility:hidden;transform:translateY(-40px)}
+  .pz-tarjeta{grid-area:1/1;background:#fff;border:2px solid var(--arena);border-top:10px solid var(--c,var(--marino));padding:.6em .8em;box-shadow:0 10px 24px rgba(0,0,0,.12);text-align:left;opacity:0;visibility:hidden;transform:translateY(46px)}
   .pz-tarjeta.pz-on{visibility:visible}
-  .pz-tarjeta .num{font:700 .44em "Public Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--c,var(--marino))}
-  .pz-tarjeta h3{font:700 .78em "Fraunces",serif;color:var(--marino);margin:.1em 0 .3em;line-height:1.15}
-  .pz-tarjeta p{font-size:.55em;line-height:1.4;margin:.25em 0}
-  .pz-tarjeta .ej{background:var(--beige);border-left:5px solid var(--c,var(--marino));padding:.35em .55em;margin-top:.45em;font-size:.5em;line-height:1.38}
-  .pz-tarjeta .preg{font:600 .62em "Public Sans",sans-serif;color:var(--marino);background:var(--beige);border:2px dashed var(--c,var(--marino));padding:.45em .6em;margin:.2em 0 .3em}
+  .pz-tarjeta .num{font:700 .55em "Public Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--c,var(--marino))}
+  .pz-tarjeta h3{font:700 1em "Fraunces",serif;color:var(--marino);margin:.1em 0 .3em;line-height:1.15}
+  .pz-tarjeta p{font-size:.8em;line-height:1.4;margin:.25em 0}
+  .pz-tarjeta .ej{background:var(--beige);border-left:5px solid var(--c,var(--marino));padding:.35em .55em;margin-top:.45em;font-size:.72em;line-height:1.38}
+  .pz-tarjeta .preg{font:600 .8em "Public Sans",sans-serif;color:var(--marino);background:var(--beige);border:2px dashed var(--c,var(--marino));padding:.45em .6em;margin:.2em 0 .3em}
   .pz-tarjeta .resp{border-left:5px solid var(--c,var(--marino));padding:.1em 0 .1em .55em;margin-top:.35em}
-  .pz-tarjeta .resp p{font-size:.55em}
-  .pz-tarjeta .piensa{font-size:.44em;color:var(--gris);font-style:italic;margin:.2em 0 0}
+  .pz-tarjeta .resp p{font-size:.8em}
+  .pz-tarjeta .piensa{font-size:.6em;color:var(--gris);font-style:italic;margin:.2em 0 0}
   .pz-tarjeta.intro{border-top-color:var(--arena);text-align:center}
   .pz-tarjeta.intro p{font-size:.6em}
   .pz-tarjeta .fecha{display:inline-block;font:700 .5em "Public Sans",sans-serif;background:var(--c,var(--marino));color:#fff;padding:.12em .55em;margin-bottom:.15em}
