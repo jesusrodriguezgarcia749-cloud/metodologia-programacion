@@ -7,6 +7,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 import { firebaseConfig } from "./firebase-config.js";
+import { leerActividad, resumirActividad, mesesDel, minutosEstimados, minutosTotales, horasTexto } from "./actividad-datos.js";
 import { calcularParcial, calcularCuatrimestreRedondeado, NOMBRES_PARCIAL, NOMBRES_ENTREGA_PROYECTO, textoAsistencia, asistenciaHTML } from "./calculo.js";
 
 const app = initializeApp(firebaseConfig);
@@ -74,6 +75,7 @@ async function entrar() {
   await cargarDatos();
   renderParciales();
   renderResumen();
+  pintarTiempo();
 }
 
 async function cargarAvisos() {
@@ -291,3 +293,26 @@ document.addEventListener('DOMContentLoaded', async () => {
     sessionStorage.removeItem(SESSION_KEY);
   }
 });
+
+// Tu tiempo activo en la plataforma, contra las horas de trabajo independiente que estima el calendario.
+async function pintarTiempo() {
+  const cont = document.getElementById('prog-tiempo'); if (!cont) return;
+  let curso = { sesiones: [], eventos: [] };
+  try { curso = await fetch('data/curso.json').then(r => r.json()); } catch { /* sin calendario */ }
+  const hoy = new Date().toLocaleDateString('en-CA');
+  const ini = curso.inicio || '2027-01-01', fin = curso.fin || '2027-12-31';
+  const meses = mesesDel(hoy < ini ? hoy : ini, hoy < fin ? hoy : fin);
+  const r = resumirActividad(await leerActividad(db, sesion.grupoId, sesion.alumnoId, meses));
+  const est = minutosEstimados(curso, hoy), tot = minutosTotales(curso);
+  const pct = est ? Math.min(100, Math.round(r.segundos / 60 / est * 100)) : 0;
+  cont.innerHTML = `
+    <div class="res-card" style="margin:14px 0">
+      <h3 style="margin-top:0">⏱️ Tu tiempo en la plataforma</h3>
+      <div class="res-row"><span>Tiempo activo esta semana</span><strong>${horasTexto(r.semana)}</strong></div>
+      <div class="res-row"><span>Tiempo activo en el cuatrimestre</span><strong>${horasTexto(r.segundos)}</strong></div>
+      ${tot ? `<div class="res-row"><span>Trabajo independiente que se estima hasta hoy</span><strong>${horasTexto(est * 60)} de ${horasTexto(tot * 60)}</strong></div>
+      <div style="background:#E8EBF0;border-radius:999px;height:14px;overflow:hidden;margin:8px 0"><div style="width:${pct}%;height:100%;background:#1F4E8C"></div></div>` : ''}
+      <div class="res-row"><span>Texto escrito por ti</span><strong>${r.escrito === null ? 'Todavía no escribes en la plataforma' : r.escrito + ' %'}</strong></div>
+      <p class="field-hint">Solo cuenta el tiempo en que estás trabajando: si dejas la página abierta sin usarla, el reloj se detiene a los dos minutos. «Texto escrito por ti» compara lo que tecleas con lo que pegas.</p>
+    </div>`;
+}
