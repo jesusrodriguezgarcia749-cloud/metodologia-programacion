@@ -35,16 +35,6 @@
    ]
   },
   {
-   "id": "analisis-datos",
-   "t": "Análisis de los datos",
-   "c": "estadistica",
-   "tema": "3.2",
-   "d": "Etapa en la que se procesan los datos para describirlos, relacionarlos y responder la pregunta de investigación.",
-   "v": [
-    "análisis"
-   ]
-  },
-  {
    "id": "antecedentes",
    "t": "Antecedentes",
    "c": "metodo",
@@ -52,6 +42,16 @@
    "d": "Lo que ya se ha investigado sobre un tema. Conocerlos evita repetir estudios y ayuda a afinar la idea.",
    "v": [
     "antecedente"
+   ]
+  },
+  {
+   "id": "analisis-datos",
+   "t": "Análisis de los datos",
+   "c": "estadistica",
+   "tema": "3.2",
+   "d": "Etapa en la que se procesan los datos para describirlos, relacionarlos y responder la pregunta de investigación.",
+   "v": [
+    "análisis"
    ]
   },
   {
@@ -112,6 +112,13 @@
    ]
   },
   {
+   "id": "cronograma",
+   "t": "Cronograma",
+   "c": "metodo",
+   "tema": "2.3",
+   "d": "Tabla que ordena en el tiempo las actividades de una investigación."
+  },
+  {
    "id": "critico",
    "t": "Crítico",
    "c": "concepto",
@@ -120,13 +127,6 @@
    "v": [
     "crítica"
    ]
-  },
-  {
-   "id": "cronograma",
-   "t": "Cronograma",
-   "c": "metodo",
-   "tema": "2.3",
-   "d": "Tabla que ordena en el tiempo las actividades de una investigación."
   },
   {
    "id": "cuasiexperimento",
@@ -540,16 +540,6 @@
    "d": "Buscador de Google especializado en artículos y tesis. Siempre hay que revisar de dónde viene cada resultado."
   },
   {
-   "id": "grafica",
-   "t": "Gráfica",
-   "c": "estadistica",
-   "tema": "3.2",
-   "d": "Dibujo que muestra los datos para verlos de un vistazo: de barras, de pastel, de líneas.",
-   "v": [
-    "gráficas"
-   ]
-  },
-  {
    "id": "grupo-control",
    "t": "Grupo de control",
    "c": "disenos",
@@ -568,6 +558,16 @@
    "d": "Reunión de un grupo pequeño de personas que conversan guiadas sobre un tema, para conocer sus opiniones y experiencias.",
    "v": [
     "grupos de enfoque"
+   ]
+  },
+  {
+   "id": "grafica",
+   "t": "Gráfica",
+   "c": "estadistica",
+   "tema": "3.2",
+   "d": "Dibujo que muestra los datos para verlos de un vistazo: de barras, de pastel, de líneas.",
+   "v": [
+    "gráficas"
    ]
   },
   {
@@ -770,13 +770,6 @@
    ]
   },
   {
-   "id": "metodo-cientifico",
-   "t": "Método científico",
-   "c": "concepto",
-   "tema": "1.0",
-   "d": "Manera ordenada de obtener conocimiento: se parte de una pregunta, se recogen datos de la realidad y se analizan con cuidado para llegar a una respuesta confiable."
-  },
-  {
    "id": "moda",
    "t": "Moda",
    "c": "estadistica",
@@ -844,6 +837,13 @@
     "probabilística",
     "probabilísticas"
    ]
+  },
+  {
+   "id": "metodo-cientifico",
+   "t": "Método científico",
+   "c": "concepto",
+   "tema": "1.0",
+   "d": "Manera ordenada de obtener conocimiento: se parte de una pregunta, se recogen datos de la realidad y se analizan con cuidado para llegar a una respuesta confiable."
   },
   {
    "id": "nivel-confianza",
@@ -1050,6 +1050,17 @@
    "c": "metodo",
    "tema": "2.3",
    "d": "Documento que planea una investigación: tema, planteamiento, marco teórico, método y cronograma."
+  },
+  {
+   "id": "prueba-ab",
+   "t": "Prueba A y B",
+   "c": "disenos",
+   "tema": "2.3.2",
+   "d": "Experimento en el que los usuarios reciben al azar una de dos versiones de una pantalla o función, para medir cuál logra mejor resultado.",
+   "v": [
+    "prueba A/B",
+    "pruebas A y B"
+   ]
   },
   {
    "id": "prueba-piloto",
