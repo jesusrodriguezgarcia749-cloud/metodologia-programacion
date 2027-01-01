@@ -236,6 +236,277 @@
   const P = (typeof PRESENTACION !== "undefined") ? PRESENTACION : { materia: "", diapositivas: [] };
   const COLOR = { portadaDia: "#16213A", pausa: "#2E5E8C", proyecto: "#16213A" };
 
+
+  // ---------------------------------------------------------------- DIAPOSITIVAS ESPECIALES
+  // ruleta:    gira con los nombres del grupo (de la plataforma) y elige a quien participa.
+  // encuesta:  los alumnos votan desde su celular y las barras crecen en vivo en la pantalla.
+  // viajeMapa: la cámara parte del mapa de las tres rutas y se acerca a la etapa del día.
+  const EXTRA_PLANTILLAS = {
+    ruleta: d => `
+      <h2>${esc(d.titulo || "¿A quién le toca?")}</h2>
+      <div class="rl">
+        <div class="rl-rueda"><canvas width="620" height="620"></canvas><div class="rl-flecha"></div></div>
+        <div class="rl-lado">
+          <select class="rl-grupo" aria-label="Grupo"><option value="">Cargando grupos…</option></select>
+          <button type="button" class="rl-girar">🎡 Girar</button>
+          <div class="rl-ganador">${txt(d.pregunta || "")}</div>
+          <label class="rl-quitar"><input type="checkbox" checked> Quitar de la ruleta a quien ya participó</label>
+        </div>
+      </div>`,
+    encuesta: d => `
+      <span class="etiqueta">Encuesta en vivo</span>
+      <h2>${esc(d.pregunta)}</h2>
+      <div class="en">
+        <div class="en-barras">${(d.opciones || []).map((o, i) => `<div class="en-fila" data-i="${i}"><span class="en-op">${esc(o)}</span><span class="en-barra"><i></i></span><b class="en-n">0</b></div>`).join("")}</div>
+        <div class="en-lado">
+          <div class="en-qr"></div>
+          <p class="en-ins">Escanea y contesta con tu nombre y PIN</p>
+          <select class="en-grupo" aria-label="Grupo"><option value="">Cargando grupos…</option></select>
+          <p class="en-total">0 respuestas</p>
+        </div>
+      </div>`,
+    viajeMapa: d => `
+      <h2>${esc(d.titulo || "¿En qué parte del camino vamos?")}</h2>
+      <div class="vm"><div class="vm-lienzo">${MAPA_RUTAS}</div></div>
+      <p class="vm-pie">${txt(d.texto || "")}</p>`,
+  };
+  const ETAPAS = ["Idea", "Problema", "Literatura", "Alcance", "Hipótesis", "Diseño", "Muestra", "Datos", "Análisis", "Reporte"];
+  const MAPA_RUTAS = `<svg viewBox="0 0 1200 560" role="img" aria-label="Mapa de las tres rutas de la investigación"><g font-family="Public Sans,sans-serif" text-anchor="middle">
+    <text x="600" y="40" font-size="30" font-weight="700" fill="#1F4E8C">Ruta cuantitativa: diez etapas</text>
+    ${ETAPAS.map((e, i) => { const x = 30 + i * 115; return `<g class="vm-et" data-etapa="${i + 1}"><rect x="${x}" y="70" width="105" height="120" rx="16" fill="#E3ECF8" stroke="#2E6FA8" stroke-width="4"/><text x="${x + 52}" y="120" font-size="36" font-weight="700" fill="#1F4E8C">${i + 1}</text><text x="${x + 52}" y="160" font-size="17" font-weight="700" fill="#252734">${e}</text></g>`; }).join("")}
+    ${ETAPAS.slice(0, 9).map((e, i) => { const x = 30 + i * 115; return `<path d="M${x + 105} 130 L${x + 115} 130" stroke="#2E6FA8" stroke-width="4"/>`; }).join("")}
+    <g><rect x="60" y="250" width="500" height="260" rx="22" fill="#E2F1E6" stroke="#3F7A4F" stroke-width="4"/><text x="310" y="300" font-size="28" font-weight="700" fill="#2E5E3B">Ruta cualitativa</text><circle cx="310" cy="400" r="70" fill="none" stroke="#3F7A4F" stroke-width="6" stroke-dasharray="14 10"/><text x="310" y="412" font-size="26" font-weight="700" fill="#252734">9 etapas</text></g>
+    <g><rect x="640" y="250" width="500" height="260" rx="22" fill="#FCEBDD" stroke="#E07B39" stroke-width="4"/><text x="890" y="300" font-size="28" font-weight="700" fill="#A8541F">Ruta mixta</text><circle cx="850" cy="400" r="46" fill="#2E6FA8" fill-opacity=".8"/><circle cx="930" cy="400" r="46" fill="#3F7A4F" fill-opacity=".8"/><text x="890" y="490" font-size="24" font-weight="700" fill="#252734">integración</text></g>
+  </g></svg>`;
+
+  // Firebase solo se carga si la diapositiva lo necesita (ruleta o encuesta).
+  let FB = null;
+  async function firebase() {
+    if (FB) return FB;
+    const [{ initializeApp }, fs, cfg] = await Promise.all([
+      import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"),
+      import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js"),
+      import(new URL("../js/firebase-config.js", AQUI).href)]);
+    const db = fs.getFirestore(initializeApp(cfg.firebaseConfig, "diapositivas"));
+    FB = { db, fs }; return FB;
+  }
+  async function llenarGrupos(sel) {
+    try {
+      const { db, fs } = await firebase();
+      const snap = await fs.getDocs(fs.collection(db, "grupos"));
+      const g = snap.docs.map(x => ({ id: x.id, n: x.data().nombre || x.id })).sort((a, b) => a.n.localeCompare(b.n, "es"));
+      sel.innerHTML = '<option value="">Elige el grupo</option>' + g.map(x => `<option value="${esc(x.id)}">${esc(x.n)}</option>`).join("");
+      let guardado = ""; try { guardado = localStorage.getItem("diap_grupo") || ""; } catch (e) { /* */ }
+      if (g.length === 1) sel.value = g[0].id; else if (guardado && g.some(x => x.id === guardado)) sel.value = guardado;
+      sel.addEventListener("change", () => { try { localStorage.setItem("diap_grupo", sel.value); } catch (e) { /* */ } });
+      return sel.value;
+    } catch (e) { sel.innerHTML = '<option value="">Sin conexión con la plataforma</option>'; return ""; }
+  }
+  const COL_RULETA = ["#C0503F", "#2E6FA8", "#3F7A4F", "#E07B39", "#8E5BA8", "#C98A2C", "#2BA3A0", "#A63D2F"];
+
+  function iniciarRuleta(sec) {
+    if (sec.dataset.listo) return; sec.dataset.listo = "1";
+    const cv = sec.querySelector("canvas"), ctx = cv.getContext("2d"), sel = sec.querySelector(".rl-grupo");
+    const btn = sec.querySelector(".rl-girar"), gan = sec.querySelector(".rl-ganador"), quitar = sec.querySelector(".rl-quitar input");
+    let nombres = [], ang = 0, girando = false;
+    const dibujar = () => {
+      const n = Math.max(nombres.length, 1), c = 310, r = 300; ctx.clearRect(0, 0, 620, 620);
+      for (let i = 0; i < n; i++) {
+        const a0 = ang + i * 2 * Math.PI / n, a1 = a0 + 2 * Math.PI / n;
+        ctx.beginPath(); ctx.moveTo(c, c); ctx.arc(c, c, r, a0, a1); ctx.closePath();
+        ctx.fillStyle = nombres.length ? COL_RULETA[i % COL_RULETA.length] : "#C9CED6"; ctx.fill();
+        ctx.strokeStyle = "#fff"; ctx.lineWidth = 3; ctx.stroke();
+        if (nombres.length) {
+          ctx.save(); ctx.translate(c, c); ctx.rotate(a0 + Math.PI / n); ctx.fillStyle = "#fff";
+          ctx.font = `700 ${n > 24 ? 15 : n > 14 ? 19 : 24}px "Public Sans",sans-serif`; ctx.textAlign = "right";
+          ctx.fillText(nombres[i].split(" ").slice(0, 2).join(" "), r - 16, 7); ctx.restore();
+        }
+      }
+      ctx.beginPath(); ctx.arc(c, c, 42, 0, 2 * Math.PI); ctx.fillStyle = "#16213A"; ctx.fill();
+    };
+    const cargar = async () => {
+      const g = sel.value; if (!g) { nombres = []; dibujar(); return; }
+      const { db, fs } = await firebase();
+      const snap = await fs.getDocs(fs.collection(db, "grupos", g, "alumnos"));
+      nombres = snap.docs.map(x => x.data().nombre).filter(Boolean).sort(() => Math.random() - .5);
+      dibujar();
+    };
+    sel.addEventListener("change", cargar);
+    llenarGrupos(sel).then(cargar); dibujar();
+    btn.addEventListener("click", e => {
+      e.stopPropagation(); if (girando || !nombres.length) return; girando = true; gan.textContent = "…";
+      const total = 2 * Math.PI * (5 + Math.random() * 3), t0 = performance.now(), dur = 4800, a0 = ang;
+      const paso = t => {
+        const k = Math.min(1, (t - t0) / dur), e2 = 1 - Math.pow(1 - k, 4); ang = a0 + total * e2; dibujar();
+        if (k < 1) return requestAnimationFrame(paso);
+        const n = nombres.length, rel = ((-Math.PI / 2 - ang) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+        const i = Math.floor(rel / (2 * Math.PI / n)) % n, quien = nombres[i];
+        gan.innerHTML = `🎉 <b>${esc(quien)}</b>`; confeti(80);
+        if (quitar.checked) setTimeout(() => { nombres.splice(i, 1); dibujar(); }, 1800);
+        girando = false;
+      };
+      requestAnimationFrame(paso);
+    });
+  }
+
+  function iniciarEncuesta(sec, d, idx) {
+    if (sec.dataset.listo) return; sec.dataset.listo = "1";
+    const id = d.id || ("s" + idx + "-" + location.pathname.split("/").pop().replace(/\.html$/, "")).toLowerCase().replace(/[^a-z0-9-]+/g, "-");
+    const url = new URL(`../encuesta.html?id=${encodeURIComponent(id)}&p=${encodeURIComponent(d.pregunta)}&o=${encodeURIComponent((d.opciones || []).join("|"))}`, AQUI).href;
+    const qr = sec.querySelector(".en-qr");
+    const dibujaQR = () => {
+      try {
+        const q = qrcode(0, "M"); q.addData(url); q.make();
+        const n = q.getModuleCount(), m = 4, t = n + 2 * m; let dd = "";
+        for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (q.isDark(r, c)) dd += `M${c + m} ${r + m}h1v1h-1z`;
+        qr.innerHTML = `<svg viewBox="0 0 ${t} ${t}" shape-rendering="crispEdges"><rect width="${t}" height="${t}" fill="#fff"/><path d="${dd}" fill="#000"/></svg>`;
+      } catch (e) { qr.innerHTML = `<a href="${esc(url)}" target="_blank" rel="noopener">Abrir la encuesta</a>`; }
+    };
+    if (typeof qrcode === "function") dibujaQR();
+    else { const sc = document.createElement("script"); sc.src = new URL("../js/vendor/qrcode.js", AQUI).href; sc.onload = dibujaQR; document.head.appendChild(sc); }
+    const sel = sec.querySelector(".en-grupo"), tot = sec.querySelector(".en-total");
+    let subs = [];
+    const escuchar = async () => {
+      subs.forEach(u => u()); subs = [];
+      const g = sel.value; if (!g) return;
+      const { db, fs } = await firebase();
+      const al = await fs.getDocs(fs.collection(db, "grupos", g, "alumnos"));
+      const votos = {};
+      const pintar = () => {
+        const n = (d.opciones || []).map((_, i) => Object.values(votos).filter(v => v === i).length);
+        const t = n.reduce((a, b) => a + b, 0), max = Math.max(1, ...n);
+        sec.querySelectorAll(".en-fila").forEach((f, i) => { f.querySelector("i").style.width = (n[i] / max * 100) + "%"; f.querySelector(".en-n").textContent = n[i]; });
+        tot.textContent = `${t} respuesta${t === 1 ? "" : "s"} de ${al.size}`;
+      };
+      al.docs.forEach(a => {
+        subs.push(fs.onSnapshot(fs.doc(db, "grupos", g, "alumnos", a.id, "atlas", "tarea-encuesta-" + id), s => {
+          if (s.exists() && Number.isInteger(s.data().r)) votos[a.id] = s.data().r; else delete votos[a.id];
+          pintar();
+        }, () => {}));
+      });
+      pintar();
+    };
+    sel.addEventListener("change", escuchar);
+    llenarGrupos(sel).then(escuchar);
+  }
+
+  function iniciarViaje(sec, d) {
+    const l = sec.querySelector(".vm-lienzo"); if (!l) return;
+    l.style.transition = "none"; l.style.transform = "none";
+    sec.querySelectorAll(".vm-et").forEach(g => g.classList.remove("vm-on"));
+    const e = Number(d.etapa) || 0; if (!e) return;
+    const g = sec.querySelector(`.vm-et[data-etapa="${e}"]`); if (!g) return;
+    setTimeout(() => {
+      // Se calcula el centro de la etapa dentro del lienzo y la cámara se acerca hacia ella.
+      const lr = l.getBoundingClientRect(), gr = g.getBoundingClientRect(), esc2 = 1.7;
+      const cx = (gr.left + gr.width / 2 - lr.left) / lr.width, cy = (gr.top + gr.height / 2 - lr.top) / lr.height;
+      l.style.transformOrigin = `${cx * 100}% ${cy * 100}%`;
+      l.style.transition = "transform 2.2s cubic-bezier(.45,0,.2,1)";
+      l.style.transform = `scale(${esc2})`;
+      g.classList.add("vm-on");
+    }, 1100);
+  }
+
+  // Cronómetro: en diapositivas con «cronometro: minutos», un botón lo inicia; el anillo se vacía y se pone rojo al final.
+  function cronometro(min) {
+    document.querySelectorAll(".crono").forEach(x => x.remove());
+    const c = document.createElement("div"); c.className = "crono";
+    c.innerHTML = `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="cr-f"/><circle cx="60" cy="60" r="52" class="cr-a"/></svg><b></b><button type="button" title="Cerrar">✕</button>`;
+    document.body.appendChild(c);
+    const total = min * 60, t0 = Date.now(), arco = c.querySelector(".cr-a"), txt2 = c.querySelector("b"), L = 2 * Math.PI * 52;
+    arco.style.strokeDasharray = L;
+    const tic = () => {
+      const r = Math.max(0, total - (Date.now() - t0) / 1000);
+      arco.style.strokeDashoffset = L * (1 - r / total);
+      txt2.textContent = `${Math.floor(r / 60)}:${String(Math.floor(r % 60)).padStart(2, "0")}`;
+      c.classList.toggle("ultimo", r <= 60);
+      if (r <= 0) { c.classList.add("fin"); campana(); clearInterval(h); }
+    };
+    const h = setInterval(tic, 250); tic();
+    c.querySelector("button").onclick = e => { e.stopPropagation(); clearInterval(h); c.remove(); };
+  }
+  function campana() {
+    try { const a = new (window.AudioContext || window.webkitAudioContext)(); [0, .35, .7].forEach(t => { const o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(.001, a.currentTime + t); g.gain.exponentialRampToValueAtTime(.3, a.currentTime + t + .02); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + t + .3); o.start(a.currentTime + t); o.stop(a.currentTime + t + .32); }); } catch (e) { /* */ }
+  }
+
+  // Confeti: en el cierre, al elegir en la ruleta, o con la tecla C.
+  function confeti(n = 140) {
+    const cv = document.createElement("canvas"); cv.className = "confeti"; cv.width = innerWidth; cv.height = innerHeight; document.body.appendChild(cv);
+    const x = cv.getContext("2d"), col = ["#C0503F", "#2E6FA8", "#3F7A4F", "#F2C14E", "#E07B39", "#8E5BA8"];
+    const ps = Array.from({ length: n }, () => ({ x: innerWidth / 2 + (Math.random() - .5) * innerWidth * .4, y: innerHeight * .35, vx: (Math.random() - .5) * 16, vy: -Math.random() * 16 - 6, r: Math.random() * 6 + 5, c: col[Math.floor(Math.random() * col.length)], a: Math.random() * 6, va: (Math.random() - .5) * .3 }));
+    const t0 = performance.now();
+    const paso = t => {
+      x.clearRect(0, 0, cv.width, cv.height);
+      ps.forEach(p => { p.vy += .38; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.a += p.va; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r, -p.r / 2, p.r * 2, p.r); x.restore(); });
+      if (t - t0 < 4200) requestAnimationFrame(paso); else cv.remove();
+    };
+    requestAnimationFrame(paso);
+  }
+
+  // Títulos tipo terminal (Programación): el título se escribe letra por letra con un cursor.
+  function escribirTitulo(sec) {
+    const h = sec.querySelector("h2, h1"); if (!h || h.dataset.escrito) return;
+    h.dataset.escrito = "1";
+    const html = h.innerHTML, texto = h.textContent; h.textContent = ""; h.classList.add("tecleando");
+    let i = 0; const paso = () => { i++; h.textContent = texto.slice(0, i); if (i < texto.length) setTimeout(paso, 28); else { h.innerHTML = html; h.classList.remove("tecleando"); } };
+    setTimeout(paso, 250);
+  }
+
+  function activarExtras() {
+    const prog = /programaci/i.test(location.pathname + " " + (P.materia || ""));
+    const st = document.createElement("style");
+    st.textContent = `
+      .rl{display:grid;grid-template-columns:auto 1fr;gap:1.2em;align-items:center}
+      .rl-rueda{position:relative;width:460px;height:460px}.rl-rueda canvas{width:100%;height:100%;filter:drop-shadow(0 12px 20px rgba(0,0,0,.2))}
+      .rl-flecha{position:absolute;top:-10px;left:50%;transform:translateX(-50%);border:22px solid transparent;border-top:38px solid #16213A}
+      .rl-lado{display:flex;flex-direction:column;gap:.5em;text-align:left}
+      .rl-grupo,.en-grupo{font:600 .5em "Public Sans",sans-serif;padding:.3em .5em;border-radius:10px;border:2px solid #C9CED6;max-width:16em}
+      .rl-girar{font:700 .9em "Public Sans",sans-serif;background:#C0503F;color:#fff;border:0;border-radius:999px;padding:.35em 1.1em;cursor:pointer;width:max-content;box-shadow:0 8px 18px rgba(192,80,63,.35)}
+      .rl-ganador{font:700 1.2em "Fraunces",serif;color:#16213A;min-height:1.3em}
+      .rl-quitar{font-size:.45em;color:#5C5A55}
+      .en{display:grid;grid-template-columns:1fr auto;gap:1em;align-items:center}
+      .en-fila{display:grid;grid-template-columns:8em 1fr 2.2em;gap:.4em;align-items:center;margin:.35em 0;font-size:.8em;text-align:left}
+      .en-barra{height:1.1em;background:#EDEFF2;border-radius:999px;overflow:hidden}.en-barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2E6FA8,#3F7A4F);border-radius:999px;transition:width .8s cubic-bezier(.3,1.3,.5,1)}
+      .en-n{font-family:"Fraunces",serif;color:#C0503F}
+      .en-lado{text-align:center}.en-qr svg{width:220px;height:220px;background:#fff;padding:6px;border:3px solid #16213A}
+      .en-ins,.en-total{font-size:.45em;color:#5C5A55;margin:.3em 0}
+      .vm{overflow:hidden;border-radius:18px;background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.1)}.vm-lienzo{padding:1.2em .6em}.vm-lienzo svg{width:100%;height:auto;max-height:430px;display:block}
+      .vm-et.vm-on rect{fill:#FFF4DE;stroke:#C0503F;stroke-width:6}.vm-pie{font-size:.7em;margin-top:.5em}
+      .crono{position:fixed;right:22px;top:22px;width:150px;height:150px;z-index:99980;background:#fff;border-radius:50%;box-shadow:0 10px 30px rgba(0,0,0,.25);display:grid;place-items:center}
+      .crono svg{position:absolute;inset:8px;transform:rotate(-90deg)}.crono .cr-f{fill:none;stroke:#EDEFF2;stroke-width:12}.crono .cr-a{fill:none;stroke:#3F7A4F;stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset .25s linear,stroke .4s}
+      .crono b{font:700 34px "Public Sans",sans-serif;color:#16213A;position:relative}.crono button{position:absolute;top:-6px;right:-6px;width:32px;height:32px;border-radius:50%;border:0;background:#16213A;color:#fff;cursor:pointer}
+      .crono.ultimo .cr-a{stroke:#C0503F}.crono.fin{animation:crLat .6s ease-in-out 4}
+      @keyframes crLat{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+      .btn-crono{font:700 .5em "Public Sans",sans-serif;background:#16213A;color:#fff;border:0;border-radius:999px;padding:.4em 1em;cursor:pointer;margin-top:.6em}
+      .confeti{position:fixed;inset:0;z-index:99990;pointer-events:none}
+      .tecleando::after{content:"▌";color:#7FD1B9;animation:cursor .7s steps(1) infinite;margin-left:.05em}
+      @keyframes cursor{50%{opacity:0}}
+      @keyframes glitch{0%{clip-path:inset(0 0 0 0);transform:none}20%{clip-path:inset(12% 0 60% 0);transform:translate(-6px,2px)}40%{clip-path:inset(55% 0 18% 0);transform:translate(6px,-2px)}60%{clip-path:inset(30% 0 40% 0);transform:translate(-3px,0)}100%{clip-path:inset(0 0 0 0);transform:none}}
+      .prog-glitch .reveal .slides section.present{animation:glitch .35s steps(2) 1}`;
+    document.head.appendChild(st);
+    if (prog) document.documentElement.classList.add("prog-glitch");
+    const secciones = [...document.querySelectorAll(".reveal .slides > section")];
+    // Botón de cronómetro en las diapositivas que lo piden.
+    secciones.forEach((sec, i) => {
+      const d = P.diapositivas[i] || {};
+      if (d.cronometro) {
+        const b = document.createElement("button"); b.type = "button"; b.className = "btn-crono"; b.textContent = `⏱ Iniciar cronómetro · ${d.cronometro} min`;
+        b.onclick = e => { e.stopPropagation(); cronometro(d.cronometro); };
+        (sec.querySelector(".puntos, ol, .plat") || sec).after ? (sec.querySelector(".puntos, .plat") || sec.lastElementChild).insertAdjacentElement("afterend", b) : sec.appendChild(b);
+      }
+    });
+    const alLlegar = () => {
+      const sec = Reveal.getCurrentSlide(), i = secciones.indexOf(sec), d = P.diapositivas[i] || {};
+      if (d.tipo === "ruleta") iniciarRuleta(sec);
+      if (d.tipo === "encuesta") iniciarEncuesta(sec, d, i);
+      if (d.tipo === "viajeMapa") iniciarViaje(sec, d);
+      if (d.tipo === "cierre" && d.confeti !== false) setTimeout(() => confeti(), 700);
+      if (prog) escribirTitulo(sec);
+    };
+    Reveal.on("slidechanged", alLlegar); Reveal.on("ready", alLlegar);
+    document.addEventListener("keydown", e => { if (e.key === "c" || e.key === "C") confeti(); });
+  }
+
   const plantillas = {
     portadaDia: d => `
       <div class="pd${d.imagen ? "" : " sola"}">
@@ -378,6 +649,7 @@
   }
 
   /* ---------- 4. Construcción ---------- */
+  Object.assign(plantillas, EXTRA_PLANTILLAS);
   function construir() {
     const volver = document.createElement("a");
     volver.className = "volver";
@@ -555,6 +827,132 @@
     });
   }
 
+
+  // ---------------------------------------------------------------- MASCOTA: CHEF LUPA (Gastronomía) Y BIT (Programación)
+  // Un personaje dibujado con código que aparece en algunas diapositivas: cruza caminando, se asoma desde abajo,
+  // saluda o celebra, con un globo de diálogo. Se programa en cada diapositiva con
+  //   mascota: { accion: "cruzar" | "asomar" | "saludar" | "celebrar", texto: "…", lado: "izq" | "der" }
+  // En la portada aparece sola, cruzando. Tecla M: prende o apaga la mascota (se recuerda en este navegador).
+  const SVG_CHEF = `<svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g class="m-cuerpo">
+      <g class="m-pierna m-pi"><rect x="74" y="222" width="22" height="58" rx="10" fill="#27324A"/><ellipse cx="82" cy="284" rx="20" ry="10" fill="#1B1F2A"/></g>
+      <g class="m-pierna m-pd"><rect x="104" y="222" width="22" height="58" rx="10" fill="#27324A"/><ellipse cx="118" cy="284" rx="20" ry="10" fill="#1B1F2A"/></g>
+      <path d="M58 140 Q100 122 142 140 L150 232 Q100 246 50 232 Z" fill="#FFFFFF" stroke="#D7DCE4" stroke-width="3"/>
+      <circle cx="92" cy="166" r="4" fill="#C9CED6"/><circle cx="108" cy="166" r="4" fill="#C9CED6"/><circle cx="92" cy="190" r="4" fill="#C9CED6"/><circle cx="108" cy="190" r="4" fill="#C9CED6"/>
+      <path d="M84 138 L100 158 L116 138 Z" fill="#C0503F"/>
+      <g class="m-brazo m-bi"><path d="M60 146 Q40 180 52 212" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" fill="none"/><circle cx="53" cy="214" r="11" fill="#E8B48A"/></g>
+      <g class="m-brazo m-bd"><path d="M140 146 Q166 160 170 128" stroke="#FFFFFF" stroke-width="20" stroke-linecap="round" fill="none"/><circle cx="170" cy="124" r="11" fill="#E8B48A"/>
+        <g transform="translate(168 96) rotate(20)"><circle r="22" fill="#D9ECFF" fill-opacity=".55" stroke="#8C6A2E" stroke-width="6"/><rect x="-5" y="20" width="10" height="34" rx="4" fill="#8C6A2E"/></g></g>
+      <g class="m-cabeza">
+        <circle cx="100" cy="100" r="40" fill="#F1C29B"/>
+        <path d="M62 74 Q60 40 84 44 Q90 22 110 28 Q134 20 138 48 Q150 58 136 76 Z" fill="#FFFFFF" stroke="#D7DCE4" stroke-width="3"/>
+        <rect x="64" y="68" width="72" height="14" rx="6" fill="#FFFFFF" stroke="#D7DCE4" stroke-width="3"/>
+        <g class="m-ojos"><ellipse cx="86" cy="100" rx="5" ry="6" fill="#1B1F2A"/><ellipse cx="114" cy="100" rx="5" ry="6" fill="#1B1F2A"/></g>
+        <circle cx="76" cy="114" r="6" fill="#F08A7A" fill-opacity=".5"/><circle cx="124" cy="114" r="6" fill="#F08A7A" fill-opacity=".5"/>
+        <path d="M86 116 Q100 130 114 116" stroke="#8C3B2E" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M84 110 Q92 106 100 110 Q108 106 116 110" stroke="#5A3A22" stroke-width="5" fill="none" stroke-linecap="round"/>
+      </g>
+    </g></svg>`;
+  const SVG_BIT = `<svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <g class="m-cuerpo">
+      <g class="m-pierna m-pi"><rect x="70" y="226" width="20" height="50" rx="8" fill="#5B6B86"/><rect x="60" y="272" width="38" height="14" rx="7" fill="#27324A"/></g>
+      <g class="m-pierna m-pd"><rect x="110" y="226" width="20" height="50" rx="8" fill="#5B6B86"/><rect x="102" y="272" width="38" height="14" rx="7" fill="#27324A"/></g>
+      <rect x="52" y="142" width="96" height="92" rx="18" fill="#2E6FA8" stroke="#1F4E8C" stroke-width="4"/>
+      <rect x="70" y="160" width="60" height="38" rx="8" fill="#0F1B2D"/>
+      <text x="100" y="186" text-anchor="middle" font-family="Consolas,monospace" font-size="20" font-weight="700" fill="#7FD1B9">&lt;/&gt;</text>
+      <circle cx="78" cy="216" r="6" fill="#F2C14E"/><circle cx="100" cy="216" r="6" fill="#7FD1B9"/><circle cx="122" cy="216" r="6" fill="#F08A7A"/>
+      <g class="m-brazo m-bi"><path d="M54 160 Q30 190 40 214" stroke="#5B6B86" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="41" cy="218" r="10" fill="#27324A"/></g>
+      <g class="m-brazo m-bd"><path d="M146 160 Q172 164 174 132" stroke="#5B6B86" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="174" cy="128" r="10" fill="#27324A"/></g>
+      <g class="m-cabeza">
+        <line x1="100" y1="40" x2="100" y2="62" stroke="#5B6B86" stroke-width="6"/><circle class="m-antena" cx="100" cy="36" r="9" fill="#F2C14E"/>
+        <rect x="56" y="60" width="88" height="76" rx="20" fill="#DCE6F2" stroke="#1F4E8C" stroke-width="4"/>
+        <rect x="66" y="74" width="68" height="44" rx="12" fill="#0F1B2D"/>
+        <g class="m-ojos"><rect x="80" y="86" width="12" height="16" rx="5" fill="#7FD1B9"/><rect x="108" y="86" width="12" height="16" rx="5" fill="#7FD1B9"/></g>
+        <path d="M88 110 Q100 118 112 110" stroke="#7FD1B9" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </g>
+    </g></svg>`;
+
+  function activarMascota() {
+    const prog = /programaci/i.test(location.pathname + ' ' + (P.materia || ''));
+    const NOMBRE = prog ? 'Bit' : 'Chef Lupa', SVG = prog ? SVG_BIT : SVG_CHEF;
+    let on = true; try { on = localStorage.getItem('diap_mascota') !== '0'; } catch (e) { /* */ }
+    const st = document.createElement('style');
+    st.textContent = `
+      .masc{position:absolute;bottom:1%;width:200px;height:300px;z-index:40;pointer-events:none}
+      .masc svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 10px rgba(0,0,0,.22))}
+      .masc .globo{position:absolute;bottom:88%;left:62%;background:#FFFDF8;color:#16213A;border:4px solid #16213A;border-radius:22px;padding:.45em .8em;font:600 30px/1.25 "Public Sans",sans-serif;width:max-content;max-width:520px;opacity:0;transform:scale(.4) translateY(20px);transform-origin:0 100%;transition:opacity .35s,transform .45s cubic-bezier(.3,1.5,.5,1);text-align:left}
+      .masc .globo b{color:#C0503F}
+      .masc .globo::after{content:"";position:absolute;left:18px;bottom:-22px;border:12px solid transparent;border-top:14px solid #16213A}
+      .masc.der .globo{left:auto;right:62%;transform-origin:100% 100%}.masc.der .globo::after{left:auto;right:18px}
+      .masc.habla .globo{opacity:1;transform:none}
+      .masc .m-pierna{transform-box:fill-box;transform-origin:50% 0}
+      .masc .m-brazo{transform-box:fill-box}
+      .masc .m-bd{transform-origin:10% 20%}.masc .m-bi{transform-origin:90% 10%}
+      .masc.camina .m-pi{animation:mPaso .5s ease-in-out infinite alternate}
+      .masc.camina .m-pd{animation:mPaso .5s ease-in-out infinite alternate-reverse}
+      .masc.camina .m-cuerpo{animation:mBob .25s ease-in-out infinite alternate}
+      .masc.saluda .m-bd{animation:mSaludo .5s ease-in-out infinite alternate}
+      .masc.celebra .m-cuerpo{animation:mBrinco .55s cubic-bezier(.3,1.6,.5,1) infinite alternate}
+      .masc.celebra .m-bi,.masc.celebra .m-bd{animation:mSaludo .3s ease-in-out infinite alternate}
+      .masc .m-ojos{animation:mParpadeo 4s infinite;transform-box:fill-box;transform-origin:center}
+      .masc .m-antena{animation:mLuz 1.2s ease-in-out infinite alternate}
+      @keyframes mPaso{from{transform:rotate(18deg)}to{transform:rotate(-18deg)}}
+      @keyframes mBob{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+      @keyframes mSaludo{from{transform:rotate(-10deg)}to{transform:rotate(22deg)}}
+      @keyframes mBrinco{from{transform:translateY(0)}to{transform:translateY(-38px)}}
+      @keyframes mParpadeo{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+      @keyframes mLuz{from{fill:#F2C14E}to{fill:#FF7A59}}
+      @keyframes mCruza{0%{left:-16%}38%{left:42%}62%{left:42%}100%{left:112%}}
+      @keyframes mAsoma{from{transform:translateY(115%)}to{transform:none}}
+      .masc.a-cruzar{animation:mCruza 9s linear forwards}
+      .masc.a-cruzar svg{transform:scaleX(1)}
+      .masc.a-asomar,.masc.a-saludar,.masc.a-celebrar{animation:mAsoma .9s cubic-bezier(.2,1.2,.4,1) both}
+      .masc.izq{left:1.5%}.masc.der{right:1.5%}
+      .masc.der svg{transform:scaleX(-1)}`;
+    document.head.appendChild(st);
+    const secciones = [...document.querySelectorAll('.reveal .slides > section')];
+    const datos = secciones.map((sec, i) => {
+      const d = P.diapositivas[i] || {};
+      if (d.mascota) return d.mascota;
+      if (d.tipo === 'portadaDia' || d.tipo === 'portada') return { accion: 'cruzar', texto: `¡Hola! Soy <b>${NOMBRE}</b>. Hoy te acompaño.` };
+      return null;
+    });
+    const timers = [];
+    const quitar = () => { timers.splice(0).forEach(clearTimeout); document.querySelectorAll('.masc').forEach(m => m.remove()); };
+    const poner = () => {
+      quitar(); if (!on) return;
+      const sec = Reveal.getCurrentSlide(), i = secciones.indexOf(sec), m = datos[i]; if (!m) return;
+      const lado = m.lado || (m.accion === 'cruzar' ? 'izq' : 'der');
+      const el = document.createElement('div');
+      el.className = `masc ${lado} a-${m.accion || 'asomar'}`;
+      el.innerHTML = SVG + (m.texto ? `<div class="globo">${m.texto}</div>` : '');
+      sec.appendChild(el);
+      const t = (ms, fn) => timers.push(setTimeout(fn, ms));
+      if (m.accion === 'cruzar') {
+        el.classList.add('camina');
+        t(3400, () => { el.classList.remove('camina'); el.classList.add('saluda', 'habla'); });
+        t(5600, () => { el.classList.remove('saluda', 'habla'); el.classList.add('camina'); });
+        t(9200, () => el.remove());
+      } else if (m.accion === 'celebrar') {
+        t(500, () => el.classList.add('celebra', 'habla'));
+      } else if (m.accion === 'saludar') {
+        t(600, () => el.classList.add('saluda', 'habla'));
+        t(3200, () => el.classList.remove('saluda'));
+      } else {
+        t(700, () => el.classList.add('habla'));
+      }
+    };
+    Reveal.on('slidechanged', poner); Reveal.on('ready', poner);
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'm' && e.key !== 'M') return;
+      on = !on; try { localStorage.setItem('diap_mascota', on ? '1' : '0'); } catch (x) { /* */ }
+      if (on) poner(); else quitar();
+      const a = document.createElement('div'); a.className = 'foco-aviso'; a.textContent = on ? `${NOMBRE}: encendido` : `${NOMBRE}: apagado`;
+      a.style.cssText = 'position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99995;background:#16213A;color:#fff;font:600 18px "Public Sans",sans-serif;padding:.5em 1.1em;border-radius:999px';
+      document.body.appendChild(a); setTimeout(() => a.remove(), 1600);
+    });
+  }
+
   function script(src) {
     return new Promise((ok, mal) => {
       const s = document.createElement("script");
@@ -660,6 +1058,8 @@
         // Las letras de Google llegan después: al cargarse cambian la medida, así que se vuelve a medir una vez.
         if (document.fonts) document.fonts.ready.then(remedir);
         activarFoco();
+        activarMascota();
+        activarExtras();
         // Glosario: subraya las palabras del glosario en cada diapositiva y llena las «Palabras de hoy»
         if (P.glosario !== false) script(new URL("../js/glosario.js?v=2026111201", AQUI).href).then(() => window.GLOSARIO.listo).then(() => {
           document.querySelectorAll(".reveal .slides section").forEach(sec => { if (!sec.querySelector("section")) window.GLOSARIO.marcar(sec); });

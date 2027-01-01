@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encuesta en vivo</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;font-family:"Public Sans",sans-serif;background:#F4F5F8;color:#16213A}
+  main{max-width:520px;margin:0 auto;padding:1.4rem 1.1rem 3rem}
+  .eyebrow{font-weight:700;color:#C0503F;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem}
+  h1{font-family:"Fraunces",serif;font-size:1.7rem;line-height:1.2;margin:.3rem 0 1.2rem}
+  label{display:block;font-weight:600;margin:.8rem 0 .3rem}
+  select,input{width:100%;box-sizing:border-box;font:inherit;font-size:1.05rem;padding:.7rem;border:2px solid #C9CED6;border-radius:12px;background:#fff}
+  .btn{margin-top:1.1rem;width:100%;font:700 1.1rem "Public Sans",sans-serif;background:#16213A;color:#fff;border:0;border-radius:999px;padding:.85rem;cursor:pointer}
+  .en-op{display:block;width:100%;text-align:left;font:600 1.1rem "Public Sans",sans-serif;margin:.6rem 0;padding:1rem 1.1rem;border:3px solid #C9CED6;border-radius:16px;background:#fff;color:#16213A;cursor:pointer}
+  .en-op.elegida{border-color:#3F7A4F;background:#E2F1E6}
+  #en-msg{margin-top:1rem;font-weight:600;min-height:1.4em}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Encuesta en vivo</div>
+  <h1 id="en-pregunta">Encuesta</h1>
+  <section id="en-login">
+    <form id="en-form" autocomplete="off">
+      <label for="en-grupo">Tu grupo</label>
+      <select id="en-grupo" required><option value="">Cargando…</option></select>
+      <label for="en-nombre">Tu nombre completo</label>
+      <input id="en-nombre" required>
+      <label for="en-pin">Tu PIN</label>
+      <input id="en-pin" inputmode="numeric" required>
+      <button class="btn" type="submit">Entrar y contestar</button>
+    </form>
+  </section>
+  <section id="en-votar" hidden>
+    <p id="en-hola"></p>
+    <div id="en-ops"></div>
+  </section>
+  <p id="en-msg" role="status"></p>
+</main>
+<script type="module" src="js/encuesta.js?v=2026123101"></script>
+</body>
+</html>
