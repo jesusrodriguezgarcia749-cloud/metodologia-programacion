@@ -25,7 +25,7 @@ async function cargarCurso() {
 
 function linksSubtemas(ids) {
   if (!ids || !ids.length) return '';
-  return `<div class="chips">${ids.map(id => `<a class="chip-link" href="tema.html?id=${encodeURIComponent(id)}">${esc(id === '1.0' ? 'Introducción' : id)}</a>`).join('')}</div>`;
+  return `<div class="chips">${ids.map(id => `<a class="chip-link" href="tema.html?id=${encodeURIComponent(id)}">${esc(id === '1.0' ? 'Introducción' : 'Compendio ' + id)}</a>`).join('')}</div>`;
 }
 
 function textoCuenta(dias) {
@@ -85,6 +85,17 @@ async function renderHoy() {
 }
 
 // ------------------------------------------------------------- CALENDARIO
+const tiempoTexto = m => { const h = Math.floor(m / 60), r = m % 60; return h ? (r ? `${h} h ${r} min` : (h === 1 ? '1 hora' : `${h} horas`)) : `${r} minutos`; };
+
+// Etiquetas: lo que pide el programa del ITES y lo que agrega el docente.
+function etiquetasPrograma(it) {
+  const partes = [];
+  if (it.etapa) partes.push(`<span class="et et-etapa">${esc(it.etapa)}</span>`);
+  (it.ites || []).forEach(x => partes.push(`<span class="et et-ites">Programa ITES · ${esc(x)}</span>`));
+  (it.complemento || []).forEach(x => partes.push(`<span class="et et-docente">Complemento del docente · ${esc(x)}</span>`));
+  return partes.length ? `<div class="et-fila">${partes.join('')}</div>` : '';
+}
+
 async function renderCalendario() {
   const cont = document.getElementById('calendario-root');
   if (!cont) return;
@@ -114,10 +125,13 @@ async function renderCalendario() {
     let detalle = '';
     if (it.tipo === 'sesion') {
       detalle = `
+        ${etiquetasPrograma(it)}
+        ${it.objetivo ? `<p class="cal-obj"><strong>Objetivo:</strong> ${esc(it.objetivo)}</p>` : ''}
+        ${it.sampieri ? `<p class="cal-ref">Hernández Sampieri et al. (2014), ${esc(it.sampieri)}.</p>` : ''}
         ${it.subtemas.length ? linksSubtemas(it.subtemas) : ''}
         <details><summary>Ver el plan de la sesión</summary>
           <h4>En clase</h4><ul>${it.docente.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-          <h4>Trabajo independiente</h4><ul>${it.independiente.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+          <h4>Trabajo independiente${it.minIndep ? ` · tiempo estimado: ${tiempoTexto(it.minIndep)}` : ''}</h4><ul>${it.independiente.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
           ${it.proyecto.length ? `<h4>Proyecto · ${esc(curso.proyecto.nombre)}</h4><ul>${it.proyecto.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
           <h4>Se evalúa</h4><ul>${it.evaluacion.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
         </details>`;

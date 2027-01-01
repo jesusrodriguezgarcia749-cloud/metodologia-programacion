@@ -1,150 +1,345 @@
 {
-  "inicio": "2027-01-06",
-  "fin": "2027-02-17",
-  "sesiones": [
-    {
-      "n": 1,
-      "horas": 3,
-      "fecha": "2027-01-06",
-      "fechaTexto": "Mié 6 de enero",
-      "hora": "7:00 a 10:00",
-      "tema": "Contenido por definir",
-      "titulo": "Tema por definir",
-      "subtemas": [],
-      "docente": [],
-      "independiente": [],
-      "proyecto": [],
-      "evaluacion": []
-    },
-    {
-      "n": 2,
-      "horas": 3,
-      "fecha": "2027-01-13",
-      "fechaTexto": "Mié 13 de enero",
-      "hora": "7:00 a 10:00",
-      "tema": "Contenido por definir",
-      "titulo": "Tema por definir",
-      "subtemas": [],
-      "docente": [],
-      "independiente": [],
-      "proyecto": [],
-      "evaluacion": []
-    },
-    {
-      "n": 3,
-      "horas": 3,
-      "fecha": "2027-01-20",
-      "fechaTexto": "Mié 20 de enero",
-      "hora": "7:00 a 10:00",
-      "tema": "Contenido por definir",
-      "titulo": "Examen Parcial 1 · fecha por confirmar",
-      "subtemas": [],
-      "docente": [],
-      "independiente": [],
-      "proyecto": [],
-      "evaluacion": [
-        "Examen Parcial 1 (40 % del parcial)"
-      ]
-    },
-    {
-      "n": 4,
-      "horas": 3,
-      "fecha": "2027-01-27",
-      "fechaTexto": "Mié 27 de enero",
-      "hora": "7:00 a 10:00",
-      "tema": "Contenido por definir",
-      "titulo": "Tema por definir",
-      "subtemas": [],
-      "docente": [],
-      "independiente": [],
-      "proyecto": [],
-      "evaluacion": []
-    },
-    {
-      "n": 5,
-      "horas": 3,
-      "fecha": "2027-02-03",
-      "fechaTexto": "Mié 3 de febrero",
-      "hora": "7:00 a 10:00",
-      "tema": "Contenido por definir",
-      "titulo": "Tema por definir",
-      "subtemas": [],
-      "docente": [],
-      "independiente": [],
-      "proyecto": [],
-      "evaluacion": []
-    },
-    {
-      "n": 6,
-      "horas": 3,
-      "fecha": "2027-02-10",
-      "fechaTexto": "Mié 10 de febrero",
-      "hora": "7:00 a 10:00",
-      "tema": "Contenido por definir",
-      "titulo": "Tema por definir",
-      "subtemas": [],
-      "docente": [],
-      "independiente": [],
-      "proyecto": [],
-      "evaluacion": []
-    },
-    {
-      "n": 7,
-      "horas": 3,
-      "fecha": "2027-02-17",
-      "fechaTexto": "Mié 17 de febrero",
-      "hora": "7:00 a 10:00",
-      "tema": "Contenido por definir",
-      "titulo": "Examen Final · fecha por confirmar",
-      "subtemas": [],
-      "docente": [],
-      "independiente": [],
-      "proyecto": [],
-      "evaluacion": [
-        "Examen Final (40 % del Examen Final)"
-      ]
-    }
-  ],
-  "eventos": [
-    {
-      "tipo": "examen",
-      "fecha": "2027-01-20",
-      "titulo": "Examen Parcial 1",
-      "detalle": "Semana de exámenes parciales del turno ejecutivo: del 18 al 22 de enero. Fecha por confirmar con la coordinación.",
-      "fechaTexto": "Miércoles 20 de enero (por confirmar)"
-    },
-    {
-      "tipo": "descanso",
-      "fecha": "2027-02-01",
-      "titulo": "Día de descanso obligatorio · sin clase",
-      "fechaTexto": "Lunes 1 de febrero"
-    },
-    {
-      "tipo": "descanso",
-      "fecha": "2027-02-08",
-      "titulo": "Descanso · sin clase",
-      "fechaTexto": "Lunes 8 de febrero"
-    },
-    {
-      "tipo": "descanso",
-      "fecha": "2027-02-09",
-      "titulo": "Descanso · sin clase",
-      "fechaTexto": "Martes 9 de febrero"
-    },
-    {
-      "tipo": "examen",
-      "fecha": "2027-02-17",
-      "titulo": "Examen Final",
-      "detalle": "Semana de exámenes finales del turno ejecutivo: del 15 al 19 de febrero. Fecha por confirmar con la coordinación.",
-      "fechaTexto": "Miércoles 17 de febrero (por confirmar)"
-    }
-  ],
-  "proyecto": {
-    "nombre": "Protocolo de investigación",
-    "lema": "Del tema a la pregunta, de la pregunta al método.",
-    "descripcion": "El proyecto del curso se construye paso a paso en la plataforma. Los detalles se publicarán al iniciar el cuatrimestre.",
-    "peso": "Se evalúa dentro del Parcial y del Final.",
-    "entregas": []
+ "inicio": "2027-01-06",
+ "fin": "2027-02-17",
+ "sesiones": [
+  {
+   "n": 1,
+   "fecha": "2027-01-06",
+   "fechaTexto": "Mié 6 de enero",
+   "titulo": "Encuadre, diagnóstico y las tres rutas de la investigación",
+   "subtemas": [
+    "1.0",
+    "1.1",
+    "1.1.1"
+   ],
+   "etapa": null,
+   "ites": [
+    "1.1"
+   ],
+   "complemento": [
+    "Enfoque mixto"
+   ],
+   "sampieri": "Capítulo 1, páginas 2 a 17",
+   "objetivo": "Reconocer qué es investigar y distinguir las rutas cuantitativa, cualitativa y mixta con ejemplos de la industria del software.",
+   "docente": [
+    "Encuadre del curso, forma de evaluar y plataforma.",
+    "Evaluación diagnóstica en la plataforma.",
+    "Qué es investigar: sistemático, crítico y empírico.",
+    "Las tres rutas: cuantitativa, cualitativa y mixta, con casos de apps y sistemas.",
+    "Cuadro en equipo: las tres rutas."
+   ],
+   "independiente": [
+    "Leer el compendio, apartados uno punto cero a uno punto uno punto uno.",
+    "Terminar las actividades de aprendizaje uno y dos."
+   ],
+   "proyecto": [
+    "Pensar tres ideas de investigación relacionadas con la tecnología."
+   ],
+   "evaluacion": [
+    "Evaluación diagnóstica (no cuenta).",
+    "Cuadro de las tres rutas (tarea en equipo)."
+   ],
+   "minIndep": 90,
+   "horas": 3,
+   "hora": "7:00 a 10:00",
+   "tema": ""
   },
-  "rubricas": []
+  {
+   "n": 2,
+   "fecha": "2027-01-13",
+   "fechaTexto": "Mié 13 de enero",
+   "titulo": "Las diez etapas, la idea y el planteamiento del problema",
+   "subtemas": [
+    "1.2",
+    "1.3",
+    "1.3.1"
+   ],
+   "etapa": "Etapas 1 y 2",
+   "ites": [
+    "1.2",
+    "1.3"
+   ],
+   "complemento": [],
+   "sampieri": "Capítulo 1, figura 1.1; capítulos 2 y 3, páginas 22 a 52",
+   "objetivo": "Recorrer las diez etapas del proceso cuantitativo y convertir una idea en un tema delimitado con objetivos, preguntas y justificación.",
+   "docente": [
+    "La investigación social cuantitativa y sus diez etapas.",
+    "Etapa uno: de dónde salen las ideas y el embudo para delimitar.",
+    "Etapa dos: objetivos, preguntas, justificación y viabilidad.",
+    "Taller: tu tema delimitado y tu planteamiento en «Mi protocolo»."
+   ],
+   "independiente": [
+    "Leer el compendio, apartados uno punto dos a uno punto tres punto uno.",
+    "Completar las etapas uno y dos de «Mi protocolo».",
+    "Terminar las actividades de aprendizaje tres a cinco."
+   ],
+   "proyecto": [
+    "Etapas uno y dos de «Mi protocolo»: tema delimitado y planteamiento."
+   ],
+   "evaluacion": [
+    "El embudo (tarea en equipo).",
+    "Avance del protocolo."
+   ],
+   "minIndep": 150,
+   "horas": 3,
+   "hora": "7:00 a 10:00",
+   "tema": ""
+  },
+  {
+   "n": 3,
+   "fecha": "2027-01-20",
+   "fechaTexto": "Mié 20 de enero",
+   "titulo": "Examen Parcial 1 · La literatura, el formato APA y el alcance",
+   "subtemas": [
+    "1.3.2",
+    "1.3.3"
+   ],
+   "etapa": "Etapas 3 y 4",
+   "ites": [
+    "1.2",
+    "1.3"
+   ],
+   "complemento": [
+    "Citas y referencias en formato APA"
+   ],
+   "sampieri": "Capítulos 4 y 5, páginas 58 a 99",
+   "objetivo": "Demostrar lo aprendido en el primer parcial y construir el marco teórico con fuentes confiables y el alcance del estudio.",
+   "docente": [
+    "Examen Parcial 1 en la plataforma (primera hora).",
+    "Etapa tres: fuentes confiables, bases de datos y formato APA.",
+    "Etapa cuatro: los cuatro alcances.",
+    "Taller: cinco fuentes en APA para tu protocolo."
+   ],
+   "independiente": [
+    "Leer el compendio, apartados uno punto tres punto dos y uno punto tres punto tres.",
+    "Completar las etapas tres y cuatro de «Mi protocolo».",
+    "Terminar las actividades de aprendizaje seis a ocho."
+   ],
+   "proyecto": [
+    "Etapas tres y cuatro de «Mi protocolo»: marco teórico y alcance."
+   ],
+   "evaluacion": [
+    "Examen Parcial 1.",
+    "Fuentes en APA (tarea individual)."
+   ],
+   "minIndep": 180,
+   "horas": 3,
+   "hora": "7:00 a 10:00",
+   "tema": ""
+  },
+  {
+   "n": 4,
+   "fecha": "2027-01-27",
+   "fechaTexto": "Mié 27 de enero",
+   "titulo": "Hipótesis, variables y diseño de la investigación",
+   "subtemas": [
+    "2.1",
+    "2.3.1",
+    "2.3.2"
+   ],
+   "etapa": "Etapas 5 y 6",
+   "ites": [
+    "2.1"
+   ],
+   "complemento": [
+    "Hipótesis y variables",
+    "Diseños de investigación"
+   ],
+   "sampieri": "Capítulos 6 y 7, páginas 102 a 165",
+   "objetivo": "Formular hipótesis con sus variables y elegir un diseño de investigación adecuado, con el uso de pruebas A/B como ejemplo de experimento.",
+   "docente": [
+    "Para qué sirve la metodología cuantitativa en la industria del software.",
+    "Etapa cinco: hipótesis, variables y su definición operacional.",
+    "Etapa seis: diseños experimentales y no experimentales; las pruebas A/B.",
+    "Taller: tus hipótesis y tu tabla de variables."
+   ],
+   "independiente": [
+    "Leer el compendio, apartados dos punto uno a dos punto tres punto dos.",
+    "Completar las etapas cinco y seis de «Mi protocolo»."
+   ],
+   "proyecto": [
+    "Etapas cinco y seis de «Mi protocolo»: hipótesis, variables y diseño."
+   ],
+   "evaluacion": [
+    "Tabla de variables (tarea en equipo).",
+    "Avance del protocolo."
+   ],
+   "minIndep": 180,
+   "horas": 3,
+   "hora": "7:00 a 10:00",
+   "tema": ""
+  },
+  {
+   "n": 5,
+   "fecha": "2027-02-03",
+   "fechaTexto": "Mié 3 de febrero",
+   "titulo": "La muestra y el instrumento de medición",
+   "subtemas": [
+    "2.4",
+    "2.5"
+   ],
+   "etapa": "Etapas 7 y 8",
+   "ites": [
+    "2.4",
+    "2.5"
+   ],
+   "complemento": [],
+   "sampieri": "Capítulos 8 y 9, páginas 170 a 250",
+   "objetivo": "Definir la población y la muestra del estudio y construir un cuestionario confiable y válido a partir de las variables.",
+   "docente": [
+    "Etapa siete: población, muestra y tamaño de muestra.",
+    "Conceptos básicos de estadística.",
+    "Etapa ocho: de la variable a la pregunta; cuestionario y escala de Likert.",
+    "Taller: tu cuestionario en la plataforma."
+   ],
+   "independiente": [
+    "Leer el compendio, apartados dos punto cuatro y dos punto cinco.",
+    "Completar las etapas siete y ocho de «Mi protocolo»."
+   ],
+   "proyecto": [
+    "Etapas siete y ocho de «Mi protocolo»: muestra e instrumento."
+   ],
+   "evaluacion": [
+    "Cuestionario (tarea en equipo).",
+    "Avance del protocolo."
+   ],
+   "minIndep": 180,
+   "horas": 3,
+   "hora": "7:00 a 10:00",
+   "tema": ""
+  },
+  {
+   "n": 6,
+   "fecha": "2027-02-10",
+   "fechaTexto": "Mié 10 de febrero",
+   "titulo": "La propuesta completa, la prueba piloto y el plan de análisis",
+   "subtemas": [
+    "2.3",
+    "2.5"
+   ],
+   "etapa": "Etapa 8",
+   "ites": [
+    "2.3",
+    "3.1",
+    "3.2"
+   ],
+   "complemento": [
+    "Prueba piloto del instrumento"
+   ],
+   "sampieri": "Capítulo 9, páginas 196 a 216; capítulo 11, páginas 349 y 350",
+   "objetivo": "Integrar la propuesta de investigación completa, probar el instrumento con una prueba piloto y planear cómo se codificarán y analizarán los datos.",
+   "docente": [
+    "Cómo se arma una propuesta de investigación: cronograma y presupuesto.",
+    "La prueba piloto entre compañeros.",
+    "Plan de análisis: codificar, tabular y qué estadística usar.",
+    "Repaso para el examen final."
+   ],
+   "independiente": [
+    "Leer el compendio, apartado dos punto tres.",
+    "Terminar «Mi protocolo» para la entrega.",
+    "Estudiar para el examen final."
+   ],
+   "proyecto": [
+    "«Mi protocolo» completo hasta el instrumento diseñado."
+   ],
+   "evaluacion": [
+    "Prueba piloto (tarea en equipo)."
+   ],
+   "minIndep": 240,
+   "horas": 3,
+   "hora": "7:00 a 10:00",
+   "tema": ""
+  },
+  {
+   "n": 7,
+   "fecha": "2027-02-17",
+   "fechaTexto": "Mié 17 de febrero",
+   "titulo": "Examen Final y entrega del protocolo",
+   "subtemas": [],
+   "etapa": null,
+   "ites": [
+    "3.3"
+   ],
+   "complemento": [],
+   "sampieri": "",
+   "objetivo": "Demostrar lo aprendido en el curso y entregar el protocolo de investigación.",
+   "docente": [
+    "Examen Final en la plataforma.",
+    "Entrega del protocolo en «Mi protocolo».",
+    "Cierre del curso."
+   ],
+   "independiente": [],
+   "proyecto": [
+    "Entrega final del protocolo."
+   ],
+   "evaluacion": [
+    "Examen Final.",
+    "Protocolo de investigación."
+   ],
+   "minIndep": 0,
+   "horas": 3,
+   "hora": "7:00 a 10:00",
+   "tema": ""
+  }
+ ],
+ "eventos": [
+  {
+   "tipo": "aviso",
+   "fecha": "2027-01-06",
+   "titulo": "Evaluación diagnóstica",
+   "fechaTexto": "Miércoles 6 de enero",
+   "detalle": "En la primera hora de clase, en la plataforma. No cuenta para la calificación."
+  },
+  {
+   "tipo": "examen",
+   "fecha": "2027-01-20",
+   "titulo": "Examen Parcial 1",
+   "fechaTexto": "Miércoles 20 de enero",
+   "detalle": "En la plataforma, en la primera hora de clase. La fecha la confirma la coordinación."
+  },
+  {
+   "tipo": "descanso",
+   "fecha": "2027-02-01",
+   "titulo": "Día de descanso obligatorio · sin clase",
+   "fechaTexto": "Lunes 1 de febrero"
+  },
+  {
+   "tipo": "descanso",
+   "fecha": "2027-02-08",
+   "titulo": "Descanso · sin clase",
+   "fechaTexto": "Lunes 8 de febrero"
+  },
+  {
+   "tipo": "descanso",
+   "fecha": "2027-02-09",
+   "titulo": "Descanso · sin clase",
+   "fechaTexto": "Martes 9 de febrero"
+  },
+  {
+   "tipo": "examen",
+   "fecha": "2027-02-17",
+   "titulo": "Examen Final",
+   "fechaTexto": "Miércoles 17 de febrero",
+   "detalle": "En la plataforma, en la primera hora de clase. La fecha la confirma la coordinación."
+  },
+  {
+   "tipo": "entrega",
+   "fecha": "2027-02-17",
+   "titulo": "Entrega del protocolo de investigación",
+   "fechaTexto": "Miércoles 17 de febrero"
+  }
+ ],
+ "proyecto": {
+  "nombre": "Protocolo de investigación",
+  "lema": "Del tema a la pregunta, de la pregunta al método.",
+  "descripcion": "Cada alumno construye, paso a paso en «Mi protocolo», su propio protocolo de investigación sobre un tema de tecnología: de la idea al instrumento diseñado y probado con una prueba piloto. Elige su ruta: cuantitativa (la que sugiere la institución), cualitativa o mixta.",
+  "peso": "Vale 40 de los 100 puntos del Examen Final.",
+  "entregas": [
+   {
+    "fecha": "2027-02-17",
+    "titulo": "Protocolo completo hasta el instrumento"
+   }
+  ]
+ },
+ "rubricas": []
 }

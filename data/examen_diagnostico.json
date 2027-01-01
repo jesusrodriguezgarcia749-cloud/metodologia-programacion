@@ -1,8 +1,337 @@
 {
-  "config": {
-    "minutos": 40,
-    "preguntasPorExamen": 20
+ "texto_lectura": "",
+ "config": {
+  "minutos": 30,
+  "preguntasPorExamen": 25,
+  "secciones": {
+   "a": "Conceptos básicos de investigación",
+   "b": "El proceso de investigación: idea, tema, objetivos y preguntas",
+   "c": "Fuentes de información y formato APA",
+   "d": "Números y datos básicos",
+   "e": "Comprensión lectora y pensamiento crítico"
+  }
+ },
+ "reactivos": [
+  {
+   "id": "diag-a1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuál de estas descripciones corresponde mejor a una investigación científica?",
+   "opciones": [
+    "Un estudio basado en la experiencia personal de un programador reconocido",
+    "Un experimento controlado que se realiza siempre en un laboratorio",
+    "Un proceso ordenado para reunir toda la información publicada sobre un tema",
+    "Un proceso ordenado, crítico y basado en datos para estudiar un problema"
+   ],
+   "correcta": 3,
+   "explicacion": "Investigar es un proceso sistemático, crítico y empírico. Reunir información no basta, la experiencia sola no es método y no todo es laboratorio."
   },
-  "texto_lectura": "",
-  "reactivos": []
+  {
+   "id": "diag-a2",
+   "tipo": "opcion_multiple",
+   "pregunta": "Un estudiante registra durante un mes cuántos segundos tarda en cargar una app en 200 celulares y calcula el promedio. ¿Qué enfoque usa?",
+   "opciones": [
+    "Cualitativo",
+    "Mixto",
+    "Cuantitativo",
+    "Exploratorio"
+   ],
+   "correcta": 2,
+   "explicacion": "Mide con números y los resume con un promedio: enfoque cuantitativo. «Exploratorio» es un alcance, no un enfoque."
+  },
+  {
+   "id": "diag-a3",
+   "tipo": "opcion_multiple",
+   "pregunta": "Una estudiante conversa a fondo con cinco adultos mayores para entender qué sienten al usar la banca en línea. ¿Qué enfoque usa?",
+   "opciones": [
+    "Descriptivo",
+    "Mixto",
+    "Cualitativo",
+    "Cuantitativo"
+   ],
+   "correcta": 2,
+   "explicacion": "Pocos casos, a profundidad, para comprender experiencias: cualitativo. «Descriptivo» es un alcance, no un enfoque."
+  },
+  {
+   "id": "diag-a4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué caracteriza a un estudio con enfoque mixto?",
+   "opciones": [
+    "Usa una muestra grande en una etapa y una pequeña en otra",
+    "Combina la opinión del investigador con la de los usuarios del sistema",
+    "Recoge datos numéricos y no numéricos y los integra en sus conclusiones",
+    "Aplica dos cuestionarios distintos para comparar sus resultados"
+   ],
+   "correcta": 2,
+   "explicacion": "Lo propio del mixto es combinar datos cuantitativos y cualitativos e integrarlos. Dos cuestionarios siguen siendo cuantitativos."
+  },
+  {
+   "id": "diag-a5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuál de estas afirmaciones es una opinión y NO un dato que se pueda comprobar?",
+   "opciones": [
+    "El sitio de la escuela tardó 4.2 segundos en cargar esta mañana",
+    "El 60 % de los encuestados usa Android",
+    "La app registró más descargas en diciembre que en noviembre",
+    "Python es el mejor lenguaje de programación que existe"
+   ],
+   "correcta": 3,
+   "explicacion": "«El mejor» es un juicio de gusto. Las otras tres se pueden verificar midiendo o contando."
+  },
+  {
+   "id": "diag-b1",
+   "tipo": "opcion_multiple",
+   "pregunta": "En una investigación, ¿qué suele venir primero?",
+   "opciones": [
+    "Una idea que se afina hasta volverse un problema",
+    "La elección del instrumento con el que se van a recoger los datos",
+    "La redacción de las conclusiones que se esperan",
+    "La selección de la muestra que se va a estudiar"
+   ],
+   "correcta": 0,
+   "explicacion": "Toda investigación nace de una idea. El instrumento, la muestra y las conclusiones vienen después."
+  },
+  {
+   "id": "diag-b2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuál de estos temas está mejor delimitado para investigar?",
+   "opciones": [
+    "Las aplicaciones que más descargan los estudiantes universitarios del sureste de México",
+    "Uso de la plataforma escolar por los alumnos de octavo cuatrimestre del ITES en enero de 2027",
+    "El uso de las plataformas educativas entre los jóvenes mexicanos en la actualidad",
+    "La importancia de la tecnología en la educación de México y de otros países del mundo"
+   ],
+   "correcta": 1,
+   "explicacion": "Solo el de la plataforma escolar dice qué, quiénes, dónde y cuándo. Los demás siguen siendo muy amplios."
+  },
+  {
+   "id": "diag-b3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué verbo es más adecuado para redactar el objetivo de una investigación?",
+   "opciones": [
+    "Entender",
+    "Conocer",
+    "Reflexionar",
+    "Identificar"
+   ],
+   "correcta": 3,
+   "explicacion": "Identificar es una acción que se puede observar y evaluar. Conocer, entender y reflexionar son vagos: ¿cómo sabrías que ya lo lograste?"
+  },
+  {
+   "id": "diag-b4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuál de estas es una pregunta de investigación bien planteada?",
+   "opciones": [
+    "¿Por qué las apps nativas son mejores que las páginas web para hacer pedidos?",
+    "¿Es importante que los usuarios terminen su compra en una app?",
+    "¿Qué factores se relacionan con que los usuarios abandonen la app de pedidos antes de pagar?",
+    "¿Cuántas apps de pedidos a domicilio hay en Campeche y cuántos usuarios tiene cada una?"
+   ],
+   "correcta": 2,
+   "explicacion": "Es clara, delimitada y no se responde con un solo dato. La comparación ya supone la respuesta, la de cuántas apps se responde con un número y la de si es importante, con un sí."
+  },
+  {
+   "id": "diag-b5",
+   "tipo": "opcion_multiple",
+   "pregunta": "En un proyecto de investigación, ¿qué explica la justificación?",
+   "opciones": [
+    "Por qué vale la pena hacer el estudio y a quién le será útil",
+    "Qué teorías y autores sostienen el tema de estudio",
+    "Qué pasos se van a seguir para recoger y analizar los datos del estudio",
+    "Qué resultados espera encontrar el investigador"
+   ],
+   "correcta": 0,
+   "explicacion": "La justificación dice por qué conviene el estudio. Los pasos son el método; las teorías, el marco teórico."
+  },
+  {
+   "id": "diag-c1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuál de estas fuentes es más confiable para una investigación académica?",
+   "opciones": [
+    "Una publicación muy votada en un foro de programadores, con código y comentarios",
+    "Un resumen de un tema hecho por una inteligencia artificial",
+    "Un artículo de una revista científica, con autores, fecha y referencias",
+    "La página de una empresa de software que explica sus productos"
+   ],
+   "correcta": 2,
+   "explicacion": "La revista científica tiene autores identificados, revisión y referencias que se pueden comprobar."
+  },
+  {
+   "id": "diag-c2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Para qué sirve, sobre todo, citar las fuentes en un trabajo?",
+   "opciones": [
+    "Para que el trabajo tenga más páginas y se vea más completo",
+    "Para reconocer a los autores y que el lector pueda comprobar la información",
+    "Para poder usar el texto de otros sin tener que redactar",
+    "Para demostrar al maestro que se leyó mucho sobre el tema antes de escribir"
+   ],
+   "correcta": 1,
+   "explicacion": "Citar reconoce el trabajo ajeno y permite verificar lo que afirmas."
+  },
+  {
+   "id": "diag-c3",
+   "tipo": "opcion_multiple",
+   "pregunta": "En formato APA, ¿cuál es la forma correcta de citar dentro del texto un libro de tres autores?",
+   "opciones": [
+    "(Hernández Sampieri, Roberto, 2014)",
+    "(Hernández Sampieri y otros, p. 2014)",
+    "(Metodología de la investigación, 2014)",
+    "(Hernández Sampieri et al., 2014)"
+   ],
+   "correcta": 3,
+   "explicacion": "Con tres o más autores, APA séptima edición usa el primer apellido, «et al.» y el año."
+  },
+  {
+   "id": "diag-c4",
+   "tipo": "verdadero_falso",
+   "pregunta": "Si copias un párrafo de internet y le cambias dos o tres palabras, ya no es plagio.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 1,
+   "explicacion": "Sigue siendo plagio: la idea y casi todo el texto son de otra persona. Hay que explicar con tus palabras y citar."
+  },
+  {
+   "id": "diag-c5",
+   "tipo": "opcion_multiple",
+   "pregunta": "Quieres saber cuántos hogares de Campeche tienen internet. ¿Cuál es la mejor fuente?",
+   "opciones": [
+    "Una encuesta que hiciste en tu grupo de WhatsApp",
+    "El mapa de cobertura publicado en su página por una compañía de telefonía celular",
+    "La encuesta del INEGI sobre el uso de tecnologías de la información en los hogares",
+    "Una nota de un periódico local sobre la tecnología en la ciudad"
+   ],
+   "correcta": 2,
+   "explicacion": "La ENDUTIH del INEGI es la fuente oficial sobre el uso de tecnologías en los hogares."
+  },
+  {
+   "id": "diag-d1",
+   "tipo": "opcion_multiple",
+   "pregunta": "De 50 usuarios encuestados, 20 prefieren el modo oscuro. ¿Qué porcentaje es?",
+   "opciones": [
+    "30 %",
+    "25 %",
+    "40 %",
+    "20 %"
+   ],
+   "correcta": 2,
+   "explicacion": "Veinte entre cincuenta es cero punto cuatro: cuarenta por ciento."
+  },
+  {
+   "id": "diag-d2",
+   "tipo": "opcion_multiple",
+   "pregunta": "Cinco pruebas de carga tardaron 80, 90, 100, 110 y 120 milisegundos. ¿Cuál es el tiempo promedio?",
+   "opciones": [
+    "110 milisegundos",
+    "100 milisegundos",
+    "90 milisegundos",
+    "120 milisegundos"
+   ],
+   "correcta": 1,
+   "explicacion": "La suma es quinientos; entre cinco, cien."
+  },
+  {
+   "id": "diag-d3",
+   "tipo": "opcion_multiple",
+   "pregunta": "Quieres comparar cuántos usuarios eligieron cada una de cuatro funciones de una app. ¿Qué gráfica conviene más?",
+   "opciones": [
+    "Gráfica de barras",
+    "Gráfica de líneas",
+    "Histograma",
+    "Diagrama de dispersión"
+   ],
+   "correcta": 0,
+   "explicacion": "Para comparar categorías, las barras. Las líneas son para el tiempo y la dispersión, para relacionar dos variables."
+  },
+  {
+   "id": "diag-d4",
+   "tipo": "opcion_multiple",
+   "pregunta": "En una encuesta, la calificación que más veces dieron los usuarios a una app fue 9. ¿Cómo se llama ese valor?",
+   "opciones": [
+    "Media",
+    "Moda",
+    "Rango",
+    "Mediana"
+   ],
+   "correcta": 1,
+   "explicacion": "La moda es el valor que más se repite."
+  },
+  {
+   "id": "diag-d5",
+   "tipo": "verdadero_falso",
+   "pregunta": "Si encuestas solo a tus amigos, los resultados representan bien lo que opinan todos los usuarios de la app.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 1,
+   "explicacion": "Tus amigos no representan a todos los usuarios: la muestra tiene que elegirse bien para poder generalizar."
+  },
+  {
+   "id": "diag-e1",
+   "tipo": "opcion_multiple",
+   "pregunta": "Lee: «En el estudio, los usuarios que esperaron más de diez segundos a que cargara la página la calificaron peor». ¿Qué se puede concluir con seguridad?",
+   "opciones": [
+    "Que los usuarios con internet lento califican peor todas las páginas que visitan",
+    "Que si se reduce la espera, la calificación subirá de inmediato",
+    "Que esperar más de diez segundos se relaciona con una peor calificación",
+    "Que la espera es la única causa de la mala calificación de la página"
+   ],
+   "correcta": 2,
+   "explicacion": "El estudio muestra una relación, no una causa comprobada ni la única explicación."
+  },
+  {
+   "id": "diag-e2",
+   "tipo": "opcion_multiple",
+   "pregunta": "Un anuncio dice: «Nueve de cada diez programadores recomiendan nuestro editor». ¿Qué conviene preguntarse primero?",
+   "opciones": [
+    "¿Cuántos programadores participaron y cómo fueron elegidos?",
+    "¿En qué lenguajes programan esos programadores?",
+    "¿Cuánto tiempo tiene la marca en el mercado?",
+    "¿Qué tan famosos y reconocidos son los programadores que salen en el anuncio?"
+   ],
+   "correcta": 0,
+   "explicacion": "Si eran diez empleados de la empresa, el dato no dice nada. Primero hay que saber de dónde sale."
+  },
+  {
+   "id": "diag-e3",
+   "tipo": "opcion_multiple",
+   "pregunta": "Lee: «Las apps más usadas combinan una interfaz sencilla con respuestas rápidas, y por eso los usuarios regresan a ellas». ¿Cuál es la idea principal?",
+   "opciones": [
+    "Los usuarios regresan a las apps sencillas y rápidas",
+    "Las respuestas rápidas dependen del servidor",
+    "Todas las apps deberían tener una interfaz sencilla, sin importar para qué sirvan",
+    "Las apps más usadas son las más caras"
+   ],
+   "correcta": 0,
+   "explicacion": "La idea principal une las dos características con el regreso de los usuarios."
+  },
+  {
+   "id": "diag-e4",
+   "tipo": "opcion_multiple",
+   "pregunta": "Quieres saber qué opinan los usuarios de la nueva función de una app. ¿A quiénes conviene encuestar?",
+   "opciones": [
+    "A los usuarios que todavía no actualizan la app",
+    "A usuarios que ya hayan usado la nueva función",
+    "A los programadores que hicieron la función",
+    "A cualquier persona que tenga celular"
+   ],
+   "correcta": 1,
+   "explicacion": "Solo quienes la usaron pueden opinar de ella."
+  },
+  {
+   "id": "diag-e5",
+   "tipo": "opcion_multiple",
+   "pregunta": "En una ciudad, las descargas de apps de entrega aumentan los días de lluvia. ¿Qué es lo más prudente afirmar?",
+   "opciones": [
+    "Que las empresas de entrega suben sus precios todos los días que llueve en la ciudad",
+    "Que la lluvia es la causa comprobada del aumento de las descargas",
+    "Que hay una relación entre la lluvia y las descargas que conviene estudiar",
+    "Que los días soleados nadie descarga apps de entrega"
+   ],
+   "correcta": 2,
+   "explicacion": "Se observa una relación; para hablar de causa haría falta un estudio que controle otras explicaciones."
+  }
+ ]
 }
