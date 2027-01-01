@@ -9,6 +9,7 @@ export const TEMAS_TAREAS = [
     { id: 'que-enfoque', tipo: 'practica', icono: '⚖️', nombre: '¿Números o significados?', modo: 'Juego de práctica', desc: 'Estudios y rasgos de investigación en tecnología: ¿enfoque cuantitativo o cualitativo?' },
     { id: 'tres-rutas', tipo: 'cuadro', icono: '🗺️', nombre: 'Cuadro de las tres rutas', modo: 'En equipo · en vivo', desc: 'Cuantitativo, cualitativo y mixto: para qué sirve, cómo son sus datos, su proceso, cómo analiza y un ejemplo de software.' },
     { id: 'en-que-ruta', tipo: 'practica', icono: '🧭', nombre: '¿En qué ruta estoy?', modo: 'Juego de cierre', desc: 'Una acción de investigación: ¿pertenece a la ruta cuantitativa, a la cualitativa o a la mixta?' },
+    { id: 'autogestiva-1', tipo: 'ruta', icono: '🧭', nombre: 'Clase autogestiva 1: las diez etapas y la idea', modo: 'Autogestiva · del 6 al 12 de enero', cierre: '2027-01-12T23:59', desc: 'Tu clase de la semana, en casa y por estaciones: lectura del compendio, lecciones, video, red conceptual, juego, actividad escrita y avance de tu protocolo. Cuenta para Tareas.' },
   ] },
 ];
 
@@ -1199,20 +1200,20 @@ CUADROS['tres-rutas'] = {
 // ============================================ Semana 2 · Metodología aplicada a la gastronomía
 export const ETAPA_OP = [['1', '1 · Idea', '#8E5BA8'], ['2', '2 · Planteamiento', '#2E6FA8'], ['3', '3 · Literatura', '#2BA3A0'], ['4', '4 · Alcance', '#3F7A4F'], ['5', '5 · Hipótesis', '#C98A2C'], ['6', '6 · Diseño', '#E07B39'], ['7', '7 · Muestra', '#C0503F'], ['8', '8 · Datos', '#A63D2F'], ['9', '9 · Análisis', '#5B6B86'], ['10', '10 · Reporte', '#16213A']];
 export const QUE_ETAPA = [
-  { e: '💡', q: 'En tus prácticas notas que en el restaurante se tira mucho arroz y te preguntas por qué.', c: '1', niv: 1, x: 'Surge una idea, todavía vaga: etapa uno, la idea.' },
-  { e: '🎯', q: 'Escribes tu objetivo general: «Determinar cuánto arroz se desperdicia en cinco cocinas económicas».', c: '2', niv: 1, x: 'Los objetivos son parte del planteamiento del problema: etapa dos.' },
-  { e: '📚', q: 'Buscas en Redalyc y SciELO estudios sobre desperdicio de comida en restaurantes.', c: '3', niv: 1, x: 'Revisar lo que ya se sabe es la etapa tres: revisión de la literatura y marco teórico.' },
-  { e: '🔮', q: 'Escribes: «Los días con más clientes se desperdicia menos arroz».', c: '5', niv: 1, x: 'Es una afirmación que pondrás a prueba: etapa cinco, la hipótesis.' },
-  { e: '👥', q: 'Decides encuestar a 150 clientes elegidos al azar.', c: '7', niv: 1, x: 'Definir a quiénes y a cuántos estudiarás es la etapa siete: la muestra.' },
-  { e: '📋', q: 'Aplicas tu cuestionario en las cocinas durante las vacaciones.', c: '8', niv: 1, x: 'Aplicar el instrumento es la etapa ocho: recolección de los datos.' },
+  { e: '💡', q: 'En tus prácticas notas que muchos usuarios abandonan el formulario de registro a la mitad y te preguntas por qué.', c: '1', niv: 1, x: 'Surge una idea, todavía vaga: etapa uno, la idea.' },
+  { e: '🎯', q: 'Escribes tu objetivo general: «Determinar en qué paso del registro abandonan los usuarios de la plataforma escolar».', c: '2', niv: 1, x: 'Los objetivos son parte del planteamiento del problema: etapa dos.' },
+  { e: '📚', q: 'Buscas en Redalyc y SciELO estudios sobre abandono de formularios en línea.', c: '3', niv: 1, x: 'Revisar lo que ya se sabe es la etapa tres: revisión de la literatura y marco teórico.' },
+  { e: '🔮', q: 'Escribes: «A mayor número de campos en el formulario, mayor porcentaje de abandono».', c: '5', niv: 1, x: 'Es una afirmación que pondrás a prueba: etapa cinco, la hipótesis.' },
+  { e: '👥', q: 'Decides encuestar a 150 estudiantes elegidos al azar de la lista de matrículas.', c: '7', niv: 1, x: 'Definir a quiénes y a cuántos estudiarás es la etapa siete: la muestra.' },
+  { e: '📋', q: 'Envías tu formulario en línea a los estudiantes y exportas los registros de la plataforma.', c: '8', niv: 1, x: 'Aplicar el instrumento y reunir los datos es la etapa ocho: recolección de los datos.' },
   { e: '📊', q: 'Pasas las respuestas a una hoja de cálculo y sacas porcentajes y promedios.', c: '9', niv: 1, x: 'Procesar los números es la etapa nueve: análisis de los datos.' },
-  { e: '📝', q: 'Redactas tus conclusiones y las presentas a los dueños de las cocinas.', c: '10', niv: 1, x: 'Comunicar los resultados es la etapa diez: el reporte.' },
-  { e: '🔭', q: 'Decides que tu estudio solo va a describir cuánto se desperdicia, sin buscar causas.', c: '4', niv: 2, x: 'Decidir hasta dónde llega el estudio es la etapa cuatro: el alcance.' },
-  { e: '🧭', q: 'Decides que vas a medir una sola vez, sin manipular nada, en un mes normal de trabajo.', c: '6', niv: 2, x: 'Elegir cómo vas a estudiar el problema es la etapa seis: el diseño.' },
-  { e: '⚖️', q: 'Explicas por qué conviene estudiar el desperdicio y a quién beneficia.', c: '2', niv: 2, x: 'La justificación es parte del planteamiento del problema: etapa dos.' },
-  { e: '🗂️', q: 'Organizas en un índice lo que dicen los autores sobre la merma en cocinas.', c: '3', niv: 2, x: 'Construir el marco teórico es parte de la etapa tres.' },
-  { e: '🎲', q: 'Calculas cuántos clientes necesitas para que tus resultados representen a todos.', c: '7', niv: 2, x: 'El tamaño de la muestra se decide en la etapa siete.' },
-  { e: '🔗', q: 'Revisas si el número de clientes del día se relaciona con el arroz que se tira.', c: '9', niv: 2, x: 'Probar relaciones con tus datos es parte del análisis: etapa nueve.' },
+  { e: '📝', q: 'Redactas tus conclusiones y las presentas al área de sistemas de la escuela.', c: '10', niv: 1, x: 'Comunicar los resultados es la etapa diez: el reporte.' },
+  { e: '🔭', q: 'Decides que tu estudio solo va a describir en qué paso abandonan, sin buscar causas.', c: '4', niv: 2, x: 'Decidir hasta dónde llega el estudio es la etapa cuatro: el alcance.' },
+  { e: '🧭', q: 'Decides que vas a medir una sola vez, sin cambiar nada de la plataforma, durante un mes normal.', c: '6', niv: 2, x: 'Elegir cómo vas a estudiar el problema es la etapa seis: el diseño.' },
+  { e: '⚖️', q: 'Explicas por qué conviene estudiar el abandono y a quién beneficia saberlo.', c: '2', niv: 2, x: 'La justificación es parte del planteamiento del problema: etapa dos.' },
+  { e: '🗂️', q: 'Organizas en un índice lo que dicen los autores sobre la usabilidad de los formularios.', c: '3', niv: 2, x: 'Construir el marco teórico es parte de la etapa tres.' },
+  { e: '🎲', q: 'Calculas cuántos usuarios necesitas para que tus resultados representen a todos.', c: '7', niv: 2, x: 'El tamaño de la muestra se decide en la etapa siete.' },
+  { e: '🔗', q: 'Revisas si el número de campos del formulario se relaciona con el abandono.', c: '9', niv: 2, x: 'Probar relaciones con tus datos es parte del análisis: etapa nueve.' },
 ];
 
 export const FUENTE_IDEA_OP = [['exp', 'Experiencia propia', '#C0503F'], ['esc', 'Materiales escritos', '#2E6FA8'], ['con', 'Conversación', '#3F7A4F'], ['obs', 'Observación', '#E07B39'], ['teo', 'Teorías o estudios', '#8E5BA8'], ['int', 'Intuición o creencia', '#C98A2C']];

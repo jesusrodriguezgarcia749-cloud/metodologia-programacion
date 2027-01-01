@@ -30,6 +30,14 @@
 </head>
 <body>
 
+<script>
+  // Dentro de la clase autogestiva (tema.html?embed=1) se muestra solo el texto del apartado.
+  if (new URLSearchParams(location.search).get('embed') === '1') document.documentElement.classList.add('embebido');
+</script>
+<style>
+  html.embebido .site-header, html.embebido .site-footer, html.embebido .tema-pager, html.embebido .tema-breadcrumb, html.embebido .nav-toggle, html.embebido .search-band, html.embebido .back-link { display: none !important; }
+  html.embebido body { padding-top: 0 !important; }
+</style>
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="index.html">

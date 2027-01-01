@@ -456,3 +456,28 @@ html[data-theme="dark"] .cu-ej b { color: #E9C46A; }
 .rt-guardado [data-reentrar], .ma-msg [data-reentrar], .ma-barra [data-reentrar] { margin: 6px 0 0; display: inline-block; }
 #rt-entrega #rt-verif { margin-top: 8px; }
 
+
+/* ---- Clase autogestiva: estaciones nuevas */
+.rt-sigue { margin: 16px 0; padding: 14px 16px; border-radius: 14px; background: #E8F5EC; border: 2px solid #3F7A4F; font-size: 1.02rem; line-height: 1.5; animation: rtEntra .45s ease both; }
+.rt-sigue .btn-at { margin-top: 10px; }
+.rt-lee { display: inline-block; margin: 6px 0 2px; font-weight: 700; color: var(--terracotta, #A63D2F); }
+.rt-ej.rt-err { background: #FFF2E8; border-left-color: #E07B39; }
+.rt-h4 { font-family: var(--font-display); font-size: 1.15rem; margin: 18px 0 8px; }
+.rt-lect-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.rt-lect-tab { flex: 1 1 220px; text-align: left; border: 2px solid var(--line); background: var(--parchment); border-radius: 12px; padding: 9px 12px; font: 700 .95rem var(--font-body); cursor: pointer; }
+.rt-lect-tab small { display: block; font-weight: 500; font-size: .8rem; opacity: .75; margin-top: 2px; }
+.rt-lect-tab.on { border-color: var(--charcoal); box-shadow: 0 0 0 2px var(--charcoal) inset; }
+.rt-lect-tab.ok { background: #E8F5EC; border-color: #3F7A4F; }
+.rt-lect-estado { margin: 6px 0; font-size: .95rem; }
+.rt-lect-marco { border: 2px solid var(--line); border-radius: 14px; overflow: hidden; background: #fff; }
+.rt-lect-marco iframe { display: block; width: 100%; height: 72vh; min-height: 420px; border: 0; }
+.rt-lect-ayuda { font-size: .9rem; opacity: .85; margin: 8px 0; }
+.rt-video-marco { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #16213A; display: grid; place-items: center; }
+.rt-video-marco iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.rt-guia { margin: 6px 0 12px; border: 1px dashed var(--line); border-radius: 12px; padding: 8px 12px; background: var(--parchment); }
+.rt-guia summary { cursor: pointer; font-weight: 700; }
+.rt-red-campos { display: grid; gap: 10px; }
+.rt-red-fila { display: grid; grid-template-columns: minmax(140px, 1fr) 2fr; gap: 8px; border-left: 6px solid var(--c); padding-left: 10px; }
+.rt-red-fila input, .rt-red-fila textarea { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
+@media (max-width: 620px) { .rt-red-fila { grid-template-columns: 1fr; } .rt-lect-marco iframe { height: 65vh; } }
+.rt-guia-ej { margin-top: 6px; font-size: .9rem; }

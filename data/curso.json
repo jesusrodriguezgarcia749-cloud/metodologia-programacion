@@ -29,7 +29,7 @@
     "Cuadro en equipo: las tres rutas."
    ],
    "independiente": [
-    "Leer el compendio, apartados uno punto cero a uno punto uno punto uno.",
+    "Clase autogestiva 1 (cuenta para Tareas): las diez etapas y la idea, apartados uno punto dos y uno punto tres. Cierra el martes 12 a las 23:59.",
     "Terminar las actividades de aprendizaje uno y dos."
    ],
    "proyecto": [
@@ -39,7 +39,7 @@
     "Evaluación diagnóstica (no cuenta).",
     "Cuadro de las tres rutas (tarea en equipo)."
    ],
-   "minIndep": 90,
+   "minIndep": 540,
    "horas": 3,
    "hora": "7:00 a 10:00",
    "tema": ""
@@ -80,7 +80,7 @@
     "El embudo (tarea en equipo).",
     "Avance del protocolo."
    ],
-   "minIndep": 150,
+   "minIndep": 540,
    "horas": 3,
    "hora": "7:00 a 10:00",
    "tema": ""
@@ -122,7 +122,7 @@
     "Examen Parcial 1.",
     "Fuentes en APA (tarea individual)."
    ],
-   "minIndep": 180,
+   "minIndep": 540,
    "horas": 3,
    "hora": "7:00 a 10:00",
    "tema": ""
@@ -164,7 +164,7 @@
     "Tabla de variables (tarea en equipo).",
     "Avance del protocolo."
    ],
-   "minIndep": 180,
+   "minIndep": 540,
    "horas": 3,
    "hora": "7:00 a 10:00",
    "tema": ""
@@ -203,7 +203,7 @@
     "Cuestionario (tarea en equipo).",
     "Avance del protocolo."
    ],
-   "minIndep": 180,
+   "minIndep": 540,
    "horas": 3,
    "hora": "7:00 a 10:00",
    "tema": ""
@@ -247,7 +247,7 @@
    "evaluacion": [
     "Prueba piloto (tarea en equipo)."
    ],
-   "minIndep": 240,
+   "minIndep": 540,
    "horas": 3,
    "hora": "7:00 a 10:00",
    "tema": ""
@@ -278,7 +278,7 @@
     "Examen Final.",
     "Protocolo de investigación."
    ],
-   "minIndep": 0,
+   "minIndep": 60,
    "horas": 3,
    "hora": "7:00 a 10:00",
    "tema": ""
@@ -291,6 +291,13 @@
    "titulo": "Evaluación diagnóstica",
    "fechaTexto": "Miércoles 6 de enero",
    "detalle": "En la primera hora de clase, en la plataforma. No cuenta para la calificación."
+  },
+  {
+   "tipo": "entrega",
+   "fecha": "2027-01-12",
+   "titulo": "Cierra la clase autogestiva 1",
+   "fechaTexto": "Martes 12 de enero",
+   "detalle": "A las 23:59. Las diez etapas y la idea de investigación. Cuenta para Tareas."
   },
   {
    "tipo": "examen",

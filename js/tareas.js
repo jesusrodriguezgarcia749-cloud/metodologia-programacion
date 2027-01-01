@@ -1,4 +1,5 @@
-import { parcialDeFecha, NOMBRE_P } from './materia.js';
+import { parcialDeFecha, NOMBRE_P, MATERIA } from './materia.js';
+import { rutaDe, estadoPaso } from "./protocolo-motor.js?v=2026123001";
 import { anotar } from "./bitacora-dia.js?v=2026123001";
 // tareas.js — «Tareas» de Métodos de la investigación (Programación): tareas digitales del Parcial 2 (cuentan en el
 // catálogo de tareas como dig-{id}), juegos de práctica y la Arena en vivo.
@@ -13,7 +14,7 @@ import { cierreDe, prorrogaDe, estaAbierta } from "./cierre-tareas.js?v=20261207
 import { docCuadro } from "./cuadro-word.js?v=2026110601";
 import { clasificar, ordenar, memorama, armar, mision } from "./juegos-nuevos.js?v=2027010102";
 import { JUEGOS_NUEVOS } from "./juegos-datos.js?v=2027010201";
-import { RUTAS, sugerirRuta, MIN_SALIDA, MIN_BITACORA, bitacoraCompleta, bitacoraAvance } from "./ruta-datos.js?v=2026111002";
+import { RUTAS, sugerirRuta, MIN_SALIDA, MIN_BITACORA, bitacoraCompleta, bitacoraAvance } from "./ruta-datos.js?v=2027010201";
 import { brillar, descubrir, miCielo, estadoAutor, misionPorFecha, autoresEn, recordarAlumno, olvidarAlumno, cieloLocal, encendidas, rango, TOTAL_ESTRELLAS, BRILLA, NOVA, TIPOS_PARA_ENCENDER, NOMBRE_TIPO, CLAVES_AUTOR } from "./cielo.js";
 import { formacionDe, formaciones, formacionDeTarea, abiertas as inscAbiertas, equipoDe, tareasDeFormacion, enEquipo } from "./equipos.js";
 
@@ -630,29 +631,30 @@ function actDeDondeNem(cont) {
 // ======================================================= 🧭 CLASE AUTOGUIADA (ruta de estaciones)
 // Cada estación se desbloquea al terminar la anterior; la bitácora de la conferencia va aparte y está siempre abierta.
 const mdRuta = t => mdTxt(t).replace(/\n/g, '<br>');
+const RT_CLAVES = ['hechas', 'saltadas', 'checks', 'salida', 'bitacora', 'escrita', 'red', 'lectura'];
 function actRuta(cont, a) {
   const entrar = () => { escucharGrupo(); rutaVista(cont, a, RUTAS[a.id]); };
   if (sesion) entrar(); else formAcceso(cont, entrar, 'Entra con tu nombre y PIN para empezar tu clase');
 }
 async function rutaVista(cont, a, R) {
   const E = R.estaciones, ref = doc(db, 'grupos', sesion.grupoId, 'alumnos', sesion.alumnoId, 'atlas', R.ind);
-  let S = { hechas: {}, saltadas: {}, checks: {}, salida: {}, bitacora: {} }, actual = null, tGuardar = null, pendiente = {};
+  let S = { hechas: {}, saltadas: {}, checks: {}, salida: {}, bitacora: {}, escrita: {}, red: {}, lectura: {} }, actual = null, tGuardar = null, pendiente = {};
   cont.innerHTML = '<p class="atlas-ayuda">Cargando tu clase…</p>';
   // Copia de respaldo en el teléfono: si algo no alcanzó a guardarse en la nube, no se pierde al recargar.
   const LKEY = `mp_ruta_${sesion.grupoId}_${sesion.alumnoId}_${R.ind}`;
   const leerLocal = () => { try { return JSON.parse(localStorage.getItem(LKEY) || 'null'); } catch { return null; } };
-  const respaldar = () => { try { localStorage.setItem(LKEY, JSON.stringify({ hechas: S.hechas, saltadas: S.saltadas, checks: S.checks, salida: S.salida, bitacora: S.bitacora })); } catch { /* sin espacio */ } };
+  const respaldar = () => { try { localStorage.setItem(LKEY, JSON.stringify(Object.fromEntries(RT_CLAVES.map(k => [k, S[k]])))); } catch { /* sin espacio */ } };
   // Ojo: «entregado» NO se respalda en el teléfono; solo cuenta si quedó en la nube (antes, una entrega fallida aparecía como hecha).
   let nube = null;
   try { const s = await getDoc(ref); if (s.exists()) { nube = s.data(); S = { ...S, ...nube }; } } catch { /* sin conexión: empieza con lo del teléfono */ }
-  ['hechas', 'saltadas', 'checks', 'salida', 'bitacora'].forEach(k => { S[k] = S[k] || {}; });
+  RT_CLAVES.forEach(k => { S[k] = S[k] || {}; });
   // Si el maestro le corrigió el nombre, el respaldo del teléfono quedó con el registro viejo: se adopta.
   if (!leerLocal()) { try { const pre = `mp_ruta_${sesion.grupoId}_`, suf = `_${R.ind}`;
     for (const k of Object.keys(localStorage).filter(k => k.startsWith(pre) && k.endsWith(suf) && k !== LKEY)) {
       const viejo = k.slice(pre.length, -suf.length); const sv = await getDoc(doc(db, 'grupos', sesion.grupoId, 'alumnos', viejo));
       if (!sv.exists()) { localStorage.setItem(LKEY, localStorage.getItem(k)); localStorage.removeItem(k); break; } } } catch { /* sin conexión */ } }
   const L = leerLocal(), falta = {};
-  if (L) ['hechas', 'saltadas', 'checks', 'salida', 'bitacora'].forEach(k => Object.entries(L[k] || {}).forEach(([c, v]) => {
+  if (L) RT_CLAVES.forEach(k => Object.entries(L[k] || {}).forEach(([c, v]) => {
     const ya = S[k][c]; if (v && (ya === undefined || ya === null || ya === '' || (typeof v === 'string' && typeof ya === 'string' && v.length > ya.length))) { S[k][c] = v; (falta[k] = falta[k] || {})[c] = v; }
   }));
   // Reparación: si la entrega quedó en la nube pero no la marca del boleto, se completa sola.
@@ -683,6 +685,11 @@ async function rutaVista(cont, a, R) {
   const siguienteDe = id => { const i = E.findIndex(e => e.id === id); return E[i + 1] || null; };
   const botonSiguiente = id => { const n = siguienteDe(id); return n ? `<button type="button" class="btn-at rt-sig" data-ir="${n.id}">Siguiente estación: ${n.ico} ${esc(n.titulo)} →</button>` : ''; };
   const enlazarIr = r => $$('[data-ir]', r).forEach(b => b.addEventListener('click', () => abrir(b.dataset.ir)));
+  // Al terminar una estación: «Listo, ahora sigue…» con la siguiente estación y su tiempo.
+  const listoHTML = id => { const n = siguienteDe(id);
+    return n ? `<div class="rt-sigue">✅ <b>¡Listo!</b> Ahora sigue la estación ${E.indexOf(n) + 1}: <b>${n.ico} ${esc(n.titulo)}</b> (≈ ${n.min} min).<br><button type="button" class="btn-at rt-sig" data-ir="${n.id}">Ir a la siguiente estación →</button></div>`
+      : '<div class="rt-sigue">✅ <b>¡Listo!</b> Terminaste todas las estaciones.</div>'; };
+  const leeHTML = l => l ? `<a class="rt-lee" href="tema.html?id=${encodeURIComponent(l.id)}${l.buscar ? '&buscar=' + encodeURIComponent(l.buscar) : ''}" target="_blank" rel="noopener">📖 Léelo completo en el compendio, apartado ${esc(l.id)} →</a>` : '';
 
   cont.innerHTML = `<div class="rt-cab"><p>${R.intro}</p>
       <div class="rt-barra" aria-hidden="true"><i id="rt-barra"></i></div><p class="rt-cuenta"><span id="rt-cuenta"></span> <span class="rt-guardado" id="rt-guardado"></span></p>
@@ -712,14 +719,15 @@ async function rutaVista(cont, a, R) {
     if (id === 'conferencia' && R.bitacora) bitacora(zona);
     else { const e = E.find(x => x.id === id); zona.innerHTML = `<p class="rt-kicker">Estación ${E.indexOf(e) + 1} de ${E.length} · ≈ ${e.min} min</p><h3 class="rt-h3">${e.ico} ${esc(e.titulo)}</h3><p class="atlas-ayuda">${e.desc}</p><div class="rt-cuerpo"></div>`;
       const c = $('.rt-cuerpo', zona);
-      ({ juego: juego, leccion: leccion, cuadro: estCuadro, salida: salida })[e.tipo](c, e); }
+      ({ juego, leccion, cuadro: estCuadro, salida, lectura, video, red, escrita, protocolo })[e.tipo](c, e); }
     if (!quieto) zona.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
   // ---- estación de juego
   function juego(c, e) {
-    c.innerHTML = `<div class="rt-listo" id="rt-listo" ${S.hechas[e.id] ? '' : 'hidden'}>✅ <b>¡Estación completada!</b> ${botonSiguiente(e.id)}</div><div id="rt-juego"></div>`;
+    c.innerHTML = `<div class="rt-listo" id="rt-listo" ${S.hechas[e.id] ? '' : 'hidden'}>${listoHTML(e.id)}</div><div id="rt-juego"></div>`;
     enlazarIr(c);
-    actQueObstaculo($('#rt-juego', c), { alTerminar: async (bien, total) => { await marcar(e.id, { juego: { bien, total } }); const l = $('#rt-listo', c); if (l) { l.hidden = false; } } });
+    const J = { 'que-obstaculo': actQueObstaculo, 'es-investigar': actEsInvestigar, 'que-enfoque': actQueEnfoque, 'en-que-ruta': actEnQueRuta, 'que-etapa': actQueEtapa, 'de-donde-idea': actDeDondeIdea, 'buena-idea': actBuenaIdea, 'amplio-delimitado': actAmplioDelimitado, 'que-falta': actQueFalta };
+    (J[e.juego] || actQueObstaculo)($('#rt-juego', c), { alTerminar: async (bien, total) => { await marcar(e.id, { juego: { bien, total } }); const l = $('#rt-listo', c); if (l) { l.hidden = false; } } });
   }
   // ---- mini-lección: tarjetas con pregunta de comprobación
   function leccion(c, e) {
@@ -729,7 +737,7 @@ async function rutaVista(cont, a, R) {
       const T = e.tarjetas[i], hecha = ok(i), ops = barajar(T.ops.map((t, k) => [t, k]));
       c.innerHTML = `<div class="rt-puntos">${e.tarjetas.map((_, k) => `<button type="button" class="rt-punto ${ok(k) ? 'ok' : ''} ${k === i ? 'act' : ''}" data-k="${k}" ${k <= i || ok(k) || (k > 0 && ok(k - 1)) ? '' : 'disabled'} aria-label="Tarjeta ${k + 1}">${k + 1}</button>`).join('')}</div>
         <article class="rt-tarjeta"><p class="rt-tk">${esc(T.k)}</p><h4>${esc(T.t)}</h4>${T.texto.map(p => `<p>${mdRuta(p)}</p>`).join('')}
-          ${T.ej ? `<div class="rt-ej"><b>Ejemplo</b> ${mdRuta(T.ej)}</div>` : ''}
+          ${T.ej ? `<div class="rt-ej"><b>Ejemplo</b> ${mdRuta(T.ej)}</div>` : ''}${T.error ? `<div class="rt-ej rt-err"><b>Error común</b> ${mdRuta(T.error)}</div>` : ''}${leeHTML(T.lee)}
           ${T.video ? `<details class="rt-video"><summary>Ver video (opcional)</summary><div class="rt-marco" data-v="${esc(T.video.id)}" data-cc="${T.video.cc ? 1 : ''}"></div><small>${esc(T.video.pie)} Si no carga, <a href="https://www.youtube.com/watch?v=${esc(T.video.id)}" target="_blank" rel="noopener">ábrelo en YouTube</a> o sigue sin él.</small></details>` : ''}</article>
         <div class="rt-check"><p class="rt-q">🤔 ${esc(T.q)}</p><div class="rt-ops">${ops.map(([t, k]) => `<button type="button" class="rt-op ${hecha && k === T.c ? 'ok' : ''}" data-op="${k}" ${hecha ? 'disabled' : ''}>${esc(t)}</button>`).join('')}</div><div id="rt-fb">${hecha ? `<div class="aviso ok"><strong>¡Correcto!</strong> ${mdRuta(T.x)}</div>` : ''}</div>
           <div class="rt-nav">${i > 0 ? '<button type="button" class="btn-ruta" id="rt-ant">← Anterior</button>' : ''}<span id="rt-adelante">${hecha ? avanzar() : ''}</span></div></div>`;
@@ -749,15 +757,125 @@ async function rutaVista(cont, a, R) {
           $('#rt-adelante', c).innerHTML = avanzar(); enlazar(); pintarPuntos();
         } else {
           S.checks[key(i)] = { ok: false, intentos: n }; b.classList.add('mal'); b.disabled = true;
-          $('#rt-fb', c).innerHTML = `<div class="aviso mal"><strong>Todavía no.</strong> Vuelve a leer la tarjeta y prueba otra opción.</div>`;
+          $('#rt-fb', c).innerHTML = `<div class="aviso mal"><strong>Todavía no.</strong> Vuelve a leer la tarjeta y prueba otra opción. ${leeHTML(T.lee)}</div>`;
           guardar({ checks: { [key(i)]: S.checks[key(i)] } });
         }
       }));
     };
-    const avanzar = () => i < e.tarjetas.length - 1 ? '<button type="button" class="btn-at" id="rt-sigt">Siguiente tarjeta →</button>' : (e.tarjetas.every((_, q) => ok(q)) ? `<span class="rt-fin">✅ ¡Mini-lección terminada!</span> ${botonSiguiente(e.id)}` : '<span class="rt-fin">Te falta contestar alguna tarjeta: búscala en los números de arriba.</span>');
+    const avanzar = () => i < e.tarjetas.length - 1 ? '<button type="button" class="btn-at" id="rt-sigt">Siguiente tarjeta →</button>' : (e.tarjetas.every((_, q) => ok(q)) ? listoHTML(e.id) : '<span class="rt-fin">Te falta contestar alguna tarjeta: búscala en los números de arriba.</span>');
     const enlazar = () => { const b = $('#rt-sigt', c); if (b) b.onclick = () => { i++; pintar(); window.scrollTo({ top: $('#rt-est', cont).offsetTop - 20, behavior: 'smooth' }); }; enlazarIr(c); };
     const pintarPuntos = () => $$('.rt-punto', c).forEach(b => { const k = +b.dataset.k; b.classList.toggle('ok', ok(k)); b.disabled = !(k <= i || ok(k) || (k > 0 && ok(k - 1))); });
     pintar();
+  }
+  // ---- preguntas de comprobación (lectura y video): todas deben quedar bien; si falla, vuelve a leer
+  function comprobacion(z, e, alListo) {
+    const key = i => `${e.id}_q${i}`, ok = i => !!(S.checks[key(i)] && S.checks[key(i)].ok);
+    z.innerHTML = e.preguntas.map((P, i) => `<div class="rt-check" data-qi="${i}"><p class="rt-q">🤔 <b>${i + 1}.</b> ${esc(P.q)}</p><div class="rt-ops">${barajar(P.ops.map((t, k) => [t, k])).map(([t, k]) => `<button type="button" class="rt-op ${ok(i) && k === P.c ? 'ok' : ''}" data-op="${k}" ${ok(i) ? 'disabled' : ''}>${esc(t)}</button>`).join('')}</div><div class="rt-fbq">${ok(i) ? `<div class="aviso ok"><strong>¡Correcto!</strong> ${mdRuta(P.x)}</div>` : ''}</div></div>`).join('');
+    const revisarFin = async () => { if (e.preguntas.every((_, i) => ok(i))) await alListo(); };
+    $$('.rt-check', z).forEach(bx => { const i = +bx.dataset.qi, P = e.preguntas[i];
+      $$('.rt-op', bx).forEach(b => b.addEventListener('click', async () => {
+        const k = +b.dataset.op, n = ((S.checks[key(i)] || {}).intentos || 0) + 1;
+        if (k === P.c) { S.checks[key(i)] = { ok: true, intentos: n }; $$('.rt-op', bx).forEach(x => { x.disabled = true; }); b.classList.add('ok');
+          $('.rt-fbq', bx).innerHTML = `<div class="aviso ok"><strong>${n === 1 ? '¡Correcto a la primera!' : '¡Correcto!'}</strong> ${mdRuta(P.x)}</div>`;
+          await guardar({ checks: { [key(i)]: S.checks[key(i)] } }); revisarFin(); }
+        else { S.checks[key(i)] = { ok: false, intentos: n }; b.classList.add('mal'); b.disabled = true;
+          $('.rt-fbq', bx).innerHTML = `<div class="aviso mal"><strong>Todavía no.</strong> Vuelve a revisar y prueba otra opción. ${leeHTML(P.lee)}</div>`;
+          guardar({ checks: { [key(i)]: S.checks[key(i)] } }); }
+      })); });
+    return revisarFin;
+  }
+  // ---- lectura guiada del compendio: el apartado se lee aquí mismo; cuenta el tiempo activo y si llegó al final
+  function lectura(c, e) {
+    const A = e.apartados, msK = id => 'a' + id.replace(/\./g, '_') + '_ms', finK = id => 'a' + id.replace(/\./g, '_') + '_fin';
+    const ms = id => +(S.lectura[msK(id)] || 0), fin = id => !!S.lectura[finK(id)], lista = ap => fin(ap.id) && ms(ap.id) >= ap.min * 60000;
+    let sel = Math.max(0, A.findIndex(ap => !lista(ap))), ultimo = Date.now(), sucio = false, hechas = false;
+    const mover = () => { ultimo = Date.now(); };
+    c.innerHTML = `<div class="rt-lect-tabs">${A.map((ap, i) => `<button type="button" class="rt-lect-tab" data-ap="${i}"></button>`).join('')}</div>
+      <p class="rt-lect-estado" id="rt-lect-est"></p>
+      <div class="rt-lect-marco"><iframe id="rt-lect-if" title="Compendio"></iframe></div>
+      <p class="rt-lect-ayuda">Lee con calma y baja hasta el final del apartado. Puedes usar el botón <b>Escuchar</b> del compendio. Si prefieres leer en pantalla completa, <a id="rt-lect-abrir" target="_blank" rel="noopener">ábrelo en otra pestaña</a>, pero el tiempo solo cuenta aquí.</p>
+      <div id="rt-lect-q"></div><div id="rt-lect-listo"></div>`;
+    const ifr = $('#rt-lect-if', c);
+    const pintarTabs = () => {
+      $$('.rt-lect-tab', c).forEach((b, i) => { const ap = A[i]; b.className = 'rt-lect-tab' + (i === sel ? ' on' : '') + (lista(ap) ? ' ok' : '');
+        b.innerHTML = `${lista(ap) ? '✓' : '📖'} ${esc(ap.id)} · ${esc(ap.titulo)}<small>${Math.min(ap.min, Math.floor(ms(ap.id) / 60000))} de ${ap.min} min · ${fin(ap.id) ? 'leído hasta el final' : 'falta llegar al final'}</small>`; });
+      const ap = A[sel];
+      $('#rt-lect-est', c).innerHTML = lista(ap) ? `✅ Apartado ${esc(ap.id)} leído.${A.every(lista) ? '' : ' Sigue con el otro apartado, en la pestaña de arriba.'}` : `⏱️ Tiempo de lectura de este apartado: <b>${Math.floor(ms(ap.id) / 60000)} de ${ap.min} min</b> · ${fin(ap.id) ? '✓ llegaste al final' : 'baja hasta el final del texto'}`;
+      if (A.every(lista)) preguntas(); };
+    const cargar = () => { const ap = A[sel]; ifr.src = `tema.html?id=${encodeURIComponent(ap.id)}&embed=1`; $('#rt-lect-abrir', c).href = `tema.html?id=${encodeURIComponent(ap.id)}`; pintarTabs(); };
+    ifr.addEventListener('load', () => { try { const w = ifr.contentWindow, d = w.document;
+      const alFinal = () => { mover(); const h = d.scrollingElement || d.documentElement; if (h.scrollTop + w.innerHeight >= h.scrollHeight - 320 && !fin(A[sel].id)) { S.lectura[finK(A[sel].id)] = 1; sucio = true; pintarTabs(); } };
+      ['scroll', 'pointermove', 'touchstart', 'keydown', 'click'].forEach(ev => w.addEventListener(ev, alFinal, { passive: true })); } catch { /* sin acceso al marco */ } });
+    const EV = ['pointermove', 'touchstart', 'keydown', 'scroll'];
+    EV.forEach(ev => window.addEventListener(ev, mover, { passive: true }));
+    const guardarLect = () => { if (!sucio) return; sucio = false; guardar({ lectura: { ...S.lectura } }); };
+    const tick = setInterval(() => { if (document.visibilityState !== 'visible' || Date.now() - ultimo > 90000 || !abierta(a.id)) return; const ap = A[sel];
+      if (lista(ap)) return; S.lectura[msK(ap.id)] = ms(ap.id) + 5000; sucio = true; pintarTabs(); }, 5000);
+    const tGuarda = setInterval(guardarLect, 30000);
+    detener = () => { clearInterval(tick); clearInterval(tGuarda); guardarLect(); EV.forEach(ev => window.removeEventListener(ev, mover)); };
+    function preguntas() { if (hechas) return; hechas = true; const z = $('#rt-lect-q', c);
+      z.innerHTML = '<h4 class="rt-h4">Preguntas para comprobar tu lectura</h4><div></div>';
+      const alListo = async () => { guardarLect(); await marcar(e.id); $('#rt-lect-listo', c).innerHTML = listoHTML(e.id); enlazarIr(c); };
+      const revisar = comprobacion($('div', z), e, alListo);
+      if (S.hechas[e.id]) { $('#rt-lect-listo', c).innerHTML = listoHTML(e.id); enlazarIr(c); } else revisar(); }
+    $$('.rt-lect-tab', c).forEach(b => b.addEventListener('click', () => { guardarLect(); sel = +b.dataset.ap; cargar(); }));
+    cargar();
+  }
+  // ---- video con preguntas
+  function video(c, e) {
+    c.innerHTML = `<div class="rt-video-marco" id="rt-vm"><button type="button" class="btn-at" id="rt-vplay">▶️ Ver el video</button></div>
+      <p class="rt-lect-ayuda">${esc(e.video.pie)} Si no carga, <a href="https://www.youtube.com/watch?v=${esc(e.video.id)}" target="_blank" rel="noopener">ábrelo en YouTube</a>.</p>
+      <h4 class="rt-h4">Contesta después de verlo</h4><div id="rt-vq"></div><div id="rt-vlisto"></div>`;
+    $('#rt-vplay', c).addEventListener('click', () => { $('#rt-vm', c).innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${esc(e.video.id)}?rel=0&cc_load_policy=1&cc_lang_pref=es&hl=es${e.video.inicio ? '&start=' + e.video.inicio : ''}" title="Video" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe>`; });
+    const alListo = async () => { await marcar(e.id); $('#rt-vlisto', c).innerHTML = listoHTML(e.id); enlazarIr(c); };
+    const revisar = comprobacion($('#rt-vq', c), e, alListo);
+    if (S.hechas[e.id]) { $('#rt-vlisto', c).innerHTML = listoHTML(e.id); enlazarIr(c); } else revisar();
+  }
+  // ---- red conceptual: centro y ramas, con vista previa en vivo
+  function red(c, e) {
+    const N = e.maxRamas || 6, min = e.minRamas || 4, minPal = e.minPal || 6, COL = ['#2E6FA8', '#3F7A4F', '#C0503F', '#8E5BA8', '#E07B39', '#2BA3A0'];
+    const ramas = () => Array.from({ length: N }, (_, i) => [S.red['t' + i] || '', S.red['d' + i] || '']);
+    const buenas = () => ramas().filter(([t, d]) => palabras(t) >= 1 && palabras(d) >= minPal).length;
+    const mapa = (centro, R) => { const H = R.filter(([t]) => String(t).trim()).map(([t, d], i) => `<div class="mc-rama" style="--c:${COL[i % COL.length]}"><b>${esc(t)}</b>${String(d).trim() ? `<ul>${String(d).split(/\s*;\s*|\n+/).filter(x => x.trim()).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>`), m = Math.ceil(H.length / 2);
+      return `<figure class="mc-mapa"><div class="mc-col">${H.slice(0, m).join('')}</div><div class="mc-centro"><span>${esc(centro)}</span></div><div class="mc-col">${H.slice(m).join('')}</div><figcaption>Red conceptual</figcaption></figure>`; };
+    c.innerHTML = `<details class="rt-guia"><summary>Ver un ejemplo guía, con otro tema</summary>${mapa(e.ejemplo.centro, e.ejemplo.ramas)}</details>
+      <p class="rt-lect-ayuda">Centro de tu red: <b>${esc(e.centro)}</b>. Escribe al menos <b>${min} ramas</b>. En cada una, el nombre de la idea y sus detalles separados por punto y coma (mínimo ${minPal} palabras).</p>
+      <div class="rt-red-campos">${ramas().map(([t, d], i) => `<div class="rt-red-fila" style="--c:${COL[i]}"><input type="text" maxlength="60" placeholder="Rama ${i + 1}: nombre de la idea" data-rt="${i}" value="${esc(t)}"><textarea rows="2" placeholder="Detalles separados por punto y coma" data-rd="${i}">${esc(d)}</textarea></div>`).join('')}</div>
+      <h4 class="rt-h4">Así va tu red</h4><div id="rt-red-vista"></div><p class="rt-estado" id="rt-red-est"></p><div id="rt-red-listo"></div>`;
+    const pintar = async () => { $('#rt-red-vista', c).innerHTML = mapa(e.centro, ramas()); const b = buenas();
+      $('#rt-red-est', c).innerHTML = b >= min ? `✅ Tu red tiene ${b} ramas completas.` : `Llevas <b>${b} de ${min}</b> ramas completas.`;
+      if (b >= min && !S.hechas[e.id]) await marcar(e.id);
+      $('#rt-red-listo', c).innerHTML = S.hechas[e.id] ? listoHTML(e.id) : ''; enlazarIr(c); };
+    $$('[data-rt],[data-rd]', c).forEach(x => { x.readOnly = !abierta(a.id); x.addEventListener('input', () => { guardarTexto('red', x.dataset.rt !== undefined ? 't' + x.dataset.rt : 'd' + x.dataset.rd, x.value); pintar(); }); });
+    pintar();
+  }
+  // ---- actividad escrita con ejemplo guía debajo de cada espacio
+  function escrita(c, e) {
+    const listo = () => e.campos.every(([k, , , , m]) => palabras(S.escrita[k]) >= (m || 10));
+    c.innerHTML = e.campos.map(([k, et, ay, ej, m], n) => `<label class="rt-campo"><span><b>${n + 1}. ${esc(et)}</b>${ay ? `<small>${esc(ay)}</small>` : ''}</span><textarea rows="3" data-w="${k}">${esc(S.escrita[k] || '')}</textarea><small class="rt-pal" data-p="${k}"></small>${ej ? `<div class="rt-ej rt-guia-ej"><b>Ejemplo guía (otro tema)</b> ${mdRuta(ej)}</div>` : ''}</label>`).join('') + '<div id="rt-w-listo"></div>';
+    const cuentas = async () => { e.campos.forEach(([k, , , , m]) => { const n = palabras(S.escrita[k]), mi = m || 10, el = $(`[data-p="${k}"]`, c); el.textContent = `${n} palabra${n === 1 ? '' : 's'}${n < mi ? ` · mínimo ${mi}` : ' ✓'}`; el.classList.toggle('ok', n >= mi); });
+      if (listo() && !S.hechas[e.id]) await marcar(e.id);
+      $('#rt-w-listo', c).innerHTML = S.hechas[e.id] ? listoHTML(e.id) : ''; enlazarIr(c); };
+    $$('[data-w]', c).forEach(t => { t.readOnly = !abierta(a.id); t.addEventListener('input', () => { guardarTexto('escrita', t.dataset.w, t.value); cuentas(); }); });
+    cuentas();
+  }
+  // ---- avance del protocolo: revisa en «Mi protocolo» que los pasos pedidos estén completos
+  function protocolo(c, e) {
+    const pintar = (estado, det) => { const h = !!S.hechas[e.id];
+      c.innerHTML = `<div class="rt-act"><span class="rt-act-ico">🧩</span><div><b>Mi protocolo</b><small>${esc(e.pasosTxt || '')}</small></div><a class="btn-at" href="protocolo.html" target="_blank" rel="noopener">Abrir Mi protocolo →</a></div>
+        ${det ? `<ul class="rt-verif">${det.map(([ok, t]) => `<li class="${ok ? 'ok' : 'mal'}">${ok ? '✅' : '⏳'} ${esc(t)}</li>`).join('')}</ul>` : ''}
+        <p class="rt-estado">${h ? '' : estado === 'buscando' ? 'Revisando tu protocolo…' : estado === 'no' ? 'Todavía no están completos. Termínalos en «Mi protocolo» y vuelve a revisar.' : ''}</p>
+        <div class="rt-nav">${h ? listoHTML(e.id) : `<button type="button" class="btn-ruta" id="rt-prev">🔄 Ya lo hice: revisar</button>${S.saltadas[e.id] ? '' : '<button type="button" class="ma-link" id="rt-saltar">Seguir sin terminarlo (tu maestro verá que falta)</button>'}`}</div>`;
+      enlazarIr(c); const r = $('#rt-prev', c); if (r) r.addEventListener('click', revisar);
+      const sl = $('#rt-saltar', c); if (sl) sl.addEventListener('click', async () => { if (!confirm('¿Seguir sin terminarlo? Puedes regresar después; mientras, tu maestro lo verá como pendiente.')) return; S.saltadas[e.id] = Date.now(); await guardar({ saltadas: { [e.id]: S.saltadas[e.id] } }); pintarMapa(); const n = siguienteDe(e.id); if (n) abrir(n.id); }); };
+    const revisar = async () => { pintar('buscando');
+      try { const sn = await getDoc(doc(db, 'grupos', sesion.grupoId, 'alumnos', sesion.alumnoId, 'investigacion', 'taller'));
+        const T = { enfoque: '', enfoqueResp: [], campos: {}, checks: {}, elige: {}, alcanceT: '', alcance: '', objetivo: {}, preguntas: {}, refs: [], hip: {}, variables: [], instr: {}, ...((sn.exists() && sn.data().datos) || {}) };
+        const R = rutaDe(T, MATERIA);
+        const det = e.pasos.map(id => { const P = R.find(x => x.id === id); return [!!(P && estadoPaso(T, P, MATERIA).completo), P ? P.titulo : id]; });
+        if (det.every(([ok]) => ok)) { await marcar(e.id); pintar('', det); } else pintar('no', det); }
+      catch { pintar('no'); } };
+    if (S.hechas[e.id]) pintar(); else revisar();
   }
   // ---- estación que manda a una actividad de la plataforma y revisa si ya la hizo
   async function detectar(e) {
@@ -1178,20 +1296,20 @@ async function arrancar() {
 arrancar();
 
 // ============================================ Métodos de la investigación (Programación) · semana 1
-function actEsInvestigar(cont) {
-  juegoOpciones(cont, { clave: 'es-investigar', OP: ES_INV_OP, items: ES_INVESTIGAR,
+function actEsInvestigar(cont, extra = {}) {
+  juegoOpciones(cont, { ...extra, clave: 'es-investigar', OP: ES_INV_OP, items: ES_INVESTIGAR,
     intro: 'Situaciones del desarrollo de software y de la tecnología: ¿ya es una <b>investigación</b> o <b>todavía no</b>? Piensa si hay una pregunta, un procedimiento ordenado y datos de la realidad.',
     niveles: [{ id: 'basico', n: 'Básico', ico: '🎮', preg: 6, desc: 'Los casos más claros.', filtro: x => x.niv === 1 }, { id: 'experto', n: 'Experto', ico: '🏆', preg: 12, desc: 'Todo mezclado, con casos que engañan.', filtro: () => true }],
     boton: 'Estudiar los casos', introEst: 'Los casos del juego con su explicación (compendio, 1.1).', uno: 'caso', varios: 'casos' });
 }
-function actQueEnfoque(cont) {
-  juegoOpciones(cont, { clave: 'que-enfoque', OP: ENFOQUE_OP, items: QUE_ENFOQUE,
+function actQueEnfoque(cont, extra = {}) {
+  juegoOpciones(cont, { ...extra, clave: 'que-enfoque', OP: ENFOQUE_OP, items: QUE_ENFOQUE,
     intro: 'Un rasgo o un estudio de tecnología: ¿es del enfoque <b>cuantitativo</b> o del <b>cualitativo</b>? Números o significados.',
     niveles: [{ id: 'basico', n: 'Básico', ico: '🎮', preg: 6, desc: 'Los rasgos principales de cada enfoque.', filtro: x => x.niv === 1 }, { id: 'experto', n: 'Experto', ico: '🏆', preg: 12, desc: 'Todo mezclado: lógica, proceso, muestra y análisis.', filtro: () => true }],
     boton: 'Estudiar la tabla', introEst: 'Los rasgos de cada enfoque (Hernández Sampieri et al., 2014, capítulo 1).', uno: 'rasgo', varios: 'rasgos' });
 }
-function actEnQueRuta(cont) {
-  juegoOpciones(cont, { clave: 'en-que-ruta', OP: RUTA_OP, items: EN_QUE_RUTA,
+function actEnQueRuta(cont, extra = {}) {
+  juegoOpciones(cont, { ...extra, clave: 'en-que-ruta', OP: RUTA_OP, items: EN_QUE_RUTA,
     intro: 'Una acción de investigación: ¿pertenece a la ruta <b>cuantitativa</b>, a la <b>cualitativa</b> o a la <b>mixta</b>?',
     niveles: [{ id: 'basico', n: 'Básico', ico: '🎮', preg: 6, desc: 'Un ejemplo claro de cada ruta.', filtro: x => x.niv === 1 }, { id: 'experto', n: 'Experto', ico: '🏆', preg: 12, desc: 'Todo mezclado, con diseños mixtos.', filtro: () => true }],
     boton: 'Estudiar las rutas', introEst: 'Las acciones del juego con su ruta (capítulos 1 y 17 de Sampieri).', uno: 'acción', varios: 'acciones' });
@@ -1199,32 +1317,32 @@ function actEnQueRuta(cont) {
 
 // ============================================ semana 2
 function nivelesDe(b, e) { return [{ id: 'basico', n: 'Básico', ico: '🎮', preg: 6, desc: b, filtro: x => x.niv === 1 }, { id: 'experto', n: 'Experto', ico: '🏆', preg: 10, desc: e, filtro: () => true }]; }
-function actQueEtapa(cont) {
-  juegoOpciones(cont, { clave: 'que-etapa', OP: ETAPA_OP, items: QUE_ETAPA,
+function actQueEtapa(cont, extra = {}) {
+  juegoOpciones(cont, { ...extra, clave: 'que-etapa', OP: ETAPA_OP, items: QUE_ETAPA,
     intro: 'Una acción del investigador: ¿a cuál de las <b>diez etapas</b> del proceso cuantitativo pertenece?',
     niveles: nivelesDe('Las etapas más fáciles de reconocer.', 'Todo mezclado, con alcance y diseño.'),
     boton: 'Estudiar las etapas', introEst: 'Las acciones del juego con su etapa (compendio, 1.2; Sampieri, figura 1.1).', uno: 'acción', varios: 'acciones' });
 }
-function actDeDondeIdea(cont) {
-  juegoOpciones(cont, { clave: 'de-donde-idea', OP: FUENTE_IDEA_OP, items: DE_DONDE_IDEA,
+function actDeDondeIdea(cont, extra = {}) {
+  juegoOpciones(cont, { ...extra, clave: 'de-donde-idea', OP: FUENTE_IDEA_OP, items: DE_DONDE_IDEA,
     intro: 'Ideas de investigación en tecnología: ¿de qué <b>fuente</b> salió cada una?',
     niveles: nivelesDe('Un ejemplo claro de cada fuente.', 'Todo mezclado, con casos parecidos.'),
     boton: 'Estudiar las fuentes', introEst: 'Las fuentes de ideas (compendio, 1.3; Sampieri, capítulo 2).', uno: 'idea', varios: 'ideas' });
 }
-function actBuenaIdea(cont) {
-  juegoOpciones(cont, { clave: 'buena-idea', OP: BUENA_IDEA_OP, items: BUENA_IDEA,
+function actBuenaIdea(cont, extra = {}) {
+  juegoOpciones(cont, { ...extra, clave: 'buena-idea', OP: BUENA_IDEA_OP, items: BUENA_IDEA,
     intro: 'Una idea de investigación: ¿es una <b>buena idea</b>, es <b>demasiado amplia</b>, <b>no es viable</b> o <b>todavía no es investigable</b>?',
     niveles: nivelesDe('Los casos más claros.', 'Todo mezclado, con casos que engañan.'),
     boton: 'Estudiar los casos', introEst: 'Las ideas del juego con su explicación (compendio, 1.3).', uno: 'idea', varios: 'ideas' });
 }
-function actAmplioDelimitado(cont) {
-  juegoOpciones(cont, { clave: 'amplio-delimitado', OP: DELIM_OP, items: AMPLIO_DELIMITADO,
+function actAmplioDelimitado(cont, extra = {}) {
+  juegoOpciones(cont, { ...extra, clave: 'amplio-delimitado', OP: DELIM_OP, items: AMPLIO_DELIMITADO,
     intro: 'Un tema de investigación: ¿todavía es <b>amplio</b> o ya está <b>delimitado</b>? Fíjate si dice qué, con quiénes, dónde y cuándo.',
     niveles: nivelesDe('Los casos más claros.', 'Todo mezclado, con temas que parecen concretos.'),
     boton: 'Estudiar los temas', introEst: 'Los temas del juego con su explicación (compendio, 1.3).', uno: 'tema', varios: 'temas' });
 }
-function actQueFalta(cont) {
-  juegoOpciones(cont, { clave: 'que-falta', OP: FALTA_OP, items: QUE_FALTA,
+function actQueFalta(cont, extra = {}) {
+  juegoOpciones(cont, { ...extra, clave: 'que-falta', OP: FALTA_OP, items: QUE_FALTA,
     intro: 'Un tema casi delimitado: ¿qué le falta? ¿El <b>qué</b>, el <b>con quiénes</b>, el <b>dónde</b>, el <b>cuándo</b>, o ya está completo?',
     niveles: nivelesDe('Los casos más claros.', 'Todo mezclado.'),
     boton: 'Estudiar los temas', introEst: 'Los temas del juego con lo que les falta (compendio, 1.3).', uno: 'tema', varios: 'temas' });
