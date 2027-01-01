@@ -181,14 +181,14 @@ async function estadoDe(a) {
   return out;
 }
 function insignia(a, st) {
-  if (a.tipo === 'practica') return '<span class="tq tq-practica">Práctica · sin calificación</span>';
+  if (a.tipo === 'practica') return '<span class="tq tq-practica">🎮 Juego · no cuenta para tu calificación</span>';
   if (a.tipo === 'coev' || a.tipo === 'vivo') return '<span class="tq tq-practica">En vivo · en clase</span>';
   if (a.tipo === 'pronto') return '<span class="tq tq-pronto">Próximamente</span>';
-  if (!st) return `<span class="tq">${abierta(a.id) ? 'Tarea' + (cierreTxt(a.id) ? ` · cierra ${esc(cierreTxt(a.id))}` : '') : '🔒 Cerrada'}</span>`;
+  if (!st) return `<span class="tq tq-cuenta">${abierta(a.id) ? '✅ Tarea · cuenta para tu calificación' + (cierreTxt(a.id) ? ` · cierra ${esc(cierreTxt(a.id))}` : '') : '🔒 Cerrada'}</span>`;
   if (st.cal !== null) return `<span class="tq tq-cal">Calificada: <b>${st.cal}</b></span>`;
   if (st.entregado) return `<span class="tq tq-ent">Entregada ✓ ${esc(fechaHora(st.entregado.t))}</span>`;
   if (!abierta(a.id)) return '<span class="tq tq-cerr">🔒 Cerrada</span>';
-  return st.avance ? '<span class="tq tq-prog">En progreso</span>' : '<span class="tq tq-pend">Pendiente</span>';
+  return st.avance ? '<span class="tq tq-prog">✅ Cuenta · en progreso</span>' : '<span class="tq tq-pend">✅ Cuenta · pendiente</span>';
 }
 function tarjetaCielo() {
   const n = encendidas(cieloLocal()), R = rango(n);
