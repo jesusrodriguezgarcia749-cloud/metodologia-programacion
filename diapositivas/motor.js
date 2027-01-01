@@ -757,6 +757,14 @@
       .reveal .slides section tr.fragment{transition:opacity .5s ease,background-color .5s}
       .reveal .slides section .reciente{background:#FFF4DE;box-shadow:inset 7px 0 0 var(--rojo);border-radius:8px;font-size:1.09em;transition:font-size .45s ease,background-color .5s,box-shadow .5s}
       .reveal .slides section tr.reciente{transform:none!important}
+      /* Palabras del glosario: que se noten al proyectar, y su definición en letra grande */
+      .reveal .slides section .gl{border-bottom:.11em dotted #C0503F;background:rgba(255,228,180,.5);border-radius:.18em;padding:0 .08em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+      .reveal .slides section .gl:hover,.reveal .slides section .gl:focus{background:rgba(255,206,130,.75)}
+      html.reveal-full-page .gl-pop{max-width:min(620px,92vw);font-size:25px;line-height:1.4;padding:20px 24px 16px;border-width:3px;border-top-width:9px}
+      html.reveal-full-page .gl-pop b{font-size:32px;margin-bottom:4px}
+      html.reveal-full-page .gl-pop small{font-size:17px;margin-bottom:10px}
+      html.reveal-full-page .gl-pop a{font-size:18px}
+      html.reveal-full-page .gl-pop button{font-size:30px;top:8px;right:12px}
       .reveal .slides section.fit-peor .fragment:not(g):not(tr):not(.pz-tarjeta){font-size:1.09em;transition:none!important}
       .reveal .slides section ul.puntos li.reciente{padding-top:.12em;padding-bottom:.12em;margin-left:-.35em;padding-left:1.5em}
       .reveal .slides section ul.puntos li.reciente::before{left:.35em}
@@ -1121,7 +1129,13 @@
         activarExtras();
         // Glosario: subraya las palabras del glosario en cada diapositiva y llena las «Palabras de hoy»
         if (P.glosario !== false) script(new URL("../js/glosario.js?v=2026111201", AQUI).href).then(() => window.GLOSARIO.listo).then(() => {
-          document.querySelectorAll(".reveal .slides section").forEach(sec => { if (!sec.querySelector("section")) window.GLOSARIO.marcar(sec); });
+          document.querySelectorAll(".reveal .slides section").forEach(sec => {
+            if (sec.querySelector("section")) return;
+            window.GLOSARIO.marcar(sec);
+            // Máximo seis palabras marcadas por diapositiva, para que no distraigan: se quedan las primeras.
+            [...sec.querySelectorAll(".gl")].slice(6).forEach(g => g.replaceWith(document.createTextNode(g.textContent)));
+            sec.normalize();
+          });
           window.GLOSARIO.fichas(document);
           remedir();  // las palabras del glosario cambian la altura: se vuelve a medir
         }).catch(() => {});
