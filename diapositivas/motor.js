@@ -946,8 +946,12 @@
       .masc .m-ojos{animation:mParpadeo 4s infinite;transform-box:fill-box;transform-origin:center}
       .masc .m-antena{animation:mLuz 1.2s ease-in-out infinite alternate}
       .masc.paseo{width:340px;height:510px;bottom:-1%;left:-32%;--esc:1.12}
-      .masc.paseo.anda{animation:mPaseo 10.4s linear forwards}
-      .masc.paseo.regreso{left:auto;right:-32%}.masc.paseo.regreso.anda{animation-name:mPaseoR}
+      .masc.paseo.regreso{left:auto;right:-32%}
+      .masc.paseo.quieto .m-ojos{animation:mParpadeo 2.6s infinite,mMira 3.2s ease-in-out infinite}
+      .masc.paseo.quieto .m-cuerpo{animation:mRespira 1.6s ease-in-out infinite alternate}
+      .masc.paseo .globo.cambia{opacity:0 !important;transform:scale(.85) translateY(10px) !important}
+      @keyframes mMira{0%,100%{translate:0 0}30%{translate:-5px 0}60%{translate:5px 0}}
+      @keyframes mRespira{from{transform:translateY(0)}to{transform:translateY(-4px)}}
       .masc.paseo.regreso svg{transform:scaleX(-1)}
       .masc.paseo .globo{left:50%;right:auto;bottom:97%;transform-origin:50% 100%;translate:-50% 0;max-width:640px}
       .masc.paseo .globo::after{left:50%;margin-left:-12px}
@@ -980,25 +984,39 @@
     const poner = () => {
       quitar(); if (!on) return;
       const sec = Reveal.getCurrentSlide(), i = secciones.indexOf(sec), m = datos[i]; if (!m) return;
-      // Siempre cruza la pantalla caminando, grande: entra, dice su frase sin detenerse y sale de escena.
-      // Así se ve bien y no estorba, porque nunca se queda encima del texto.
+      // Entra caminando, se detiene a media pantalla, saluda, mira, habla en uno o dos globos y sigue su camino.
+      // El texto puede ser una frase o dos: texto: "…" o texto: ["primer globo", "segundo globo"] (también «…||…»).
       const regreso = m.lado === 'der' || (m.lado !== 'izq' && i % 2 === 1);   // alterna el sentido para que no se vea repetido
+      const lado = regreso ? 'right' : 'left';
+      const frases = (Array.isArray(m.texto) ? m.texto : String(m.texto || '').split('||')).map(x => x.trim()).filter(Boolean);
       const el = document.createElement('div');
       el.className = `masc paseo camina ${regreso ? 'regreso' : ''}`;
-      el.innerHTML = SVG + (m.texto ? `<div class="globo">${m.texto}</div>` : '');
+      el.innerHTML = SVG + (frases.length ? `<div class="globo">${frases[0]}</div>` : '');
       el.style.visibility = 'hidden';
       sec.appendChild(el);
       const t = (ms, fn) => timers.push(setTimeout(fn, ms));
+      const mover = (a, ms) => { el.style.transition = `${lado} ${ms}ms linear`; el.style[lado] = a; };
       let listo = false;
       const arrancar = () => {
         if (listo || !el.isConnected) return; listo = true;
         Reveal.off('slidetransitionend', alTerminar);
-        el.style.visibility = ''; el.classList.add('anda');
-        t(1400, () => el.classList.add('habla'));
-        if (m.accion === 'celebrar') { t(3600, () => el.classList.add('celebra')); t(5400, () => el.classList.remove('celebra')); }
-        if (m.accion === 'saludar') { t(3000, () => el.classList.add('saluda')); t(5000, () => el.classList.remove('saluda')); }
-        t(8200, () => el.classList.remove('habla'));
-        t(10600, () => el.remove());
+        el.style[lado] = '-32%'; el.style.visibility = '';
+        const ENTRA = 2300, HABLA = 3600, SALE = 2600;
+        requestAnimationFrame(() => requestAnimationFrame(() => mover(m.para || '52%', ENTRA)));
+        // Llega y se detiene: deja de caminar, saluda y empieza a hablar.
+        t(ENTRA, () => { el.classList.remove('camina'); el.classList.add('quieto', m.accion === 'celebrar' ? 'celebra' : 'saluda'); });
+        t(ENTRA + 350, () => el.classList.add('habla'));
+        t(ENTRA + 2200, () => el.classList.remove('saluda'));
+        let fin = ENTRA + 350 + HABLA;
+        if (frases[1]) {
+          const g = el.querySelector('.globo');
+          t(fin, () => g.classList.add('cambia'));
+          t(fin + 320, () => { g.innerHTML = frases[1]; g.classList.remove('cambia'); });
+          fin += 320 + HABLA;
+        }
+        // Se despide y sigue caminando hasta salir de escena.
+        t(fin, () => { el.classList.remove('habla', 'celebra', 'quieto'); el.classList.add('camina'); mover('112%', SALE); });
+        t(fin + SALE + 200, () => el.remove());
       };
       const alTerminar = () => t(150, arrancar);
       Reveal.on('slidetransitionend', alTerminar);
