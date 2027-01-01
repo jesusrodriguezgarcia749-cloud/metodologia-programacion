@@ -826,7 +826,7 @@ const TIPOS_WORD = ['cuadro'];
 const CLASE_NOMBRE_ZIP = 'Metodología de la Investigación';
 const CT = { cols: [], datos: {}, enCat: new Set(), grupo: null, dlg: null };
 // A qué periodo cuenta una tarea según la fecha de su clase (Parcial 2 o Examen Final).
-const marcaParcial = (fecha, corta) => { const f = parcialDe(fecha) === 'final'; return `<span class="td-parcial ${f ? 'fin' : 'p2'}" title="Cuenta para ${f ? 'el Examen Final' : 'el ' + NOMBRE_P[parcialDe(fecha)]}">${f ? (corta ? 'Final' : 'Cuenta para el Examen Final') : (corta ? 'P2' : 'Cuenta para el Parcial 2')}</span>`; };
+const marcaParcial = (fecha, corta) => { const pk = parcialDe(fecha), f = pk === 'final', n = NOMBRE_P[pk] || ''; return `<span class="td-parcial ${f ? 'fin' : pk}" title="Cuenta para ${f ? 'el Examen Final' : 'el ' + n}">${f ? (corta ? 'Final' : 'Cuenta para el Examen Final') : (corta ? pk.toUpperCase() : 'Cuenta para el ' + n)}</span>`; };
 // Última vez que el alumno guardó cambios en el taller (T.actualizado), para ver quién corrigió hoy.
 const ctEdicion = T => { const t = T && T.actualizado, d = t && t.toDate ? t.toDate() : typeof t === 'number' ? new Date(t) : null; if (!d || isNaN(d)) return null;
   return { hoy: d.toDateString() === new Date().toDateString(), hora: d.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' }), txt: d.toLocaleString('es-MX', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) }; };
@@ -2306,6 +2306,20 @@ async function autoCatalogo() {
     if ((nuevas.length || movidas.length) && g === grupoActivo) { try { cargarCatalogo('tareas'); } catch { /* */ } }
   } catch (e) { console.warn('No se pudo agregar al catálogo:', e); }
 }
+// Bloques de «Tareas digitales»: uno por parcial de esta materia, con las fechas de sus clases.
+// El parcial en curso (o el próximo) queda abierto; los demás, cerrados.
+const FMT_DIA = f => new Date(f + 'T12:00:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'long' });
+function bloquesParciales() {
+  const hoy = new Date().toLocaleDateString('en-CA');
+  const conClases = PARCIALES_M.map(pk => [pk, TEMAS_TAREAS.filter(t => parcialDe(t.fecha) === pk).map(t => t.fecha).sort()]).filter(([, f]) => f.length);
+  const actual = (conClases.find(([, f]) => f[f.length - 1] >= hoy) || conClases[conClases.length - 1] || [])[0];
+  return conClases.map(([pk, f]) => {
+    const rango = f.length === 1 ? `Clase del ${FMT_DIA(f[0])}` : `Clases del ${FMT_DIA(f[0])} al ${FMT_DIA(f[f.length - 1])}`;
+    const cuenta = pk === 'final' ? 'Estas tareas cuentan para la calificación final.' : `Cuentan para el ${NOMBRE_P[pk]}.`;
+    return [pk, NOMBRE_P[pk], `${rango}. ${cuenta}`, pk === actual];
+  });
+}
+
 // ---- Tareas digitales: catálogo, abrir/cerrar y calificar con sugerencia
 async function cargarTareasDig() {
   const cont = document.getElementById('td-lista'); if (!cont) return;
@@ -2318,7 +2332,7 @@ async function cargarTareasDig() {
   // La clase de hoy (o la próxima) resalta, con un botón para ir directo a ella
   const d0 = new Date(), HOY = `${d0.getFullYear()}-${String(d0.getMonth() + 1).padStart(2, '0')}-${String(d0.getDate()).padStart(2, '0')}`;
   const deHoy = TEMAS_TAREAS.find(t => t.fecha === HOY), prox = deHoy ? null : TEMAS_TAREAS.find(t => t.fecha > HOY), dest = deHoy || prox;
-  cont.innerHTML = (dest ? `<button type="button" class="btn btn-small td-ir-hoy" id="td-ir-hoy">${deHoy ? '★ Ir a la clase de hoy' : '→ Ir a la próxima clase'} · ${escaparHTML(dest.fechaTexto)}</button>` : '') + [['final', 'Examen Final', 'Clases del 1 de diciembre en adelante. Estas tareas cuentan para la calificación final.'], ['p2', 'Parcial 2', 'Clases del 9 al 23 de noviembre. Ya cuentan para el Parcial 2.']].map(([pk, nom, nota]) => `<details class="td-bloque ${pk}"${pk === 'final' ? ' open' : ''}><summary><span class="td-bloque-tit">${nom}</span> <small>${TEMAS_TAREAS.filter(t => parcialDe(t.fecha) === pk).length} clases</small></summary><p class="field-hint">${nota}</p>${TEMAS_TAREAS.filter(t => parcialDe(t.fecha) === pk).map(t => `<div class="td-tema${t === dest ? ' td-destacada' : ''}"${t === dest ? ' id="td-hoy"' : ''}><p class="td-tit">${t === dest ? `<span class="td-marca-hoy">${deHoy ? '★ Hoy' : 'Próxima clase'}</span> ` : ''}<b>${escaparHTML(t.tema)} · ${escaparHTML(t.titulo)}</b> <small>${escaparHTML(t.fechaTexto)}</small> ${marcaParcial(t.fecha)}</p>${t.acts.filter(a => califica(a) || a.tipo === 'vivo').map(a => {
+  cont.innerHTML = (dest ? `<button type="button" class="btn btn-small td-ir-hoy" id="td-ir-hoy">${deHoy ? '★ Ir a la clase de hoy' : '→ Ir a la próxima clase'} · ${escaparHTML(dest.fechaTexto)}</button>` : '') + bloquesParciales().map(([pk, nom, nota, abierto]) => `<details class="td-bloque ${pk}"${abierto ? ' open' : ''}><summary><span class="td-bloque-tit">${nom}</span> <small>${TEMAS_TAREAS.filter(t => parcialDe(t.fecha) === pk).length} clases</small></summary><p class="field-hint">${nota}</p>${TEMAS_TAREAS.filter(t => parcialDe(t.fecha) === pk).map(t => `<div class="td-tema${t === dest ? ' td-destacada' : ''}"${t === dest ? ' id="td-hoy"' : ''}><p class="td-tit">${t === dest ? `<span class="td-marca-hoy">${deHoy ? '★ Hoy' : 'Próxima clase'}</span> ` : ''}<b>${escaparHTML(t.tema)} · ${escaparHTML(t.titulo)}</b> <small>${escaparHTML(t.fechaTexto)}</small> ${marcaParcial(t.fecha)}</p>${t.acts.filter(a => califica(a) || a.tipo === 'vivo').map(a => {
     if (a.tipo === 'vivo') return `<div class="td-fila td-vivo"><span class="td-nom">${a.icono} ${escaparHTML(a.nombre)} <small>· en vivo, no se califica</small></span><button type="button" class="btn btn-small btn-primary" data-vivo="${a.id}">▶ Conducir en clase</button></div>`;
     const cat = enCat.has(catalogoId(a.id)), auto = esAuto(TAREAS_DIG[a.id]) && !(est[a.id] && 'cierre' in est[a.id]), cierre = cierreDe(est[a.id], TAREAS_DIG[a.id]), pro = Object.entries((est[a.id] && est[a.id].extra) || {}).filter(([, v]) => v && Date.parse(v) > Date.now()).length, vencida = !!cierre && Date.now() > Date.parse(cierre), ab = (enReapertura(TAREAS_DIG[a.id]) || !(est[a.id] && est[a.id].abierta === false)) && !vencida;
     return `<div class="td-fila"><span class="td-nom">${a.icono} ${escaparHTML(a.nombre)} ${marcaParcial(t.fecha, true)} ${marcaModo(a)}${cat ? ` <span data-marca="${catalogoId(a.id)}">${marcaCalificada(cuenta[catalogoId(a.id)] || 0, alumnosCache.length)}</span>` : ''}</span>

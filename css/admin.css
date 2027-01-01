@@ -999,3 +999,5 @@ html[data-theme="dark"] .ct-cat-si { color:#8FD19E; } html[data-theme="dark"] .c
 .td-bloque-tit { font-size: 1.2em; font-weight: 800; }
 [data-theme="dark"] .td-bloque.final { background: rgba(74, 53, 16, .35); }
 [data-theme="dark"] .td-bloque.p2 { background: rgba(31, 53, 80, .35); }
+.td-parcial.p1 { background: #e8f3ea; color: #2e5e3b; }
+[data-theme="dark"] .td-parcial.p1 { background: #1f3a28; color: #cfeed6; }
