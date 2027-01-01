@@ -18,7 +18,7 @@
   const css = `
   :root{--marino:#16213A;--marino2:#22304F;--rojo:#2E5E8C;--beige:#F4F6F9;--arena:#D3D9E3;--tinta:#1A1A1A;--gris:#4F5868;--blanco:#FFFFFF}
   html,body{height:100%;margin:0;background:var(--beige)}
-  .reveal{font-family:"Public Sans",Calibri,Arial,sans-serif;color:var(--tinta);font-size:36px}
+  .reveal{font-family:"Public Sans",Calibri,Arial,sans-serif;color:var(--tinta);font-size:40px}
   .reveal .slides{text-align:left}
   .reveal .slides section{padding:0 56px;box-sizing:border-box}
   .reveal h1,.reveal h2,.reveal h3{font-family:"Fraunces",Cambria,Georgia,serif;color:var(--marino);text-transform:none;letter-spacing:-.01em;line-height:1.12;margin:0 0 .55em}
@@ -483,7 +483,8 @@
     st.textContent = `.reveal .slides section ul.puntos li.fragment,.reveal .slides section .plat li.fragment,.reveal .slides section .rep li.fragment,.reveal .slides section p.fragment,.reveal .slides section .ej-resp.fragment{transform:translateY(34px);transition:opacity .5s ease,transform .6s cubic-bezier(.22,1.2,.36,1),background-color .5s,box-shadow .5s}
       .reveal .slides section .fragment.visible{transform:none}
       .reveal .slides section tr.fragment{transition:opacity .5s ease,background-color .5s}
-      .reveal .slides section .reciente{background:#FFF4DE;box-shadow:inset 7px 0 0 var(--rojo);border-radius:8px}
+      .reveal .slides section .reciente{background:#FFF4DE;box-shadow:inset 7px 0 0 var(--rojo);border-radius:8px;font-size:1.09em;transition:font-size .45s ease,background-color .5s,box-shadow .5s}
+      .reveal .slides section tr.reciente{transform:none!important}
       .reveal .slides section ul.puntos li.reciente{padding-top:.12em;padding-bottom:.12em;margin-left:-.35em;padding-left:1.5em}
       .reveal .slides section ul.puntos li.reciente::before{left:.35em}
       .reveal .slides section tr.reciente td{background:#FFF4DE}`;
@@ -495,6 +496,63 @@
       const ult = vis.pop(); if (ult && !ult.classList.contains('gl-ficha')) ult.classList.add('reciente');
     };
     ['fragmentshown', 'fragmenthidden', 'slidechanged'].forEach(ev => Reveal.on(ev, marcar));
+  }
+
+
+  // ---------------------------------------------------------------- INMERSIÓN
+  // Ancho de la diapositiva según la pantalla: en pantallas más anchas que 16:9 se usa el espacio de los lados.
+  function anchoDiap() { return Math.max(1280, Math.min(1720, Math.round(720 * window.innerWidth / Math.max(1, window.innerHeight)))); }
+  // Fondo con profundidad: un patrón muy tenue que se desliza al avanzar, como si la cámara viajara por un lienzo.
+  const FONDO_PARALLAX = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="2600" height="1100"><g fill="none" stroke="#16213A" stroke-opacity=".045" stroke-width="3"><circle cx="220" cy="210" r="140"/><circle cx="900" cy="860" r="220"/><circle cx="1650" cy="260" r="120"/><circle cx="2300" cy="780" r="190"/><path d="M0 560 C 400 420 700 700 1100 560 S 1800 420 2600 600"/><path d="M0 980 C 500 860 900 1060 1400 960 S 2200 860 2600 1000"/></g><g fill="#C0503F" fill-opacity=".05"><circle cx="520" cy="480" r="26"/><circle cx="1320" cy="180" r="18"/><circle cx="1980" cy="520" r="30"/><circle cx="2480" cy="200" r="16"/></g></svg>');
+  // Coreografía al entrar a cada diapositiva: el título llega de la izquierda, la etiqueta se asoma, la imagen
+  // entra por la derecha con un acercamiento lento (efecto Ken Burns), las tablas y diagramas suben; en la portada
+  // flotan ingredientes (Gastronomía) o llueve código (Programación). Las tarjetas de los diagramas rebotan al llegar.
+  function activarInmersion() {
+    const prog = /programaci/i.test(location.pathname + ' ' + (P.materia || ''));
+    const st = document.createElement('style');
+    st.textContent = `
+      @keyframes inIzq{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+      @keyframes inDer{from{opacity:0;transform:translateX(70px) scale(.96)}to{opacity:1;transform:none}}
+      @keyframes inArr{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+      @keyframes inPop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.06)}100%{transform:none}}
+      @keyframes kenBurns{from{transform:scale(1)}to{transform:scale(1.09)}}
+      @keyframes rebote{0%{transform:translateY(46px);opacity:0}60%{transform:translateY(-8px);opacity:1}80%{transform:translateY(3px)}100%{transform:none}}
+      @keyframes flota{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.9}90%{opacity:.9}100%{transform:translateY(-820px) rotate(40deg);opacity:0}}
+      @keyframes lluvia{0%{transform:translateY(-80px);opacity:0}10%{opacity:.8}90%{opacity:.8}100%{transform:translateY(820px);opacity:0}}
+      .reveal .slides section.present h2{animation:inIzq .7s cubic-bezier(.2,.9,.3,1) both}
+      .reveal .slides section.present .etq,.reveal .slides section.present .kicker,.reveal .slides section.present .tipo{animation:inArr .5s .05s ease-out both}
+      .reveal .slides section.present figure,.reveal .slides section.present .obs>img,.reveal .slides section.present .marco-video,.reveal .slides section.present .qr-dia{animation:inDer .8s .15s cubic-bezier(.2,.9,.3,1) both}
+      .reveal .slides section.present figure img,.reveal .slides section.present .obs img,.reveal .slides section.present .pd img{animation:kenBurns 16s ease-out both}
+      .reveal .slides section.present table.tabla,.reveal .slides section.present .pz-fig,.reveal .slides section.present .pz-mapa,.reveal .slides section.present .preg,.reveal .slides section.present .pz-ph{animation:inArr .7s .2s cubic-bezier(.2,.9,.3,1) both}
+      .reveal .slides section.present .d-dato .cifra,.reveal .slides section.present .cifra{animation:inPop .8s .2s both}
+      .reveal .slides section.present.d-portadaDia h1{animation:inArr .9s .1s cubic-bezier(.2,.9,.3,1) both}
+      .reveal .slides section.present.d-portadaDia .duracion{animation:inPop .7s .6s both}
+      .reveal .slides section .pz-tarjeta.pz-on{animation:rebote .7s cubic-bezier(.2,.9,.3,1) both}
+      .reveal .slides section.d-portadaDia{isolation:isolate}.particulas{position:absolute;inset:-40px;overflow:hidden;pointer-events:none;z-index:-1;opacity:.55}
+      .particulas span{position:absolute;bottom:-60px;font-size:44px;animation:flota linear infinite}
+      .particulas.codigo span{top:-60px;bottom:auto;font:700 30px "Consolas","Courier New",monospace;color:#7FD1B9;animation-name:lluvia}
+      .reveal .slides section.d-portadaDia .pd{position:relative;z-index:1}
+      @media (prefers-reduced-motion:reduce){.reveal .slides section *{animation:none!important}}`;
+    document.head.appendChild(st);
+    // Transición propia por tipo de diapositiva: la portada y el cierre se acercan; los diagramas giran en 3D.
+    const trans = { portadaDia: 'zoom', portada: 'zoom', cierre: 'zoom', diagramaPasos: 'convex', tablaPasos: 'convex', mapaRuta: 'convex', lineaTiempo: 'convex', pausa: 'fade', video: 'fade' };
+    document.querySelectorAll('.reveal .slides > section').forEach(sec => {
+      const t = [...sec.classList].find(c => c.startsWith('d-')); const tipo = t && t.slice(2);
+      if (trans[tipo] && !sec.dataset.transition) sec.dataset.transition = trans[tipo];
+      if (tipo === 'portadaDia' || tipo === 'portada') {
+        const cont = document.createElement('div'); cont.className = 'particulas' + (prog ? ' codigo' : '');
+        const piezas = prog ? ['{ }', '</>', '01', '=>', ';', '[ ]', 'if', '∑', '%', '#'] : ['🌶️', '🍋', '🧄', '🐟', '🌽', '🥑', '🍅', '🧂', '🌿', '🦐'];
+        for (let i = 0; i < 16; i++) {
+          const sp = document.createElement('span'); sp.textContent = piezas[i % piezas.length];
+          sp.style.left = (3 + Math.random() * 94) + '%';
+          sp.style.animationDuration = (9 + Math.random() * 9) + 's';
+          sp.style.animationDelay = (-Math.random() * 14) + 's';
+          sp.style.fontSize = prog ? (22 + Math.random() * 18) + 'px' : (30 + Math.random() * 26) + 'px';
+          cont.appendChild(sp);
+        }
+        sec.insertBefore(cont, sec.firstChild);
+      }
+    });
   }
 
   function script(src) {
@@ -510,12 +568,16 @@
       .then(() => { construir(); script(new URL("../js/siglos.js?v=2026111201", AQUI).href).catch(() => {}); return script(REVEAL + "dist/reveal.js"); })
       .then(() => script(REVEAL + "plugin/notes/notes.js").catch(() => {}))
       .then(() => {
+        activarInmersion();   // antes de iniciar: así Reveal ya lee la transición de cada diapositiva
         Reveal.initialize({
           hash: true, slideNumber: "c/t", transition: "slide", center: true,
-          width: 1280, height: 720, margin: 0.04, preloadIframes: false,
+          width: anchoDiap(), height: 720, margin: 0.03, preloadIframes: false,
+          backgroundTransition: "fade",
+          parallaxBackgroundImage: FONDO_PARALLAX, parallaxBackgroundSize: "2600px 1100px", parallaxBackgroundHorizontal: 70, parallaxBackgroundVertical: 0,
           plugins: window.RevealNotes ? [RevealNotes] : []
         });
         if (window.PASOS) window.PASOS.activar(Reveal);
+        window.addEventListener('resize', () => { const w = anchoDiap(); if (w !== Reveal.getConfig().width) Reveal.configure({ width: w }); });
         // Que nada quede fuera de pantalla: si el contenido de la diapositiva no cabe en 720 px, se reduce la letra hasta que quepa.
         // Alto del contenido sin contar globos flotantes (las definiciones del glosario son absolutas y engañaban a scrollHeight).
         const alto = sec => { let m = 0; for (const c of sec.children) { if (c.matches('aside, .notes, script, style') || getComputedStyle(c).position === 'absolute') continue; m = Math.max(m, c.offsetTop + c.offsetHeight); } return m; };
@@ -606,7 +668,8 @@
         }).catch(() => {});
         if (DOCENTE) modoDocente();
       })
-      .catch(() => {
+      .catch(err => {
+        console.error(err);
         const v = document.createElement("div");
         v.className = "vacio";
         v.style.cssText = "position:fixed;inset:auto 12px 12px 12px;background:#fff;z-index:40;font-size:15px";
