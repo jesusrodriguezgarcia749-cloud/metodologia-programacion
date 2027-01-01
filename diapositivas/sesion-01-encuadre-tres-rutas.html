@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bienvenidos a investigar · Métodos de la investigación</title>
+</head>
+<body>
+<!-- =====================================================================
+     Sesión 1 · Miércoles 6 de enero, 7:00 a 10:00 · Encuadre, diagnóstico y las tres rutas
+     ===================================================================== -->
+<script>
+const PRESENTACION = {
+  materia: "Métodos de la investigación",
+
+  diapositivas: [
+    { tipo: "portadaDia",
+      tema: "Encuadre del curso · Programa ITES 1.1",
+      dia: "Miércoles 6 de enero · Sesión 1 de 7",
+      titulo: "Bienvenidos a investigar",
+      subtitulo: "Métodos de la investigación · Octavo cuatrimestre de Programación",
+      duracion: "3 horas",
+      imagen: "img/metodo/01-portada.jpg",
+      minutos: "0-2" },
+
+    { tipo: "objetivos",
+      intro: "Hoy empezamos por saber para qué estamos aquí, de dónde partimos y qué es investigar.",
+      puntos: [
+        "Conocer **para qué te sirve** esta materia y **cómo se evalúa**.",
+        "Saber cómo funcionan las **clases autogestivas** de cada semana.",
+        "Resolver la **evaluación diagnóstica**, sin calificación.",
+        "Entender **qué es investigar** y distinguir las **tres rutas**: cuantitativa, cualitativa y mixta.",
+        "Armar en equipo el **cuadro de las tres rutas**."
+      ],
+      pasoAPaso: true,
+      minutos: "2-4" },
+
+    { tipo: "tema",
+      titulo: "¿Para qué te sirve esta materia?",
+      etiqueta: "Tu perfil de egreso",
+      puntos: [
+        "Un ingeniero en programación no solo escribe código: **decide qué construir** y **cómo saber si funciona**.",
+        "¿Qué función necesita de verdad el usuario? ¿Por qué abandonan la aplicación? ¿La nueva versión es mejor? Eso **se investiga**, no se adivina.",
+        "Aquí vas a aprender a **preguntar bien**, a **buscar información confiable** y a **recoger y analizar datos**.",
+        "En siete semanas construirás tu **protocolo de investigación** sobre un tema de tecnología, que puede ser la base de tu **titulación**."
+      ],
+      pasoAPaso: true,
+      notas: "Muestra en la portada del Aula Virtual la sección «¿Para qué te sirve esta materia?».",
+      minutos: "4-8" },
+
+    { tipo: "video",
+      titulo: "El autor de nuestro libro: ¿para qué sirve investigar?",
+      youtube: "https://www.youtube.com/watch?v=Q2QjEBWdu4Q",
+      inicio: 110, fin: 455,
+      pie: "Roberto Hernández Sampieri, autor de «Metodología de la investigación», el libro base del curso. Mientras lo ves, anota un ejemplo de una profesión que usa la investigación.",
+      notas: "Fragmento del minuto 1:50 al 7:35 (Universidad de Celaya). Si no carga, usa el enlace para abrirlo en YouTube. Al terminar, pregunta qué ejemplos anotaron y llévalos al desarrollo de software.",
+      minutos: "8-14" },
+
+    { tipo: "pregunta",
+      pregunta: "Si un día tienes tu propia empresa de software, ¿para qué te serviría saber investigar?",
+      respuesta: "Para decidir con **datos** y no con **corazonadas**: qué necesitan tus usuarios, qué función conviene programar primero, por qué no compran, si la nueva versión de verdad es mejor.",
+      evaluacion: "Participación",
+      notas: "Lluvia de ideas rápida. Anota dos o tres en el pizarrón: las retomamos la próxima semana, cuando busquemos ideas de investigación.",
+      minutos: "14-17" },
+
+    { tipo: "tabla",
+      titulo: "Cómo se evalúa",
+      columnas: ["Rubro", "Parcial uno y Examen Final"],
+      filas: [
+        ["**Examen o proyecto**", "40 %. En el Final cuenta tu **protocolo de investigación**"],
+        ["**Tareas**", "25 %. Los trabajos en equipo, los individuales y las **clases autogestivas**"],
+        ["**Participación**", "25 %: **15** de actividades de aprendizaje y **10** de participación en clase"],
+        ["**Asistencia**", "5 %"],
+        ["**Uniforme**", "5 %"]
+      ],
+      pasoAPaso: true,
+      notas: "Ponderaciones del turno ejecutivo. Dos cortes: Parcial uno el miércoles 20 de enero y Examen Final el miércoles 17 de febrero, los dos en la primera hora de clase (la coordinación confirma las fechas). Se redondea a partir de 6.6. En «Mi progreso» ven su calificación al día.",
+      minutos: "17-21" },
+
+    { tipo: "tablaPasos",
+      titulo: "Siete semanas, un protocolo",
+      revelar: "fila",
+      columnas: ["Miércoles", "Lo que vemos"],
+      filas: [
+        ["**6 de enero**", "Encuadre y las tres rutas"],
+        ["**13 de enero**", "Las diez etapas, la idea y el planteamiento"],
+        ["**20 de enero**", "**Examen Parcial 1**, la literatura y el alcance"],
+        ["**27 de enero**", "Hipótesis, variables y diseño"],
+        ["**3 de febrero**", "La muestra y el instrumento"],
+        ["**10 de febrero**", "La propuesta completa y la prueba piloto"],
+        ["**17 de febrero**", "**Examen Final** y entrega del protocolo"]
+      ],
+      pie: "Son pocas clases: por eso **cada semana cuenta**.",
+      notas: "Está en el Calendario del Aula Virtual. Subraya que el protocolo se construye semana a semana en «Mi protocolo»; no se hace la última noche.",
+      minutos: "21-25" },
+
+    { tipo: "tema",
+      titulo: "Así trabajamos: la clase al revés",
+      etiqueta: "Clase invertida",
+      puntos: [
+        "En casa **estudias primero**: lees el compendio, ves el video y haces tu autogestiva.",
+        "En clase **aclaramos dudas**, practicamos y trabajamos en equipo.",
+        "Cada clase empieza con un **juego de cinco minutos** en tu celular: no cuenta, pero te dice qué ya sabes.",
+        "La plataforma registra tu **tiempo activo** y si tu texto lo **escribiste o lo pegaste**. No es para castigar: es para que escribas con tus palabras."
+      ],
+      pasoAPaso: true,
+      notas: "El programa marca cincuenta y cinco horas de trabajo independiente en siete semanas: unas nueve horas por semana. Seis son la autogestiva y tres, el avance del protocolo.",
+      minutos: "25-28" },
+
+    { tipo: "observa",
+      titulo: "Tu clase autogestiva de cada semana",
+      etiqueta: "Cuenta para Tareas",
+      imagen: "img/metodo/07-literatura.jpg",
+      puntos: [
+        "Se **abre cada miércoles** al terminar la clase y se **cierra el martes** a las once cincuenta y nueve de la noche.",
+        "Al entrar a la plataforma verás el aviso **«Tu clase autogestiva de esta semana»**, con tu avance.",
+        "Son **estaciones en orden**: lectura del compendio, lecciones, video, red conceptual, juego, actividad escrita y avance del protocolo.",
+        "Cada estación se abre al terminar la anterior, y puedes **continuar donde te quedaste**.",
+        "Son unas **seis horas** a la semana: repártelas en varios días."
+      ],
+      pasoAPaso: true,
+      notas: "Proyecta la plataforma y entra a la autogestiva uno como alumno para que vean el aviso, el mapa de estaciones y el botón «Continuar donde me quedé». La autogestiva uno cubre los apartados uno punto dos y uno punto tres, que son el tema de la próxima clase.",
+      minutos: "28-33" },
+
+    { tipo: "tarea",
+      titulo: "Evaluación diagnóstica",
+      etiqueta: "Ahora mismo · 30 minutos",
+      cronometro: 30,
+      puntos: [
+        "Entra al Aula Virtual → **Examen** → elige tu grupo, tu nombre y tu **PIN**.",
+        "Son **25 preguntas** en 30 minutos, en cinco secciones.",
+        "**No cuenta para tu calificación:** sirve para saber de dónde partimos.",
+        "Responde con lo que sabes hoy. No busques en internet: arruinarías el diagnóstico.",
+        "**No salgas de la pantalla:** el examen se pausa y queda registrado."
+      ],
+      mascota: { accion: "saludar", texto: "¡Tranquilo! <b>No cuenta</b> para tu calificación: solo queremos saber de dónde partimos." },
+      evaluacion: "Evaluación diagnóstica (sin valor oficial)",
+      notas: "Antes de clase: Panel docente → Exámenes → abre el Diagnóstico. Al terminar, ciérralo. El Panel muestra el concentrado por sección para el informe del 15 de enero.",
+      minutos: "33-65" },
+
+    { tipo: "pausa",
+      titulo: "¡Pausa activa!",
+      duracion: "2 minutos",
+      texto: "De pie. Entrelaza los dedos, estira los brazos hacia el frente y luego hacia arriba. Gira los hombros hacia atrás cinco veces. Ahora, sin moverte de tu lugar: si programas más en **computadora**, levanta la mano derecha; si programas más en el **celular**, la izquierda. Acabas de responder una encuesta: eso fue **cuantitativo**.",
+      minutos: "65-67" },
+
+    { tipo: "plataforma",
+      etiqueta: "Calentamiento", tipoAct: "Juego · sin calificación",
+      titulo: "¿Es investigar o todavía no?",
+      enlace: "../tareas.html#es-investigar", textoEnlace: "Tareas → ¿Es investigar o todavía no?",
+      pasos: [
+        "Entra a **Tareas → ¿Es investigar o todavía no?** con tu nombre y PIN.",
+        "Elige el nivel **Básico** y activa el **Modo reto**.",
+        "Lee siempre la **explicación** de cada caso.",
+        "Gana quien junte **más puntos**."
+      ],
+      pasoAPaso: true,
+      evaluacion: "Formativo",
+      notas: "Cinco minutos. Mientras juegan, abre el Panel → Monitor en vivo. Al final, pregunta qué caso los hizo dudar: casi siempre el del programador que corrige un error o el de los videos de YouTube.",
+      minutos: "67-72" },
+
+    { tipo: "encuesta",
+      id: "p1-investigado-software",
+      pregunta: "¿Investigas antes de programar?",
+      opciones: ["Sí, con datos", "Sí, sin anotar", "Solo en internet", "Nunca"],
+      notas: "Pide que escaneen el código. Mientras crecen las barras, comenta: esto es justo lo que hace un investigador, recoger datos y mirarlos juntos.",
+      minutos: "72-74" },
+
+    { tipo: "tema",
+      titulo: "Decidir con datos, no con corazonadas",
+      puntos: [
+        "El equipo siente que **nadie usa la búsqueda** de la aplicación y quiere quitarla.",
+        "Revisan los **registros de uso** de cuatro semanas.",
+        "Sorpresa: en la computadora casi nadie la usa, pero en el **celular es la función más usada**.",
+        "La corazonada habría quitado la función más importante. **Investigar descubrió lo que nadie veía.**"
+      ],
+      pasoAPaso: true,
+      notas: "Es el ejemplo del compendio, apartado uno punto cero.",
+      minutos: "74-76" },
+
+    { tipo: "pregunta",
+      pregunta: "La tienda en línea de una papelería tiene muchas visitas y pocas compras. El dueño dice que «los precios están altos». ¿Qué harías para saber la verdadera causa?",
+      respuesta: "Revisar **en qué paso** abandonan la compra. En el caso del compendio, el abandono estaba en un **registro de once datos**, no en los precios. Se permitió comprar como invitado y las ventas subieron **sin bajar un solo precio**.",
+      evaluacion: "Participación",
+      notas: "Deja que propongan. Valora toda respuesta que hable de datos: analítica, encuesta a clientes, prueba con usuarios.",
+      minutos: "76-79" },
+
+    { tipo: "diagramaPasos",
+      titulo: "Investigar, según Sampieri",
+      intro: "La investigación es un **conjunto de procesos sistemáticos, críticos y empíricos** que se aplican al estudio de un fenómeno o problema (Hernández Sampieri et al., 2014, p. 4). Avanza (→) y la armamos pieza por pieza.",
+      notas: "Arma la definición pieza por pieza. En cada pieza, pregunta por un ejemplo de software antes de mostrar la tarjeta.",
+      svg: `<svg viewBox="0 0 640 430" role="img" aria-label="Definición de investigación: procesos sistemáticos, críticos y empíricos aplicados a un fenómeno"><g font-family="Public Sans,sans-serif" text-anchor="middle"><g data-paso="0" data-anim="resaltar"><rect x="170" y="14" width="300" height="84" rx="16" fill="#E3ECF8" stroke="#1F4E8C" stroke-width="4"/><text x="320" y="52" font-size="26" font-weight="700" fill="#1F4E8C">Conjunto</text><text x="320" y="82" font-size="26" font-weight="700" fill="#1F4E8C">de procesos</text></g><g data-paso="1" data-anim="resaltar"><rect x="14" y="140" width="190" height="120" rx="16" fill="#FBF1D9" stroke="#B8860B" stroke-width="4"/><text x="109" y="190" font-size="38">🪜</text><text x="109" y="236" font-size="25" font-weight="700" fill="#252734">Sistemáticos</text></g><g data-paso="2" data-anim="resaltar"><rect x="225" y="140" width="190" height="120" rx="16" fill="#FBE3D2" stroke="#D9542B" stroke-width="4"/><text x="320" y="190" font-size="38">🔍</text><text x="320" y="236" font-size="25" font-weight="700" fill="#252734">Críticos</text></g><g data-paso="3" data-anim="resaltar"><rect x="436" y="140" width="190" height="120" rx="16" fill="#E2F1E6" stroke="#3F7A4F" stroke-width="4"/><text x="531" y="190" font-size="38">🥘</text><text x="531" y="236" font-size="25" font-weight="700" fill="#252734">Empíricos</text></g><g data-paso="4" data-anim="resaltar"><rect x="60" y="300" width="520" height="110" rx="16" fill="#EDEFF2" stroke="#252734" stroke-width="4"/><text x="320" y="345" font-size="24" font-weight="700" fill="#252734">aplicados al estudio de</text><text x="320" y="382" font-size="24" font-weight="700" fill="#252734">un fenómeno o problema</text></g></g></svg>`,
+      pasos: [
+        { num: "1", titulo: "Un conjunto de procesos", color: "#1F4E8C", texto: "Investigar no es un solo acto: son **varios pasos encadenados**, de la idea al reporte. Este cuatrimestre los vas a recorrer todos." },
+        { num: "2", titulo: "Sistemáticos", color: "#B8860B", texto: "Siguen un **orden y un método**. No se hace «como salga»: hay un plan que otros pueden revisar y repetir." },
+        { num: "3", titulo: "Críticos", color: "#D9542B",
+          pregunta: "Tu compañero dice: «Nadie usa la versión de computadora». ¿Qué haría un investigador crítico?",
+          respuesta: "**Dudar y preguntar:** ¿quiénes son «todos»? ¿Cómo lo sabe? ¿Con qué datos? La crítica no es pelear: es **no aceptar sin pruebas**." },
+        { num: "4", titulo: "Empíricos", color: "#3F7A4F", texto: "Se basan en **datos de la realidad**: lo que se observa, se pregunta o se mide. No en lo que «creemos» o «nos late»." },
+        { num: "5", titulo: "Un fenómeno o problema", color: "#252734", texto: "Siempre hay **algo que queremos entender o resolver**. Por ejemplo: ¿por qué casi nadie termina de registrarse en la aplicación?" }
+      ],
+      minutos: "79-86" },
+
+    { tipo: "tabla",
+      titulo: "Investigar no es solo para científicos",
+      columnas: ["Lo que hace un programador", "La pregunta que responde"],
+      filas: [
+        ["**Levantar requerimientos**", "¿Qué necesita de verdad el usuario del sistema?"],
+        ["**Prueba de usabilidad**", "¿Pueden registrarse sin ayuda?"],
+        ["**Prueba A y B**", "¿Qué versión del botón logra más compras?"],
+        ["**Análisis de errores**", "¿Qué falla se repite más y en qué dispositivos?"],
+        ["**Encuesta de satisfacción**", "¿Qué valoran más los usuarios de la aplicación?"]
+      ],
+      pasoAPaso: true,
+      notas: "Todas comparten tres rasgos con la investigación: una pregunta, datos ordenados y una conclusión que otros pueden revisar. Lo que cambia es el rigor.",
+      minutos: "86-89" },
+
+    { tipo: "tema",
+      titulo: "Dos grandes caminos",
+      puntos: [
+        "Hay preguntas que se responden **midiendo**: cuántos, cuánto, con qué frecuencia.",
+        "Hay preguntas que se responden **comprendiendo**: cómo viven, por qué, qué significa.",
+        "De ahí salen los dos grandes enfoques: el **cuantitativo** y el **cualitativo**."
+      ],
+      pasoAPaso: true,
+      minutos: "89-90" },
+
+    { tipo: "observa",
+      titulo: "El enfoque cuantitativo",
+      etiqueta: "Medir para explicar",
+      imagen: "img/metodo/02-cuantitativo.jpg",
+      puntos: [
+        "Recoge **datos numéricos** y los analiza con **estadística**.",
+        "Plantea **hipótesis antes** de recoger los datos y las **pone a prueba**.",
+        "Es **secuencial**: una etapa sigue a la otra y no se brinca ninguna.",
+        "Va de lo general a lo particular: **lógica deductiva**.",
+        "Busca **generalizar** los resultados de una muestra a toda la población."
+      ],
+      pasoAPaso: true,
+      notas: "Hernández Sampieri et al. (2014), páginas 4 a 7. Pregunta: ¿qué estará midiendo el estudiante de la foto? Por ejemplo, usuarios activos por semana o tiempo de respuesta.",
+      minutos: "90-95" },
+
+    { tipo: "pregunta",
+      pregunta: "En una aplicación para agendar citas médicas, ¿qué tres cosas podrías medir con números?",
+      respuesta: "Por ejemplo: **cuántos pacientes** la descargan, **qué porcentaje** agenda una cita con ella, **cuántos segundos** tardan en agendar, la **calificación** del uno al cinco que le dan.",
+      evaluacion: "Participación",
+      minutos: "95-97" },
+
+    { tipo: "observa",
+      titulo: "El enfoque cualitativo",
+      etiqueta: "Comprender desde dentro",
+      imagen: "img/metodo/03-cualitativo.jpg",
+      puntos: [
+        "Recoge **palabras, observaciones e imágenes**, no números.",
+        "Busca **comprender** lo que las personas viven y el **significado** que le dan.",
+        "Es **flexible**: la pregunta puede ajustarse mientras recoges los datos.",
+        "Va de lo particular a lo general: **lógica inductiva**.",
+        "Trabaja con **pocos casos**, a profundidad."
+      ],
+      pasoAPaso: true,
+      notas: "Hernández Sampieri et al. (2014), páginas 7 a 9. Pregunta: ¿qué querrá entender la estudiante de la foto? Por ejemplo, por qué la señora de la tienda no cobra con una aplicación.",
+      minutos: "97-102" },
+
+    { tipo: "tablaPasos",
+      titulo: "Dos maneras de mirar la misma aplicación",
+      revelar: "fila",
+      columnas: ["", "Cuantitativo", "Cualitativo"],
+      filas: [
+        ["**La pregunta**", "¿Cuántos usuarios regresan y cuánto tiempo la usan?", "¿Qué hace que un usuario sienta que vale la pena regresar?"],
+        ["**Los datos**", "Números: sesiones, minutos, calificación del uno al cinco", "Palabras: lo que cuentan en entrevistas, lo que se observa al usarla"],
+        ["**Cuántos casos**", "Muchos: dos mil usuarios", "Pocos: ocho usuarios frecuentes, a fondo"],
+        ["**El análisis**", "Porcentajes, promedios, gráficas", "Categorías y temas de lo que dijeron"],
+        ["**El resultado**", "«El 62 % regresa al menos una vez por semana»", "«Regresan porque la aplicación les ahorra una fila en el banco»"]
+      ],
+      pie: "Antes de cada clic: **¿cómo lo haría cada enfoque?** Los dos son valiosos: responden preguntas distintas.",
+      minutos: "102-106" },
+
+    { tipo: "tema",
+      titulo: "¿Cuál es mejor?",
+      puntos: [
+        "**Ninguno.** Cada uno responde **otro tipo de pregunta**.",
+        "Lo que decide el enfoque **no es el tema**, sino **la pregunta** que quieres responder.",
+        "En programación también hay preguntas cualitativas: por qué se confunde un usuario, cómo trabaja un equipo, qué necesita un cliente."
+      ],
+      pasoAPaso: true,
+      notas: "Hernández Sampieri et al. (2014), página 15. Compendio, apartado uno punto uno.",
+      minutos: "106-108" },
+
+    { tipo: "repaso",
+      titulo: "Repaso relámpago",
+      preguntas: [
+        { pregunta: "¿Qué tres rasgos tiene la investigación, según Sampieri?", respuesta: "Es **sistemática, crítica y empírica**." },
+        { pregunta: "«¿Cómo viven los programadores novatos su primera revisión de código?» ¿Qué enfoque?", respuesta: "**Cualitativo:** pide experiencias, que se entienden escuchando." },
+        { pregunta: "«¿Se relaciona el tiempo de carga con el abandono?» ¿Qué enfoque?", respuesta: "**Cuantitativo:** mide dos cosas y busca si van juntas." }
+      ],
+      minutos: "108-111" },
+
+    { tipo: "pausa",
+      titulo: "¡Pausa activa!",
+      duracion: "2 minutos",
+      texto: "De pie. Inhala contando hasta cuatro, sostén cuatro y exhala en cuatro: tres veces. Después, sacude las manos como si se te hubieran mojado, primero despacio y luego rápido, y termina con un aplauso de todo el grupo al mismo tiempo.",
+      minutos: "111-113" },
+
+    { tipo: "diagramaPasos",
+      titulo: "El mapa de las tres rutas",
+      intro: "Cada ruta tiene su camino. Este mapa lo vas a ver en cada clase, con la etapa del día encendida. Avanza (→).",
+      notas: "Hernández Sampieri et al. (2014): el proceso cuantitativo tiene diez fases (figura 1.1), el cualitativo nueve (figura 1.3) y el mixto combina ambos con una etapa de integración (capítulo 17). En el paso 4 pregunta qué ruta creen que usan más los estudios de tecnología.",
+      svg: `<svg viewBox="0 0 640 430" role="img" aria-label="Tres rutas: cuantitativa en línea con diez etapas, cualitativa en círculo con nueve etapas, mixta que une las dos"><defs><marker id="flR" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" refX="10" refY="7" orient="auto"><path d="M0,0 L12,7 L0,14z" fill="#5C5A55"/></marker></defs><g font-family="Public Sans,sans-serif" text-anchor="middle"><g data-paso="0" data-anim="resaltar"><rect x="8" y="8" width="200" height="414" rx="16" fill="#E3ECF8" stroke="#2E6FA8" stroke-width="4"/><text x="108" y="44" font-size="22" font-weight="700" fill="#1F4E8C">Cuantitativa</text><g font-size="17" font-weight="700" fill="#fff"><rect x="43" y="62" width="130" height="28" rx="8" fill="#2E6FA8"/><text x="108" y="82">1 · Idea</text><rect x="43" y="96" width="130" height="28" rx="8" fill="#2E6FA8"/><text x="108" y="116">2 · Problema</text><rect x="43" y="130" width="130" height="28" rx="8" fill="#2E6FA8"/><text x="108" y="150">3 · Literatura</text><rect x="43" y="164" width="130" height="28" rx="8" fill="#2E6FA8"/><text x="108" y="184">4 · Alcance</text><rect x="43" y="198" width="130" height="28" rx="8" fill="#2E6FA8"/><text x="108" y="218">5 · Hipótesis</text><rect x="43" y="232" width="130" height="28" rx="8" fill="#2E6FA8"/><text x="108" y="252">6 · Diseño</text><rect x="43" y="266" width="130" height="28" rx="8" fill="#2E6FA8"/><text x="108" y="286">7 · Muestra</text><rect x="43" y="300" width="130" height="28" rx="8" fill="#2E6FA8"/><text x="108" y="320">8 · Datos</text><rect x="43" y="334" width="130" height="28" rx="8" fill="#2E6FA8"/><text x="108" y="354">9 · Análisis</text><rect x="43" y="368" width="130" height="28" rx="8" fill="#2E6FA8"/><text x="108" y="388">10 · Reporte</text></g></g><g data-paso="1" data-anim="resaltar"><rect x="220" y="8" width="200" height="414" rx="16" fill="#E2F1E6" stroke="#3F7A4F" stroke-width="4"/><text x="320" y="44" font-size="22" font-weight="700" fill="#2E5E3B">Cualitativa</text><circle cx="320" cy="210" r="88" fill="none" stroke="#3F7A4F" stroke-width="6" stroke-dasharray="14 10"/><text x="320" y="200" font-size="40">🔄</text><text x="320" y="238" font-size="19" font-weight="700" fill="#252734">9 etapas</text><text x="320" y="332" font-size="17" fill="#252734">se va y se regresa:</text><text x="320" y="356" font-size="17" fill="#252734">datos, análisis y</text><text x="320" y="380" font-size="17" fill="#252734">preguntas se ajustan</text></g><g data-paso="2" data-anim="resaltar"><rect x="432" y="8" width="200" height="414" rx="16" fill="#FCEBDD" stroke="#E07B39" stroke-width="4"/><text x="532" y="44" font-size="22" font-weight="700" fill="#A8541F">Mixta</text><rect x="452" y="80" width="70" height="90" rx="10" fill="#2E6FA8"/><text x="487" y="135" font-size="30">🔢</text><rect x="542" y="80" width="70" height="90" rx="10" fill="#3F7A4F"/><text x="577" y="135" font-size="30">💬</text><path d="M487,175 L525,240" stroke="#5C5A55" stroke-width="5" marker-end="url(#flR)"/><path d="M577,175 L539,240" stroke="#5C5A55" stroke-width="5" marker-end="url(#flR)"/></g><g data-paso="3" data-anim="resaltar"><circle cx="532" cy="290" r="50" fill="#E07B39"/><text x="532" y="300" font-size="32">🤝</text><text x="532" y="374" font-size="19" font-weight="700" fill="#252734">Integración</text><text x="532" y="398" font-size="15" fill="#252734">conclusiones conjuntas</text></g></g></svg>`,
+      pasos: [
+        { num: "1", titulo: "Ruta cuantitativa: diez etapas en línea", color: "#2E6FA8", texto: "De la **idea** al **reporte**, una etapa sigue a la otra y **no se brinca ninguna**. Es **secuencial y probatoria**. Es la ruta que sugiere el programa del ITES." },
+        { num: "2", titulo: "Ruta cualitativa: nueve etapas que van y vienen", color: "#3F7A4F", texto: "Idea, planteamiento, **inmersión en el campo**, diseño, muestra, recolección, análisis, interpretación y reporte. Mientras recoges datos ya los analizas, y eso puede **cambiar tu pregunta**." },
+        { num: "3", titulo: "Ruta mixta: dos tipos de datos", color: "#E07B39", texto: "Recoge **números y palabras** en el mismo estudio: al mismo tiempo o uno después del otro. No tiene un número fijo de etapas: depende del **diseño** que elijas." },
+        { num: "4", titulo: "Lo propio del mixto: integrar", color: "#A8541F",
+          pregunta: "Revisas los registros de 2000 usuarios y entrevistas a diez. ¿Qué te falta para que sea un estudio mixto?",
+          respuesta: "**Integrar:** unir los números de los registros con lo que dijeron en las entrevistas para sacar **conclusiones conjuntas**. Si solo los pones uno junto al otro, no es mixto." }
+      ],
+      minutos: "113-120" },
+
+    { tipo: "tabla",
+      titulo: "La ruta cualitativa: nueve etapas",
+      columnas: ["Etapa", "Qué pasa"],
+      filas: [
+        ["**1 a 2.** Idea y planteamiento", "Surge el tema y se plantea una pregunta abierta"],
+        ["**3.** Inmersión inicial en el campo", "Te acercas al lugar y a las personas antes de decidir todo"],
+        ["**4 a 5.** Diseño y muestra inicial", "Decides cómo estudiarás y a quiénes escucharás primero"],
+        ["**6 a 7.** Recolección y análisis", "Van **al mismo tiempo**: lo que encuentras cambia lo que preguntas"],
+        ["**8 a 9.** Interpretación y reporte", "Das sentido a lo encontrado y lo comunicas"]
+      ],
+      pasoAPaso: true,
+      notas: "Hernández Sampieri et al. (2014), figura 1.3. La revisión de la literatura acompaña todo el proceso cualitativo.",
+      minutos: "120-122" },
+
+    { tipo: "tablaPasos",
+      titulo: "Las diferencias, una por una",
+      revelar: "fila",
+      columnas: ["", "Cuantitativa", "Cualitativa", "Mixta"],
+      filas: [
+        ["**Busca**", "Medir y explicar", "Comprender", "Medir y comprender"],
+        ["**Datos**", "Números", "Palabras e imágenes", "Los dos"],
+        ["**Proceso**", "Secuencial", "Flexible, circular", "Combina"],
+        ["**Hipótesis**", "Antes, y se prueban", "Surgen, no se prueban", "En su parte cuantitativa"],
+        ["**Muestra**", "Muchos casos, representativa", "Pocos casos, elegidos", "Combina"],
+        ["**Análisis**", "Estadístico", "Categorías y temas", "Integración"]
+      ],
+      pie: "Antes de cada clic: **¿qué crees que dice cada columna?**",
+      notas: "Hernández Sampieri et al. (2014), tabla 1.1, páginas 10 a 14, y capítulo 17 para la columna mixta. Compendio, apartados uno punto uno y uno punto uno punto uno.",
+      minutos: "122-126" },
+
+    { tipo: "tema",
+      titulo: "No son contrarios en todo",
+      puntos: [
+        "Los dos enfoques **parten de una idea**.",
+        "Los dos **revisan lo que ya se sabe** del tema.",
+        "Los dos **recogen datos** de la realidad y **los analizan**.",
+        "La diferencia está en **cómo** lo hacen."
+      ],
+      pasoAPaso: true,
+      minutos: "126-127" },
+
+    { tipo: "observa",
+      titulo: "¿Cuándo conviene el mixto?",
+      etiqueta: "Complemento del docente",
+      imagen: "img/metodo/04-mixto.jpg",
+      puntos: [
+        "Cuando una sola ruta **se queda corta** para responder tu pregunta.",
+        "Para **explicar números**: primero los registros o la encuesta, después entrevistas para entender el porqué.",
+        "Para **explorar y luego medir**: primero entrevistas y, con lo que dijeron, construyes un cuestionario.",
+        "Cuesta **más tiempo y más trabajo**: en siete semanas, piénsalo bien antes de elegirlo."
+      ],
+      pasoAPaso: true,
+      notas: "Capítulo 17, páginas 536 a 539. La institución sugiere el cuantitativo; ellos deciden su ruta en el protocolo.",
+      minutos: "127-130" },
+
+    { tipo: "tabla",
+      titulo: "Tres diseños mixtos básicos",
+      columnas: ["Diseño", "Cómo funciona", "Ejemplo en software"],
+      filas: [
+        ["**Explicativo secuencial**", "Primero números, luego palabras para explicarlos", "Registros de uso de una aplicación de citas y después ocho pruebas con usuarios para entender por qué no agendan"],
+        ["**Exploratorio secuencial**", "Primero palabras, luego números para medir", "Entrevistas a cinco pescadores y, con lo que dijeron, un cuestionario para setenta socios"],
+        ["**Triangulación concurrente**", "Los dos al mismo tiempo, y se comparan", "Reportes de errores del mes y conversaciones con el equipo de soporte, comparados al final"]
+      ],
+      pasoAPaso: true,
+      notas: "Hernández Sampieri et al. (2014), páginas 551 a 567. Los dos primeros ejemplos son los del compendio, apartado uno punto uno punto uno.",
+      minutos: "130-133" },
+
+    { tipo: "pregunta",
+      pregunta: "Quieres hacer una aplicación para una cooperativa de pescadores, pero no sabes qué necesitan. ¿Por dónde empiezas: por el cuestionario o por las entrevistas?",
+      respuesta: "Por las **entrevistas**: diseño **exploratorio secuencial**. Si empiezas con el cuestionario, preguntarías por lo que tú imaginas y nunca sabrías, por ejemplo, que **en el mar no hay señal**.",
+      evaluacion: "Participación",
+      minutos: "133-135" },
+
+    { tipo: "tablaPasos",
+      titulo: "Un mismo tema por las tres rutas",
+      revelar: "fila",
+      columnas: ["", "La inteligencia artificial para programar"],
+      filas: [
+        ["**Cuantitativa**", "¿Qué porcentaje de los estudiantes usa un asistente y cuántas horas a la semana?"],
+        ["**Cualitativa**", "¿Cómo deciden los estudiantes cuándo confiar en el código que sugiere la inteligencia artificial?"],
+        ["**Mixta**", "Se mide cuánto lo usan y se entrevista a algunos para entender cómo lo usan, y se integran las dos respuestas"]
+      ],
+      pie: "Antes de cada clic: **¿cómo lo preguntarías tú?**",
+      notas: "Es el ejemplo del compendio, apartado uno punto uno. El cuadro de equipo usa otro tema como guía: los videojuegos.",
+      minutos: "135-138" },
+
+    { tipo: "plataforma",
+      etiqueta: "Tarea en equipo · cuenta para Tareas", tipoAct: "Cuadro en equipo · en vivo",
+      titulo: "Cuadro de las tres rutas",
+      enlace: "../tareas.html#tres-rutas", textoEnlace: "Tareas → Cuadro de las tres rutas",
+      cronometro: 30,
+      pasos: [
+        "Formen **equipos de tres**. Un integrante crea el equipo y los demás se unen con el **código de cuatro letras**.",
+        "Llenen las **ocho filas** para las tres rutas, con sus propias palabras.",
+        "Debajo de cada espacio hay un **ejemplo guía** sobre **videojuegos**: ustedes escriban sobre **otro tema** de tecnología.",
+        "La última fila pide un **estudio real** de cada ruta: búsquenlo en **Redalyc, SciELO o Dialnet**.",
+        "Presionen **Guardar** y revisen que diga que llegó. Se cierra hoy a las once cincuenta y nueve de la noche."
+      ],
+      pasoAPaso: true,
+      evaluacion: "Tarea en equipo (cuenta para Tareas)",
+      notas: "Tiempo flexible: úsalo para ajustar la clase. Proyecta el Panel → Tareas para ver el avance de los equipos en vivo. Si falta tiempo, la fila del estudio real la pueden terminar en casa antes de la medianoche.",
+      minutos: "138-165" },
+
+    { tipo: "ruleta",
+      titulo: "¿Qué equipo comparte?",
+      pregunta: "La ruleta elige quién lee su ejemplo de la ruta mixta.",
+      notas: "Gira tres o cuatro veces. El grupo revisa si el ejemplo de verdad integra números y palabras, o si son dos estudios sueltos.",
+      minutos: "165-167" },
+
+    { tipo: "encuesta",
+      id: "p1-ruta-proyecto",
+      pregunta: "¿Qué ruta te llama más?",
+      opciones: ["Cuantitativa", "Cualitativa", "Mixta", "Todavía no sé"],
+      notas: "No es definitivo: lo deciden en su protocolo. Sirve para ver por dónde va el grupo.",
+      minutos: "167-169" },
+
+    { tipo: "tema",
+      titulo: "¿Por qué el ITES sugiere la cuantitativa?",
+      puntos: [
+        "El programa de la materia está organizado sobre la **ruta cuantitativa**: sus diez etapas.",
+        "Es la ruta con pasos **más claros** para un primer protocolo de siete semanas.",
+        "Si tu pregunta pide **comprender**, puedes elegir la cualitativa o la mixta: el compendio trae un apartado **«Y si tu estudio es cualitativo»** en cada tema."
+      ],
+      pasoAPaso: true,
+      minutos: "169-170" },
+
+    { tipo: "plataforma",
+      etiqueta: "Juego de cierre", tipoAct: "Práctica · sin calificación",
+      titulo: "Cierre: ¿En qué ruta estoy?",
+      enlace: "../tareas.html#en-que-ruta", textoEnlace: "Tareas → ¿En qué ruta estoy?",
+      pasos: [
+        "Entra a **Tareas → ¿En qué ruta estoy?**",
+        "Nivel **Experto**: incluye los diseños mixtos.",
+        "¿Cuantitativa, cualitativa o mixta?"
+      ],
+      pasoAPaso: true,
+      evaluacion: "Formativo",
+      notas: "Si el cuadro se llevó más tiempo, este juego puede quedar para casa.",
+      minutos: "170-174" },
+
+    { tipo: "tema",
+      titulo: "Tu semana en casa",
+      etiqueta: "Autogestiva uno · del 6 al 12 de enero",
+      puntos: [
+        "Hoy al salir se abre tu **autogestiva uno**: las diez etapas y la idea de investigación, apartados **uno punto dos** y **uno punto tres**.",
+        "Termina las **actividades de aprendizaje** uno y dos.",
+        "Piensa **tres ideas** de investigación relacionadas con la tecnología: la próxima clase las necesitas.",
+        "Se cierra el **martes 12** a las once cincuenta y nueve de la noche."
+      ],
+      pasoAPaso: true,
+      notas: "Recuérdales que la autogestiva cuenta para Tareas y que el miércoles 13 la clase parte de lo que ya estudiaron en ella.",
+      minutos: "174-176" },
+
+    { tipo: "palabrasHoy",
+      titulo: "Palabras de hoy",
+      pasoAPaso: false,
+      notas: "Repásenlas en voz alta. Están en el Glosario del Aula Virtual, y en las diapositivas aparecen marcadas: al tocarlas sale su definición.",
+      terminos: ["Investigación", "Sistemático", "Empírico", "Enfoque cuantitativo", "Enfoque cualitativo", "Enfoque mixto", "Hipótesis", "Generalizar", "Integración"],
+      minutos: "176-178" },
+
+    { tipo: "viajeMapa",
+      titulo: "El próximo miércoles empezamos el camino",
+      etapa: 1,
+      texto: "Arrancamos por la **etapa uno: la idea**. Piensa desde ya qué tema de tecnología te gustaría investigar.",
+      minutos: "178-179" },
+
+    { tipo: "cierre",
+      evidencia: "Evaluación diagnóstica resuelta y cuadro de las tres rutas guardado.",
+      materiales: "Aula Virtual (celular o computadora).",
+      proxima: "**Miércoles 13:** las diez etapas, la idea y el planteamiento del problema. Antes, tu autogestiva uno.",
+      mascota: { accion: "celebrar", texto: "¡Primera clase lista! <b>Nos vemos el miércoles.</b>" },
+      minutos: "179-180" }
+  ]
+};
+</script>
+<script src="motor.js?v=2027010105"></script>
+</body>
+</html>

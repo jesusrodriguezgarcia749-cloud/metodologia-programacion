@@ -1,6 +1,6 @@
 import { parcialDeFecha, NOMBRE_P } from './materia.js';
 import { anotar } from "./bitacora-dia.js?v=2026123001";
-// tareas.js — «Tareas» de Metodología de la Investigación: tareas digitales del Parcial 2 (cuentan en el
+// tareas.js — «Tareas» de Métodos de la investigación (Programación): tareas digitales del Parcial 2 (cuentan en el
 // catálogo de tareas como dig-{id}), juegos de práctica y la Arena en vivo.
 // · Cuadros comparativos: en equipo (grupos/{g}/equipos/{e}/atlas/{id}) o individual (alumnos/{a}/atlas/{ind}).
 // · Arena en vivo: grupos/{g}/arena/sala (la controla el docente) y .../sala/jugadores/{alumno}.
@@ -8,9 +8,11 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/fireba
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { getFirestore, doc, getDoc, getDocFromServer, setDoc, updateDoc, onSnapshot, FieldPath, collection, getDocs, query, orderBy, serverTimestamp, increment } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
-import { TEMAS_TAREAS, TAREAS_DIG, califica, catalogoId, CUADROS, sugerirCuadro, MIN_PALABRAS_CELDA, QUE_PARADIGMA, PARADIGMAS_OP, QUE_ORIENTA, FUENTES_NEM, DE_DONDE_NEM, ARENA, COEV, COEV_NIV, TR_VER, TR_MIN_ARG, trLente, trPuntos, PRUEBA_ID, PRUEBA_NOMBRE, varianteDe, respuestasDe, AUTORES_T4, QUIEN_AVANZA, OBSTACULOS, QUE_OBSTACULO, NEURO_OP, NEUROMITOS } from "./tareas-datos.js?v=2026120102";
+import { TEMAS_TAREAS, TAREAS_DIG, califica, catalogoId, CUADROS, sugerirCuadro, MIN_PALABRAS_CELDA, QUE_PARADIGMA, PARADIGMAS_OP, QUE_ORIENTA, FUENTES_NEM, DE_DONDE_NEM, ARENA, COEV, COEV_NIV, TR_VER, TR_MIN_ARG, trLente, trPuntos, PRUEBA_ID, PRUEBA_NOMBRE, varianteDe, respuestasDe, AUTORES_T4, QUIEN_AVANZA, OBSTACULOS, QUE_OBSTACULO, NEURO_OP, NEUROMITOS, ES_INV_OP, ES_INVESTIGAR, ENFOQUE_OP, QUE_ENFOQUE, RUTA_OP, EN_QUE_RUTA, ETAPA_OP, QUE_ETAPA, FUENTE_IDEA_OP, DE_DONDE_IDEA, BUENA_IDEA_OP, BUENA_IDEA, DELIM_OP, AMPLIO_DELIMITADO, FALTA_OP, QUE_FALTA } from "./tareas-datos.js?v=2027010201";
 import { cierreDe, prorrogaDe, estaAbierta } from "./cierre-tareas.js?v=2026120701";
 import { docCuadro } from "./cuadro-word.js?v=2026110601";
+import { clasificar, ordenar, memorama, armar, mision } from "./juegos-nuevos.js?v=2027010102";
+import { JUEGOS_NUEVOS } from "./juegos-datos.js?v=2027010201";
 import { RUTAS, sugerirRuta, MIN_SALIDA, MIN_BITACORA, bitacoraCompleta, bitacoraAvance } from "./ruta-datos.js?v=2026111002";
 import { brillar, descubrir, miCielo, estadoAutor, misionPorFecha, autoresEn, recordarAlumno, olvidarAlumno, cieloLocal, encendidas, rango, TOTAL_ESTRELLAS, BRILLA, NOVA, TIPOS_PARA_ENCENDER, NOMBRE_TIPO, CLAVES_AUTOR } from "./cielo.js";
 import { formacionDe, formaciones, formacionDeTarea, abiertas as inscAbiertas, equipoDe, tareasDeFormacion, enEquipo } from "./equipos.js";
@@ -262,7 +264,8 @@ function ruta() {
   if (a.tipo === 'cuadro') actCuadro($('#cl-cuerpo'), a);
   else if (a.tipo === 'ruta') actRuta($('#cl-cuerpo'), a);
   else if (a.tipo === 'coev') actCoev($('#cl-cuerpo'));
-  else ({ 'que-paradigma': actQueParadigma, 'quien-lo-dijo': actQuienLoDijo, 'quien-avanza': actQuienAvanza, 'que-obstaculo': actQueObstaculo, neuromito: actNeuromito, 'que-orienta': actQueOrienta, 'de-donde-nem': actDeDondeNem })[a.id]($('#cl-cuerpo'));
+  else if (JUEGOS_NUEVOS[a.id]) juegoNuevo($('#cl-cuerpo'), a.id);
+  else ({ 'que-paradigma': actQueParadigma, 'quien-lo-dijo': actQuienLoDijo, 'quien-avanza': actQuienAvanza, 'que-obstaculo': actQueObstaculo, neuromito: actNeuromito, 'es-investigar': actEsInvestigar, 'que-enfoque': actQueEnfoque, 'en-que-ruta': actEnQueRuta, 'que-etapa': actQueEtapa, 'de-donde-idea': actDeDondeIdea, 'buena-idea': actBuenaIdea, 'amplio-delimitado': actAmplioDelimitado, 'que-falta': actQueFalta, 'que-orienta': actQueOrienta, 'de-donde-nem': actDeDondeNem })[a.id]($('#cl-cuerpo'));
   window.scrollTo({ top: 0 });
 }
 // El QR de un equipo abre tareas.html#unir-CODIGO (vía unir.html): entra, se une y va a su tarea.
@@ -1173,3 +1176,72 @@ async function arrancar() {
   ruta();
 }
 arrancar();
+
+// ============================================ Métodos de la investigación (Programación) · semana 1
+function actEsInvestigar(cont) {
+  juegoOpciones(cont, { clave: 'es-investigar', OP: ES_INV_OP, items: ES_INVESTIGAR,
+    intro: 'Situaciones del desarrollo de software y de la tecnología: ¿ya es una <b>investigación</b> o <b>todavía no</b>? Piensa si hay una pregunta, un procedimiento ordenado y datos de la realidad.',
+    niveles: [{ id: 'basico', n: 'Básico', ico: '🎮', preg: 6, desc: 'Los casos más claros.', filtro: x => x.niv === 1 }, { id: 'experto', n: 'Experto', ico: '🏆', preg: 12, desc: 'Todo mezclado, con casos que engañan.', filtro: () => true }],
+    boton: 'Estudiar los casos', introEst: 'Los casos del juego con su explicación (compendio, 1.1).', uno: 'caso', varios: 'casos' });
+}
+function actQueEnfoque(cont) {
+  juegoOpciones(cont, { clave: 'que-enfoque', OP: ENFOQUE_OP, items: QUE_ENFOQUE,
+    intro: 'Un rasgo o un estudio de tecnología: ¿es del enfoque <b>cuantitativo</b> o del <b>cualitativo</b>? Números o significados.',
+    niveles: [{ id: 'basico', n: 'Básico', ico: '🎮', preg: 6, desc: 'Los rasgos principales de cada enfoque.', filtro: x => x.niv === 1 }, { id: 'experto', n: 'Experto', ico: '🏆', preg: 12, desc: 'Todo mezclado: lógica, proceso, muestra y análisis.', filtro: () => true }],
+    boton: 'Estudiar la tabla', introEst: 'Los rasgos de cada enfoque (Hernández Sampieri et al., 2014, capítulo 1).', uno: 'rasgo', varios: 'rasgos' });
+}
+function actEnQueRuta(cont) {
+  juegoOpciones(cont, { clave: 'en-que-ruta', OP: RUTA_OP, items: EN_QUE_RUTA,
+    intro: 'Una acción de investigación: ¿pertenece a la ruta <b>cuantitativa</b>, a la <b>cualitativa</b> o a la <b>mixta</b>?',
+    niveles: [{ id: 'basico', n: 'Básico', ico: '🎮', preg: 6, desc: 'Un ejemplo claro de cada ruta.', filtro: x => x.niv === 1 }, { id: 'experto', n: 'Experto', ico: '🏆', preg: 12, desc: 'Todo mezclado, con diseños mixtos.', filtro: () => true }],
+    boton: 'Estudiar las rutas', introEst: 'Las acciones del juego con su ruta (capítulos 1 y 17 de Sampieri).', uno: 'acción', varios: 'acciones' });
+}
+
+// ============================================ semana 2
+function nivelesDe(b, e) { return [{ id: 'basico', n: 'Básico', ico: '🎮', preg: 6, desc: b, filtro: x => x.niv === 1 }, { id: 'experto', n: 'Experto', ico: '🏆', preg: 10, desc: e, filtro: () => true }]; }
+function actQueEtapa(cont) {
+  juegoOpciones(cont, { clave: 'que-etapa', OP: ETAPA_OP, items: QUE_ETAPA,
+    intro: 'Una acción del investigador: ¿a cuál de las <b>diez etapas</b> del proceso cuantitativo pertenece?',
+    niveles: nivelesDe('Las etapas más fáciles de reconocer.', 'Todo mezclado, con alcance y diseño.'),
+    boton: 'Estudiar las etapas', introEst: 'Las acciones del juego con su etapa (compendio, 1.2; Sampieri, figura 1.1).', uno: 'acción', varios: 'acciones' });
+}
+function actDeDondeIdea(cont) {
+  juegoOpciones(cont, { clave: 'de-donde-idea', OP: FUENTE_IDEA_OP, items: DE_DONDE_IDEA,
+    intro: 'Ideas de investigación en tecnología: ¿de qué <b>fuente</b> salió cada una?',
+    niveles: nivelesDe('Un ejemplo claro de cada fuente.', 'Todo mezclado, con casos parecidos.'),
+    boton: 'Estudiar las fuentes', introEst: 'Las fuentes de ideas (compendio, 1.3; Sampieri, capítulo 2).', uno: 'idea', varios: 'ideas' });
+}
+function actBuenaIdea(cont) {
+  juegoOpciones(cont, { clave: 'buena-idea', OP: BUENA_IDEA_OP, items: BUENA_IDEA,
+    intro: 'Una idea de investigación: ¿es una <b>buena idea</b>, es <b>demasiado amplia</b>, <b>no es viable</b> o <b>todavía no es investigable</b>?',
+    niveles: nivelesDe('Los casos más claros.', 'Todo mezclado, con casos que engañan.'),
+    boton: 'Estudiar los casos', introEst: 'Las ideas del juego con su explicación (compendio, 1.3).', uno: 'idea', varios: 'ideas' });
+}
+function actAmplioDelimitado(cont) {
+  juegoOpciones(cont, { clave: 'amplio-delimitado', OP: DELIM_OP, items: AMPLIO_DELIMITADO,
+    intro: 'Un tema de investigación: ¿todavía es <b>amplio</b> o ya está <b>delimitado</b>? Fíjate si dice qué, con quiénes, dónde y cuándo.',
+    niveles: nivelesDe('Los casos más claros.', 'Todo mezclado, con temas que parecen concretos.'),
+    boton: 'Estudiar los temas', introEst: 'Los temas del juego con su explicación (compendio, 1.3).', uno: 'tema', varios: 'temas' });
+}
+function actQueFalta(cont) {
+  juegoOpciones(cont, { clave: 'que-falta', OP: FALTA_OP, items: QUE_FALTA,
+    intro: 'Un tema casi delimitado: ¿qué le falta? ¿El <b>qué</b>, el <b>con quiénes</b>, el <b>dónde</b>, el <b>cuándo</b>, o ya está completo?',
+    niveles: nivelesDe('Los casos más claros.', 'Todo mezclado.'),
+    boton: 'Estudiar los temas', introEst: 'Los temas del juego con lo que les falta (compendio, 1.3).', uno: 'tema', varios: 'temas' });
+}
+
+// ============================================ juegos nuevos (clasificar, ordenar, memorama, armar, misión)
+
+function juegoNuevo(cont, id) {
+  const C = JUEGOS_NUEVOS[id];
+  const H = {
+    esc, lsGet, lsSet, increment,
+    reportar: d => reportarJuego(d),
+    detener: fn => { detener = fn; },
+    fallo: (x, correcta, elegida) => {
+      registrarFallo({ q: x.q, x: x.x }, esc(x.q || ''), { r: correcta, e: elegida, x: x.x });
+      try { anotar(db, sesion, { id: 'juego-' + id, nombre: 'Juego · ' + (JUEGO_NOMBRE || id) }, { t: x.q || '', r: correcta || '', e: elegida || '' }); } catch { /* */ }
+    },
+  };
+  ({ clasificar, ordenar, memorama, armar, mision })[C.motor](cont, C, H);
+}

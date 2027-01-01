@@ -1120,6 +1120,8 @@
         document.addEventListener('keydown', e => { const cap = document.querySelector('.lupa-cap'); if (cap && e.key === 'Escape') cap.remove(); }, true);
         // Solo se mide al llegar a una diapositiva (al terminar la transición) o si cambia la pantalla.
         ['ready', 'slidetransitionend'].forEach(ev => Reveal.on(ev, luego));
+        // Al saltar varias diapositivas (vista general, número o enlace) no siempre hay transición: se mide de todos modos.
+        Reveal.on('slidechanged', () => setTimeout(luego, 900));
         Reveal.on('resize', remedir);
         luego();
         // Las letras de Google llegan después: al cargarse cambian la medida, así que se vuelve a medir una vez.
