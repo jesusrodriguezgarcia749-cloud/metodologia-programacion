@@ -474,6 +474,82 @@
     if (Reveal.isReady()) actualizar();
   }
 
+
+  // ---------------------------------------------------------------- MODO PROYECTOR
+  // Cada paso que aparece con «siguiente» se abre en grande, a toda la pantalla, para leerlo desde el fondo del salón.
+  // Con otro «siguiente» se abre el paso que sigue; después del último, se cierra y se ve la diapositiva completa.
+  // Tecla G: prende o apaga el modo proyector (se recuerda en este navegador).
+  function activarFoco() {
+    let on = true; try { on = localStorage.getItem('diap_foco') !== '0'; } catch (e) { /* */ }
+    const st = document.createElement('style');
+    st.textContent = `.foco{position:fixed;inset:0;z-index:99990;background:rgba(10,14,25,.93);display:flex;align-items:center;justify-content:center;padding:3vh 3vw;cursor:pointer;animation:focoIn .25s ease-out}
+      @keyframes focoIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+      .foco-c{background:#FFFDF8;color:#16213A;border-radius:18px;border-top:16px solid var(--c,#C0503F);max-width:94vw;max-height:92vh;overflow:auto;padding:4vh 4.5vw;box-shadow:0 20px 60px rgba(0,0,0,.45);font-family:"Public Sans",Calibri,Arial,sans-serif;font-size:clamp(28px,4.4vw,72px);line-height:1.3;text-align:left}
+      .foco-c .foco-t{font-size:.42em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6B7280;margin:0 0 .6em}
+      .foco-c h3{font-family:"Fraunces",Georgia,serif;font-size:1.15em;margin:0 0 .35em;color:#16213A}
+      .foco-c p{margin:.25em 0}.foco-c .num{font-size:.5em;font-weight:700;color:var(--c,#C0503F)}
+      .foco-c .preg{font-weight:700}.foco-c .resp,.foco-c .a{display:block;margin-top:.5em;color:#1F4E8C}
+      .foco-c table{border-collapse:collapse;width:100%;font-size:.8em}.foco-c td,.foco-c th{padding:.35em .5em;border-bottom:2px solid #E5E1D8;text-align:left;vertical-align:top}.foco-c th{color:#6B7280;font-size:.6em;text-transform:uppercase;letter-spacing:.06em}
+      .foco-c .fragment,.foco-c .pz,.foco-c .pz-tarjeta{opacity:1!important;visibility:visible!important;transform:none!important;position:static!important;box-shadow:none!important;border:0!important;padding:0!important;margin:0!important;background:none!important}
+      .foco-c .gl{border:0!important}.foco-aviso{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99995;background:#16213A;color:#fff;font:600 18px "Public Sans",sans-serif;padding:.5em 1.1em;border-radius:999px}`;
+    document.head.appendChild(st);
+    const cerrar = () => { const f = document.querySelector('.foco'); if (f) f.remove(); };
+    const avisar = t => { const a = document.createElement('div'); a.className = 'foco-aviso'; a.textContent = t; document.body.appendChild(a); setTimeout(() => a.remove(), 1600); };
+    const mostrar = el => {
+      if (!el) return;
+      cerrar();
+      const sec = Reveal.getCurrentSlide(), h2 = sec && sec.querySelector('h2');
+      const f = document.createElement('div'); f.className = 'foco'; f.title = 'Toca o presiona «siguiente» para continuar';
+      const c = document.createElement('div'); c.className = 'foco-c';
+      const col = el.style && el.style.getPropertyValue('--c'); if (col) c.style.setProperty('--c', col);
+      if (h2) { const t = document.createElement('p'); t.className = 'foco-t'; t.textContent = h2.textContent; c.appendChild(t); }
+      let k;
+      if (el.tagName === 'TR') {
+        const tabla = el.closest('table'), cab = tabla ? [...tabla.querySelectorAll('thead th')].map(x => x.textContent) : [];
+        k = document.createElement('table');
+        [...el.children].forEach((td, i) => {
+          const cl = td.cloneNode(true); cl.querySelectorAll('.pz:not(.pz-on), .gl-pop').forEach(n => n.remove());
+          const r = document.createElement('tr'); r.innerHTML = `<th>${cab[i] || ''}</th><td>${cl.innerHTML}</td>`; k.appendChild(r);
+        });
+      } else {
+        k = el.cloneNode(true);
+        k.querySelectorAll('.fragment:not(.visible), .pz:not(.pz-on), .pz-tick, .gl-pop').forEach(n => n.remove());
+      }
+      c.appendChild(k); f.appendChild(c); document.body.appendChild(f);
+      f.addEventListener('click', e => { e.stopPropagation(); cerrar(); });
+    };
+    Reveal.on('fragmentshown', ev => {
+      if (!on) return;
+      const fr = ev.fragment; if (!fr) return;
+      const sec = Reveal.getCurrentSlide();
+      if (fr.classList.contains('pz-tick')) {
+        // Diagrama paso a paso: se abre la tarjeta del paso que se acaba de encender.
+        // En una tabla que se llena por filas, se abre la fila que se acaba de llenar.
+        setTimeout(() => {
+          const t = [...sec.querySelectorAll('.pz-tarjeta.pz-on')].pop();
+          if (t) { mostrar(t); return; }
+          const fila = [...sec.querySelectorAll('.pz-tabla tbody tr')].filter(tr => tr.querySelector('.pz-fade.pz-on')).pop();
+          if (fila) mostrar(fila);
+        }, 60);
+        return;
+      }
+      if (fr.classList.contains('a')) { mostrar(fr.closest('li')); return; }   // repaso: pregunta y respuesta juntas
+      mostrar(fr);
+    });
+    Reveal.on('fragmenthidden', cerrar);
+    Reveal.on('slidechanged', cerrar);
+    document.addEventListener('keydown', e => {
+      if (e.key === 'g' || e.key === 'G') { on = !on; try { localStorage.setItem('diap_foco', on ? '1' : '0'); } catch (x) { /* */ } cerrar(); avisar(on ? 'Modo proyector: encendido' : 'Modo proyector: apagado'); return; }
+      const abierto = document.querySelector('.foco'); if (!abierto) return;
+      const sig = ['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'n', 'N', 'Enter'].includes(e.key);
+      const ant = ['ArrowLeft', 'ArrowUp', 'PageUp', 'p', 'P'].includes(e.key);
+      if (e.key === 'Escape' || ant || (sig && !Reveal.availableFragments().next)) {
+        // Después del último paso, el primer «siguiente» cierra la tarjeta y deja ver la diapositiva completa.
+        e.preventDefault(); e.stopImmediatePropagation(); cerrar();
+      }
+    }, true);
+  }
+
   function script(src) {
     return new Promise((ok, mal) => {
       const s = document.createElement("script");
@@ -503,17 +579,23 @@
           // Si la diapositiva todavía no tiene su ancho final (a media transición), la medida sale falsa: se espera.
           if (sec.offsetWidth < 1000) { setTimeout(ajustar, 200); return; }
           // Se mide de nuevo cada vez (antes se guardaba la primera medida y, si se tomó a media transición, la letra se quedaba chica).
+          // Ya medida con este tamaño de pantalla: no se vuelve a tocar (volver a medir la hacía crecer y encoger).
+          const clave = window.innerWidth + 'x' + window.innerHeight;
+          if (sec.dataset.medida === clave && sec.dataset.ajuste) { sec.style.fontSize = sec.dataset.ajuste + '%'; return; }
+          sec.dataset.medida = clave;
           let f = 100;
           sec.style.fontSize = f + '%';
-          // Si sobra mucho espacio, la letra crece (hasta 140 %).
-          for (let i = 0; i < 8 && alto(sec) * (f + 5) / f < ALTO * 0.9 && f < 140; i++) { f += 5; sec.style.fontSize = f + '%'; }
+          // Si sobra espacio, la letra crece (hasta 165 %) para que se lea en el proyector.
+          for (let i = 0; i < 14 && alto(sec) * (f + 5) / f < ALTO * 0.95 && f < 165; i++) { f += 5; sec.style.fontSize = f + '%'; }
           for (let i = 0; i < 12 && alto(sec) > ALTO && f > 55; i++) { f -= 5; sec.style.fontSize = f + '%'; }
           sec.dataset.ajuste = f; Reveal.layout();
           // Segunda revisión ya con el acomodo final: si todavía no cabe, se reduce un poco más.
           requestAnimationFrame(() => { let g = parseFloat(sec.style.fontSize) || f; for (let i = 0; i < 12 && alto(sec) > ALTO && g > 55; i++) { g -= 5; sec.style.fontSize = g + '%'; } if (g !== f) { sec.dataset.ajuste = g; Reveal.layout(); } });
         };
         // Se mide al cambiar y otra vez al terminar la transición (a media transición la medida sale falsa).
-        const luego = () => { setTimeout(ajustar, 80); setTimeout(ajustar, 650); };
+        let tLuego = null;
+        const luego = () => { clearTimeout(tLuego); tLuego = setTimeout(ajustar, 120); };
+        const remedir = () => { document.querySelectorAll('.reveal .slides section').forEach(x => { delete x.dataset.medida; }); luego(); };
         // Letras más grandes en los diagramas y mapas, y lupa: un clic en una imagen o diagrama lo abre a pantalla completa.
         const st = document.createElement('style');
         st.textContent = `.pz-dp{grid-template-columns:1.5fr 1fr!important;gap:.7em!important}
@@ -562,16 +644,18 @@
           document.body.appendChild(c);
         });
         document.addEventListener('keydown', e => { const cap = document.querySelector('.lupa-cap'); if (cap && e.key === 'Escape') cap.remove(); }, true);
-        ['ready', 'slidechanged', 'slidetransitionend', 'fragmentshown', 'resize'].forEach(ev => Reveal.on(ev, luego));
-        document.addEventListener('keyup', luego); document.addEventListener('click', luego);
+        // Solo se mide al llegar a una diapositiva (al terminar la transición) o si cambia la pantalla.
+        ['ready', 'slidetransitionend'].forEach(ev => Reveal.on(ev, luego));
+        Reveal.on('resize', remedir);
         luego();
-        // Las letras de Google llegan después: al cargarse cambian la medida, así que se vuelve a medir.
-        if (document.fonts) { document.fonts.ready.then(luego); document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', luego); }
+        // Las letras de Google llegan después: al cargarse cambian la medida, así que se vuelve a medir una vez.
+        if (document.fonts) document.fonts.ready.then(remedir);
+        activarFoco();
         // Glosario: subraya las palabras del glosario en cada diapositiva y llena las «Palabras de hoy»
         if (P.glosario !== false) script(new URL("../js/glosario.js?v=2026111201", AQUI).href).then(() => window.GLOSARIO.listo).then(() => {
           document.querySelectorAll(".reveal .slides section").forEach(sec => { if (!sec.querySelector("section")) window.GLOSARIO.marcar(sec); });
           window.GLOSARIO.fichas(document);
-          luego();  // las palabras del glosario cambian la altura: se vuelve a medir
+          remedir();  // las palabras del glosario cambian la altura: se vuelve a medir
         }).catch(() => {});
         if (DOCENTE) modoDocente();
       })
