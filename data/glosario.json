@@ -1,12 +1,1275 @@
 {
-  "publicado": false,
-  "categorias": {
-    "concepto": "💡 Concepto",
-    "metodo": "🔬 Método",
-    "apa": "📝 Escritura y APA"
+ "publicado": true,
+ "categorias": {
+  "concepto": "💡 Concepto",
+  "metodo": "🔬 Método",
+  "apa": "📝 Escritura y APA",
+  "estadistica": "📊 Estadística",
+  "disenos": "🧭 Diseños y rutas"
+ },
+ "temas": {
+  "1": "Tema 1 · Definición y utilidad de la investigación social cuantitativa",
+  "2": "Tema 2 · Metodología de la investigación social cuantitativa",
+  "3": "Tema 3 · Procesamiento de datos"
+ },
+ "terminos": [
+  {
+   "id": "al-azar",
+   "t": "Al azar",
+   "c": "estadistica",
+   "tema": "2.4",
+   "d": "Por sorteo: cada caso tiene la misma posibilidad de ser elegido o asignado.",
+   "v": [
+    "aleatorio",
+    "aleatoria"
+   ]
   },
-  "temas": {
-    "1": "Tema 1"
+  {
+   "id": "alcance",
+   "t": "Alcance",
+   "c": "metodo",
+   "tema": "1.3.3",
+   "d": "Resultado que se espera obtener de un estudio: exploratorio, descriptivo, correlacional o explicativo (Hernández Sampieri et al., 2014).",
+   "v": [
+    "alcances"
+   ]
   },
-  "terminos": []
+  {
+   "id": "analisis-datos",
+   "t": "Análisis de los datos",
+   "c": "estadistica",
+   "tema": "3.2",
+   "d": "Etapa en la que se procesan los datos para describirlos, relacionarlos y responder la pregunta de investigación.",
+   "v": [
+    "análisis"
+   ]
+  },
+  {
+   "id": "antecedentes",
+   "t": "Antecedentes",
+   "c": "metodo",
+   "tema": "1.3",
+   "d": "Lo que ya se ha investigado sobre un tema. Conocerlos evita repetir estudios y ayuda a afinar la idea.",
+   "v": [
+    "antecedente"
+   ]
+  },
+  {
+   "id": "articulo-cientifico",
+   "t": "Artículo científico",
+   "c": "apa",
+   "tema": "1.3.2",
+   "d": "Texto publicado en una revista académica que presenta los resultados de una investigación y fue revisado por especialistas.",
+   "v": [
+    "artículos científicos",
+    "artículo",
+    "artículos"
+   ]
+  },
+  {
+   "id": "cita",
+   "t": "Cita",
+   "c": "apa",
+   "tema": "1.3.2",
+   "d": "Mención dentro del texto del autor y el año de la idea que tomaste, por ejemplo (Hernández Sampieri et al., 2014).",
+   "v": [
+    "citas",
+    "citar"
+   ]
+  },
+  {
+   "id": "codificar",
+   "t": "Codificar",
+   "c": "estadistica",
+   "tema": "3.1",
+   "d": "Asignar un número o un código a cada respuesta para poder contarla y analizarla.",
+   "v": [
+    "codificación"
+   ]
+  },
+  {
+   "id": "confiabilidad",
+   "t": "Confiabilidad",
+   "c": "metodo",
+   "tema": "2.5",
+   "d": "Grado en que un instrumento, aplicado otra vez en condiciones iguales, produce resultados parecidos."
+  },
+  {
+   "id": "conveniencia",
+   "t": "Conveniencia",
+   "c": "metodo",
+   "tema": "1.3.1",
+   "d": "Criterio de justificación: para qué sirve la investigación."
+  },
+  {
+   "id": "correlacion",
+   "t": "Correlación",
+   "c": "estadistica",
+   "tema": "1.3.3",
+   "d": "Relación entre dos variables que cambian juntas. Que estén relacionadas no quiere decir que una cause la otra.",
+   "v": [
+    "correlaciones"
+   ]
+  },
+  {
+   "id": "critico",
+   "t": "Crítico",
+   "c": "concepto",
+   "tema": "1.1",
+   "d": "En investigación, que se evalúa y revisa constantemente, sin aceptar nada solo porque alguien lo dijo.",
+   "v": [
+    "crítica"
+   ]
+  },
+  {
+   "id": "cronograma",
+   "t": "Cronograma",
+   "c": "metodo",
+   "tema": "2.3",
+   "d": "Tabla que ordena en el tiempo las actividades de una investigación."
+  },
+  {
+   "id": "cuasiexperimento",
+   "t": "Cuasiexperimento",
+   "c": "disenos",
+   "tema": "2.3.2",
+   "d": "Diseño en el que se manipula una variable, pero con grupos que ya estaban formados, no elegidos al azar.",
+   "v": [
+    "cuasiexperimentos"
+   ]
+  },
+  {
+   "id": "cuestionario",
+   "t": "Cuestionario",
+   "c": "metodo",
+   "tema": "2.5",
+   "d": "Conjunto de preguntas sobre una o más variables.",
+   "v": [
+    "cuestionarios"
+   ]
+  },
+  {
+   "id": "dato",
+   "t": "Dato",
+   "c": "concepto",
+   "tema": "1.1",
+   "d": "Información que se recoge de la realidad para responder una pregunta de investigación: un número, una respuesta, una observación.",
+   "v": [
+    "datos"
+   ]
+  },
+  {
+   "id": "deficiencias",
+   "t": "Deficiencias en el conocimiento",
+   "c": "metodo",
+   "tema": "1.3.1",
+   "d": "Lo que todavía no se sabe de un problema o lo que otros estudios no han revisado. Muestra qué aporta tu estudio.",
+   "v": [
+    "deficiencias"
+   ]
+  },
+  {
+   "id": "definicion-conceptual",
+   "t": "Definición conceptual",
+   "c": "metodo",
+   "tema": "2.3.1",
+   "d": "Explicación de qué es una variable, tomada de la literatura."
+  },
+  {
+   "id": "definicion-operacional",
+   "t": "Definición operacional",
+   "c": "metodo",
+   "tema": "2.3.1",
+   "d": "Descripción de cómo se va a medir una variable en un estudio concreto: qué preguntas, qué escala o qué registro.",
+   "v": [
+    "definiciones operacionales"
+   ]
+  },
+  {
+   "id": "delimitar",
+   "t": "Delimitar",
+   "c": "metodo",
+   "tema": "1.3",
+   "d": "Cerrar un tema amplio precisando qué se estudiará, con quiénes, dónde y cuándo.",
+   "v": [
+    "delimitación",
+    "delimitarlo"
+   ]
+  },
+  {
+   "id": "dialnet",
+   "t": "Dialnet",
+   "c": "apa",
+   "tema": "1.3.2",
+   "d": "Base de datos de artículos, tesis y libros académicos, sobre todo en español."
+  },
+  {
+   "id": "dimension",
+   "t": "Dimensión",
+   "c": "metodo",
+   "tema": "2.5",
+   "d": "Cada una de las partes en que se divide una variable para medirla. La satisfacción, por ejemplo, tiene la dimensión rapidez y la dimensión trato.",
+   "v": [
+    "dimensiones"
+   ]
+  },
+  {
+   "id": "diseno",
+   "t": "Diseño de investigación",
+   "c": "metodo",
+   "tema": "2.3.2",
+   "d": "Plan o estrategia para obtener la información que responde el planteamiento; puede ser experimental o no experimental (Hernández Sampieri et al., 2014).",
+   "v": [
+    "diseño",
+    "diseños"
+   ]
+  },
+  {
+   "id": "etnografico",
+   "t": "Diseño etnográfico",
+   "c": "disenos",
+   "tema": "2.3.2",
+   "d": "Diseño cualitativo que describe y analiza la cultura, las costumbres y las prácticas de un grupo.",
+   "v": [
+    "etnográfico",
+    "etnografía"
+   ]
+  },
+  {
+   "id": "explicativo-secuencial",
+   "t": "Diseño explicativo secuencial",
+   "c": "disenos",
+   "tema": "1.1.1",
+   "d": "Diseño mixto que empieza con datos numéricos y después usa datos cualitativos para explicar los resultados.",
+   "v": [
+    "explicativo secuencial"
+   ]
+  },
+  {
+   "id": "exploratorio-secuencial",
+   "t": "Diseño exploratorio secuencial",
+   "c": "disenos",
+   "tema": "1.1.1",
+   "d": "Diseño mixto que empieza con datos cualitativos para explorar un tema y, con lo encontrado, construye una medición numérica.",
+   "v": [
+    "exploratorio secuencial"
+   ]
+  },
+  {
+   "id": "fenomenologico",
+   "t": "Diseño fenomenológico",
+   "c": "disenos",
+   "tema": "2.3.2",
+   "d": "Diseño cualitativo que explora cómo viven las personas una experiencia y qué significa para ellas.",
+   "v": [
+    "fenomenológico"
+   ]
+  },
+  {
+   "id": "longitudinal",
+   "t": "Diseño longitudinal",
+   "c": "disenos",
+   "tema": "2.3.2",
+   "d": "Diseño no experimental en el que los datos se recogen varias veces a lo largo del tiempo.",
+   "v": [
+    "longitudinal",
+    "longitudinales"
+   ]
+  },
+  {
+   "id": "narrativo",
+   "t": "Diseño narrativo",
+   "c": "disenos",
+   "tema": "2.3.2",
+   "d": "Diseño cualitativo que reconstruye historias de vida o sucesos a partir de lo que cuentan las personas.",
+   "v": [
+    "narrativo"
+   ]
+  },
+  {
+   "id": "no-experimental",
+   "t": "Diseño no experimental",
+   "c": "disenos",
+   "tema": "2.3.2",
+   "d": "Diseño en el que se observan situaciones que ya existen, sin manipular ninguna variable.",
+   "v": [
+    "no experimental",
+    "no experimentales"
+   ]
+  },
+  {
+   "id": "transversal",
+   "t": "Diseño transversal",
+   "c": "metodo",
+   "tema": "2.3.2",
+   "d": "Diseño no experimental en el que los datos se recogen una sola vez, en un momento dado.",
+   "v": [
+    "transversales"
+   ]
+  },
+  {
+   "id": "doi",
+   "t": "DOI",
+   "c": "apa",
+   "tema": "1.3.2",
+   "d": "Código único que identifica un artículo científico en internet y permite encontrarlo siempre."
+  },
+  {
+   "id": "empirico",
+   "t": "Empírico",
+   "c": "concepto",
+   "tema": "1.1",
+   "d": "Que se basa en datos recogidos de la realidad, por observación o experiencia.",
+   "v": [
+    "empírica",
+    "empíricos"
+   ]
+  },
+  {
+   "id": "encuesta",
+   "t": "Encuesta",
+   "c": "metodo",
+   "tema": "2.5",
+   "d": "Técnica para recoger datos preguntando lo mismo a muchas personas, casi siempre con un cuestionario.",
+   "v": [
+    "encuestas",
+    "encuestar"
+   ]
+  },
+  {
+   "id": "enfoque-cualitativo",
+   "t": "Enfoque cualitativo",
+   "c": "metodo",
+   "tema": "1.1",
+   "d": "Ruta de investigación que recoge datos sin medición numérica, como palabras e imágenes, para comprender significados. Es flexible y circular."
+  },
+  {
+   "id": "enfoque-cuantitativo",
+   "t": "Enfoque cuantitativo",
+   "c": "metodo",
+   "tema": "1.1",
+   "d": "Ruta de investigación que recoge datos numéricos para probar hipótesis con medición y análisis estadístico. Es secuencial y probatoria."
+  },
+  {
+   "id": "enfoque-mixto",
+   "t": "Enfoque mixto",
+   "c": "metodo",
+   "tema": "1.1",
+   "d": "Ruta que combina datos cuantitativos y cualitativos en un mismo estudio y los integra para tener una visión más completa."
+  },
+  {
+   "id": "entrevista",
+   "t": "Entrevista",
+   "c": "metodo",
+   "tema": "2.5",
+   "d": "Conversación planeada para recoger información. Puede ser estructurada, con preguntas fijas, o abierta, con una guía de temas.",
+   "v": [
+    "entrevistas",
+    "entrevistar"
+   ]
+  },
+  {
+   "id": "entrevista-semiestructurada",
+   "t": "Entrevista semiestructurada",
+   "c": "metodo",
+   "tema": "2.5",
+   "d": "Entrevista con una guía de temas que se adapta a cada conversación; se usa en la ruta cualitativa.",
+   "v": [
+    "semiestructurada"
+   ]
+  },
+  {
+   "id": "error-estandar",
+   "t": "Error estándar",
+   "c": "estadistica",
+   "tema": "2.4",
+   "d": "Qué tanto puede variar un estadístico de la muestra respecto al parámetro de la población."
+  },
+  {
+   "id": "escala-likert",
+   "t": "Escala de Likert",
+   "c": "metodo",
+   "tema": "2.5",
+   "d": "Conjunto de afirmaciones ante las que la persona indica su grado de acuerdo, normalmente en cinco opciones con valores del uno al cinco.",
+   "v": [
+    "Likert"
+   ]
+  },
+  {
+   "id": "estadistico",
+   "t": "Estadístico",
+   "c": "estadistica",
+   "tema": "2.4",
+   "d": "Un valor calculado en la muestra, que sirve para estimar el parámetro de la población."
+  },
+  {
+   "id": "correlacional",
+   "t": "Estudio correlacional",
+   "c": "metodo",
+   "tema": "1.3.3",
+   "d": "Estudio que busca conocer la relación entre dos o más variables; que se relacionen no significa que una cause la otra."
+  },
+  {
+   "id": "descriptivo",
+   "t": "Estudio descriptivo",
+   "c": "metodo",
+   "tema": "1.3.3",
+   "d": "Alcance que especifica características y mide variables de personas, grupos o procesos, sin buscar cómo se relacionan.",
+   "v": [
+    "descriptivo",
+    "descriptivos"
+   ]
+  },
+  {
+   "id": "explicativo",
+   "t": "Estudio explicativo",
+   "c": "metodo",
+   "tema": "1.3.3",
+   "d": "Alcance que busca las causas de un fenómeno y explica por qué ocurre y en qué condiciones.",
+   "v": [
+    "explicativo",
+    "explicativos"
+   ]
+  },
+  {
+   "id": "exploratorio",
+   "t": "Estudio exploratorio",
+   "c": "metodo",
+   "tema": "1.3.3",
+   "d": "Alcance que examina un tema poco estudiado o novedoso, para familiarizarse con él y preparar estudios más profundos.",
+   "v": [
+    "exploratorio",
+    "exploratorios"
+   ]
+  },
+  {
+   "id": "experimento",
+   "t": "Experimento",
+   "c": "metodo",
+   "tema": "2.3.2",
+   "d": "Diseño en el que se manipula intencionalmente una variable independiente para medir su efecto en una dependiente, con control y grupos de comparación.",
+   "v": [
+    "experimental",
+    "experimentos"
+   ]
+  },
+  {
+   "id": "fenomeno",
+   "t": "Fenómeno",
+   "c": "concepto",
+   "tema": "1.1",
+   "d": "Aquello que se estudia en una investigación: un hecho, un comportamiento, un proceso o una situación.",
+   "v": [
+    "fenómenos"
+   ]
+  },
+  {
+   "id": "apa",
+   "t": "Formato APA",
+   "c": "apa",
+   "tema": "1.3",
+   "d": "Normas de la American Psychological Association para citar y escribir trabajos académicos."
+  },
+  {
+   "id": "frecuencia",
+   "t": "Frecuencia",
+   "c": "estadistica",
+   "tema": "3.2",
+   "d": "Número de veces que aparece un valor o una respuesta en los datos.",
+   "v": [
+    "frecuencias"
+   ]
+  },
+  {
+   "id": "fuente-confiable",
+   "t": "Fuente confiable",
+   "c": "apa",
+   "tema": "1.3.2",
+   "d": "Texto con autor identificado y revisión académica, como un artículo científico o una tesis. Los blogs y las páginas de recetas no lo son.",
+   "v": [
+    "fuentes confiables"
+   ]
+  },
+  {
+   "id": "fuente-primaria",
+   "t": "Fuente primaria",
+   "c": "apa",
+   "tema": "1.3.2",
+   "d": "Texto que presenta los resultados de una investigación original, como un artículo científico o una tesis.",
+   "v": [
+    "fuentes primarias"
+   ]
+  },
+  {
+   "id": "fuente-secundaria",
+   "t": "Fuente secundaria",
+   "c": "apa",
+   "tema": "1.3.2",
+   "d": "Texto que reúne, resume o comenta fuentes primarias, como una reseña o una compilación.",
+   "v": [
+    "fuentes secundarias"
+   ]
+  },
+  {
+   "id": "fuente-terciaria",
+   "t": "Fuente terciaria",
+   "c": "apa",
+   "tema": "1.3.2",
+   "d": "Herramienta que ayuda a encontrar fuentes primarias y secundarias, como un catálogo o un buscador académico.",
+   "v": [
+    "fuentes terciarias"
+   ]
+  },
+  {
+   "id": "generalizar",
+   "t": "Generalizar",
+   "c": "concepto",
+   "tema": "1.1",
+   "d": "Extender los resultados de una muestra a toda la población. Es una meta del enfoque cuantitativo.",
+   "v": [
+    "generalización",
+    "generalizan",
+    "generalizarse"
+   ]
+  },
+  {
+   "id": "google-academico",
+   "t": "Google Académico",
+   "c": "apa",
+   "tema": "1.3.2",
+   "d": "Buscador de Google especializado en artículos y tesis. Siempre hay que revisar de dónde viene cada resultado."
+  },
+  {
+   "id": "grafica",
+   "t": "Gráfica",
+   "c": "estadistica",
+   "tema": "3.2",
+   "d": "Dibujo que muestra los datos para verlos de un vistazo: de barras, de pastel, de líneas.",
+   "v": [
+    "gráficas"
+   ]
+  },
+  {
+   "id": "grupo-control",
+   "t": "Grupo de control",
+   "c": "disenos",
+   "tema": "2.3.2",
+   "d": "En un experimento, el grupo que no recibe el cambio y sirve para comparar con el grupo que sí lo recibe.",
+   "v": [
+    "grupo de comparación",
+    "grupos de comparación"
+   ]
+  },
+  {
+   "id": "grupo-de-enfoque",
+   "t": "Grupo de enfoque",
+   "c": "metodo",
+   "tema": "2.5",
+   "d": "Reunión de un grupo pequeño de personas que conversan guiadas sobre un tema, para conocer sus opiniones y experiencias.",
+   "v": [
+    "grupos de enfoque"
+   ]
+  },
+  {
+   "id": "hipotesis",
+   "t": "Hipótesis",
+   "c": "metodo",
+   "tema": "1.1",
+   "d": "Explicación tentativa del fenómeno estudiado, que se formula como una proposición y se pone a prueba con datos."
+  },
+  {
+   "id": "hipotesis-alternativa",
+   "t": "Hipótesis alternativa",
+   "c": "metodo",
+   "tema": "2.3.1",
+   "d": "Otra posible explicación, distinta de la hipótesis de investigación y de la nula."
+  },
+  {
+   "id": "hipotesis-investigacion",
+   "t": "Hipótesis de investigación",
+   "c": "metodo",
+   "tema": "2.3.1",
+   "d": "Afirmación que propone el investigador sobre el resultado esperado y que pondrá a prueba con sus datos."
+  },
+  {
+   "id": "hipotesis-estadistica",
+   "t": "Hipótesis estadística",
+   "c": "estadistica",
+   "tema": "2.3.1",
+   "d": "Hipótesis escrita en números y símbolos para probarla con estadística."
+  },
+  {
+   "id": "hipotesis-nula",
+   "t": "Hipótesis nula",
+   "c": "metodo",
+   "tema": "2.3.1",
+   "d": "Hipótesis que niega la relación o diferencia que propone la hipótesis de investigación; es la que se pone a prueba con la estadística."
+  },
+  {
+   "id": "idea-de-investigacion",
+   "t": "Idea de investigación",
+   "c": "metodo",
+   "tema": "1.3",
+   "d": "Primer acercamiento a lo que se quiere investigar. Casi siempre llega vaga y se afina en la etapa uno.",
+   "v": [
+    "idea",
+    "ideas"
+   ]
+  },
+  {
+   "id": "implicaciones-practicas",
+   "t": "Implicaciones prácticas",
+   "c": "metodo",
+   "tema": "1.3.1",
+   "d": "Criterio de justificación: si la investigación ayuda a resolver un problema real."
+  },
+  {
+   "id": "indicador",
+   "t": "Indicador",
+   "c": "metodo",
+   "tema": "2.5",
+   "d": "Dato concreto que se puede preguntar, contar u observar para medir una dimensión.",
+   "v": [
+    "indicadores"
+   ]
+  },
+  {
+   "id": "inmersion",
+   "t": "Inmersión en el campo",
+   "c": "metodo",
+   "tema": "1.1",
+   "d": "En el enfoque cualitativo, entrar al lugar donde ocurre el fenómeno para conocerlo antes y durante la recolección de datos."
+  },
+  {
+   "id": "instrumento",
+   "t": "Instrumento",
+   "c": "metodo",
+   "tema": "2.5",
+   "d": "Herramienta con la que se recogen los datos: un cuestionario, una escala, una guía de observación o un formato de registro.",
+   "v": [
+    "instrumentos"
+   ]
+  },
+  {
+   "id": "integracion",
+   "t": "Integración",
+   "c": "metodo",
+   "tema": "1.1",
+   "d": "En el enfoque mixto, unir los resultados cuantitativos y cualitativos para obtener conclusiones conjuntas.",
+   "v": [
+    "integran",
+    "integrar"
+   ]
+  },
+  {
+   "id": "investigacion",
+   "t": "Investigación",
+   "c": "concepto",
+   "tema": "1.1",
+   "d": "Conjunto de procesos sistemáticos, críticos y empíricos que se aplican al estudio de un fenómeno o problema (Hernández Sampieri et al., 2014).",
+   "v": [
+    "investigaciones"
+   ]
+  },
+  {
+   "id": "investigacion-social",
+   "t": "Investigación social cuantitativa",
+   "c": "concepto",
+   "tema": "1.2",
+   "d": "Estudio de fenómenos sociales, como los hábitos de consumo o la satisfacción de los clientes, mediante medición y análisis estadístico."
+  },
+  {
+   "id": "investigacion-accion",
+   "t": "Investigación-acción",
+   "c": "disenos",
+   "tema": "2.3.2",
+   "d": "Diseño cualitativo que estudia un problema junto con la comunidad para resolverlo."
+  },
+  {
+   "id": "justificacion",
+   "t": "Justificación",
+   "c": "metodo",
+   "tema": "1.3.1",
+   "d": "Razones por las que conviene hacer la investigación y beneficios que traerá: conveniencia, relevancia social, implicaciones prácticas, valor teórico y utilidad metodológica."
+  },
+  {
+   "id": "deductivo",
+   "t": "Lógica deductiva",
+   "c": "concepto",
+   "tema": "1.1",
+   "d": "Razonamiento que va de lo general a lo particular: de la teoría y la hipótesis a los datos. Propia del enfoque cuantitativo."
+  },
+  {
+   "id": "inductivo",
+   "t": "Lógica inductiva",
+   "c": "concepto",
+   "tema": "1.1",
+   "d": "Razonamiento que va de lo particular a lo general: de los datos a las ideas. Propia del enfoque cualitativo."
+  },
+  {
+   "id": "manipular",
+   "t": "Manipular una variable",
+   "c": "disenos",
+   "tema": "2.3.2",
+   "d": "En un experimento, cambiar intencionalmente la variable independiente para ver qué efecto tiene.",
+   "v": [
+    "manipulación",
+    "manipula"
+   ]
+  },
+  {
+   "id": "marco-teorico",
+   "t": "Marco teórico",
+   "c": "metodo",
+   "tema": "1.3.2",
+   "d": "Integración ordenada de las teorías, investigaciones anteriores y antecedentes que sirven para un problema de investigación.",
+   "v": [
+    "marco teórico"
+   ]
+  },
+  {
+   "id": "margen-error",
+   "t": "Margen de error",
+   "c": "estadistica",
+   "tema": "2.4",
+   "d": "Cuánto puede alejarse el resultado de la muestra del valor real de la población. Lo común es el cinco por ciento."
+  },
+  {
+   "id": "media",
+   "t": "Media",
+   "c": "estadistica",
+   "tema": "3.2",
+   "d": "El promedio: la suma de todos los valores dividida entre el número de casos.",
+   "v": [
+    "promedio",
+    "promedios"
+   ],
+   "marcar": [
+    "promedio",
+    "promedios",
+    "media aritmética"
+   ]
+  },
+  {
+   "id": "mediana",
+   "t": "Mediana",
+   "c": "estadistica",
+   "tema": "3.2",
+   "d": "El valor que queda en medio cuando los datos se ordenan de menor a mayor."
+  },
+  {
+   "id": "medir",
+   "t": "Medir",
+   "c": "metodo",
+   "tema": "2.5",
+   "d": "Asignar números o categorías a las características de personas, objetos o situaciones, siguiendo reglas.",
+   "v": [
+    "medición",
+    "mediciones",
+    "medirse"
+   ]
+  },
+  {
+   "id": "metodo-cientifico",
+   "t": "Método científico",
+   "c": "concepto",
+   "tema": "1.0",
+   "d": "Manera ordenada de obtener conocimiento: se parte de una pregunta, se recogen datos de la realidad y se analizan con cuidado para llegar a una respuesta confiable."
+  },
+  {
+   "id": "moda",
+   "t": "Moda",
+   "c": "estadistica",
+   "tema": "3.2",
+   "d": "El valor que más se repite en los datos."
+  },
+  {
+   "id": "muestra",
+   "t": "Muestra",
+   "c": "metodo",
+   "tema": "2.4",
+   "d": "Subgrupo de la población del que se recogen los datos.",
+   "v": [
+    "muestras"
+   ]
+  },
+  {
+   "id": "aleatoria-simple",
+   "t": "Muestra aleatoria simple",
+   "c": "estadistica",
+   "tema": "2.4",
+   "d": "Muestra probabilística en la que se sortea directamente a los casos de toda la población.",
+   "v": [
+    "aleatoria simple"
+   ]
+  },
+  {
+   "id": "estratificada",
+   "t": "Muestra estratificada",
+   "c": "estadistica",
+   "tema": "2.4",
+   "d": "Muestra probabilística en la que la población se divide en grupos y se sortea dentro de cada uno.",
+   "v": [
+    "estratificada"
+   ]
+  },
+  {
+   "id": "muestra-no-probabilistica",
+   "t": "Muestra no probabilística",
+   "c": "estadistica",
+   "tema": "2.4",
+   "d": "Muestra que se elige según las características o la conveniencia del estudio, no al azar. También se llama dirigida.",
+   "v": [
+    "no probabilística",
+    "muestra dirigida"
+   ]
+  },
+  {
+   "id": "por-racimos",
+   "t": "Muestra por racimos",
+   "c": "estadistica",
+   "tema": "2.4",
+   "d": "Muestra probabilística en la que se sortean grupos completos, como mesas, días o sucursales.",
+   "v": [
+    "racimos"
+   ]
+  },
+  {
+   "id": "muestra-probabilistica",
+   "t": "Muestra probabilística",
+   "c": "estadistica",
+   "tema": "2.4",
+   "d": "Muestra en la que todos los casos de la población tienen la misma posibilidad de ser elegidos; permite generalizar los resultados.",
+   "v": [
+    "probabilística",
+    "probabilísticas"
+   ]
+  },
+  {
+   "id": "nivel-confianza",
+   "t": "Nivel de confianza",
+   "c": "estadistica",
+   "tema": "2.4",
+   "d": "Qué tan seguro estás de que el valor real está dentro de tu margen de error. Lo común es el noventa y cinco por ciento."
+  },
+  {
+   "id": "notas-de-campo",
+   "t": "Notas de campo",
+   "c": "metodo",
+   "tema": "1.4",
+   "d": "Registro escrito de lo que el investigador ve, escucha y piensa en el lugar del estudio, separando los hechos de sus impresiones.",
+   "v": [
+    "notas de campo"
+   ]
+  },
+  {
+   "id": "novedoso",
+   "t": "Novedoso",
+   "c": "concepto",
+   "tema": "1.3",
+   "d": "Que aporta algo distinto a lo ya estudiado, aunque el tema no sea nuevo: otro lugar, otro negocio, otra época u otra población.",
+   "v": [
+    "novedosa",
+    "novedosas"
+   ]
+  },
+  {
+   "id": "objetividad",
+   "t": "Objetividad",
+   "c": "metodo",
+   "tema": "2.5",
+   "d": "Requisito de un instrumento: que sus resultados no dependan de quién lo aplique o lo califique."
+  },
+  {
+   "id": "objetivo-general",
+   "t": "Objetivo general",
+   "c": "metodo",
+   "tema": "1.3.1",
+   "d": "Propósito completo del estudio, escrito con un verbo en infinitivo; los objetivos específicos son los pasos concretos para alcanzarlo.",
+   "v": [
+    "objetivo"
+   ]
+  },
+  {
+   "id": "objetivos-especificos",
+   "t": "Objetivos específicos",
+   "c": "metodo",
+   "tema": "1.3.1",
+   "d": "Pasos concretos que llevan al objetivo general. Se escriben con un verbo en infinitivo; casi siempre son de dos a cuatro.",
+   "v": [
+    "objetivo específico",
+    "objetivos específicos",
+    "objetivos"
+   ]
+  },
+  {
+   "id": "observacion",
+   "t": "Observación",
+   "c": "metodo",
+   "tema": "2.5",
+   "d": "Técnica para recoger datos mirando y registrando lo que ocurre, con un formato o con notas de campo.",
+   "v": [
+    "observaciones",
+    "observar"
+   ]
+  },
+  {
+   "id": "palabras-clave",
+   "t": "Palabras clave",
+   "c": "apa",
+   "tema": "1.3.2",
+   "d": "Términos que resumen un tema y sirven para buscar textos en las bases de datos."
+  },
+  {
+   "id": "parametro",
+   "t": "Parámetro",
+   "c": "estadistica",
+   "tema": "2.4",
+   "d": "Un valor de toda la población, como el gasto promedio de todos los clientes.",
+   "v": [
+    "parámetros"
+   ]
+  },
+  {
+   "id": "perspectiva",
+   "t": "Perspectiva",
+   "c": "metodo",
+   "tema": "1.3",
+   "d": "Mirada o disciplina desde la que se estudia una idea: costos, servicio, cultura, sostenibilidad, salud…",
+   "v": [
+    "mirada",
+    "miradas",
+    "perspectivas"
+   ]
+  },
+  {
+   "id": "plagio",
+   "t": "Plagio",
+   "c": "apa",
+   "tema": "1.3.2",
+   "d": "Presentar como propias las palabras o ideas de otra persona. Copiar y pegar párrafos es plagio aunque pongas la fuente."
+  },
+  {
+   "id": "planteamiento",
+   "t": "Planteamiento del problema",
+   "c": "metodo",
+   "tema": "1.3.1",
+   "d": "Etapa en la que se afina y estructura formalmente la idea de investigación mediante objetivos, preguntas, justificación, viabilidad y deficiencias en el conocimiento (Hernández Sampieri et al., 2014)."
+  },
+  {
+   "id": "poblacion",
+   "t": "Población",
+   "c": "metodo",
+   "tema": "2.4",
+   "d": "Conjunto de todos los casos que cumplen ciertas características y sobre los que se quiere concluir.",
+   "v": [
+    "poblaciones"
+   ]
+  },
+  {
+   "id": "porcentaje",
+   "t": "Porcentaje",
+   "c": "estadistica",
+   "tema": "3.2",
+   "d": "Proporción de casos expresada sobre cien.",
+   "v": [
+    "porcentajes"
+   ]
+  },
+  {
+   "id": "preexperimento",
+   "t": "Preexperimento",
+   "c": "disenos",
+   "tema": "2.3.2",
+   "d": "Diseño experimental con un solo grupo y poco control.",
+   "v": [
+    "preexperimentos"
+   ]
+  },
+  {
+   "id": "pregunta-abierta",
+   "t": "Pregunta abierta",
+   "c": "metodo",
+   "tema": "2.5",
+   "d": "Pregunta que la persona responde con sus propias palabras. Da más información, pero cuesta más analizarla.",
+   "v": [
+    "preguntas abiertas"
+   ]
+  },
+  {
+   "id": "pregunta-cerrada",
+   "t": "Pregunta cerrada",
+   "c": "metodo",
+   "tema": "2.5",
+   "d": "Pregunta con opciones de respuesta ya definidas. Es fácil de contestar y de analizar.",
+   "v": [
+    "preguntas cerradas"
+   ]
+  },
+  {
+   "id": "pregunta-de-investigacion",
+   "t": "Pregunta de investigación",
+   "c": "metodo",
+   "tema": "1.3.1",
+   "d": "Forma directa de plantear el problema: lo que quieres responder con tu estudio. Debe ser clara y poder contestarse con datos.",
+   "v": [
+    "preguntas de investigación"
+   ]
+  },
+  {
+   "id": "presupuesto",
+   "t": "Presupuesto",
+   "c": "metodo",
+   "tema": "2.3",
+   "d": "Lista de lo que costará una investigación y de dónde saldrá el dinero."
+  },
+  {
+   "id": "circular",
+   "t": "Proceso circular",
+   "c": "concepto",
+   "tema": "1.1",
+   "d": "Forma de trabajo de la ruta cualitativa: las etapas van y vienen, y lo que encuentras en el campo te hace regresar a afinar lo anterior.",
+   "v": [
+    "circular"
+   ]
+  },
+  {
+   "id": "propuesta",
+   "t": "Propuesta de investigación",
+   "c": "metodo",
+   "tema": "2.3",
+   "d": "Documento que describe lo que se va a investigar antes de hacerlo: problema, método, tiempos y recursos. También se llama protocolo.",
+   "v": [
+    "propuesta",
+    "propuestas"
+   ]
+  },
+  {
+   "id": "protocolo",
+   "t": "Protocolo de investigación",
+   "c": "metodo",
+   "tema": "2.3",
+   "d": "Documento que planea una investigación: tema, planteamiento, marco teórico, método y cronograma."
+  },
+  {
+   "id": "prueba-piloto",
+   "t": "Prueba piloto",
+   "c": "metodo",
+   "tema": "2.5",
+   "d": "Aplicación de prueba de un instrumento a unas pocas personas parecidas a la muestra, para corregirlo antes de aplicarlo.",
+   "v": [
+    "piloto"
+   ]
+  },
+  {
+   "id": "recoleccion-datos",
+   "t": "Recolección de datos",
+   "c": "metodo",
+   "tema": "2.5",
+   "d": "Etapa en la que se aplica el instrumento para obtener la información del estudio.",
+   "v": [
+    "recolección"
+   ]
+  },
+  {
+   "id": "redalyc",
+   "t": "Redalyc",
+   "c": "apa",
+   "tema": "1.3.2",
+   "d": "Base de datos gratuita de revistas científicas de Iberoamérica."
+  },
+  {
+   "id": "referencia",
+   "t": "Referencia",
+   "c": "apa",
+   "tema": "1.3.2",
+   "d": "Datos completos de una fuente al final del trabajo: autor, año, título, revista o editorial y DOI o liga.",
+   "v": [
+    "referencias"
+   ]
+  },
+  {
+   "id": "relevancia-social",
+   "t": "Relevancia social",
+   "c": "metodo",
+   "tema": "1.3.1",
+   "d": "Criterio de justificación: a quién beneficia la investigación y qué trascendencia tiene para la sociedad."
+  },
+  {
+   "id": "reporte",
+   "t": "Reporte de investigación",
+   "c": "metodo",
+   "tema": "3.3",
+   "d": "Documento que comunica lo que se hizo y lo que se encontró en una investigación. Se escribe en pasado.",
+   "v": [
+    "reporte",
+    "informe",
+    "informes"
+   ]
+  },
+  {
+   "id": "revision-literatura",
+   "t": "Revisión de la literatura",
+   "c": "metodo",
+   "tema": "1.3.2",
+   "d": "Detectar, conseguir y consultar los textos útiles para un estudio, extraer lo importante e integrarlo en el marco teórico.",
+   "v": [
+    "literatura"
+   ]
+  },
+  {
+   "id": "ruta",
+   "t": "Ruta de investigación",
+   "c": "disenos",
+   "tema": "1.1",
+   "d": "Nombre que usa Hernández Sampieri para cada enfoque: la ruta cuantitativa, la cualitativa y la mixta.",
+   "v": [
+    "rutas",
+    "ruta cuantitativa",
+    "ruta cualitativa",
+    "ruta mixta"
+   ]
+  },
+  {
+   "id": "saturacion",
+   "t": "Saturación",
+   "c": "metodo",
+   "tema": "2.4",
+   "d": "En la ruta cualitativa, momento en que los datos nuevos ya no aportan información distinta y se deja de ampliar la muestra."
+  },
+  {
+   "id": "scielo",
+   "t": "SciELO",
+   "c": "apa",
+   "tema": "1.3.2",
+   "d": "Base de datos gratuita de revistas científicas de América Latina, España y Portugal."
+  },
+  {
+   "id": "secuencial",
+   "t": "Secuencial",
+   "c": "concepto",
+   "tema": "1.1",
+   "d": "Que sigue un orden de etapas, una después de otra, sin brincar ninguna. Así es el proceso cuantitativo."
+  },
+  {
+   "id": "sistematico",
+   "t": "Sistemático",
+   "c": "concepto",
+   "tema": "1.1",
+   "d": "Que sigue un orden y un procedimiento definido, no al azar.",
+   "v": [
+    "sistemática"
+   ]
+  },
+  {
+   "id": "tabular",
+   "t": "Tabular",
+   "c": "estadistica",
+   "tema": "3.1",
+   "d": "Ordenar los datos codificados en tablas para contarlos y resumirlos.",
+   "v": [
+    "tabulación"
+   ]
+  },
+  {
+   "id": "tema-delimitado",
+   "t": "Tema delimitado",
+   "c": "metodo",
+   "tema": "1.3",
+   "d": "Tema de investigación que ya precisa qué se va a estudiar, con quiénes, dónde y cuándo, de modo que se pueda investigar con los recursos disponibles.",
+   "v": [
+    "delimitado",
+    "temas delimitados"
+   ]
+  },
+  {
+   "id": "teoria-fundamentada",
+   "t": "Teoría fundamentada",
+   "c": "disenos",
+   "tema": "2.3.2",
+   "d": "Diseño cualitativo que construye una explicación del fenómeno a partir de los datos recogidos."
+  },
+  {
+   "id": "triangulacion",
+   "t": "Triangulación",
+   "c": "disenos",
+   "tema": "1.1.1",
+   "d": "Comparar datos de distintas fuentes o enfoques sobre un mismo fenómeno, para ver si coinciden y tener una conclusión más sólida.",
+   "v": [
+    "triangulación concurrente"
+   ]
+  },
+  {
+   "id": "unidad-analisis",
+   "t": "Unidad de análisis",
+   "c": "estadistica",
+   "tema": "2.4",
+   "d": "Quiénes o qué se van a medir en un estudio: clientes, platillos, días, negocios.",
+   "v": [
+    "unidades de análisis"
+   ]
+  },
+  {
+   "id": "utilidad-metodologica",
+   "t": "Utilidad metodológica",
+   "c": "metodo",
+   "tema": "1.3.1",
+   "d": "Criterio de justificación: si la investigación deja un instrumento o una forma de medir que otros puedan usar."
+  },
+  {
+   "id": "validez",
+   "t": "Validez",
+   "c": "metodo",
+   "tema": "2.5",
+   "d": "Grado en que un instrumento mide realmente la variable que pretende medir."
+  },
+  {
+   "id": "valor-teorico",
+   "t": "Valor teórico",
+   "c": "metodo",
+   "tema": "1.3.1",
+   "d": "Criterio de justificación: si la investigación aporta conocimiento nuevo o llena un hueco de lo que se sabe."
+  },
+  {
+   "id": "variable",
+   "t": "Variable",
+   "c": "metodo",
+   "tema": "1.2",
+   "d": "Propiedad que puede cambiar y que se puede medir u observar, por ejemplo el gasto promedio de un cliente.",
+   "v": [
+    "variables"
+   ]
+  },
+  {
+   "id": "variable-dependiente",
+   "t": "Variable dependiente",
+   "c": "metodo",
+   "tema": "2.3.1",
+   "d": "Variable que recibe el efecto de la independiente; es la que se mide para ver si cambió."
+  },
+  {
+   "id": "variable-independiente",
+   "t": "Variable independiente",
+   "c": "metodo",
+   "tema": "2.3.1",
+   "d": "Variable que se supone que causa o influye en otra; en un experimento es la que se manipula."
+  },
+  {
+   "id": "verbo-infinitivo",
+   "t": "Verbo en infinitivo",
+   "c": "apa",
+   "tema": "1.3.1",
+   "d": "Forma del verbo que termina en -ar, -er o -ir (determinar, describir, comparar). Con ella se escriben los objetivos.",
+   "v": [
+    "infinitivo"
+   ]
+  },
+  {
+   "id": "viabilidad",
+   "t": "Viabilidad",
+   "c": "metodo",
+   "tema": "1.3.1",
+   "d": "Posibilidad real de hacer el estudio con los recursos, el tiempo y el acceso a personas o lugares con que se cuenta."
+  }
+ ]
 }

@@ -9,7 +9,7 @@
 
 const DATA_FILES = Array.from({ length: 1 }, (_, i) => `data/bloque${i + 1}.json`);
 
-const LAB = {"1.0": [["constelacion=platon", "Platón"], ["constelacion=freire", "Paulo Freire"]], "1.1": [["constelacion=platon", "Platón"], ["constelacion=descartes", "René Descartes"], ["constelacion=locke", "John Locke"], ["constelacion=hume", "David Hume"], ["constelacion=kant", "Immanuel Kant"], ["constelacion=villoro", "Luis Villoro"], ["constelacion=piaget", "Jean Piaget"]], "1.2": [["constelacion=kuhn", "Thomas S. Kuhn"]], "1.3": [["brujula", "Brújula del investigador"], ["constelacion=carrkemmis", "Wilfred Carr y Stephen Kemmis"]], "2.1": [["constelacion=bunge", "Mario Bunge"]], "2.2": [["constelacion=feyerabend", "Paul Feyerabend"]], "2.3": [["ciencia", "Laboratorio «¿Esto es ciencia?»"], ["constelacion=viena", "Círculo de Viena"], ["constelacion=popper", "Karl Popper"], ["constelacion=bunge", "Mario Bunge"]], "2.4": [["constelacion=comte", "Auguste Comte"], ["constelacion=dilthey", "Wilhelm Dilthey"], ["constelacion=bunge", "Mario Bunge"]], "3.1": [["brujula", "Brújula del investigador"], ["constelacion=descartes", "René Descartes"], ["constelacion=marx", "Karl Marx"], ["constelacion=comte", "Auguste Comte"], ["constelacion=durkheim", "Émile Durkheim"], ["constelacion=dilthey", "Wilhelm Dilthey"], ["constelacion=weber", "Max Weber"], ["constelacion=gadamer", "Hans-Georg Gadamer"], ["constelacion=habermas", "Jürgen Habermas"], ["constelacion=freire", "Paulo Freire"], ["constelacion=carrkemmis", "Wilfred Carr y Stephen Kemmis"]], "3.2": [["constelacion=bertalanffy", "Ludwig von Bertalanffy"], ["constelacion=martinez", "Miguel Martínez Miguélez"]], "3.3": [["constelacion=aristoteles", "Aristóteles"], ["constelacion=descartes", "René Descartes"]], "3.4": [["constelacion=heraclito", "Heráclito"], ["constelacion=hegel", "Georg W. F. Hegel"], ["constelacion=marx", "Karl Marx"], ["constelacion=freire", "Paulo Freire"], ["constelacion=vygotsky", "Lev Vygotsky"]], "4.1": [["ciencia", "Laboratorio «¿Esto es ciencia?»"], ["constelacion=hume", "David Hume"], ["constelacion=comte", "Auguste Comte"], ["constelacion=viena", "Círculo de Viena"]], "4.2": [["ciencia", "Laboratorio «¿Esto es ciencia?»"], ["constelacion=hume", "David Hume"], ["constelacion=popper", "Karl Popper"]], "4.3": [["ciencia", "Laboratorio «¿Esto es ciencia?»"], ["kuhn", "Ciclo de Kuhn animado"], ["constelacion=kuhn", "Thomas S. Kuhn"]], "4.4": [["ciencia", "Laboratorio «¿Esto es ciencia?»"], ["constelacion=lakatos", "Imre Lakatos"]], "4.5": [["ciencia", "Laboratorio «¿Esto es ciencia?»"], ["constelacion=feyerabend", "Paul Feyerabend"]], "4.6": [["constelacion=morin", "Edgar Morin"]], "4.7": [["ciencia", "Laboratorio «¿Esto es ciencia?»"], ["brujula", "Brújula del investigador"], ["constelacion=dilthey", "Wilhelm Dilthey"], ["constelacion=weber", "Max Weber"], ["constelacion=popper", "Karl Popper"]], "5.1": [["constelacion=bachelard", "Gaston Bachelard"], ["constelacion=martinez", "Miguel Martínez Miguélez"]], "5.2": [["brujula", "Brújula del investigador"], ["constelacion=prigogine", "Ilya Prigogine"], ["constelacion=martinez", "Miguel Martínez Miguélez"]], "5.3": [["cerebro", "Cerebro y neuromitos"], ["constelacion=descartes", "René Descartes"], ["constelacion=popper", "Karl Popper"], ["constelacion=maturana", "Humberto Maturana y Francisco Varela"], ["constelacion=damasio", "Antonio Damasio"]], "5.4": [["constelacion=morin", "Edgar Morin"], ["constelacion=gadamer", "Hans-Georg Gadamer"], ["constelacion=habermas", "Jürgen Habermas"], ["constelacion=freire", "Paulo Freire"]], "6.1": [["constelacion=polanyi", "Michael Polanyi"]], "6.2": [["constelacion=sousa", "Boaventura de Sousa Santos"]], "6.3": [["constelacion=popper", "Karl Popper"], ["constelacion=polanyi", "Michael Polanyi"], ["constelacion=martinez", "Miguel Martínez Miguélez"], ["constelacion=schon", "Donald Schön"]], "6.4": [["constelacion=morin", "Edgar Morin"], ["constelacion=carrkemmis", "Wilfred Carr y Stephen Kemmis"], ["constelacion=stenhouse", "Lawrence Stenhouse"]], "7.1": [["cerebro", "Cerebro y neuromitos"]], "7.2": [["cerebro", "Cerebro y neuromitos"], ["constelacion=vygotsky", "Lev Vygotsky"], ["constelacion=damasio", "Antonio Damasio"]], "7.3": [["cerebro", "Cerebro y neuromitos"]], "7.4": [["cerebro", "Cerebro y neuromitos"], ["constelacion=dehaene", "Stanislas Dehaene"]], "8.3": [["constelacion=booth", "Tony Booth y Mel Ainscow"]], "9.1": [["constelacion=jonas", "Hans Jonas"]], "9.3": [["constelacion=bourdieu", "Pierre Bourdieu"], ["constelacion=sen", "Amartya Sen"]], "10.2": [["kuhn", "Ciclo de Kuhn animado"], ["constelacion=kuhn", "Thomas S. Kuhn"], ["constelacion=bunge", "Mario Bunge"], ["constelacion=morin", "Edgar Morin"], ["constelacion=habermas", "Jürgen Habermas"], ["constelacion=freire", "Paulo Freire"], ["constelacion=carrkemmis", "Wilfred Carr y Stephen Kemmis"], ["constelacion=sousa", "Boaventura de Sousa Santos"], ["constelacion=schon", "Donald Schön"], ["constelacion=stenhouse", "Lawrence Stenhouse"]], "10.5": [["brujula", "Brújula del investigador"]]};
+const LAB = {};
 function enlaceLab(id) {
   const l = LAB[id]; if (!l) return '';
   const mods = l.filter(([h]) => !h.startsWith('constelacion=')), aut = l.filter(([h]) => h.startsWith('constelacion='));
@@ -55,8 +55,24 @@ const RECUADROS = {
   'CONEXIÓN CON TU CARRERA': 'conexion',
   'IDEA CLAVE': 'idea',
   'RESUMEN DEL TEMA': 'resumen',
+  'EN LA INDUSTRIA GASTRONÓMICA': 'aula',
+  'EN LA INDUSTRIA DEL SOFTWARE': 'aula',
+  'Y SI TU ESTUDIO ES CUALITATIVO': 'pensar',
+  'Y SI TU ESTUDIO ES MIXTO': 'pensar',
+  'ERRORES COMUNES': 'apa',
+  'TU PROTOCOLO': 'actividad',
+  'PARA SABER MÁS': 'conexion',
 };
 const RE_RECUADRO = new RegExp(`^(${Object.keys(RECUADROS).join('|')}):\\s*(.*)$`, 's');
+
+// Etiqueta de origen: lo que marca el programa del ITES o lo que agrega el docente.
+function etiquetaOrigen(s) {
+  const p = [];
+  if (s.etapa) p.push(`<span class="et et-etapa">${escaparHTML(s.etapa)}</span>`);
+  (s.ites || []).forEach(x => p.push(`<span class="et et-ites">Programa ITES · ${escaparHTML(x)}</span>`));
+  (s.complemento || []).forEach(x => p.push(`<span class="et et-docente">Complemento del docente · ${escaparHTML(x)}</span>`));
+  return p.length ? `<div class="et-fila" style="margin:6px 0 18px">${p.join('')}</div>` : '';
+}
 
 function tipoDeLinea(linea) {
   if (linea.startsWith('§ ')) return 'titulo';
@@ -158,7 +174,7 @@ async function init(idDirecto) {
   const actual = plano[idx];
   const s = actual.subtema;
 
-  document.title = `${s.titulo} — Metodología de la Investigación`;
+  document.title = `${s.titulo} — Métodos de la investigación`;
 
   const notaBusqueda = termino
     ? `<p class="tema-buscar-nota" style="margin:0 0 16px; font-size:.85em; color:#8A8177;">
@@ -174,6 +190,7 @@ async function init(idDirecto) {
         <span class="tema-id">${escaparHTML(s.id)}</span>
         <h1>${resaltarTexto(s.titulo, termino)}</h1>
       </div>
+      ${etiquetaOrigen(s)}
       ${notaBusqueda}
       ${renderContenido(s.contenido, termino)}
       ${enlaceLab(s.id)}

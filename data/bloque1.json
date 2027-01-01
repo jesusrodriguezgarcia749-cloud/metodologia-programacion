@@ -1,17 +1,314 @@
 {
-  "bloque": 1,
-  "nombre": "Contenido en preparación",
-  "descripcion": "El compendio se publicará cuando llegue el programa oficial de la asignatura.",
-  "subtemas": [
-    {
-      "id": "1.1",
-      "titulo": "Muy pronto",
-      "contenido": [
-        {
-          "tipo": "p",
-          "texto": "Aquí aparecerán los temas del curso."
-        }
-      ]
-    }
-  ]
+ "bloque": 1,
+ "nombre": "Definición y utilidad de la investigación social cuantitativa",
+ "descripcion": "Qué es investigar, los enfoques cuantitativo, cualitativo y mixto, las diez etapas del proceso cuantitativo y las cuatro primeras: la idea, el planteamiento del problema, el marco teórico y el alcance, con ejemplos de la industria del software.",
+ "subtemas": [
+  {
+   "id": "1.0",
+   "titulo": "¿Para qué investiga un programador?",
+   "complemento": [
+    "Introducción al curso"
+   ],
+   "contenido": [
+    "PREGUNTAS DE ARRANQUE: ¶ ¶ • ¿Alguna vez una app que usabas desapareció sin que nadie supiera bien por qué? ¶ • Si tuvieras que decidir qué función agregar primero a un sistema, ¿en qué te basarías? ¶ • ¿Qué diferencia hay entre «me late que a los usuarios les va a gustar» y «sé que les va a gustar»?",
+    "§ Decidir con datos, no con corazonadas",
+    "Imagina que tu equipo lanza una app de pedidos para las fondas del centro de Campeche. Las primeras semanas se descarga mucho; al tercer mes, casi nadie la abre. Tu socio dice que es por el diseño, el programador asegura que es porque tarda en cargar y un amigo jura que la gente prefiere pedir por WhatsApp. Todos hablan con seguridad, pero ninguno **sabe**. Cada respuesta llevaría a una decisión distinta: rediseñar la interfaz, optimizar el código o integrarse con WhatsApp. Si eliges mal, pierdes meses de trabajo.",
+    "Investigar es la manera ordenada de salir de esa duda. En lugar de adivinar, haces una pregunta clara, recoges información de la realidad —por ejemplo, preguntas a tus usuarios o revisas los registros de uso— y la analizas con cuidado para llegar a una respuesta en la que puedas confiar. Eso es lo que vas a aprender en este curso.",
+    "IDEA CLAVE: Investigar no es solo cosa de científicos en un laboratorio. Es una herramienta para **tomar mejores decisiones** al diseñar, programar y mejorar un sistema.",
+    "§ Dónde aparece la investigación en la industria del software",
+    "La investigación está detrás de muchas decisiones que parecen simples. Una empresa que cambia el botón de «comprar» primero prueba dos versiones con usuarios reales. Un equipo que rediseña su app revisa en qué pantalla abandonan los usuarios. Una plataforma que quiere entrar a un mercado nuevo estudia qué necesitan las personas de esa región. Un sistema escolar que no se usa puede averiguar por qué con algo tan sencillo como una encuesta corta a los alumnos.",
+    "EN LA INDUSTRIA DEL SOFTWARE: ¶ ¶ • **Experiencia de usuario:** ¿cuál de dos diseños de registro completan más personas sin ayuda? ¶ • **Rendimiento:** ¿qué tanto influye el tiempo de carga en la calificación que dan los usuarios? ¶ • **Mercado:** ¿qué tipo de app hace falta a los pequeños comercios de una colonia? ¶ • **Inclusión digital:** ¿cómo viven los adultos mayores el uso de la banca en línea? ¶ • **Seguridad:** ¿qué porcentaje de los alumnos usa la misma contraseña en varias cuentas?",
+    "§ Qué vas a lograr este cuatrimestre",
+    "A lo largo del curso vas a construir tu propio **protocolo de investigación**: el plan completo de un estudio sobre un tema de tecnología que tú elijas. Lo harás paso a paso en la plataforma, siguiendo las etapas del proceso de investigación que propone Roberto Hernández Sampieri, el autor del libro base del curso (Hernández Sampieri et al., 2014). Llegarás hasta tu instrumento diseñado y probado con una prueba piloto.",
+    "El programa del ITES pide que la investigación sea **cuantitativa**, es decir, que mida con números. En este compendio también verás los enfoques **cualitativo** y **mixto**, para que entiendas bien las diferencias y puedas decidir con fundamento qué ruta conviene a tu pregunta. En el calendario y en este compendio, cada tema lleva una etiqueta: **Programa ITES** para lo que marca el programa oficial y **Complemento del docente** para lo que agregamos.",
+    "CONEXIÓN CON TU CARRERA: Un buen programador no solo escribe código: entiende qué necesita el usuario y puede comprobar si su sistema lo resuelve. Investigar te da esa capacidad: saber preguntar, buscar información confiable, recoger datos y sacar conclusiones honestas. Además, tu protocolo puede ser la base de tu **titulación** o de un proyecto propio.",
+    "PARA PENSAR: Piensa en una app o un sistema que uses todos los días. Escribe una decisión que sus creadores hayan tomado «por corazonada». ¿Qué datos habrían necesitado para decidir mejor?"
+   ]
+  },
+  {
+   "id": "1.1",
+   "titulo": "Métodos de la investigación cuantitativa y cualitativa: definiciones y diferencias",
+   "ites": [
+    "1.1"
+   ],
+   "contenido": [
+    "PREGUNTAS DE ARRANQUE: ¶ ¶ • ¿Qué es investigar y en qué se diferencia de buscar información en internet o de preguntarle a una inteligencia artificial? ¶ • Si quieres saber qué función de una app se usa más, ¿cómo lo averiguarías? ¶ • ¿Y si quieres saber qué siente un adulto mayor cuando usa la banca en línea?",
+    "§ ¿Qué es investigar?",
+    "Hernández Sampieri, Fernández y Baptista (2014) definen la investigación como un **conjunto de procesos sistemáticos, críticos y empíricos que se aplican al estudio de un fenómeno o problema** (p. 4). Vale la pena detenernos en cada palabra, porque juntas separan la investigación de la simple opinión.",
+    "• **Conjunto de procesos:** investigar no es un solo acto. Son varios pasos encadenados, desde la idea inicial hasta el reporte final.",
+    "• **Sistemáticos:** siguen un orden y un método; no se hacen «como salga», y otra persona podría revisar y repetir lo que hiciste.",
+    "• **Críticos:** no aceptan una afirmación sin pruebas; se preguntan siempre cómo sabemos lo que decimos saber.",
+    "• **Empíricos:** se basan en datos de la realidad, es decir, en lo que se observa, se pregunta o se mide.",
+    "• **Un fenómeno o problema:** siempre hay algo que se quiere entender o resolver.",
+    "Por eso, copiar la definición de «algoritmo» de una página web no es investigar: no hay un problema, ni un método, ni datos propios. En cambio, medir cuántos segundos tarda en cargar tu sistema en cien celulares distintos y analizar los resultados con orden sí lo es.",
+    "IDEA CLAVE: Investigar = estudiar un problema **con orden**, **con sentido crítico** y **con datos de la realidad**.",
+    "§ Dos grandes caminos",
+    "Con el tiempo, las distintas corrientes de pensamiento sobre cómo se produce el conocimiento se fueron agrupando en dos grandes aproximaciones: el **enfoque cuantitativo** y el **enfoque cualitativo** (Hernández Sampieri et al., 2014, p. 4). Ninguno es mejor que el otro; los dos usan procesos cuidadosos y empíricos para generar conocimiento, pero miran la realidad de manera distinta y responden preguntas distintas.",
+    "§ El enfoque cuantitativo: medir para explicar",
+    "El enfoque cuantitativo **recoge datos numéricos para probar hipótesis**, con base en la medición y el análisis estadístico (Hernández Sampieri et al., 2014, p. 4). Sus rasgos principales son los siguientes.",
+    "• **Es secuencial y probatorio:** sigue un orden de etapas, y cada una precede a la siguiente; no se brinca pasos.",
+    "• **Plantea hipótesis antes de recoger los datos** y luego las pone a prueba.",
+    "• **Mide:** convierte lo que estudia en números, como el tiempo de carga, la calificación de una app del uno al cinco o el número de sesiones al mes.",
+    "• **Usa la estadística** para analizar esos números.",
+    "• **Sigue una lógica deductiva:** va de lo general, la teoría y la hipótesis, a lo particular, los datos.",
+    "• **Busca generalizar:** estudia una muestra para sacar conclusiones sobre toda la población.",
+    "• **Procura la objetividad:** que las creencias del investigador no influyan en los resultados.",
+    "EN LA INDUSTRIA DEL SOFTWARE: Una estudiante quiere saber si los usuarios que entran desde el celular terminan menos compras que los que entran desde la computadora. Plantea la hipótesis «desde el celular se terminan menos compras», revisa los registros de 2 000 sesiones de cada tipo, calcula el porcentaje de compras terminadas en cada grupo y los compara. Eso es investigación cuantitativa.",
+    "§ El enfoque cualitativo: comprender significados",
+    "El enfoque cualitativo **recoge datos sin medición numérica** —palabras, relatos, observaciones, imágenes— para **comprender** los fenómenos desde la mirada de las personas que los viven (Hernández Sampieri et al., 2014, pp. 7-9). Sus rasgos principales son estos.",
+    "• **Es flexible y circular:** las preguntas pueden ajustarse mientras se recogen los datos, y el investigador va y viene entre los datos y su interpretación.",
+    "• **No prueba hipótesis:** estas pueden surgir durante el estudio, como resultado.",
+    "• **Trabaja con pocos casos, a profundidad:** no busca representar a toda la población, sino entender bien a quienes estudia.",
+    "• **Sigue una lógica inductiva:** va de lo particular, lo que observa y escucha, a lo general, las ideas que propone.",
+    "• **Su análisis es interpretativo:** organiza lo que dijeron u observaron en categorías y temas.",
+    "• **Reconoce el papel del investigador:** su mirada forma parte del estudio y debe reflexionar sobre ella.",
+    "EN LA INDUSTRIA DEL SOFTWARE: Un estudiante quiere entender cómo viven los adultos mayores el uso de la banca en línea. Visita a seis personas, las entrevista a fondo, las observa mientras hacen una transferencia y toma notas de campo. Después organiza lo que le contaron en temas como «el miedo a equivocarse», «depender de los nietos» y «la desconfianza». Eso es investigación cualitativa.",
+    "§ Las diferencias, lado a lado",
+    "TABLA: Aspecto | Enfoque cuantitativo | Enfoque cualitativo ¶ Qué busca | Medir, explicar y predecir | Comprender e interpretar ¶ Tipo de datos | Números | Palabras, imágenes, observaciones ¶ Proceso | Secuencial: una etapa tras otra | Flexible: va y viene ¶ Hipótesis | Se plantean antes y se prueban | Surgen durante el estudio, no se prueban ¶ Lógica | Deductiva: de lo general a lo particular | Inductiva: de lo particular a lo general ¶ Muestra | Muchos casos, representativa | Pocos casos, elegidos por lo que aportan ¶ Análisis | Estadístico | Por categorías y temas ¶ Resultados | Se buscan generalizar | Profundos, no se generalizan",
+    "La tabla resume las diferencias que Hernández Sampieri et al. (2014) describen con detalle en las páginas 10 a 14. Fíjate en que no son contrarios en todo: los dos enfoques parten de una idea, revisan la literatura, recogen datos y los analizan. La diferencia está en **cómo** lo hacen.",
+    "§ La misma app, vista de dos maneras",
+    "Supón que te interesa por qué los usuarios dejan de usar la app de la plataforma escolar. Con el enfoque cuantitativo preguntarías: ¿qué porcentaje de alumnos deja de entrar después del primer mes y qué factores se relacionan con eso? Revisarías los registros de uso de doscientos alumnos y tu resultado sería algo como «el 38 % deja de entrar después del primer mes, y los que tienen celulares más antiguos la abandonan más».",
+    "Con el enfoque cualitativo preguntarías: ¿qué hace que un alumno sienta que no vale la pena seguir usándola? Entrevistarías a fondo a ocho alumnos que la dejaron y tu resultado sería algo como «la dejaron porque sienten que les pide los mismos datos una y otra vez y no ven para qué les sirve». Las dos respuestas son valiosas, y se complementan.",
+    "§ ¿Cuál es mejor?",
+    "Ninguno. Hernández Sampieri et al. (2014, p. 15) lo dicen con claridad: los dos enfoques son igualmente valiosos y han contribuido al avance del conocimiento. El mejor es el que **responde tu pregunta**. Si quieres saber cuántos, cuánto o con qué frecuencia, el cuantitativo es tu ruta. Si quieres saber cómo viven, qué significa o por qué lo hacen, el cualitativo te sirve mejor. Y cuando necesitas las dos cosas, existe una tercera ruta: el **enfoque mixto**, que verás en el siguiente apartado.",
+    "ERRORES COMUNES: ¶ ¶ • Creer que lo cualitativo es «menos científico»: tiene su propio rigor. ¶ • Llamar cualitativa a una pregunta que se responde con un número: «¿qué porcentaje prefiere el modo oscuro?» es cuantitativa. ¶ • Pensar que una encuesta con preguntas abiertas ya es un estudio cualitativo: lo que cuenta es el propósito y el análisis. ¶ • Querer generalizar a todos los usuarios lo que dijeron cinco entrevistados.",
+    "TU PROTOCOLO: En el primer paso de «Mi protocolo» vas a elegir tu enfoque. El programa del ITES sugiere el **cuantitativo**; si eliges otro, tendrás que justificar por qué responde mejor tu pregunta. Empieza a pensar: ¿tu tema se presta más a medir o a comprender?",
+    "PARA PENSAR: Elige un tema de tecnología que te interese. Escribe una pregunta cuantitativa y una cualitativa sobre ese tema. ¿Cuál te parece más útil para tomar una decisión en un proyecto de software?",
+    "PARA SABER MÁS: Hernández Sampieri, R., Fernández, C. y Baptista, P. (2014). *Metodología de la investigación* (6.ª ed.). McGraw-Hill. Capítulo 1, páginas 2 a 21."
+   ]
+  },
+  {
+   "id": "1.1.1",
+   "titulo": "El enfoque mixto: cuando una sola ruta no basta",
+   "complemento": [
+    "Enfoque mixto"
+   ],
+   "contenido": [
+    "PREGUNTAS DE ARRANQUE: ¶ ¶ • ¿Se pueden usar números y entrevistas en un mismo estudio? ¶ • Si los registros te dicen que el 70 % abandona el registro en la segunda pantalla, ¿ya sabes por qué lo abandona?",
+    "§ Qué es el enfoque mixto",
+    "Los métodos mixtos son un conjunto de procesos que **recolectan, analizan y vinculan datos cuantitativos y cualitativos en un mismo estudio**, para responder un planteamiento del problema de manera más completa (Hernández Sampieri et al., 2014, p. 534). No se trata de hacer dos investigaciones separadas y ponerlas juntas, sino de **integrar** lo que dicen los números con lo que dicen las personas.",
+    "IDEA CLAVE: Lo que hace mixto a un estudio no es tener dos instrumentos, sino **integrar** los resultados cuantitativos y cualitativos para sacar **conclusiones conjuntas**.",
+    "§ Cuándo conviene",
+    "El enfoque mixto conviene cuando una sola ruta se queda corta (Hernández Sampieri et al., 2014, pp. 536-539). Algunos casos típicos son los siguientes.",
+    "• **Para explicar números:** los registros muestran que bajaron las descargas, y después entrevistas a algunos usuarios para entender por qué.",
+    "• **Para explorar y luego medir:** primero entrevistas a usuarios para saber qué valoran de una app, y con lo que dijeron construyes un cuestionario que aplicas a muchas personas.",
+    "• **Para confirmar desde dos ángulos:** al mismo tiempo mides los errores que cometen los usuarios y los observas mientras usan el sistema, y al final comparas si ambos resultados coinciden.",
+    "§ Los diseños mixtos básicos",
+    "Hernández Sampieri et al. (2014) describen varios diseños mixtos (pp. 551-567). Para empezar, basta con conocer tres ideas.",
+    "TABLA: Diseño | Cómo funciona | Ejemplo en software ¶ Explicativo secuencial | Primero cuantitativo, luego cualitativo para explicar | Registros de uso de 200 alumnos y después entrevistas a 10 para entender por qué abandonan ¶ Exploratorio secuencial | Primero cualitativo, luego cuantitativo para medir | Entrevistas a usuarios y, con lo que dijeron, un cuestionario para 300 personas ¶ De triangulación concurrente | Los dos al mismo tiempo y luego se comparan | Número de errores por tarea y observación de los usuarios, comparados al final",
+    "§ Ventajas y retos",
+    "El enfoque mixto da una visión más completa y permite compensar las debilidades de cada enfoque. Pero también exige **más tiempo, más trabajo y dominar los dos enfoques** (Hernández Sampieri et al., 2014, p. 578). Para un protocolo de siete semanas, es una ruta posible, pero hay que planearla con cuidado.",
+    "Y SI TU ESTUDIO ES MIXTO: En «Mi protocolo» tendrás que decir qué parte de tu estudio es cuantitativa, cuál es cualitativa, en qué orden las harás y, sobre todo, **cómo vas a integrar** los resultados.",
+    "ERRORES COMUNES: ¶ ¶ • Llamar mixto a un estudio que solo aplica un cuestionario con unas preguntas abiertas. ¶ • Presentar los resultados de la encuesta y los de las entrevistas por separado, sin unirlos. ¶ • Elegir el enfoque mixto «porque suena más completo», sin que la pregunta lo necesite.",
+    "PARA PENSAR: Piensa en el tema que elegiste en el apartado anterior. ¿Qué te diría una encuesta? ¿Qué te diría una entrevista? ¿Te hace falta integrar ambas cosas?",
+    "PARA SABER MÁS: Hernández Sampieri, R., Fernández, C. y Baptista, P. (2014). *Metodología de la investigación* (6.ª ed.). McGraw-Hill. Capítulo 17, páginas 532 a 588."
+   ]
+  },
+  {
+   "id": "1.2",
+   "titulo": "La investigación social cuantitativa y sus diez etapas",
+   "ites": [
+    "1.2",
+    "2.2"
+   ],
+   "contenido": [
+    "PREGUNTAS DE ARRANQUE: ¶ ¶ • ¿Por qué hablamos de investigación «social» si estudiamos programación? ¶ • ¿Qué pasos crees que hay entre tener una idea y presentar resultados?",
+    "§ ¿Por qué «social»?",
+    "La programación no es solo código: detrás de cada sistema hay **gente**. Los usuarios que eligen una app, los equipos que trabajan juntos, las empresas que adoptan una tecnología y las personas que se quedan fuera de ella son fenómenos sociales. La **investigación social cuantitativa** estudia esos fenómenos midiéndolos: cuántos usuarios prefieren algo, cuánto tiempo usan un sistema, con qué frecuencia regresan, qué tan satisfechos están o qué factores se relacionan con sus decisiones.",
+    "EN LA INDUSTRIA DEL SOFTWARE: Son ejemplos de investigación social cuantitativa: medir la satisfacción de los alumnos con la plataforma escolar, conocer cuántas horas al día usan el celular los estudiantes del ITES, comparar el uso de apps de banca entre jóvenes y adultos, o saber qué porcentaje de los pequeños comercios del centro ya acepta pagos digitales.",
+    "§ Las diez etapas del proceso cuantitativo",
+    "Hernández Sampieri et al. (2014) describen el proceso cuantitativo en **diez etapas** que siguen un orden: cada una se apoya en la anterior (figura 1.1). Este curso y tu protocolo siguen exactamente ese recorrido.",
+    "TABLA: Etapa | Qué se hace | Capítulo del libro ¶ 1. La idea | Surge y se afina una idea de investigación | Capítulo 2 ¶ 2. Planteamiento del problema | Se precisan los objetivos, las preguntas y la justificación | Capítulo 3 ¶ 3. Revisión de la literatura y marco teórico | Se busca lo que ya se sabe del tema y se construye la base teórica | Capítulo 4 ¶ 4. Alcance | Se define si el estudio será exploratorio, descriptivo, correlacional o explicativo | Capítulo 5 ¶ 5. Hipótesis y variables | Se formulan las hipótesis y se definen las variables | Capítulo 6 ¶ 6. Diseño | Se elige el plan para responder: experimental o no experimental | Capítulo 7 ¶ 7. Muestra | Se define la población y se elige la muestra | Capítulo 8 ¶ 8. Recolección de datos | Se construye y aplica el instrumento, como un cuestionario | Capítulo 9 ¶ 9. Análisis de los datos | Se codifican, tabulan y analizan los datos | Capítulo 10 ¶ 10. Reporte de resultados | Se elabora el informe | Capítulo 11",
+    "IDEA CLAVE: El proceso cuantitativo es **secuencial**: no puedes elegir tu muestra si todavía no sabes qué quieres investigar, ni analizar datos que aún no has recogido.",
+    "§ Cómo se reparten en el curso",
+    "En las tres primeras semanas, hasta el **examen parcial**, recorremos las etapas uno a cuatro: de la idea al alcance. Después, hasta el **examen final**, las etapas cinco a ocho: hipótesis, diseño, muestra y la construcción de tu instrumento, que probarás con una prueba piloto entre compañeros. Las etapas nueve y diez, el análisis y el reporte, las verás para planear cómo analizarías tus datos. Al inicio de cada clase verás el mapa de las tres rutas con la etapa del día.",
+    "Y SI TU ESTUDIO ES CUALITATIVO: El proceso cualitativo tiene **nueve etapas**: idea, planteamiento, inmersión inicial en el campo, concepción del diseño, muestra inicial, recolección de datos, análisis, interpretación y reporte (Hernández Sampieri et al., 2014, figura 1.3). No van en línea: mientras recoges datos ya los analizas, y eso puede hacerte ajustar el planteamiento o la muestra. La revisión de la literatura acompaña todo el proceso.",
+    "§ Para qué sirve el método cuantitativo",
+    "El método cuantitativo es especialmente útil cuando necesitas **datos precisos para decidir**: qué función desarrollar primero, qué diseño conviene, qué parte del sistema optimizar o a qué usuarios dirigir una campaña. Como trabaja con muestras representativas, sus resultados pueden extenderse a toda la población estudiada, y como usa procedimientos estandarizados, otros pueden revisar y repetir lo que hiciste.",
+    "TU PROTOCOLO: «Mi protocolo» está organizado con estas mismas diez etapas. Cada etapa es un paso que vas a completar en la plataforma, con ejemplos y ayudas. Al final, tendrás tu protocolo completo y listo para descargar en Word con formato APA.",
+    "PARA PENSAR: Sin ver la tabla, ¿podrías decir en orden las diez etapas? Intenta explicarle a un compañero por qué la muestra va después del planteamiento y no antes.",
+    "PARA SABER MÁS: Hernández Sampieri, R., Fernández, C. y Baptista, P. (2014). *Metodología de la investigación* (6.ª ed.). McGraw-Hill. Capítulo 1, páginas 4 a 7, y figura 1.1."
+   ]
+  },
+  {
+   "id": "1.3",
+   "titulo": "Etapa uno · La idea: de lo que te inquieta a un tema delimitado",
+   "ites": [
+    "1.3"
+   ],
+   "contenido": [
+    "PREGUNTAS DE ARRANQUE: ¶ ¶ • ¿De dónde salen las ideas para investigar? ¶ • ¿«La tecnología en México» es un buen tema de investigación? ¶ • ¿Cómo sabes si una idea vale la pena?",
+    "§ Toda investigación empieza con una idea",
+    "Las investigaciones no nacen de la nada: surgen de una **idea**, y esa idea casi siempre llega de manera vaga (Hernández Sampieri et al., 2014, p. 24). Puede salir de algo que viviste en un proyecto, de una plática con un usuario, de un artículo que leíste, de una noticia o de algo que observaste en un sistema y no te cuadró. Lo importante no es que la idea llegue bonita, sino que aprendas a trabajarla.",
+    "Hernández Sampieri et al. (2014, pp. 24-25) mencionan varias **fuentes de ideas**:",
+    "• **Experiencias propias:** lo que te ha pasado en prácticas, en un trabajo o en un proyecto propio.",
+    "• **Materiales escritos:** libros, artículos científicos, revistas, tesis y también notas periodísticas.",
+    "• **Teorías y descubrimientos** de otras investigaciones.",
+    "• **Conversaciones** con usuarios, programadores, maestros o compañeros.",
+    "• **Observaciones** de lo que pasa a tu alrededor.",
+    "• **Creencias e intuiciones**, siempre que después se pongan a prueba.",
+    "EN LA INDUSTRIA DEL SOFTWARE: En tus prácticas notas que muchos usuarios de la página de la empresa abandonan el formulario de contacto a la mitad. Esa observación es una idea: ¿por qué no terminan el formulario? Todavía es vaga, pero ya es un punto de partida.",
+    "IDEA CLAVE: Una idea vaga **no es un error**: es el principio normal de toda investigación. El trabajo de esta etapa es volverla **precisa**.",
+    "§ Conocer lo que ya se sabe",
+    "Antes de emocionarte con tu idea, averigua qué se ha investigado sobre ella. Hernández Sampieri et al. (2014, p. 26) explican que conocer los **antecedentes** te ayuda a no repetir un estudio que ya se hizo, a estructurar mejor tu idea y a elegir desde qué **perspectiva** la vas a estudiar. Sobre el formulario abandonado, por ejemplo, podrías mirarlo desde la experiencia de usuario, desde el rendimiento técnico o desde la confianza en el manejo de datos personales. Cada mirada lleva a una investigación distinta.",
+    "Tampoco hace falta descubrir algo que nadie ha visto jamás. Una idea puede ser valiosa aunque el tema ya esté estudiado, si lo abordas **de manera novedosa**: en otro lugar, con otro tipo de usuario, en otra época o con otra tecnología. Medir la adopción de la banca en línea en la Ciudad de México no es lo mismo que medirla en los municipios de Campeche.",
+    "§ ¿Cómo saber si una idea vale la pena?",
+    "Hernández Sampieri et al. (2014, p. 28) recogen algunos **criterios** para reconocer una buena idea de investigación:",
+    "• **Te intriga y te motiva:** vas a pasar todo el curso con ella; si te aburre, se va a notar.",
+    "• **Es novedosa,** aunque no sea completamente nueva.",
+    "• **Sirve para algo:** para entender mejor un fenómeno o para resolver un problema.",
+    "• **Abre nuevas preguntas** que otros podrían seguir investigando.",
+    "A esos criterios agrega uno muy práctico para tu protocolo: que sea **posible de estudiar** con tu tiempo, tus recursos y las personas a las que tienes acceso. Lo verás con más detalle en la viabilidad, en la etapa dos.",
+    "§ Del tema amplio al tema delimitado",
+    "El error más frecuente al empezar es quedarse con un tema **demasiado amplio**. «La inteligencia artificial» o «la tecnología en México» son temas enormes: no cabrían ni en diez tesis. Delimitar es ir cerrando el tema, como un embudo, hasta que quede algo que sí puedas investigar. Para delimitar, pregúntate **qué** vas a estudiar exactamente, **con quiénes**, **dónde** y **cuándo**.",
+    "TABLA: Paso del embudo | Ejemplo ¶ Tema amplio | El uso de las plataformas educativas ¶ Se precisa qué | El abandono de la plataforma escolar ¶ Se precisa con quiénes y dónde | Los alumnos de licenciatura del ITES René Descartes ¶ Se precisa cuándo | Durante el cuatrimestre enero a abril de 2027 ¶ Tema delimitado | El abandono de la plataforma escolar entre los alumnos de licenciatura del ITES René Descartes en el cuatrimestre enero a abril de 2027",
+    "Fíjate en que el tema delimitado ya te dice mucho de cómo será tu estudio: qué vas a medir, dónde tendrás que ir y cuánto tiempo te llevará. Esa es la señal de que está bien delimitado.",
+    "Y SI TU ESTUDIO ES CUALITATIVO: La idea también se delimita, pero queda más **abierta**: en lugar de decidir de antemano qué medir, decides qué fenómeno quieres comprender y con quiénes. Por ejemplo: «la experiencia de los adultos mayores de Campeche al usar la banca en línea». El enfoque se irá afinando cuando entres al campo.",
+    "ERRORES COMUNES: ¶ ¶ • Elegir un tema tan amplio que no se puede estudiar en siete semanas. ¶ • Elegir un tema solo porque «suena importante», sin que te interese de verdad. ¶ • No revisar si ya se investigó. ¶ • Confundir el tema con el título bonito de un trabajo: primero delimita, después pon el título.",
+    "TU PROTOCOLO: En la etapa uno de «Mi protocolo» vas a escribir tu idea inicial, de dónde salió, y tu tema delimitado respondiendo qué, con quiénes, dónde y cuándo.",
+    "PARA PENSAR: Escribe tres ideas que te inquieten sobre la tecnología o el software. Elige una y pásala por el embudo: qué, dónde, con quiénes y cuándo.",
+    "PARA SABER MÁS: Hernández Sampieri, R., Fernández, C. y Baptista, P. (2014). *Metodología de la investigación* (6.ª ed.). McGraw-Hill. Capítulo 2, páginas 22 a 31."
+   ]
+  },
+  {
+   "id": "1.3.1",
+   "titulo": "Etapa dos · El planteamiento del problema",
+   "ites": [
+    "1.3"
+   ],
+   "contenido": [
+    "PREGUNTAS DE ARRANQUE: ¶ ¶ • ¿Qué diferencia hay entre un tema y un problema de investigación? ¶ • ¿Para qué sirve escribir objetivos antes de empezar? ¶ • ¿Cómo convences a alguien de que tu estudio vale la pena?",
+    "§ Plantear el problema es afinar la idea",
+    "Plantear el problema es **afinar y estructurar más formalmente** la idea de investigación (Hernández Sampieri et al., 2014, p. 36). Si el tema delimitado dice sobre qué vas a investigar, el planteamiento dice **qué quieres saber exactamente, para qué y si es posible hacerlo**. Un problema bien planteado es la mitad del camino: de él dependen las hipótesis, el diseño, la muestra y el instrumento.",
+    "En el enfoque cuantitativo, un buen planteamiento cumple tres criterios (Hernández Sampieri et al., 2014, p. 36):",
+    "• **Expresa una relación entre conceptos o variables**, o describe con precisión una variable.",
+    "• **Se formula como pregunta,** de manera clara y sin ambigüedades.",
+    "• **Se puede probar con datos de la realidad,** es decir, se puede observar o medir.",
+    "IDEA CLAVE: Los elementos del planteamiento son **objetivos**, **preguntas**, **justificación**, **viabilidad** y **evaluación de las deficiencias** en el conocimiento del problema (Hernández Sampieri et al., 2014, p. 36).",
+    "§ Los objetivos: a dónde quieres llegar",
+    "Los **objetivos** dicen lo que pretende la investigación: son las guías del estudio y hay que tenerlos presentes en todo el proceso (Hernández Sampieri et al., 2014, p. 37). Se escriben con un **verbo en infinitivo** —determinar, describir, identificar, comparar, analizar— y deben ser claros, concretos y alcanzables.",
+    "• **Objetivo general:** expresa el propósito completo del estudio.",
+    "• **Objetivos específicos:** son los pasos concretos que te llevan al general; casi siempre son entre dos y cuatro.",
+    "EN LA INDUSTRIA DEL SOFTWARE: Objetivo general: «Determinar el porcentaje de alumnos de licenciatura del ITES que abandonan la plataforma escolar durante el cuatrimestre enero a abril de 2027 y los factores que se relacionan con ese abandono». Objetivos específicos: «Medir cuántos alumnos dejan de entrar después del primer mes», «Identificar la relación entre el tipo de celular y el abandono» y «Describir las funciones que más usan los alumnos que sí continúan».",
+    "El verbo que eliges no es un adorno: anuncia qué tan lejos llegará tu estudio. «Describir» no es lo mismo que «explicar». Lo verás a fondo en la etapa cuatro, el alcance.",
+    "§ Las preguntas: lo que quieres responder",
+    "Las **preguntas de investigación** son la forma más directa de plantear el problema. Deben ser claras y precisas, y cada una debería poder responderse con datos (Hernández Sampieri et al., 2014, pp. 38-39). Una pregunta como «¿qué opinan los alumnos de la plataforma?» es demasiado general; en cambio, «¿qué calificación, del uno al cinco, dan los alumnos a la facilidad de uso de la plataforma escolar?» ya se puede medir.",
+    "Objetivos y preguntas van de la mano: cada objetivo específico suele tener su pregunta. Si un objetivo no tiene pregunta, o una pregunta no tiene objetivo, algo sobra o algo falta.",
+    "§ La justificación: por qué vale la pena",
+    "La **justificación** explica por qué conviene hacer la investigación y qué beneficios traerá (Hernández Sampieri et al., 2014, p. 40). Los autores proponen varios criterios para evaluarla; no es necesario cumplirlos todos, pero entre más cumpla, mejor justificada estará:",
+    "TABLA: Criterio | Pregunta que responde | Ejemplo con la plataforma escolar ¶ Conveniencia | ¿Para qué sirve? | Ayuda a la escuela a decidir qué mejorar ¶ Relevancia social | ¿A quién beneficia? | A los alumnos que hoy no aprovechan la plataforma ¶ Implicaciones prácticas | ¿Resuelve un problema real? | Permite rediseñar las pantallas donde abandonan ¶ Valor teórico | ¿Aporta conocimiento? | Hay pocos datos sobre plataformas escolares en la región ¶ Utilidad metodológica | ¿Deja una herramienta útil? | Un cuestionario de facilidad de uso que otros pueden aplicar",
+    "§ La viabilidad: ¿se puede hacer?",
+    "Una investigación puede ser muy interesante y, aun así, imposible de realizar. La **viabilidad** pregunta si cuentas con los **recursos financieros, humanos y materiales**, con el **tiempo** y con el **acceso** a las personas, los sistemas o los datos que necesitas (Hernández Sampieri et al., 2014, p. 41). Para tu protocolo esto es decisivo: tienes siete semanas, un presupuesto de estudiante y necesitas permiso para consultar datos de usuarios o de una empresa.",
+    "EN LA INDUSTRIA DEL SOFTWARE: Querer estudiar el abandono de todas las plataformas educativas del país no es viable. Estudiarlo en la plataforma de tu escuela, con el permiso de la coordinación para consultar los registros, sí lo es.",
+    "§ Las deficiencias en el conocimiento",
+    "Finalmente, conviene decir **qué hace falta saber** sobre el problema: qué no han estudiado otras investigaciones, o qué estudiaron en otros contextos (Hernández Sampieri et al., 2014, p. 42). Esto conecta el planteamiento con la etapa tres, la revisión de la literatura, y muestra qué aporta tu estudio.",
+    "Y SI TU ESTUDIO ES CUALITATIVO: El planteamiento cualitativo tiene los mismos elementos, pero es **abierto y flexible**: las preguntas buscan comprender («¿cómo viven…?», «¿qué significa…?») y pueden cambiar durante el estudio. Además, se agrega una **definición inicial del ambiente o contexto** donde harás la investigación (Hernández Sampieri et al., 2014, pp. 356-364).",
+    "ERRORES COMUNES: ¶ ¶ • Escribir objetivos que no se pueden medir, como «conocer la tecnología». ¶ • Usar verbos que prometen más de lo que harás, como «explicar» cuando solo vas a describir. ¶ • Justificar con frases vacías como «es un tema muy importante». ¶ • Olvidar la viabilidad y planear algo que no alcanzarás a hacer.",
+    "TU PROTOCOLO: En la etapa dos de «Mi protocolo» escribirás tu objetivo general, tus objetivos específicos con su pregunta cada uno, tu justificación con al menos tres criterios y tu viabilidad.",
+    "PARA PENSAR: Toma tu tema delimitado y escribe un objetivo general con un verbo en infinitivo. Después conviértelo en una pregunta. ¿Se puede responder con datos?",
+    "PARA SABER MÁS: Hernández Sampieri, R., Fernández, C. y Baptista, P. (2014). *Metodología de la investigación* (6.ª ed.). McGraw-Hill. Capítulo 3, páginas 34 a 52."
+   ]
+  },
+  {
+   "id": "1.3.2",
+   "titulo": "Etapa tres · La revisión de la literatura y el marco teórico",
+   "ites": [
+    "1.3"
+   ],
+   "complemento": [
+    "Citas y referencias en formato APA"
+   ],
+   "contenido": [
+    "PREGUNTAS DE ARRANQUE: ¶ ¶ • ¿Por qué no basta con buscar en Google? ¶ • ¿Qué es una «fuente confiable»? ¶ • ¿Para qué sirve un marco teórico, si lo que importa son mis datos?",
+    "§ Qué es y para qué sirve",
+    "El **marco teórico** es la parte de tu protocolo donde integras lo que ya se sabe sobre tu problema: teorías, investigaciones anteriores y antecedentes (Hernández Sampieri et al., 2014, p. 60). Se construye a partir de la **revisión de la literatura**, que consiste en detectar, conseguir y consultar los textos útiles para tu estudio, extraer de ellos lo importante e integrarlo.",
+    "Hernández Sampieri et al. (2014, p. 60) señalan varias **funciones** del marco teórico:",
+    "• **Ayuda a prevenir errores** que otros estudios ya cometieron.",
+    "• **Orienta** sobre cómo hacer tu estudio: qué instrumentos usaron otros, con qué muestras, qué resultados obtuvieron.",
+    "• **Amplía tu horizonte** y evita que te desvíes del planteamiento.",
+    "• **Te lleva a las hipótesis** que pondrás a prueba en la etapa cinco.",
+    "• **Inspira nuevas líneas** de investigación.",
+    "• **Sirve de referencia para interpretar** tus resultados al final.",
+    "IDEA CLAVE: El marco teórico **no es un resumen de todo lo que encontraste**: es una selección ordenada de lo que sirve para **tu** problema.",
+    "§ Tipos de fuentes",
+    "No todo lo que está en internet sirve para investigar. Hernández Sampieri et al. (2014, p. 61) distinguen tres tipos de fuentes:",
+    "TABLA: Tipo | Qué son | Ejemplos ¶ Primarias | Presentan resultados de investigaciones originales | Artículos científicos, tesis, libros de investigación ¶ Secundarias | Reúnen, resumen o comentan fuentes primarias | Reseñas, compilaciones, bases de resúmenes ¶ Terciarias | Ayudan a encontrar fuentes primarias y secundarias | Catálogos, directorios, buscadores académicos",
+    "Para tu protocolo, lo más valioso son las **fuentes primarias**: artículos científicos y tesis. Evita blogs, páginas sin autor, foros de programación y respuestas de inteligencia artificial sin fuente: no tienen revisión ni respaldo. Sirven para resolver dudas de código, no como sustento de una investigación.",
+    "§ Dónde buscar",
+    "Para este curso usaremos una **lista cerrada de fuentes confiables**, con buena cantidad de artículos en español y acceso gratuito:",
+    "• **Redalyc:** revistas científicas de Iberoamérica.",
+    "• **SciELO:** revistas científicas de América Latina, España y Portugal.",
+    "• **Dialnet:** artículos, tesis y libros, sobre todo en español.",
+    "• **Google Académico:** buscador que reúne artículos y tesis; revisa siempre de dónde viene cada resultado.",
+    "• **Repositorios de tesis** de universidades, como el de la UNAM.",
+    "EN LA INDUSTRIA DEL SOFTWARE: Para el tema del abandono de la plataforma escolar podrías buscar con palabras clave como «abandono», «plataformas educativas», «usabilidad» y «aceptación de la tecnología». Prueba combinaciones y también en inglés, «e-learning dropout» o «technology acceptance», para ver cuánto se ha estudiado. En tecnología también sirven Google Académico y los repositorios de congresos.",
+    "§ Cómo se construye",
+    "La revisión no termina con juntar artículos. Hernández Sampieri et al. (2014, pp. 76-83) recomiendan **organizar** lo encontrado antes de redactar. Una forma sencilla es armar primero un **índice** con los temas que vas a tratar, del más general al más particular, y después ir colocando en cada tema lo que dicen los autores, con su cita. Al redactar, no copies párrafos: explica con tus palabras, compara autores y cita siempre la fuente.",
+    "§ Citar en formato APA",
+    "Cada idea que tomes de otro autor debe llevar su **cita** en el texto y su **referencia** completa al final. En este curso usamos el formato **APA, séptima edición**: la cita lleva el apellido del autor y el año, por ejemplo (Hernández Sampieri et al., 2014), y la referencia lleva autor, año, título, revista o editorial y, si existe, el DOI o la liga. La sección «Curso de APA» de la plataforma te guía paso a paso.",
+    "Y SI TU ESTUDIO ES CUALITATIVO: La literatura también se revisa, pero tiene otro papel: no sirve para sacar hipótesis, sino como **apoyo y contraste**. Se consulta al inicio y **a lo largo de todo el estudio**, conforme aparecen temas nuevos en el campo (Hernández Sampieri et al., 2014, p. 365).",
+    "ERRORES COMUNES: ¶ ¶ • Usar como fuente un blog, un foro de programación o una respuesta de inteligencia artificial sin autor. ¶ • Copiar y pegar párrafos completos: eso es plagio, aunque pongas la fuente. ¶ • Juntar resúmenes de artículos uno tras otro sin conectarlos con tu problema. ¶ • Citar en el texto autores que no aparecen en las referencias, o al revés.",
+    "TU PROTOCOLO: En la etapa tres de «Mi protocolo» registrarás al menos cinco fuentes confiables con su referencia en APA, anotarás qué aporta cada una a tu problema y redactarás tu marco teórico a partir de un índice.",
+    "PARA PENSAR: Busca en Redalyc o SciELO un artículo sobre tu tema. ¿Qué preguntó? ¿A quiénes estudió? ¿Qué encontró? ¿Qué te sirve para tu protocolo?",
+    "PARA SABER MÁS: Hernández Sampieri, R., Fernández, C. y Baptista, P. (2014). *Metodología de la investigación* (6.ª ed.). McGraw-Hill. Capítulo 4, páginas 58 a 83."
+   ]
+  },
+  {
+   "id": "1.3.3",
+   "titulo": "Etapa cuatro · El alcance de la investigación",
+   "ites": [
+    "1.2"
+   ],
+   "contenido": [
+    "PREGUNTAS DE ARRANQUE: ¶ ¶ • ¿Qué tan lejos puede llegar un estudio de dos meses? ¶ • ¿Es lo mismo decir cuántos usuarios abandonan una app que explicar por qué la abandonan?",
+    "§ Cuatro alcances",
+    "El **alcance** indica hasta dónde llegará tu estudio: no es un tipo de investigación, sino el **resultado** que esperas obtener (Hernández Sampieri et al., 2014, p. 90). Hernández Sampieri et al. describen cuatro alcances. Con ellos se responde el subtema uno punto dos del programa, sobre los tipos de investigación social cuantitativa.",
+    "TABLA: Alcance | Qué busca | Ejemplo en software ¶ Exploratorio | Examinar un tema poco estudiado o novedoso | ¿Qué se sabe del uso de la inteligencia artificial entre los alumnos de Campeche? ¶ Descriptivo | Especificar características y medir variables | ¿Cuántas horas al día usan el celular los alumnos del ITES? ¶ Correlacional | Conocer la relación entre dos o más variables | ¿Los usuarios que esperan más a que cargue la app la califican peor? ¶ Explicativo | Encontrar las causas de un fenómeno | ¿Por qué cambiar el diseño del registro aumenta las cuentas creadas?",
+    "§ Exploratorio: abrir camino",
+    "Se usa cuando el tema **casi no se ha estudiado**, o se ha estudiado en otros contextos (Hernández Sampieri et al., 2014, p. 91). Sirve para familiarizarse con el fenómeno, identificar conceptos y preparar estudios más profundos. Rara vez es el final del camino: suele abrir la puerta a otros estudios.",
+    "§ Descriptivo: decir cómo es",
+    "Busca **especificar propiedades y características** de personas, grupos o procesos: mide variables, pero no pretende decir cómo se relacionan (Hernández Sampieri et al., 2014, p. 92). Es el alcance más común en los protocolos de licenciatura y es muy útil para tomar decisiones: saber cuántos usuarios abandonan, quiénes son tus usuarios o qué funciones prefieren.",
+    "§ Correlacional: ver qué se mueve junto",
+    "Busca conocer la **relación o el grado de asociación** entre dos o más variables en un contexto (Hernández Sampieri et al., 2014, p. 93). Por ejemplo, si a mayor tiempo de carga corresponde una menor calificación de la app. Ojo: que dos cosas se muevan juntas **no significa que una cause la otra**.",
+    "IDEA CLAVE: **Correlación no es causa.** Que en los días calurosos se vendan más aguas frescas y también más ceviche no quiere decir que el ceviche provoque sed.",
+    "§ Explicativo: encontrar el porqué",
+    "Va más allá de describir o relacionar: busca las **causas** de los fenómenos y explica por qué ocurren y en qué condiciones (Hernández Sampieri et al., 2014, p. 95). Es el alcance más exigente, porque requiere controlar otras posibles explicaciones, muchas veces con experimentos.",
+    "§ ¿Cuál elegir?",
+    "Depende de **lo que ya se sabe del tema**, según tu revisión de la literatura, y de **lo que quieres lograr** con tu estudio (Hernández Sampieri et al., 2014, p. 98). Un mismo estudio puede incluir más de un alcance: por ejemplo, describir el abandono y luego relacionarlo con el tipo de celular. Para un protocolo de dos meses, lo más realista suele ser un alcance **descriptivo** o **correlacional**.",
+    "El alcance se nota en los verbos de tus objetivos. «Describir», «identificar» o «determinar cuánto» anuncian un estudio descriptivo; «relacionar» o «asociar», uno correlacional; «explicar» o «determinar las causas», uno explicativo. Revisa que tus objetivos y tu alcance digan lo mismo.",
+    "Y SI TU ESTUDIO ES CUALITATIVO: En el enfoque cualitativo no se habla de estos cuatro alcances de la misma manera: sus estudios suelen ser exploratorios y buscan **comprender a profundidad**, no medir ni probar relaciones.",
+    "ERRORES COMUNES: ¶ ¶ • Prometer un alcance explicativo con un simple cuestionario. ¶ • Decir que un estudio es correlacional pero no medir dos variables. ¶ • Concluir que una variable causa otra solo porque están relacionadas.",
+    "TU PROTOCOLO: En la etapa cuatro de «Mi protocolo» elegirás tu alcance, lo justificarás con lo que encontraste en la literatura y revisarás que los verbos de tus objetivos correspondan.",
+    "PARA PENSAR: Lee tu objetivo general. ¿Qué verbo usaste? ¿Qué alcance anuncia? ¿Es realista para siete semanas?",
+    "PARA SABER MÁS: Hernández Sampieri, R., Fernández, C. y Baptista, P. (2014). *Metodología de la investigación* (6.ª ed.). McGraw-Hill. Capítulo 5, páginas 88 a 99."
+   ]
+  },
+  {
+   "id": "1.4",
+   "titulo": "Y si tu estudio es cualitativo: planteamiento e inmersión en el campo",
+   "complemento": [
+    "Inicio del proceso cualitativo"
+   ],
+   "contenido": [
+    "PREGUNTAS DE ARRANQUE: ¶ ¶ • ¿Se puede empezar una investigación sin saber exactamente qué vas a encontrar? ¶ • ¿Qué quiere decir «entrar al campo»?",
+    "§ Un planteamiento abierto",
+    "Si elegiste la ruta cualitativa, tu planteamiento también lleva objetivos, preguntas, justificación, viabilidad y deficiencias en el conocimiento, pero con una diferencia de fondo: es **abierto, expansivo y flexible** (Hernández Sampieri et al., 2014, p. 358). No parte de variables que se van a medir, sino de un fenómeno que se quiere **comprender** desde la mirada de quienes lo viven.",
+    "TABLA: Elemento | Cuantitativo | Cualitativo ¶ Objetivo | Determinar, medir, relacionar | Comprender, explorar, describir a profundidad ¶ Pregunta | ¿Cuánto? ¿Qué relación hay? | ¿Cómo viven? ¿Qué significa? ¿Por qué lo hacen? ¶ Se ajusta | No: se fija antes de recoger datos | Sí: puede cambiar durante el estudio ¶ Se agrega | — | La definición inicial del ambiente o contexto",
+    "EN LA INDUSTRIA DEL SOFTWARE: Objetivo cualitativo: «Comprender cómo viven los adultos mayores de Campeche el uso de la banca en línea». Pregunta: «¿Qué sienten y qué dificultades encuentran los adultos mayores al hacer una transferencia desde su celular?».",
+    "§ La inmersión inicial",
+    "Antes de decidir todo, el investigador cualitativo **entra al ambiente**: visita el lugar, platica con las personas, observa y toma notas (Hernández Sampieri et al., 2014, pp. 365-370). Esta **inmersión inicial** sirve para confirmar que el lugar y las personas son adecuados para el estudio, ganar su confianza y afinar el planteamiento con lo que ve.",
+    "• **Elige el ambiente:** el lugar donde ocurre el fenómeno, como un centro de cómputo, una oficina o la casa de los usuarios.",
+    "• **Obtén el permiso** de los responsables y de las personas.",
+    "• **Observa y escucha** sin juzgar.",
+    "• **Anota todo** en notas de campo: lo que ves, lo que escuchas y lo que piensas, separando los hechos de tus impresiones.",
+    "• **Ajusta** tu planteamiento con lo que descubres.",
+    "IDEA CLAVE: En la ruta cualitativa, **el investigador es el instrumento**: su observación, su escucha y sus notas son la manera de recoger los datos.",
+    "Y SI TU ESTUDIO ES MIXTO: En el planteamiento mixto escribes una parte cuantitativa y una cualitativa, y explicas **cómo se van a integrar**. Si tu diseño empieza por lo cualitativo, la inmersión inicial te servirá también para construir después tu cuestionario.",
+    "ERRORES COMUNES: ¶ ¶ • Llegar al campo con un cuestionario cerrado y llamarlo estudio cualitativo. ¶ • Entrar sin permiso o sin explicar a las personas para qué es el estudio. ¶ • Mezclar en las notas lo que pasó con lo que opinas, sin distinguirlo.",
+    "TU PROTOCOLO: Si elegiste la ruta cualitativa, en «Mi protocolo» escribirás tu planteamiento abierto, describirás el ambiente donde harás tu estudio y cómo será tu inmersión inicial.",
+    "PARA PENSAR: Piensa en un lugar de Campeche donde podrías hacer un estudio cualitativo sobre el uso de la tecnología. ¿A quién tendrías que pedirle permiso? ¿Qué observarías en tu primera visita?",
+    "PARA SABER MÁS: Hernández Sampieri, R., Fernández, C. y Baptista, P. (2014). *Metodología de la investigación* (6.ª ed.). McGraw-Hill. Capítulo 12, páginas 356 a 376."
+   ]
+  }
+ ]
 }

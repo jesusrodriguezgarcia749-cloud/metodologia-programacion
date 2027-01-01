@@ -22,6 +22,7 @@ function tarjetaSubtema(s, bloqueNum, termino) {
     <a class="subtema-card${coincideId ? ' subtema-card-exacta' : ''}" href="tema.html?id=${encodeURIComponent(s.id)}${termino ? `&buscar=${encodeURIComponent(termino)}` : ''}">
       <span class="subtema-id">${escaparHTML(s.id)}</span>
       <span class="subtema-titulo">${escaparHTML(s.titulo)}</span>
+      ${(s.ites || []).length ? `<span class="et et-ites" style="font-size:.72rem;margin-top:6px">Programa ITES</span>` : ''}${(s.complemento || []).length ? `<span class="et et-docente" style="font-size:.72rem;margin-top:6px">Complemento del docente</span>` : ''}
     </a>`;
 }
 
