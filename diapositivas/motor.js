@@ -757,6 +757,7 @@
       .reveal .slides section tr.fragment{transition:opacity .5s ease,background-color .5s}
       .reveal .slides section .reciente{background:#FFF4DE;box-shadow:inset 7px 0 0 var(--rojo);border-radius:8px;font-size:1.09em;transition:font-size .45s ease,background-color .5s,box-shadow .5s}
       .reveal .slides section tr.reciente{transform:none!important}
+      .reveal .slides section.fit-peor .fragment:not(g):not(tr):not(.pz-tarjeta){font-size:1.09em;transition:none!important}
       .reveal .slides section ul.puntos li.reciente{padding-top:.12em;padding-bottom:.12em;margin-left:-.35em;padding-left:1.5em}
       .reveal .slides section ul.puntos li.reciente::before{left:.35em}
       .reveal .slides section tr.reciente td{background:#FFF4DE}`;
@@ -1045,14 +1046,17 @@
           sec.dataset.medida = clave;
           let f = 100;
           sec.style.fontSize = f + '%';
-          // Con pasos que se resaltan (la letra del paso reciente crece un poco), se deja un margen para que no se salga.
-          const LIM = sec.querySelector('.fragment') ? ALTO * 0.9 : ALTO;
+          // El paso reciente se resalta con letra un poco más grande: se mide como si todos los pasos estuvieran resaltados
+          // (el peor caso), para que ninguno se salga de la pantalla cuando le toque.
+          sec.classList.add('fit-peor');
+          const LIM = ALTO * 0.97;
           // Si sobra espacio, la letra crece (hasta 165 %) para que se lea en el proyector.
           for (let i = 0; i < 14 && alto(sec) * (f + 5) / f < LIM * 0.95 && f < 165; i++) { f += 5; sec.style.fontSize = f + '%'; }
           for (let i = 0; i < 12 && alto(sec) > LIM && f > 55; i++) { f -= 5; sec.style.fontSize = f + '%'; }
           sec.dataset.ajuste = f; Reveal.layout();
+          requestAnimationFrame(() => requestAnimationFrame(() => sec.classList.remove('fit-peor')));
           // Segunda revisión ya con el acomodo final: si todavía no cabe, se reduce un poco más.
-          requestAnimationFrame(() => { let g = parseFloat(sec.style.fontSize) || f; for (let i = 0; i < 12 && alto(sec) > LIM && g > 55; i++) { g -= 5; sec.style.fontSize = g + '%'; } if (g !== f) { sec.dataset.ajuste = g; Reveal.layout(); } });
+          requestAnimationFrame(() => { sec.classList.add('fit-peor'); let g = parseFloat(sec.style.fontSize) || f; for (let i = 0; i < 12 && alto(sec) > LIM && g > 55; i++) { g -= 5; sec.style.fontSize = g + '%'; } sec.classList.remove('fit-peor'); if (g !== f) { sec.dataset.ajuste = g; Reveal.layout(); } });
         };
         // Se mide al cambiar y otra vez al terminar la transición (a media transición la medida sale falsa).
         let tLuego = null;
