@@ -67,6 +67,16 @@
    ]
   },
   {
+   "id": "categoria",
+   "t": "Categoría",
+   "c": "disenos",
+   "tema": "3.2.1",
+   "d": "En el análisis cualitativo, grupo de códigos que hablan de lo mismo.",
+   "v": [
+    "categorías"
+   ]
+  },
+  {
    "id": "cita",
    "t": "Cita",
    "c": "apa",
@@ -85,6 +95,16 @@
    "d": "Asignar un número o un código a cada respuesta para poder contarla y analizarla.",
    "v": [
     "codificación"
+   ]
+  },
+  {
+   "id": "coeficiente-correlacion",
+   "t": "Coeficiente de correlación",
+   "c": "estadistica",
+   "tema": "3.2",
+   "d": "Número entre menos uno y uno que indica si dos variables van juntas, en qué dirección y con qué fuerza.",
+   "v": [
+    "coeficiente de correlación"
    ]
   },
   {
@@ -149,6 +169,16 @@
    ]
   },
   {
+   "id": "codigo-cualitativo",
+   "t": "Código cualitativo",
+   "c": "disenos",
+   "tema": "3.2.1",
+   "d": "En el análisis cualitativo, etiqueta breve que resume lo que dice un fragmento de una entrevista o una nota de campo.",
+   "v": [
+    "códigos cualitativos"
+   ]
+  },
+  {
    "id": "dato",
    "t": "Dato",
    "c": "concepto",
@@ -197,6 +227,17 @@
    ]
   },
   {
+   "id": "desviacion-estandar",
+   "t": "Desviación estándar",
+   "c": "estadistica",
+   "tema": "3.2",
+   "d": "Medida de qué tanto se alejan los datos, en promedio, de la media; si es pequeña, casi todos están cerca del promedio.",
+   "v": [
+    "desviación estándar",
+    "desviaciones estándar"
+   ]
+  },
+  {
    "id": "dialnet",
    "t": "Dialnet",
    "c": "apa",
@@ -212,6 +253,14 @@
    "v": [
     "dimensiones"
    ]
+  },
+  {
+   "id": "discusion",
+   "t": "Discusión",
+   "c": "apa",
+   "tema": "3.3",
+   "d": "Sección del reporte que interpreta los resultados, los compara con otros estudios y propone explicaciones.",
+   "v": []
   },
   {
    "id": "diseno",
@@ -396,6 +445,17 @@
    ]
   },
   {
+   "id": "significativa",
+   "t": "Estadísticamente significativa",
+   "c": "estadistica",
+   "tema": "3.2",
+   "d": "Se dice de una diferencia o relación que es poco probable que se deba a la casualidad, según una prueba estadística.",
+   "v": [
+    "estadísticamente significativo",
+    "significancia estadística"
+   ]
+  },
+  {
    "id": "estadistico",
    "t": "Estadístico",
    "c": "estadistica",
@@ -461,6 +521,16 @@
    "d": "Aquello que se estudia en una investigación: un hecho, un comportamiento, un proceso o una situación.",
    "v": [
     "fenómenos"
+   ]
+  },
+  {
+   "id": "figura",
+   "t": "Figura",
+   "c": "apa",
+   "tema": "3.3",
+   "d": "En formato APA, nombre que reciben las gráficas, diagramas e imágenes de un documento.",
+   "v": [
+    "figuras"
    ]
   },
   {
@@ -606,6 +676,16 @@
    "d": "Hipótesis que niega la relación o diferencia que propone la hipótesis de investigación; es la que se pone a prueba con la estadística."
   },
   {
+   "id": "histograma",
+   "t": "Histograma",
+   "c": "estadistica",
+   "tema": "3.2",
+   "d": "Gráfica de barras juntas que muestra cuántos casos caen en cada intervalo de una variable numérica.",
+   "v": [
+    "histogramas"
+   ]
+  },
+  {
    "id": "idea-de-investigacion",
    "t": "Idea de investigación",
    "c": "metodo",
@@ -693,6 +773,34 @@
    "d": "Razones por las que conviene hacer la investigación y beneficios que traerá: conveniencia, relevancia social, implicaciones prácticas, valor teórico y utilidad metodológica."
   },
   {
+   "id": "libro-codigos",
+   "t": "Libro de códigos",
+   "c": "estadistica",
+   "tema": "3.1",
+   "d": "Documento que indica qué número o código corresponde a cada respuesta de cada pregunta del instrumento.",
+   "v": [
+    "libro de códigos"
+   ]
+  },
+  {
+   "id": "limitaciones",
+   "t": "Limitaciones",
+   "c": "apa",
+   "tema": "3.3",
+   "d": "Lo que un estudio no pudo hacer o controlar, y que el lector debe considerar al interpretar los resultados.",
+   "v": []
+  },
+  {
+   "id": "limpiar-datos",
+   "t": "Limpiar los datos",
+   "c": "estadistica",
+   "tema": "3.1",
+   "d": "Revisar la matriz para encontrar y corregir errores de captura, regresando siempre al instrumento original.",
+   "v": [
+    "limpieza de datos"
+   ]
+  },
+  {
    "id": "deductivo",
    "t": "Lógica deductiva",
    "c": "concepto",
@@ -733,6 +841,17 @@
    "c": "estadistica",
    "tema": "2.4",
    "d": "Cuánto puede alejarse el resultado de la muestra del valor real de la población. Lo común es el cinco por ciento."
+  },
+  {
+   "id": "matriz-datos",
+   "t": "Matriz de datos",
+   "c": "estadistica",
+   "tema": "3.1",
+   "d": "Tabla donde cada fila es un caso o persona y cada columna es una variable; ahí se capturan los datos codificados.",
+   "v": [
+    "matriz de datos",
+    "base de datos"
+   ]
   },
   {
    "id": "media",
@@ -1073,6 +1192,14 @@
    ]
   },
   {
+   "id": "rango",
+   "t": "Rango",
+   "c": "estadistica",
+   "tema": "3.2",
+   "d": "La diferencia entre el valor más alto y el más bajo de una variable.",
+   "v": []
+  },
+  {
    "id": "recoleccion-datos",
    "t": "Recolección de datos",
    "c": "metodo",
@@ -1173,6 +1300,29 @@
    ]
   },
   {
+   "id": "tabla-cruzada",
+   "t": "Tabla cruzada",
+   "c": "estadistica",
+   "tema": "3.1",
+   "d": "Tabla que combina dos variables para ver cómo se reparten los casos entre ellas; también se llama tabla de contingencia.",
+   "v": [
+    "tabla cruzada",
+    "tablas cruzadas",
+    "tabla de contingencia"
+   ]
+  },
+  {
+   "id": "tabla-frecuencias",
+   "t": "Tabla de frecuencias",
+   "c": "estadistica",
+   "tema": "3.1",
+   "d": "Tabla que muestra cuántas veces aparece cada respuesta y qué porcentaje del total representa.",
+   "v": [
+    "tabla de frecuencias",
+    "tablas de frecuencias"
+   ]
+  },
+  {
    "id": "tabular",
    "t": "Tabular",
    "c": "estadistica",
@@ -1199,6 +1349,17 @@
    "c": "disenos",
    "tema": "2.3.2",
    "d": "Diseño cualitativo que construye una explicación del fenómeno a partir de los datos recogidos."
+  },
+  {
+   "id": "transcripcion",
+   "t": "Transcripción",
+   "c": "disenos",
+   "tema": "3.2.1",
+   "d": "Escritura palabra por palabra de lo que se dijo en una entrevista o un grupo de enfoque.",
+   "v": [
+    "transcribir",
+    "transcripciones"
+   ]
   },
   {
    "id": "triangulacion",
@@ -1235,11 +1396,31 @@
    "d": "Grado en que un instrumento mide realmente la variable que pretende medir."
   },
   {
+   "id": "valor-p",
+   "t": "Valor p",
+   "c": "estadistica",
+   "tema": "3.2",
+   "d": "Probabilidad de encontrar un resultado así de grande si en realidad no hubiera diferencia ni relación; si es menor a cero punto cero cinco, se considera significativo.",
+   "v": [
+    "valor p"
+   ]
+  },
+  {
    "id": "valor-teorico",
    "t": "Valor teórico",
    "c": "metodo",
    "tema": "1.3.1",
    "d": "Criterio de justificación: si la investigación aporta conocimiento nuevo o llena un hueco de lo que se sabe."
+  },
+  {
+   "id": "variabilidad",
+   "t": "Variabilidad",
+   "c": "estadistica",
+   "tema": "3.2",
+   "d": "Qué tan distintos o dispersos son los datos entre sí; se mide con el rango y la desviación estándar.",
+   "v": [
+    "dispersión"
+   ]
   },
   {
    "id": "variable",

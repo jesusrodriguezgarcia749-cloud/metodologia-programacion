@@ -7,7 +7,7 @@
 // Si se llega con ?buscar=término, ese término se resalta y la página salta
 // automáticamente al primer párrafo donde aparece.
 
-const DATA_FILES = Array.from({ length: 2 }, (_, i) => `data/bloque${i + 1}.json`);
+const DATA_FILES = Array.from({ length: 3 }, (_, i) => `data/bloque${i + 1}.json`);
 
 const LAB = {};
 function enlaceLab(id) {

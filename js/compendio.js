@@ -2,7 +2,7 @@
 // datos (uno por Tema), dibuja cada Tema con sus subtemas como tarjetas que
 // llevan a tema.html?id=X, y filtra en vivo según lo que se escriba en el buscador.
 
-const DATA_FILES = Array.from({ length: 2 }, (_, i) => `data/bloque${i + 1}.json`);
+const DATA_FILES = Array.from({ length: 3 }, (_, i) => `data/bloque${i + 1}.json`);
 
 function escaparHTML(str) {
   const div = document.createElement('div');
