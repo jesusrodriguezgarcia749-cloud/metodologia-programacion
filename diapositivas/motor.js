@@ -936,6 +936,15 @@
       .masc.celebra .m-bi,.masc.celebra .m-bd{animation:mSaludo .3s ease-in-out infinite alternate}
       .masc .m-ojos{animation:mParpadeo 4s infinite;transform-box:fill-box;transform-origin:center}
       .masc .m-antena{animation:mLuz 1.2s ease-in-out infinite alternate}
+      .masc.paseo{width:340px;height:510px;bottom:-1%;left:-32%;--esc:1.12}
+      .masc.paseo.anda{animation:mPaseo 10.4s linear forwards}
+      .masc.paseo.regreso{left:auto;right:-32%}.masc.paseo.regreso.anda{animation-name:mPaseoR}
+      .masc.paseo.regreso svg{transform:scaleX(-1)}
+      .masc.paseo .globo{left:50%;right:auto;bottom:97%;transform-origin:50% 100%;translate:-50% 0;max-width:640px}
+      .masc.paseo .globo::after{left:50%;margin-left:-12px}
+      .masc.paseo.celebra .m-cuerpo{animation:mBrinco .45s cubic-bezier(.3,1.6,.5,1) infinite alternate}
+      @keyframes mPaseo{from{left:-32%}to{left:110%}}
+      @keyframes mPaseoR{from{right:-32%}to{right:110%}}
       @keyframes mPaso{from{transform:rotate(18deg)}to{transform:rotate(-18deg)}}
       @keyframes mBob{from{transform:translateY(0)}to{transform:translateY(-6px)}}
       @keyframes mSaludo{from{transform:rotate(-10deg)}to{transform:rotate(22deg)}}
@@ -962,40 +971,29 @@
     const poner = () => {
       quitar(); if (!on) return;
       const sec = Reveal.getCurrentSlide(), i = secciones.indexOf(sec), m = datos[i]; if (!m) return;
-      const lado = m.lado || (m.accion === 'cruzar' ? 'izq' : 'der');
+      // Siempre cruza la pantalla caminando, grande: entra, dice su frase sin detenerse y sale de escena.
+      // Así se ve bien y no estorba, porque nunca se queda encima del texto.
+      const regreso = m.lado === 'der' || (m.lado !== 'izq' && i % 2 === 1);   // alterna el sentido para que no se vea repetido
       const el = document.createElement('div');
-      el.className = `masc ${lado} a-${m.accion || 'asomar'}`;
+      el.className = `masc paseo camina ${regreso ? 'regreso' : ''}`;
       el.innerHTML = SVG + (m.texto ? `<div class="globo">${m.texto}</div>` : '');
-      sec.appendChild(el);
-      // Espera a que termine la transición y el ajuste de tamaño de la diapositiva para medir bien dónde no tapa.
       el.style.visibility = 'hidden';
+      sec.appendChild(el);
       const t = (ms, fn) => timers.push(setTimeout(fn, ms));
       let listo = false;
       const arrancar = () => {
         if (listo || !el.isConnected) return; listo = true;
         Reveal.off('slidetransitionend', alTerminar);
-        colocar(el, sec, m); el.style.visibility = '';
-        animar();
-        if (Number(el.dataset.tapa) > 0 && m.accion !== 'cruzar') t(m.accion === 'celebrar' ? 4200 : 5200, () => { el.style.animation = 'none'; void el.offsetWidth; el.classList.add('sale'); t(800, () => el.remove()); });
+        el.style.visibility = ''; el.classList.add('anda');
+        t(1400, () => el.classList.add('habla'));
+        if (m.accion === 'celebrar') { t(3600, () => el.classList.add('celebra')); t(5400, () => el.classList.remove('celebra')); }
+        if (m.accion === 'saludar') { t(3000, () => el.classList.add('saluda')); t(5000, () => el.classList.remove('saluda')); }
+        t(8200, () => el.classList.remove('habla'));
+        t(10600, () => el.remove());
       };
-      const alTerminar = () => t(180, arrancar);
+      const alTerminar = () => t(150, arrancar);
       Reveal.on('slidetransitionend', alTerminar);
-      t(1300, arrancar);
-      const animar = () => {
-      if (m.accion === 'cruzar') {
-        el.classList.add('camina');
-        t(3400, () => { el.classList.remove('camina'); el.classList.add('saluda', 'habla'); });
-        t(5600, () => { el.classList.remove('saluda', 'habla'); el.classList.add('camina'); });
-        t(9200, () => el.remove());
-      } else if (m.accion === 'celebrar') {
-        t(500, () => el.classList.add('celebra', 'habla'));
-      } else if (m.accion === 'saludar') {
-        t(600, () => el.classList.add('saluda', 'habla'));
-        t(3200, () => el.classList.remove('saluda'));
-      } else {
-        t(700, () => el.classList.add('habla'));
-      }
-      };
+      t(1200, arrancar);
     };
     Reveal.on('slidechanged', poner); Reveal.on('ready', poner);
     document.addEventListener('keydown', e => {
