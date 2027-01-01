@@ -872,6 +872,46 @@
       </g>
     </g></svg>`;
 
+
+  // Busca el lugar donde la mascota y su globo no tapen letras, imágenes ni diagramas:
+  // prueba esquinas (derecha e izquierda) y tamaños; si ninguno queda libre, usa el que menos tape.
+  const SEL_TEXTO = "h1,h2,h3,p,li,td,th,.etiqueta,.duracion,text,img,canvas,button,select,.pz-tarjeta,.en-qr,.tabla-pasos,iframe";
+  function tapado(el, sec) {
+    const cajas = [el.querySelector("svg"), el.querySelector(".globo")].filter(Boolean).map(x => x.getBoundingClientRect());
+    let t = 0;
+    sec.querySelectorAll(SEL_TEXTO).forEach(e => {
+      if (e.closest(".masc")) return;
+      // Cuenta también los pasos que aún no aparecen: cuando aparezcan, tampoco deben quedar tapados.
+      for (const b of e.getClientRects()) for (const a of cajas) {
+        const w = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        if (w > 0 && h > 0) t += w * h;
+      }
+    });
+    // Si el globo o la mascota se salen de la pantalla, cuenta como si taparan mucho.
+    const W = innerWidth, H = innerHeight;
+    for (const a of cajas) { const fuera = Math.max(0, -a.left) + Math.max(0, a.right - W) + Math.max(0, -a.top) + Math.max(0, a.bottom - H); t += fuera * 400; }
+    return t;
+  }
+  function colocar(el, sec, m) {
+    const anim = el.style.animation; el.style.animation = "none"; el.classList.add("habla", "midiendo");
+    const poner2 = (lado, esc, alto, arriba) => {
+      el.classList.toggle("izq", lado === "izq"); el.classList.toggle("der", lado === "der"); el.classList.toggle("arriba", !!arriba);
+      el.style.width = 200 * esc + "px"; el.style.height = 300 * esc + "px"; el.style.setProperty("--esc", esc);
+      if (alto != null) { el.style.left = alto + "%"; el.style.right = "auto"; el.style.setProperty("--alto", alto + "%"); }
+      else { el.style.left = ""; el.style.right = ""; }
+    };
+    const cand = [];
+    const escalas = [1, .82, .66, .52];
+    if (m.accion === "cruzar") { for (const e of escalas) for (const ar of [false, true]) for (const a of [40, 55, 25, 70, 10, 82]) cand.push(["izq", e, a, ar]); }
+    else { const pref = m.lado || "der", otro = pref === "der" ? "izq" : "der"; for (const e of escalas) for (const ar of [false, true]) { cand.push([pref, e, null, ar]); cand.push([otro, e, null, ar]); for (const a of [60, 20, 40, 75]) cand.push(["izq", e, a, ar]); } }
+    let mejor = null;
+    for (const c of cand) { poner2(...c); const t = tapado(el, sec); if (!mejor || t < mejor.t) mejor = { c, t }; if (t === 0) break; }
+    poner2(...mejor.c);
+    if (m.accion === "cruzar") { el.style.left = ""; }
+    el.classList.remove("habla", "midiendo"); void el.offsetWidth; el.style.animation = anim;
+    el.dataset.tapa = Math.round(mejor.t);
+  }
+
   function activarMascota() {
     const prog = /programaci/i.test(location.pathname + ' ' + (P.materia || ''));
     const NOMBRE = prog ? 'Bit' : 'Chef Lupa', SVG = prog ? SVG_BIT : SVG_CHEF;
@@ -880,11 +920,11 @@
     st.textContent = `
       .masc{position:absolute;bottom:1%;width:200px;height:300px;z-index:40;pointer-events:none}
       .masc svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 10px rgba(0,0,0,.22))}
-      .masc .globo{position:absolute;bottom:88%;left:62%;background:#FFFDF8;color:#16213A;border:4px solid #16213A;border-radius:22px;padding:.45em .8em;font:600 30px/1.25 "Public Sans",sans-serif;width:max-content;max-width:520px;opacity:0;transform:scale(.4) translateY(20px);transform-origin:0 100%;transition:opacity .35s,transform .45s cubic-bezier(.3,1.5,.5,1);text-align:left}
+      .masc .globo{position:absolute;bottom:88%;left:62%;font-size:calc(30px * var(--esc,1)) !important;background:#FFFDF8;color:#16213A;border:4px solid #16213A;border-radius:22px;padding:.45em .8em;font:600 30px/1.25 "Public Sans",sans-serif;width:max-content;max-width:520px;opacity:0;transform:scale(.4) translateY(20px);transform-origin:0 100%;transition:opacity .35s,transform .45s cubic-bezier(.3,1.5,.5,1);text-align:left}
       .masc .globo b{color:#C0503F}
       .masc .globo::after{content:"";position:absolute;left:18px;bottom:-22px;border:12px solid transparent;border-top:14px solid #16213A}
-      .masc.der .globo{left:auto;right:62%;transform-origin:100% 100%}.masc.der .globo::after{left:auto;right:18px}
-      .masc.habla .globo{opacity:1;transform:none}
+      .masc.der .globo{left:auto;right:62%;transform-origin:100% 100%}.masc.der .globo::after{left:auto;right:18px}.masc.arriba .globo{bottom:102%;left:0;right:auto;max-width:430px}.masc.arriba.der .globo{left:auto;right:0}.masc.arriba .globo::after{left:40px}.masc.arriba.der .globo::after{left:auto;right:40px}
+      .masc.habla .globo{opacity:1;transform:none}.masc.midiendo .globo{transition:none}
       .masc .m-pierna{transform-box:fill-box;transform-origin:50% 0}
       .masc .m-brazo{transform-box:fill-box}
       .masc .m-bd{transform-origin:10% 20%}.masc .m-bi{transform-origin:90% 10%}
@@ -902,12 +942,12 @@
       @keyframes mBrinco{from{transform:translateY(0)}to{transform:translateY(-38px)}}
       @keyframes mParpadeo{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
       @keyframes mLuz{from{fill:#F2C14E}to{fill:#FF7A59}}
-      @keyframes mCruza{0%{left:-16%}38%{left:42%}62%{left:42%}100%{left:112%}}
+      @keyframes mCruza{0%{left:-16%}38%{left:var(--alto,42%)}62%{left:var(--alto,42%)}100%{left:112%}}
       @keyframes mAsoma{from{transform:translateY(115%)}to{transform:none}}
       .masc.a-cruzar{animation:mCruza 9s linear forwards}
       .masc.a-cruzar svg{transform:scaleX(1)}
       .masc.a-asomar,.masc.a-saludar,.masc.a-celebrar{animation:mAsoma .9s cubic-bezier(.2,1.2,.4,1) both}
-      .masc.izq{left:1.5%}.masc.der{right:1.5%}
+      .masc.sale{transform:translateY(125%);transition:transform .7s ease-in}.masc.sale .globo{opacity:0}.masc.izq{left:1.5%}.masc.der{right:1.5%}
       .masc.der svg{transform:scaleX(-1)}`;
     document.head.appendChild(st);
     const secciones = [...document.querySelectorAll('.reveal .slides > section')];
@@ -927,7 +967,21 @@
       el.className = `masc ${lado} a-${m.accion || 'asomar'}`;
       el.innerHTML = SVG + (m.texto ? `<div class="globo">${m.texto}</div>` : '');
       sec.appendChild(el);
+      // Espera a que termine la transición y el ajuste de tamaño de la diapositiva para medir bien dónde no tapa.
+      el.style.visibility = 'hidden';
       const t = (ms, fn) => timers.push(setTimeout(fn, ms));
+      let listo = false;
+      const arrancar = () => {
+        if (listo || !el.isConnected) return; listo = true;
+        Reveal.off('slidetransitionend', alTerminar);
+        colocar(el, sec, m); el.style.visibility = '';
+        animar();
+        if (Number(el.dataset.tapa) > 0 && m.accion !== 'cruzar') t(m.accion === 'celebrar' ? 4200 : 5200, () => { el.style.animation = 'none'; void el.offsetWidth; el.classList.add('sale'); t(800, () => el.remove()); });
+      };
+      const alTerminar = () => t(180, arrancar);
+      Reveal.on('slidetransitionend', alTerminar);
+      t(1300, arrancar);
+      const animar = () => {
       if (m.accion === 'cruzar') {
         el.classList.add('camina');
         t(3400, () => { el.classList.remove('camina'); el.classList.add('saluda', 'habla'); });
@@ -941,6 +995,7 @@
       } else {
         t(700, () => el.classList.add('habla'));
       }
+      };
     };
     Reveal.on('slidechanged', poner); Reveal.on('ready', poner);
     document.addEventListener('keydown', e => {
@@ -978,7 +1033,7 @@
         window.addEventListener('resize', () => { const w = anchoDiap(); if (w !== Reveal.getConfig().width) Reveal.configure({ width: w }); });
         // Que nada quede fuera de pantalla: si el contenido de la diapositiva no cabe en 720 px, se reduce la letra hasta que quepa.
         // Alto del contenido sin contar globos flotantes (las definiciones del glosario son absolutas y engañaban a scrollHeight).
-        const alto = sec => { let m = 0; for (const c of sec.children) { if (c.matches('aside, .notes, script, style') || getComputedStyle(c).position === 'absolute') continue; m = Math.max(m, c.offsetTop + c.offsetHeight); } return m; };
+        const alto = sec => { let m = 0; for (const c of sec.children) { if (c.matches('aside, .notes, script, style') || (getComputedStyle(c).position === 'absolute' && !c.matches('.banda'))) continue; m = Math.max(m, c.offsetTop + c.offsetHeight); } return m; };
         const ALTO = 700, ajustar = () => {
           const sec = Reveal.getCurrentSlide(); if (!sec) return;
           // Presentaciones con tamaños ya revisados (ajusteFijo: true): la letra se queda al 100 %, salvo «ajuste» propio de la diapositiva.
@@ -992,12 +1047,14 @@
           sec.dataset.medida = clave;
           let f = 100;
           sec.style.fontSize = f + '%';
+          // Con pasos que se resaltan (la letra del paso reciente crece un poco), se deja un margen para que no se salga.
+          const LIM = sec.querySelector('.fragment') ? ALTO * 0.9 : ALTO;
           // Si sobra espacio, la letra crece (hasta 165 %) para que se lea en el proyector.
-          for (let i = 0; i < 14 && alto(sec) * (f + 5) / f < ALTO * 0.95 && f < 165; i++) { f += 5; sec.style.fontSize = f + '%'; }
-          for (let i = 0; i < 12 && alto(sec) > ALTO && f > 55; i++) { f -= 5; sec.style.fontSize = f + '%'; }
+          for (let i = 0; i < 14 && alto(sec) * (f + 5) / f < LIM * 0.95 && f < 165; i++) { f += 5; sec.style.fontSize = f + '%'; }
+          for (let i = 0; i < 12 && alto(sec) > LIM && f > 55; i++) { f -= 5; sec.style.fontSize = f + '%'; }
           sec.dataset.ajuste = f; Reveal.layout();
           // Segunda revisión ya con el acomodo final: si todavía no cabe, se reduce un poco más.
-          requestAnimationFrame(() => { let g = parseFloat(sec.style.fontSize) || f; for (let i = 0; i < 12 && alto(sec) > ALTO && g > 55; i++) { g -= 5; sec.style.fontSize = g + '%'; } if (g !== f) { sec.dataset.ajuste = g; Reveal.layout(); } });
+          requestAnimationFrame(() => { let g = parseFloat(sec.style.fontSize) || f; for (let i = 0; i < 12 && alto(sec) > LIM && g > 55; i++) { g -= 5; sec.style.fontSize = g + '%'; } if (g !== f) { sec.dataset.ajuste = g; Reveal.layout(); } });
         };
         // Se mide al cambiar y otra vez al terminar la transición (a media transición la medida sale falsa).
         let tLuego = null;
