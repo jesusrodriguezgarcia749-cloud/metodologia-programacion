@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>De la idea al planteamiento · Métodos de la investigación</title>
+</head>
+<body>
+<!-- =====================================================================
+     Sesión 2 · Miércoles 13 de enero, 7:00 a 10:00 · Las diez etapas, la idea y el planteamiento
+     ===================================================================== -->
+<script>
+const PRESENTACION = {
+  materia: "Métodos de la investigación",
+
+  diapositivas: [
+    { tipo: "portadaDia",
+      tema: "Programa ITES 1.2 y 1.3 · Etapas uno y dos",
+      dia: "Miércoles 13 de enero · Sesión 2 de 7",
+      titulo: "De la idea al planteamiento",
+      subtitulo: "Las diez etapas, la idea y el planteamiento del problema",
+      duracion: "3 horas",
+      imagen: "img/metodo/06-planteamiento.jpg",
+      mascota: { accion: "saludar", texto: ["¡Bienvenidos de vuelta! ¿Cómo les fue con la <b>autogestiva</b>?", "Hoy convertimos su tema en un <b>problema de investigación</b>."] },
+      minutos: "0-2" },
+
+    { tipo: "plataforma",
+      etiqueta: "Calentamiento", tipoAct: "Juego · sin calificación",
+      titulo: "¿Amplio o delimitado?",
+      enlace: "../tareas.html#amplio-delimitado", textoEnlace: "Tareas → ¿Amplio o delimitado?",
+      pasos: [
+        "Entra a **Tareas → ¿Amplio o delimitado?**",
+        "Nivel **Básico**, con **Modo reto**.",
+        "¿El tema todavía es **amplio** o ya está **delimitado**?"
+      ],
+      pasoAPaso: true,
+      evaluacion: "Formativo",
+      notas: "Cinco minutos. Antes de clase, revisa en el Panel → Tareas la autogestiva uno: quién la entregó, los boletos de salida y las actividades escritas. Anota dos temas que hayan quedado amplios para usarlos hoy, sin decir de quién son.",
+      minutos: "2-7" },
+
+    { tipo: "objetivos",
+      intro: "En casa ya estudiaste las diez etapas y la idea. Hoy aclaramos dudas y damos el siguiente paso.",
+      puntos: [
+        "Repasar lo que estudiaste en tu **autogestiva uno**.",
+        "Revisar tu **tema delimitado** con el embudo.",
+        "Aprender los **cinco elementos del planteamiento del problema**.",
+        "Escribir en equipo el **planteamiento** de tres temas.",
+        "Empezar el **planteamiento de tu protocolo**."
+      ],
+      pasoAPaso: true,
+      minutos: "7-8" },
+
+    { tipo: "repaso",
+      titulo: "¿Qué estudiaste en tu autogestiva?",
+      preguntas: [
+        { pregunta: "¿Por qué se dice que el proceso cuantitativo es secuencial?", respuesta: "Porque cada etapa usa lo que dejó la anterior: **no se brinca ninguna**, aunque se puede regresar a ajustar." },
+        { pregunta: "¿Cuáles son los tres momentos del proceso?", respuesta: "**Pensar** (etapas uno a cuatro), **planear** (cinco a siete) y **hacer** (ocho a diez)." },
+        { pregunta: "¿Cuáles son las cuatro preguntas del embudo?", respuesta: "**Qué exactamente, con quiénes, dónde y cuándo.**" }
+      ],
+      minutos: "8-11" },
+
+    { tipo: "pregunta",
+      pregunta: "En su boleto de salida, muchos escribieron qué les costó más. ¿Qué fue lo más difícil de la autogestiva?",
+      respuesta: "Lo más común suele ser **delimitar sin quedarse cortos** y **elegir entre tres ideas**. Hoy lo practicamos con más calma.",
+      evaluacion: "Participación",
+      notas: "Lee dos o tres dudas de los boletos de salida, sin decir quién las escribió. Resuélvelas aquí o anótalas para la parte del embudo.",
+      minutos: "11-14" },
+
+    { tipo: "viajeMapa",
+      titulo: "Hoy: etapas uno y dos",
+      etapa: 1,
+      texto: "Cerramos la **etapa uno, la idea**, y entramos a la **etapa dos, el planteamiento del problema**.",
+      minutos: "14-15" },
+
+    { tipo: "tablaPasos",
+      titulo: "Las diez etapas en tres momentos",
+      revelar: "fila",
+      columnas: ["Momento", "Etapas", "La pregunta que responde"],
+      filas: [
+        ["**Pensar**", "Idea, planteamiento, literatura, alcance", "¿Qué quiero saber y por qué?"],
+        ["**Planear**", "Hipótesis y variables, diseño, muestra", "¿Cómo lo voy a averiguar y con quiénes?"],
+        ["**Hacer**", "Recolección, análisis, reporte", "¿Qué encontré y qué significa?"]
+      ],
+      pie: "Como un proyecto de software: **análisis, diseño e implementación**.",
+      notas: "Compendio, apartado uno punto dos. Pregunta en qué momento están hoy: pensar.",
+      minutos: "15-18" },
+
+    { tipo: "pregunta",
+      pregunta: "¿Por qué no se puede elegir la muestra antes de escribir el planteamiento?",
+      respuesta: "Porque la muestra depende de **a quiénes** se refiere tu problema. Si todavía no sabes qué vas a estudiar, no sabes **a quiénes** preguntar ni **cuántos** necesitas.",
+      evaluacion: "Participación",
+      minutos: "18-20" },
+
+    { tipo: "tema",
+      titulo: "La idea: de lo vago a lo preciso",
+      etiqueta: "Etapa uno",
+      puntos: [
+        "Las ideas **llegan vagas**, y eso es normal.",
+        "Salen de la **experiencia**, de **lecturas**, de **conversaciones**, de **observaciones**, de **teorías** y de **intuiciones**.",
+        "Antes de emocionarte, averigua **qué ya se sabe**.",
+        "Una idea puede ser **novedosa** aunque el tema ya se haya estudiado: otro lugar, otra población, otra tecnología."
+      ],
+      pasoAPaso: true,
+      mascota: { accion: "cruzar", texto: ["Las ideas llegan como <b>código sin depurar</b>…", "…y el trabajo es <b>dejarlas funcionando</b>."] },
+      minutos: "20-22" },
+
+    { tipo: "tabla",
+      titulo: "¿Tu idea vale la pena?",
+      columnas: ["Criterio", "Pregúntate", "Ejemplo en software"],
+      filas: [
+        ["**Te motiva**", "¿Me va a interesar todo el curso?", "Me toca de cerca: uso la plataforma todos los días"],
+        ["**Es novedosa**", "¿Aporta algo en este lugar o con esta gente?", "Hay estudios en grandes tiendas, no en comercios de Campeche"],
+        ["**Sirve para algo**", "¿A quién le ayuda saberlo?", "El dueño sabrá qué parte del sistema corregir"],
+        ["**Es posible de estudiar**", "¿Tengo tiempo, acceso y permisos?", "Puedo encuestar a mis compañeros esta semana"]
+      ],
+      pasoAPaso: true,
+      notas: "Compendio, apartado uno punto tres. Pide que revisen en silencio si su idea de la autogestiva pasa los cuatro criterios.",
+      minutos: "22-25" },
+
+    { tipo: "diagramaPasos",
+      titulo: "El embudo, con un tema de software",
+      intro: "Cuatro preguntas cierran el tema hasta que se puede investigar. Avanza (→).",
+      notas: "Compendio, apartado uno punto tres. En cada paso, pide que propongan cómo cerrar el tema antes de mostrar la tarjeta.",
+      svg: `<svg viewBox="0 0 640 430" role="img" aria-label="Embudo para delimitar un tema: tema amplio, qué, con quiénes, dónde, cuándo y tema delimitado"><g font-family="Public Sans,sans-serif" text-anchor="middle"><g data-paso="0" data-anim="resaltar"><path d="M20 14 H620 L575 80 H65 Z" fill="#EDEFF2" stroke="#5B6B86" stroke-width="4"/><text x="320" y="56" font-size="26" font-weight="700" fill="#252734">Tema amplio</text></g><g data-paso="1" data-anim="resaltar"><path d="M70 88 H570 L530 148 H110 Z" fill="#E3ECF8" stroke="#2E6FA8" stroke-width="4"/><text x="320" y="127" font-size="25" font-weight="700" fill="#1F4E8C">¿Qué exactamente?</text></g><g data-paso="2" data-anim="resaltar"><path d="M115 156 H525 L488 216 H152 Z" fill="#E2F1E6" stroke="#3F7A4F" stroke-width="4"/><text x="320" y="195" font-size="25" font-weight="700" fill="#2E5E3B">¿Con quiénes?</text></g><g data-paso="3" data-anim="resaltar"><path d="M157 224 H483 L448 284 H192 Z" fill="#FCEBDD" stroke="#E07B39" stroke-width="4"/><text x="320" y="263" font-size="25" font-weight="700" fill="#A8541F">¿Dónde?</text></g><g data-paso="4" data-anim="resaltar"><path d="M197 292 H443 L410 352 H230 Z" fill="#F1E6F6" stroke="#8E5BA8" stroke-width="4"/><text x="320" y="331" font-size="25" font-weight="700" fill="#6B3F82">¿Cuándo?</text></g><g data-paso="5" data-anim="resaltar"><rect x="205" y="362" width="230" height="58" rx="14" fill="#FFF4DE" stroke="#C0503F" stroke-width="4"/><text x="320" y="399" font-size="23" font-weight="700" fill="#C0503F">Tema delimitado</text></g></g></svg>`,
+      pasos: [
+        { num: "0", titulo: "Tema amplio", color: "#5B6B86", texto: "Empezamos con el tema como se nos ocurrió: **la ciberseguridad**." },
+        { num: "1", titulo: "¿Qué exactamente?", color: "#2E6FA8",
+          pregunta: "De toda la ciberseguridad, ¿qué parte estudiarías?",
+          respuesta: "Por ejemplo, **los hábitos de manejo de contraseñas**." },
+        { num: "2", titulo: "¿Con quiénes?", color: "#3F7A4F", texto: "¿De quiénes? **Los estudiantes de licenciatura**, que usan muchas cuentas." },
+        { num: "3", titulo: "¿Dónde?", color: "#E07B39", texto: "¿En qué lugar? **En el ITES René Descartes**, donde tienes acceso a los grupos." },
+        { num: "4", titulo: "¿Cuándo?", color: "#8E5BA8", texto: "¿En qué periodo? **Durante febrero de 2027.**" },
+        { num: "5", titulo: "Tema delimitado", color: "#C0503F", texto: "**Los hábitos de manejo de contraseñas de los estudiantes de licenciatura del ITES René Descartes durante febrero de 2027.**" }
+      ],
+      mascota: { accion: "asomar", texto: ["Cuatro preguntas…", "<b>Qué, con quiénes, dónde y cuándo.</b> ¡Igual que un filtro!"] },
+      minutos: "25-32" },
+
+    { tipo: "pregunta",
+      pregunta: "Entre todos: delimitemos «la inteligencia artificial».",
+      respuesta: "Una posibilidad: **el uso de asistentes de inteligencia artificial para programar en estudiantes de octavo de Programación del ITES durante febrero de 2027.** Revisen que tenga las cuatro partes.",
+      evaluacion: "Participación",
+      notas: "Escribe en el pizarrón lo que vayan proponiendo para cada pregunta del embudo. Si se quedan en «la inteligencia artificial en la educación», pregunta: ¿de quiénes?, ¿dónde?",
+      minutos: "32-36" },
+
+    { tipo: "tema",
+      titulo: "Ni tan amplio, ni tan estrecho",
+      puntos: [
+        "**Demasiado amplio:** «la ciberseguridad en México». No cabe en siete semanas.",
+        "**Demasiado estrecho:** «la contraseña de mi amigo Pedro el martes». No le sirve a nadie más.",
+        "**El tema justo:** pequeño para estudiarse, pero **interesante para otros**.",
+        "**La prueba final:** si mañana empezaras, ¿sabrías a dónde ir, con quién hablar y qué registrar?"
+      ],
+      pasoAPaso: true,
+      minutos: "36-38" },
+
+    { tipo: "encuesta",
+      id: "p2-tema-claro",
+      pregunta: "¿Qué tan claro tienes tu tema?",
+      opciones: ["Muy claro", "Más o menos", "Todavía no", "Cambié de tema"],
+      notas: "Si muchos dicen «todavía no», dedica unos minutos más al embudo antes de pasar al planteamiento.",
+      minutos: "38-40" },
+
+    { tipo: "pausa",
+      titulo: "¡Pausa activa!",
+      duracion: "2 minutos",
+      texto: "De pie. Junta las palmas frente al pecho y empuja diez segundos, como si quisieras aplastar una pelota. Suelta. Gira la cabeza despacio hacia un lado y hacia el otro. Termina con tres respiraciones largas, inhalando por la nariz.",
+      minutos: "40-42" },
+
+    { tipo: "viajeMapa",
+      titulo: "Ahora: etapa dos",
+      etapa: 2,
+      texto: "Con el tema delimitado, pasamos al **planteamiento del problema**.",
+      minutos: "42-43" },
+
+    { tipo: "tema",
+      titulo: "Plantear es afinar la idea",
+      etiqueta: "Programa ITES 1.3",
+      puntos: [
+        "Plantear el problema es **afinar y estructurar más formalmente la idea** de investigación (Hernández Sampieri et al., 2014).",
+        "Es el **corazón** del protocolo: de él salen el método, la muestra y el instrumento.",
+        "Un buen planteamiento responde **qué** quieres saber, **para qué** y si **se puede** hacer."
+      ],
+      pasoAPaso: true,
+      mascota: { accion: "cruzar", texto: ["El planteamiento es como los <b>requerimientos</b> de un sistema…", "…si están mal, todo lo demás sale mal."] },
+      minutos: "43-45" },
+
+    { tipo: "tabla",
+      titulo: "Los cinco elementos del planteamiento",
+      columnas: ["Elemento", "Responde"],
+      filas: [
+        ["**Objetivos**", "¿A dónde quiero llegar?"],
+        ["**Preguntas de investigación**", "¿Qué quiero responder?"],
+        ["**Justificación**", "¿Para qué sirve y a quién ayuda?"],
+        ["**Viabilidad**", "¿Tengo el tiempo, el acceso y los permisos?"],
+        ["**Deficiencias en el conocimiento**", "¿Qué falta saber de mi tema?"]
+      ],
+      pasoAPaso: true,
+      notas: "Compendio, apartado uno punto tres punto uno. Los cinco están en el paso dos de «Mi protocolo».",
+      minutos: "45-48" },
+
+    { tipo: "observa",
+      titulo: "Los objetivos: a dónde quieres llegar",
+      etiqueta: "Elemento uno",
+      imagen: "img/metodo/06-planteamiento.jpg",
+      puntos: [
+        "El **objetivo general** dice a dónde quieres llegar; los **específicos** son los **pasos** para llegar.",
+        "Empiezan con un **verbo en infinitivo**: determinar, identificar, describir, relacionar.",
+        "El verbo debe **poder comprobarse**: al final dirás «sí, lo hice» o «no».",
+        "Repiten los datos del tema: **qué, con quiénes, dónde y cuándo**."
+      ],
+      pasoAPaso: true,
+      notas: "Es como el criterio de aceptación de una tarea en un proyecto: si no se puede comprobar, nunca sabrás si terminaste.",
+      minutos: "48-51" },
+
+    { tipo: "tabla",
+      titulo: "Verbos que sirven y verbos que no",
+      columnas: ["Alcance", "Verbos que funcionan", "Ejemplo"],
+      filas: [
+        ["**Exploratorio**", "Explorar, indagar, identificar", "Identificar las herramientas digitales de los comercios de la colonia"],
+        ["**Descriptivo**", "Describir, determinar, cuantificar", "Determinar en qué paso abandonan la compra"],
+        ["**Correlacional**", "Relacionar, asociar, comparar", "Relacionar el tiempo de carga con el abandono"],
+        ["**Explicativo**", "Evaluar, determinar el efecto", "Evaluar el efecto del nuevo formulario en los registros"],
+        ["**No sirven**", "Conocer, entender, saber, ver", "«Conocer el uso de la tecnología» no se puede comprobar"]
+      ],
+      pasoAPaso: true,
+      notas: "El alcance lo veremos a fondo la próxima semana; hoy basta con reconocer los verbos.",
+      minutos: "51-54" },
+
+    { tipo: "video",
+      titulo: "Cómo se formulan los objetivos",
+      youtube: "https://www.youtube.com/watch?v=JKIh414cxqQ",
+      pie: "«Formulación de objetivos de investigación», Laboratorio SocialesJTR. Mientras lo ves, anota los verbos que recomienda.",
+      notas: "Video recomendado en los materiales de la Universidad Abierta y a Distancia de México. Revísalo antes de clase; si no te convence, pásalo y sigue con la siguiente diapositiva.",
+      minutos: "54-60" },
+
+    { tipo: "pregunta",
+      pregunta: "Corrige este objetivo: «Conocer la opinión de los usuarios sobre la aplicación».",
+      respuesta: "Por ejemplo: **«Determinar el nivel de satisfacción de los estudiantes del ITES con la plataforma de control escolar durante marzo».** Cambiamos el verbo «conocer», que no se comprueba, y agregamos quiénes, qué aplicación y cuándo.",
+      evaluacion: "Participación",
+      mascota: { accion: "asomar", texto: ["¿«Conocer»? Ese verbo <b>no compila</b>…", "Busquen uno que <b>se pueda comprobar</b>."] },
+      minutos: "60-63" },
+
+    { tipo: "tema",
+      titulo: "Las preguntas de investigación",
+      etiqueta: "Elemento dos",
+      puntos: [
+        "Dicen **lo que quieres responder**, con precisión.",
+        "Lo más práctico: **una pregunta por cada objetivo específico**.",
+        "**No** se responden con sí o no: «¿les gusta la aplicación?» no ayuda a medir nada.",
+        "Dicen **qué se va a medir**: el sabor, la rapidez, el número de errores, el porcentaje de abandono."
+      ],
+      pasoAPaso: true,
+      minutos: "63-65" },
+
+    { tipo: "pregunta",
+      pregunta: "Corrige esta pregunta: «¿Los usuarios usan la búsqueda?»",
+      respuesta: "Por ejemplo: **«¿Qué porcentaje de las sesiones usa la búsqueda, y en qué dispositivos?»** Ya no se responde con sí o no y dice qué se va a medir.",
+      evaluacion: "Participación",
+      minutos: "65-67" },
+
+    { tipo: "tabla",
+      titulo: "La justificación: ¿para qué sirve tu estudio?",
+      columnas: ["Criterio", "Pregunta", "Ejemplo en software"],
+      filas: [
+        ["**Conveniencia**", "¿Para qué sirve?", "La tienda dejará de perder ventas"],
+        ["**Relevancia social**", "¿A quién beneficia?", "A los comercios pequeños que empiezan a vender en línea"],
+        ["**Implicaciones prácticas**", "¿Ayuda a resolver un problema real?", "Se sabrá qué parte del sistema rediseñar"],
+        ["**Valor teórico**", "¿Llena un hueco de conocimiento?", "Casi no hay datos de comercios del sureste"],
+        ["**Utilidad metodológica**", "¿Aporta una forma nueva de medir?", "Un formato para registrar el abandono paso por paso"]
+      ],
+      pasoAPaso: true,
+      notas: "Hernández Sampieri et al. (2014), capítulo 3. No hace falta que cumpla todos: con dos o tres criterios bien argumentados basta.",
+      minutos: "67-71" },
+
+    { tipo: "pregunta",
+      pregunta: "«Los resultados permitirán al área de sistemas decidir qué pantallas rediseñar primero». ¿Qué criterio de justificación es?",
+      respuesta: "**Implicaciones prácticas:** el estudio ayuda a resolver un problema real y a tomar una decisión.",
+      evaluacion: "Participación",
+      minutos: "71-72" },
+
+    { tipo: "pregunta",
+      pregunta: "Un estudiante escribe: «Elegí este tema porque me gustan mucho los videojuegos». ¿Es una justificación?",
+      respuesta: "**No.** Que te guste es una buena razón para **elegir** el tema, pero la justificación explica **para qué le sirve el estudio a otras personas**.",
+      evaluacion: "Participación",
+      minutos: "72-74" },
+
+    { tipo: "tema",
+      titulo: "Viabilidad y lo que todavía no se sabe",
+      etiqueta: "Elementos cuatro y cinco",
+      puntos: [
+        "**Viabilidad:** ¿tienes el **tiempo**, el **dinero**, el **acceso** a las personas o a los datos y los **permisos**?",
+        "En programación, los datos de un sistema necesitan **permiso** y **sin datos personales**.",
+        "**Deficiencias en el conocimiento:** lo que los estudios anteriores **no cubren**: otro lugar, otra población, otra tecnología.",
+        "Ese hueco es justo **lo que aporta tu estudio**."
+      ],
+      pasoAPaso: true,
+      minutos: "74-76" },
+
+    { tipo: "tablaPasos",
+      titulo: "Un planteamiento completo",
+      revelar: "fila",
+      columnas: ["Elemento", "El abandono del carrito en una tienda en línea"],
+      filas: [
+        ["**Tema delimitado**", "El abandono del carrito en la tienda en línea de una papelería de Campeche durante marzo"],
+        ["**Objetivo general**", "Determinar en qué paso de la compra abandonan los clientes y qué proporción lo hace"],
+        ["**Objetivos específicos**", "Cuantificar el abandono en cada paso; comparar celular y computadora"],
+        ["**Preguntas**", "¿Qué porcentaje abandona en cada paso? ¿Hay diferencia entre celular y computadora?"],
+        ["**Justificación**", "La tienda pierde ventas; sabrá qué parte del sistema corregir"],
+        ["**Viabilidad**", "El dueño da permiso y la analítica ya está instalada"],
+        ["**Lo que no se sabe**", "Los estudios son de grandes tiendas, no de comercios de Campeche"]
+      ],
+      pie: "Antes de cada clic: **¿cómo lo escribirías tú?**",
+      notas: "Es el ejemplo resuelto del compendio, apartado uno punto tres punto uno.",
+      minutos: "76-81" },
+
+    { tipo: "repaso",
+      titulo: "Repaso relámpago",
+      preguntas: [
+        { pregunta: "¿Cuáles son los cinco elementos del planteamiento?", respuesta: "**Objetivos, preguntas, justificación, viabilidad y deficiencias en el conocimiento.**" },
+        { pregunta: "¿Por qué «conocer» no sirve como verbo de un objetivo?", respuesta: "Porque **no se puede comprobar** cuándo ya «conociste» algo." },
+        { pregunta: "¿Cuántas preguntas conviene escribir?", respuesta: "**Una por cada objetivo específico**, y que no se respondan con sí o no." }
+      ],
+      minutos: "81-84" },
+
+    { tipo: "pausa",
+      titulo: "¡Pausa activa!",
+      duracion: "2 minutos",
+      texto: "Sentados, con la espalda recta. Levanta los hombros hacia las orejas, sostén tres segundos y suéltalos de golpe: cinco veces. Después, abre y cierra las manos rápido diez veces, como si estuvieras tecleando en el aire.",
+      mascota: { accion: "celebrar", texto: ["¡Pausa activa!", "Hasta los servidores necesitan <b>reiniciarse</b>."] },
+      minutos: "84-86" },
+
+    { tipo: "tema",
+      titulo: "Cómo llenar el cuadro",
+      etiqueta: "Antes de empezar",
+      puntos: [
+        "Usen los **temas delimitados** de tres integrantes, como quedaron en su autogestiva.",
+        "Un **objetivo general** y **dos específicos** por tema, con verbos que se puedan comprobar.",
+        "**Una pregunta por objetivo específico**, sin sí o no.",
+        "Debajo de cada espacio hay un **ejemplo guía** sobre internet en las escuelas: ustedes escriban sobre **sus temas**."
+      ],
+      pasoAPaso: true,
+      minutos: "86-88" },
+
+    { tipo: "plataforma",
+      etiqueta: "Tarea en equipo · cuenta para Tareas", tipoAct: "Cuadro en equipo · en vivo",
+      titulo: "Del tema al planteamiento",
+      enlace: "../tareas.html#planteamiento", textoEnlace: "Tareas → Del tema al planteamiento",
+      cronometro: 35,
+      pasos: [
+        "Formen **equipos de tres**. Un integrante crea el equipo y los demás se unen con el **código de cuatro letras**.",
+        "Llenen las **siete filas** para los tres temas.",
+        "La última fila pide un **estudio real** y lo que le falta: búsquenlo en **Redalyc, SciELO o Dialnet**.",
+        "Presionen **Guardar** y revisen que diga que llegó. Se cierra hoy a las once cincuenta y nueve de la noche."
+      ],
+      pasoAPaso: true,
+      evaluacion: "Tarea en equipo (cuenta para Tareas)",
+      mascota: { accion: "saludar", texto: ["¡A trabajar en equipo!", "Verbos que se comprueben… y no olviden <b>Guardar</b>."] },
+      notas: "Tiempo flexible. Pasa por los equipos: el error más común es el verbo «conocer» y las preguntas de sí o no. Proyecta el Panel → Tareas para ver el avance en vivo.",
+      minutos: "88-123" },
+
+    { tipo: "ruleta",
+      titulo: "¿Qué equipo comparte?",
+      pregunta: "La ruleta elige quién lee su objetivo general y sus preguntas.",
+      notas: "Gira tres o cuatro veces. El grupo revisa: ¿el verbo se comprueba?, ¿las preguntas se responden con sí o no?",
+      minutos: "123-125" },
+
+    { tipo: "pregunta",
+      pregunta: "En lo que escuchamos: ¿los objetivos se pueden comprobar? ¿Alguna pregunta se responde con sí o no?",
+      respuesta: "Revisen el **verbo** de cada objetivo y la **forma** de cada pregunta. Corregir ahora les ahorra trabajo en su protocolo.",
+      evaluacion: "Participación",
+      minutos: "125-128" },
+
+    { tipo: "plataforma",
+      etiqueta: "Individual · en clase", tipoAct: "Mi protocolo",
+      titulo: "Tu planteamiento en «Mi protocolo»",
+      enlace: "../protocolo.html", textoEnlace: "Mi protocolo → Planteamiento del problema",
+      cronometro: 20,
+      pasos: [
+        "Entra a **Mi protocolo** con tu nombre y PIN.",
+        "Revisa que **La idea** y **Elige tu enfoque** estén completos.",
+        "Empieza el paso **Planteamiento del problema**: tu objetivo general y tus objetivos específicos.",
+        "Usa el **armador del objetivo**: te avisa si el verbo es débil."
+      ],
+      pasoAPaso: true,
+      notas: "Veinte minutos. Pasa por los lugares y revisa objetivos. Lo que no terminen, lo completan en su autogestiva dos.",
+      minutos: "128-148" },
+
+    { tipo: "tema",
+      titulo: "Esto va a tu protocolo",
+      puntos: [
+        "El **planteamiento** es el paso dos de «Mi protocolo».",
+        "Tus objetivos y preguntas se vuelven la guía de **todo lo demás**: el marco teórico, la muestra y el cuestionario.",
+        "El **miércoles 20** es el **Parcial 1**: entra todo lo de las etapas uno a cuatro."
+      ],
+      pasoAPaso: true,
+      minutos: "148-150" },
+
+    { tipo: "plataforma",
+      etiqueta: "Juego de cierre", tipoAct: "Práctica · sin calificación",
+      titulo: "Cierre: ¿Qué le falta a este tema?",
+      enlace: "../tareas.html#que-falta", textoEnlace: "Tareas → ¿Qué le falta a este tema?",
+      pasos: [
+        "Entra a **Tareas → ¿Qué le falta a este tema?**",
+        "Nivel **Experto**.",
+        "¿Le falta el qué, el con quiénes, el dónde, el cuándo, o ya está completo?"
+      ],
+      pasoAPaso: true,
+      evaluacion: "Formativo",
+      notas: "Tiempo flexible: si el cuadro o el protocolo se llevaron más tiempo, este juego puede quedar para casa.",
+      minutos: "150-156" },
+
+    { tipo: "tema",
+      titulo: "Tu semana en casa",
+      etiqueta: "Autogestiva dos · del 13 al 19 de enero",
+      puntos: [
+        "Hoy al salir se abre tu **autogestiva dos**: la revisión de la literatura, el marco teórico y el alcance.",
+        "Termina tu **planteamiento** en «Mi protocolo».",
+        "La autogestiva trae un **repaso** para el Parcial 1 del **miércoles 20**.",
+        "Se cierra el **martes 19** a las once cincuenta y nueve de la noche."
+      ],
+      pasoAPaso: true,
+      minutos: "156-158" },
+
+    { tipo: "palabrasHoy",
+      titulo: "Palabras de hoy",
+      pasoAPaso: false,
+      notas: "Repásenlas en voz alta. Están en el Glosario del Aula Virtual.",
+      terminos: ["Tema delimitado", "Planteamiento", "Objetivo general", "Objetivos específicos", "Pregunta de investigación", "Justificación", "Viabilidad", "Deficiencias", "Verbo en infinitivo"],
+      minutos: "158-160" },
+
+    { tipo: "viajeMapa",
+      titulo: "El miércoles 20: Parcial 1 y etapa tres",
+      etapa: 3,
+      texto: "Primero el **examen parcial**. Después, la **revisión de la literatura**: buscar qué se sabe de tu tema.",
+      minutos: "160-161" },
+
+    { tipo: "cierre",
+      evidencia: "Cuadro «Del tema al planteamiento» guardado y objetivos en «Mi protocolo».",
+      materiales: "Aula Virtual (celular o computadora).",
+      proxima: "**Miércoles 20:** Examen Parcial 1, la literatura y el alcance. Antes, tu autogestiva dos.",
+      mascota: { accion: "celebrar", texto: ["¡Su problema ya tiene <b>planteamiento</b>!", "Estudien para el parcial. <b>¡Nos vemos el miércoles!</b>"] },
+      minutos: "161-180" }
+  ]
+};
+</script>
+<script src="motor.js?v=2027010106"></script>
+</body>
+</html>

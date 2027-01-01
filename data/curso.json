@@ -69,7 +69,7 @@
     "Taller: tu tema delimitado y tu planteamiento en «Mi protocolo»."
    ],
    "independiente": [
-    "Leer el compendio, apartados uno punto dos a uno punto tres punto uno.",
+    "Clase autogestiva 2 (cuenta para Tareas): la literatura y el alcance, apartados uno punto tres punto dos y uno punto tres punto tres, con repaso para el Parcial 1. Cierra el martes 19 a las 23:59.",
     "Completar las etapas uno y dos de «Mi protocolo».",
     "Terminar las actividades de aprendizaje tres a cinco."
    ],
@@ -298,6 +298,13 @@
    "titulo": "Cierra la clase autogestiva 1",
    "fechaTexto": "Martes 12 de enero",
    "detalle": "A las 23:59. Las diez etapas y la idea de investigación. Cuenta para Tareas."
+  },
+  {
+   "tipo": "entrega",
+   "fecha": "2027-01-19",
+   "titulo": "Cierra la clase autogestiva 2",
+   "fechaTexto": "Martes 19 de enero",
+   "detalle": "A las 23:59. La literatura, el alcance y el repaso para el Parcial 1. Cuenta para Tareas."
   },
   {
    "tipo": "examen",

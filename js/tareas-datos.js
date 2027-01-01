@@ -11,6 +11,12 @@ export const TEMAS_TAREAS = [
     { id: 'tres-rutas', tipo: 'cuadro', icono: '🗺️', nombre: 'Cuadro de las tres rutas', modo: 'En equipo · en vivo', desc: 'Cuantitativo, cualitativo y mixto: para qué sirve, cómo son sus datos, su proceso, cómo analiza y un ejemplo de software.' },
     { id: 'en-que-ruta', tipo: 'practica', icono: '🧭', nombre: '¿En qué ruta estoy?', modo: 'Juego de cierre', desc: 'Una acción de investigación: ¿pertenece a la ruta cuantitativa, a la cualitativa o a la mixta?' },
   ] },
+  { tema: '1.3', titulo: 'Las diez etapas, la idea y el planteamiento del problema', fecha: '2027-01-13', fechaTexto: 'Mié 13 de enero', acts: [
+    { id: 'autogestiva-2', tipo: 'ruta', icono: '🏠', nombre: 'Clase autogestiva 2: la literatura, el alcance y repaso', modo: 'Autogestiva · del 13 al 19 de enero', cierre: '2027-01-19T23:59', desc: 'Tu clase de la semana, en casa: lectura del compendio, lecciones, red conceptual, juego de alcances, tu primera búsqueda con fichas, tu planteamiento y un repaso para el Parcial 1. Cuenta para Tareas.' },
+    { id: 'amplio-delimitado', tipo: 'practica', icono: '🔭', nombre: '¿Amplio o delimitado?', modo: 'Juego de 5 minutos', desc: 'Temas de investigación de tecnología: ¿todavía son amplios o ya están delimitados? Calentamiento de la clase.' },
+    { id: 'planteamiento', tipo: 'cuadro', icono: '🎯', nombre: 'Del tema al planteamiento', modo: 'En equipo · en vivo', desc: 'Tres temas delimitados y su planteamiento: objetivo general, objetivos específicos, preguntas, justificación y viabilidad.' },
+    { id: 'que-falta', tipo: 'practica', icono: '🧩', nombre: '¿Qué le falta a este tema?', modo: 'Juego de cierre', desc: 'Temas casi delimitados: ¿les falta el qué, el con quiénes, el dónde, el cuándo, o ya están completos?' },
+  ] },
 ];
 
 export const TAREAS_DIG = Object.fromEntries(TEMAS_TAREAS.flatMap(t => t.acts.map(a => [a.id, { ...a, tema: t.tema, titulo: t.titulo, fecha: t.fecha, fechaTexto: t.fechaTexto, ...(t.cierre && a.tipo === 'cuadro' ? { cierre: t.cierre } : {}) }])));
@@ -1250,32 +1256,32 @@ export const BUENA_IDEA = [
 
 export const DELIM_OP = [['A', 'Todavía amplio', '#E07B39'], ['D', 'Ya delimitado', '#3F7A4F']];
 export const AMPLIO_DELIMITADO = [
-  { e: '🍤', q: 'Los mariscos en México.', c: 'A', niv: 1, x: 'No dice qué de los mariscos, ni con quiénes, ni cuándo.' },
-  { e: '☕', q: 'El gasto promedio de los clientes de tres cafeterías del centro de Campeche en enero de 2027.', c: 'D', niv: 1, x: 'Dice qué, con quiénes, dónde y cuándo.' },
-  { e: '🍰', q: 'La repostería.', c: 'A', niv: 1, x: 'Un tema enorme: hay que cerrarlo.' },
-  { e: '🥗', q: 'La preferencia por platillos veganos entre estudiantes de gastronomía del ITES en el cuatrimestre 27-2.', c: 'D', niv: 1, x: 'Qué, con quiénes, dónde y cuándo están claros.' },
-  { e: '🏨', q: 'El servicio en los hoteles.', c: 'A', niv: 1, x: 'No precisa qué aspecto del servicio, qué hoteles ni cuándo.' },
-  { e: '🐟', q: 'El desperdicio de pescado en cuatro marisquerías del malecón durante la temporada de Cuaresma de 2027.', c: 'D', niv: 1, x: 'Está delimitado: se puede planear cómo estudiarlo.' },
-  { e: '🌶️', q: 'El uso del chile en la cocina campechana.', c: 'A', niv: 2, x: 'Suena concreto, pero sigue siendo amplio: ¿qué chile, en qué platillos, con quiénes, cuándo?' },
-  { e: '🧁', q: 'Las ventas de pan dulce en una panadería de Santa Ana los fines de semana de febrero.', c: 'D', niv: 2, x: 'Qué, dónde y cuándo están claros.' },
-  { e: '👩‍🍳', q: 'La experiencia de las cocineras tradicionales.', c: 'A', niv: 2, x: 'Faltan el dónde y el cuándo, y precisar a cuáles cocineras.' },
-  { e: '🍹', q: 'La satisfacción de los turistas con las bebidas de los restaurantes.', c: 'A', niv: 2, x: 'No dice qué turistas, qué restaurantes, dónde ni cuándo.' },
-  { e: '🥘', q: 'El tiempo de preparación del relleno negro en tres cocinas del mercado principal durante el mes de noviembre.', c: 'D', niv: 2, x: 'Delimitado en qué, dónde y cuándo.' },
-  { e: '🍕', q: 'La comida rápida y la salud.', c: 'A', niv: 2, x: 'Dos temas enormes juntos: todavía muy amplio.' },
+  { e: '🤖', q: 'La inteligencia artificial.', c: 'A', niv: 1, x: 'No dice qué de la inteligencia artificial, ni con quiénes, ni dónde, ni cuándo.' },
+  { e: '🛒', q: 'El abandono del carrito de compra en la tienda en línea de una papelería de Campeche durante marzo de 2027.', c: 'D', niv: 1, x: 'Dice qué, con quiénes, dónde y cuándo.' },
+  { e: '🔐', q: 'La ciberseguridad.', c: 'A', niv: 1, x: 'Un campo enorme: hay que cerrarlo.' },
+  { e: '🔑', q: 'Los hábitos de manejo de contraseñas de los estudiantes de licenciatura del ITES durante febrero de 2027.', c: 'D', niv: 1, x: 'Qué, con quiénes, dónde y cuándo están claros.' },
+  { e: '📱', q: 'Las aplicaciones móviles.', c: 'A', niv: 1, x: 'No precisa qué aspecto, qué aplicaciones, con quiénes ni cuándo.' },
+  { e: '⏱️', q: 'El tiempo de carga de la plataforma de control escolar del ITES en la semana de inscripciones de enero de 2027.', c: 'D', niv: 1, x: 'Está delimitado: se puede planear cómo estudiarlo.' },
+  { e: '🎮', q: 'El uso de videojuegos en los jóvenes de Campeche.', c: 'A', niv: 2, x: 'Suena concreto, pero sigue siendo amplio: ¿qué uso?, ¿qué jóvenes?, ¿cuándo?' },
+  { e: '🧾', q: 'Las herramientas para cobrar que usan las tiendas de abarrotes de la colonia Santa Ana durante marzo de 2027.', c: 'D', niv: 2, x: 'Qué, con quiénes, dónde y cuándo están claros.' },
+  { e: '👩‍💻', q: 'La experiencia de los programadores novatos.', c: 'A', niv: 2, x: 'Faltan el dónde y el cuándo, y precisar a cuáles programadores.' },
+  { e: '🏦', q: 'La satisfacción de los usuarios con la banca en línea.', c: 'A', niv: 2, x: 'No dice qué usuarios, qué banco, dónde ni cuándo.' },
+  { e: '🐞', q: 'Los errores más reportados en la aplicación de una cooperativa de pescadores de Champotón entre enero y marzo de 2027.', c: 'D', niv: 2, x: 'Delimitado en qué, con quiénes, dónde y cuándo.' },
+  { e: '🌐', q: 'Las redes sociales y la salud mental.', c: 'A', niv: 2, x: 'Dos temas enormes juntos: todavía muy amplio.' },
 ];
 
 export const FALTA_OP = [['que', 'El qué', '#2E6FA8'], ['quien', 'Con quiénes', '#3F7A4F'], ['donde', 'El dónde', '#E07B39'], ['cuando', 'El cuándo', '#8E5BA8'], ['nada', 'Nada: ya está', '#16213A']];
 export const QUE_FALTA = [
-  { e: '🍚', q: 'El desperdicio de arroz en cinco cocinas económicas del centro de Campeche.', c: 'cuando', niv: 1, x: 'Dice qué, con quiénes y dónde, pero no en qué periodo.' },
-  { e: '☕', q: 'La satisfacción con el café durante febrero de 2027 en cafeterías del centro de Campeche.', c: 'quien', niv: 1, x: 'Falta precisar a quiénes: ¿clientes, baristas, turistas?' },
-  { e: '🏪', q: 'Los clientes de tres fondas durante enero de 2027.', c: 'que', niv: 1, x: 'No dice qué se va a estudiar de esos clientes: ¿su gasto, su satisfacción, sus preferencias?' },
-  { e: '🐟', q: 'El precio del pescado que pagan los dueños de marisquerías en marzo de 2027.', c: 'donde', niv: 1, x: 'Falta el lugar: ¿en qué ciudad, en qué zona?' },
-  { e: '🥖', q: 'Las preferencias de pan dulce de los clientes de una panadería de San Román en febrero de 2027.', c: 'nada', niv: 1, x: 'Tiene qué, con quiénes, dónde y cuándo: ya está delimitado.' },
-  { e: '🍰', q: 'Los estudiantes del ITES en el cuatrimestre 27-2.', c: 'que', niv: 2, x: 'Tiene quiénes, dónde y cuándo, pero no dice qué se estudiará de ellos.' },
-  { e: '🌮', q: 'El gasto en comida de los turistas extranjeros durante Semana Santa de 2027.', c: 'donde', niv: 2, x: 'Falta el lugar: ¿el centro histórico, el malecón, todo Campeche?' },
-  { e: '🍹', q: 'El consumo de aguas frescas en los puestos del parque principal en abril de 2027.', c: 'quien', niv: 2, x: 'Falta de quiénes: ¿los clientes, los vendedores?' },
-  { e: '🥘', q: 'Cómo aprendieron el oficio las cocineras tradicionales del mercado principal de Campeche.', c: 'cuando', niv: 2, x: 'En un estudio también hay que decir cuándo se hará, aunque sea cualitativo.' },
-  { e: '🍤', q: 'El tiempo de espera de los comensales de cuatro marisquerías del malecón de Campeche los sábados de febrero de 2027.', c: 'nada', niv: 2, x: 'Qué, con quiénes, dónde y cuándo: completo.' },
+  { e: '🛒', q: 'El abandono del carrito de compra de los clientes de la tienda en línea de una papelería de Campeche.', c: 'cuando', niv: 1, x: 'Dice qué, con quiénes y dónde, pero no en qué periodo.' },
+  { e: '🔑', q: 'El uso de contraseñas repetidas durante febrero de 2027 en el ITES René Descartes.', c: 'quien', niv: 1, x: 'Falta precisar a quiénes: ¿estudiantes, maestros, personal administrativo?' },
+  { e: '👥', q: 'Los usuarios de la plataforma escolar del ITES durante marzo de 2027.', c: 'que', niv: 1, x: 'No dice qué se va a estudiar de esos usuarios: ¿su satisfacción, sus errores, su tiempo de uso?' },
+  { e: '🧾', q: 'Las herramientas para cobrar que usan los dueños de tiendas de abarrotes en marzo de 2027.', c: 'donde', niv: 1, x: 'Falta el lugar: ¿en qué colonia o ciudad?' },
+  { e: '⏱️', q: 'El tiempo de carga que perciben los estudiantes de la plataforma de control escolar del ITES en enero de 2027.', c: 'nada', niv: 1, x: 'Tiene qué, con quiénes, dónde y cuándo: ya está delimitado.' },
+  { e: '🎓', q: 'Los estudiantes de octavo de Programación del ITES en el cuatrimestre 27-2.', c: 'que', niv: 2, x: 'Tiene quiénes, dónde y cuándo, pero no dice qué se estudiará de ellos.' },
+  { e: '🤖', q: 'El uso de asistentes de inteligencia artificial de los programadores junior durante febrero de 2027.', c: 'donde', niv: 2, x: 'Falta el lugar: ¿qué empresas, qué ciudad?' },
+  { e: '📲', q: 'El uso de la aplicación de citas de una clínica dental de Campeche en el primer semestre de 2027.', c: 'quien', niv: 2, x: 'Falta de quiénes: ¿los pacientes, las recepcionistas, los doctores?' },
+  { e: '💬', q: 'Cómo aprenden las reglas del equipo los programadores novatos de una empresa de desarrollo de Campeche.', c: 'cuando', niv: 2, x: 'En un estudio también hay que decir cuándo se hará, aunque sea cualitativo.' },
+  { e: '🐞', q: 'Los errores que reportan los socios de una cooperativa de Champotón en su aplicación, entre enero y marzo de 2027.', c: 'nada', niv: 2, x: 'Qué, con quiénes, dónde y cuándo: completo.' },
 ];
 
 CUADROS['lluvia-ideas'] = {
@@ -1348,3 +1354,67 @@ CUADROS['embudo'] = {
     real_uno: '(Su referencia real va aquí, con autor, año y título.)', real_dos: '(Su referencia real va aquí, con autor, año y título.)', real_tres: '(Su referencia real va aquí, con autor, año y título.)',
   } },
 };
+
+// ---- Sesión 2 de Programación: del tema delimitado al planteamiento del problema (en equipo)
+CUADROS['planteamiento'] = {
+  id: 'act-planteamiento', ind: 'tarea-planteamiento', clave: 'planteamiento',
+  titulo: 'Del tema delimitado al planteamiento del problema', kicker: 'Programa ITES 1.3 · Etapa dos: el planteamiento', archivo: 'Planteamiento',
+  ayuda: 'Elijan en equipo tres temas delimitados: los de tres integrantes, tal como quedaron en su autogestiva. Para cada uno escriban los elementos del planteamiento (compendio, apartado 1.3.1). Los objetivos empiezan con un verbo en infinitivo que se pueda comprobar; las preguntas no se contestan con sí o no. La fila marcada <b>🔎 Investiga</b> pide un estudio real que muestre lo que todavía no se sabe de su tema.',
+  columnas: [['uno', 'Tema uno', '#8E5BA8'], ['dos', 'Tema dos', '#2E6FA8'], ['tres', 'Tema tres', '#3F7A4F']],
+  filas: [
+    ['tema', 'Tema delimitado', 'Qué, con quiénes, dónde y cuándo, en una frase.'],
+    ['general', 'Objetivo general', 'Un verbo que se pueda comprobar y los datos del tema.'],
+    ['especificos', 'Dos objetivos específicos', 'Los pasos para llegar al general, cada uno con su verbo.'],
+    ['preguntas', 'Dos preguntas de investigación', 'Una por objetivo específico; que no se respondan con sí o no.'],
+    ['justifica', 'Justificación', '¿Para qué sirve? Usen al menos dos criterios: conveniencia, relevancia social, implicaciones prácticas, valor teórico o utilidad metodológica.'],
+    ['viable', 'Viabilidad', '¿Tienen el tiempo, el acceso a las personas o a los datos y los permisos?'],
+    ['real', 'Lo que todavía no se sabe', 'Un estudio real sobre un tema parecido y qué le falta: otro lugar, otra población, otra tecnología.', true],
+  ],
+  respuestas: {
+    tema: ['Una frase con qué, con quiénes, dónde y cuándo.', 'Una frase con qué, con quiénes, dónde y cuándo.', 'Una frase con qué, con quiénes, dónde y cuándo.'],
+    general: ['Verbo en infinitivo comprobable más los datos del tema.', 'Verbo en infinitivo comprobable más los datos del tema.', 'Verbo en infinitivo comprobable más los datos del tema.'],
+    especificos: ['Dos pasos, cada uno con su verbo comprobable.', 'Dos pasos, cada uno con su verbo comprobable.', 'Dos pasos, cada uno con su verbo comprobable.'],
+    preguntas: ['Dos preguntas abiertas, una por objetivo específico.', 'Dos preguntas abiertas, una por objetivo específico.', 'Dos preguntas abiertas, una por objetivo específico.'],
+    justifica: ['Al menos dos criterios de justificación con razones concretas.', 'Al menos dos criterios de justificación con razones concretas.', 'Al menos dos criterios de justificación con razones concretas.'],
+    viable: ['Tiempo, acceso y permisos.', 'Tiempo, acceso y permisos.', 'Tiempo, acceso y permisos.'],
+    real: ['Respuesta abierta: una referencia real y lo que le falta.', 'Respuesta abierta: una referencia real y lo que le falta.', 'Respuesta abierta: una referencia real y lo que le falta.'],
+  },
+  ejemplo: { caso: '📶 La conexión a internet en las escuelas (ustedes escriban sobre sus propios temas)', celdas: {
+    tema_uno: 'La velocidad de la red inalámbrica en los salones de una secundaria de Campeche durante febrero de 2027.',
+    tema_dos: 'El uso de datos móviles para hacer tareas de los alumnos de una preparatoria de Champotón en marzo de 2027.',
+    tema_tres: 'Cómo viven los maestros de una telesecundaria de Hopelchén la falta de internet en sus clases, de enero a marzo de 2027.',
+    general_uno: 'Determinar la velocidad de la red inalámbrica en los salones de la secundaria durante febrero.',
+    general_dos: 'Describir cuántos datos móviles usan los alumnos para sus tareas y para qué.',
+    general_tres: 'Comprender cómo enfrentan los maestros la falta de internet en sus clases.',
+    especificos_uno: 'Medir la velocidad en cada salón a tres horas del día. Comparar la velocidad entre la planta baja y la planta alta.',
+    especificos_dos: 'Cuantificar los megas que usan por semana. Identificar las aplicaciones en las que más los gastan.',
+    especificos_tres: 'Identificar qué estrategias usan cuando no hay conexión. Describir qué sienten al planear sin internet.',
+    preguntas_uno: '¿Qué velocidad tiene la red en cada salón? ¿Hay diferencia entre la planta baja y la alta?',
+    preguntas_dos: '¿Cuántos megas usan por semana para sus tareas? ¿En qué aplicaciones los gastan más?',
+    preguntas_tres: '¿Qué hacen los maestros cuando no hay conexión? ¿Cómo viven la planeación sin internet?',
+    justifica_uno: 'Implicaciones prácticas: la escuela sabrá dónde poner antenas. Conveniencia: hay quejas constantes de los maestros.',
+    justifica_dos: 'Relevancia social: muchas familias pagan los datos. Valor teórico: casi no hay datos de la zona.',
+    justifica_tres: 'Relevancia social: la brecha digital afecta a comunidades rurales. Valor teórico: se conoce poco la voz de los maestros.',
+    viable_uno: 'Tengo permiso del director, un celular con aplicación de medición y cuatro semanas.',
+    viable_dos: 'Conozco al orientador y puedo aplicar un cuestionario en línea a tres grupos.',
+    viable_tres: 'Mi tía es maestra ahí y puede presentarme; las entrevistas serían en fines de semana.',
+    real_uno: '(Su referencia real va aquí, con autor, año y título, y qué le falta.)', real_dos: '(Su referencia real va aquí, con autor, año y título, y qué le falta.)', real_tres: '(Su referencia real va aquí, con autor, año y título, y qué le falta.)',
+  } },
+};
+
+// ---- «¿Qué alcance es?» (Programación, compendio 1.3.3)
+export const ALCANCE_OP = [['E', 'Exploratorio', '#8E5BA8'], ['D', 'Descriptivo', '#2E6FA8'], ['C', 'Correlacional', '#3F7A4F'], ['X', 'Explicativo', '#C0503F']];
+export const QUE_ALCANCE = [
+  { e: '🔎', q: 'Indagar cómo perciben los adultos mayores las aplicaciones de banca, tema casi sin estudiar en la región.', c: 'E', niv: 1, x: 'El verbo indagar y la frase «casi sin estudiar» indican que se abre un camino nuevo: exploratorio.' },
+  { e: '📋', q: 'Describir las características de las páginas web de los restaurantes del centro de Campeche.', c: 'D', niv: 1, x: 'Dice cómo son, sin buscar causas ni relaciones: descriptivo.' },
+  { e: '🔗', q: 'Relacionar el tiempo de carga de la página con el porcentaje de usuarios que la abandonan.', c: 'C', niv: 1, x: 'Mide dos variables y busca si van juntas: correlacional.' },
+  { e: '🧪', q: 'Evaluar el efecto del nuevo formulario de registro en el número de cuentas creadas.', c: 'X', niv: 1, x: 'Busca si el cambio causa un efecto: explicativo.' },
+  { e: '📊', q: 'Determinar qué porcentaje de los estudiantes usa un asistente de inteligencia artificial para programar.', c: 'D', niv: 1, x: 'Cuantifica cómo es algo, sin relacionar variables: descriptivo.' },
+  { e: '🌱', q: 'Identificar qué herramientas digitales usan los comercios de una colonia donde nadie ha estudiado el tema.', c: 'E', niv: 1, x: 'Tema poco estudiado y verbo identificar para abrir camino: exploratorio.' },
+  { e: '⚖️', q: '¿Se asocia la edad del usuario con el número de errores al usar la aplicación?', c: 'C', niv: 2, x: 'Pregunta si dos variables van juntas, sin decir que una cause la otra: correlacional.' },
+  { e: '🎯', q: '¿Un taller sobre cómo revisar el código sugerido reduce los errores en las prácticas de programación?', c: 'X', niv: 2, x: 'Busca si el taller causa un cambio, comparando grupos: explicativo.' },
+  { e: '🧾', q: 'Cuantificar cuántos minutos tardan los maestros en capturar las calificaciones de un grupo.', c: 'D', niv: 2, x: 'Mide y reporta una cantidad: descriptivo.' },
+  { e: '📈', q: 'Comparar si los usuarios de celular y de computadora califican distinto la facilidad de uso.', c: 'C', niv: 2, x: 'Compara dos grupos para ver si la calificación se asocia con el dispositivo, sin intervenir: correlacional.' },
+  { e: '🕳️', q: 'Explorar qué ideas tienen los estudiantes sobre programar con inteligencia artificial, porque no hay datos en el ITES.', c: 'E', niv: 2, x: 'Sin datos previos, el primer paso es explorar: exploratorio.' },
+  { e: '🔬', q: 'Determinar el efecto de mostrar el precio del envío desde el inicio en las compras terminadas.', c: 'X', niv: 2, x: '«Determinar el efecto» busca una causa: explicativo.' },
+];
