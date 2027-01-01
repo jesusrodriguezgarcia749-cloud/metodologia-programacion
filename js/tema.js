@@ -62,6 +62,10 @@ const RECUADROS = {
   'ERRORES COMUNES': 'apa',
   'TU PROTOCOLO': 'actividad',
   'PARA SABER MÁS': 'conexion',
+  'EJEMPLO RESUELTO': 'resuelto',
+  'CASO COMPLETO': 'caso',
+  'EJERCICIOS': 'ejercicios',
+  'ASÍ SE VE EN UN ARTÍCULO': 'articulo',
 };
 const RE_RECUADRO = new RegExp(`^(${Object.keys(RECUADROS).join('|')}):\\s*(.*)$`, 's');
 
@@ -77,6 +81,9 @@ function etiquetaOrigen(s) {
 function tipoDeLinea(linea) {
   if (linea.startsWith('§ ')) return 'titulo';
   if (linea.startsWith('TABLA: ')) return 'tabla';
+  if (linea.startsWith('MAPA: ')) return 'mapa';
+  if (linea.startsWith('FLUJO: ')) return 'flujo';
+  if (linea.startsWith('IMAGEN: ')) return 'imagen';
   if (RE_RECUADRO.test(linea)) return 'recuadro';
   if (linea.startsWith('• ')) return 'bullet';
   return 'parrafo';
@@ -105,6 +112,38 @@ function tablaHTML(texto, termino) {
   </table></div>`;
 }
 
+// ---- Visuales del compendio
+// MAPA: Centro ¶ 🎯 Rama uno: idea; idea ¶ 🧪 Rama dos: idea ¶ …   (mapa conceptual: centro y ramas)
+const COL_MAPA = ['#2E6FA8', '#3F7A4F', '#C0503F', '#8E5BA8', '#E07B39', '#2BA3A0', '#C98A2C', '#5B6B86'];
+function mapaHTML(texto, termino) {
+  const [centro, ...ramas] = texto.split(/\s*¶\s*/).filter(Boolean);
+  const R = ramas.map((r, i) => {
+    const k = r.indexOf(':'), tit = k > 0 ? r.slice(0, k) : r, det = k > 0 ? r.slice(k + 1).split(/\s*;\s*/).filter(Boolean) : [];
+    return `<div class="mc-rama" style="--c:${COL_MAPA[i % COL_MAPA.length]}"><b>${resaltarTexto(tit.trim(), termino)}</b>${det.length ? `<ul>${det.map(d => `<li>${resaltarTexto(d, termino)}</li>`).join('')}</ul>` : ''}</div>`;
+  });
+  const mitad = Math.ceil(R.length / 2);
+  return `<figure class="mc-mapa" aria-label="Mapa conceptual: ${escaparHTML(centro)}"><div class="mc-col">${R.slice(0, mitad).join('')}</div><div class="mc-centro"><span>${resaltarTexto(centro, termino)}</span></div><div class="mc-col">${R.slice(mitad).join('')}</div><figcaption>Mapa conceptual</figcaption></figure>`;
+}
+// FLUJO: Paso uno: texto ¶ Paso dos: texto ¶ …   (diagrama de pasos en orden)
+function flujoHTML(texto, termino) {
+  const P = texto.split(/\s*¶\s*/).filter(Boolean);
+  return `<ol class="fl-flujo">${P.map((p, i) => { const k = p.indexOf(':'); return `<li style="--c:${COL_MAPA[i % COL_MAPA.length]}"><span class="fl-n">${i + 1}</span><div><b>${resaltarTexto(k > 0 ? p.slice(0, k) : p, termino)}</b>${k > 0 ? `<p>${resaltarTexto(p.slice(k + 1).trim(), termino)}</p>` : ''}</div></li>`; }).join('')}</ol>`;
+}
+// IMAGEN: ruta | pie de imagen
+function imagenHTML(texto) {
+  const [src, pie] = texto.split('|').map(x => x.trim());
+  return `<figure class="tema-fig"><img src="${escaparHTML(src)}" alt="${escaparHTML(pie || '')}" loading="lazy">${pie ? `<figcaption>${escaparHTML(pie)}</figcaption>` : ''}</figure>`;
+}
+// En EJERCICIOS, los trozos que empiezan con «R:» son la respuesta comentada, que se abre con un clic.
+function ejerciciosHTML(texto, termino) {
+  let html = '', n = 0;
+  texto.split(/\s*¶\s*/).filter(Boolean).forEach(t => {
+    if (t.startsWith('R:')) html += `<details class="ej-resp"><summary>Ver la respuesta comentada</summary><p>${resaltarTexto(t.slice(2).trim(), termino)}</p></details>`;
+    else { n++; html += `<p class="ej-preg"><b>${n}.</b> ${resaltarTexto(t.replace(/^•\s*/, ''), termino)}</p>`; }
+  });
+  return html;
+}
+
 function renderContenido(contenido, termino) {
   let html = '';
   let bulletBuffer = [];
@@ -125,6 +164,12 @@ function renderContenido(contenido, termino) {
       html += `<h3 class="tema-section-title">${resaltarTexto(linea.slice(2), termino)}</h3>`;
     } else if (tipo === 'tabla') {
       html += tablaHTML(linea.slice(7), termino);
+    } else if (tipo === 'mapa') {
+      html += mapaHTML(linea.slice(6), termino);
+    } else if (tipo === 'flujo') {
+      html += flujoHTML(linea.slice(7), termino);
+    } else if (tipo === 'imagen') {
+      html += imagenHTML(linea.slice(8));
     } else if (tipo === 'recuadro') {
       const m = linea.match(RE_RECUADRO);
       const etiqueta = m[1].toUpperCase();
@@ -133,6 +178,8 @@ function renderContenido(contenido, termino) {
         html += `<div class="tema-callout"><span class="tema-callout-tag">${etiqueta}</span><p>${resaltarTexto(m[2], termino)}</p></div>`;
       } else if (clase === 'idea') {
         html += `<blockquote class="tema-idea">${resaltarTexto(m[2], termino)}</blockquote>`;
+      } else if (clase === 'ejercicios') {
+        html += `<div class="tema-recuadro tema-recuadro-ejercicios"><span class="tema-recuadro-tag">${etiqueta}</span>${ejerciciosHTML(m[2], termino)}</div>`;
       } else {
         html += `<div class="tema-recuadro tema-recuadro-${clase}"><span class="tema-recuadro-tag">${etiqueta}</span>${cuerpoRecuadro(m[2], termino)}</div>`;
       }
