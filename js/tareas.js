@@ -1,3 +1,4 @@
+import { parcialDeFecha, NOMBRE_P } from './materia.js';
 import { anotar } from "./bitacora-dia.js?v=2026123001";
 // tareas.js — «Tareas» de Metodología de la Investigación: tareas digitales del Parcial 2 (cuentan en el
 // catálogo de tareas como dig-{id}), juegos de práctica y la Arena en vivo.
@@ -200,14 +201,14 @@ async function portada() {
   const marcaHoy = t => t === deHoy ? '<span class="tq-hoy">★ Hoy</span>' : t === proxima ? '<span class="tq-hoy prox">Próxima clase</span>' : '';
   $('#cl-acceso').innerHTML = (sesion ? `<div class="tq-quien">👤 <b>${esc(sesion.nombre)}</b> · aquí ves tu avance y tus calificaciones <button type="button" class="ma-link" id="tq-salir">Salir</button></div>`
     : `<div class="tq-quien">Entra con tu nombre y PIN para ver tu avance, entregar y conocer tus calificaciones. <button type="button" class="btn-at" id="tq-entrar">Entrar</button></div>`)
-    + tarjetaCielo();
+    ;
   if (sesion) $('#tq-salir').addEventListener('click', () => { try { sessionStorage.removeItem(SESSION_KEY); } catch { /* */ } olvidarAlumno(); sesion = null; EQS = null; if (unsubGrupo) unsubGrupo(); portada(); });
   else $('#tq-entrar').addEventListener('click', () => formAcceso($('#cl-acceso'), portada));
   $('#cl-sesiones').innerHTML = TEMAS_TAREAS.map((t, i) => `<details class="tq-tema${t === deHoy || t === proxima ? ' tq-destacada' : ''}" data-tema="${i}" ${t === actual || t === proxima ? 'open' : ''}><summary><span class="tq-num">${esc(t.tema)}</span><span>${marcaHoy(t)}<b>${esc(t.titulo)}</b><small>${esc(t.fechaTexto)} · ${t.acts.filter(califica).length} tarea${t.acts.filter(califica).length === 1 ? '' : 's'}</small></span></summary>
     <div class="cl-cards">${t.acts.map(a => `<a class="cl-card ${a.tipo === 'pronto' ? 'cl-pronto' : ''}" href="${a.tipo === 'pronto' ? '#' : '#' + (a.tipo === 'vivo' ? a.vivo : a.id)}" data-act="${a.id}"><span class="cl-ico">${a.icono}</span><b>${esc(a.nombre)}</b><small>${esc(a.modo)}</small><p>${esc(a.desc)}</p><span class="cl-estado" data-st="${a.id}">${insignia(a, null)}</span><p class="cl-avance" data-av="${a.id}"></p></a>`).join('')}</div></details>`).join('');
   // La misión de la semana vive dentro de la clase actual (o la próxima)
   const iM = TEMAS_TAREAS.indexOf(deHoy || actual), cajaM = $(`.tq-tema[data-tema="${iM}"] .cl-cards`);
-  if (cajaM) cajaM.insertAdjacentHTML('afterbegin', `<a class="cl-card cl-mision" href="#mision"><span class="cl-ico">🔭</span><b>Misión de la semana</b><small>Práctica · enciende estrellas</small><p id="mi-tarjeta-txt">Descubre a los autores del tema con su gancho para recordarlos y enciende sus estrellas.</p><span class="cl-estado"><span class="tq tq-practica">Práctica · sin calificación</span></span></a>`);
+  if (cajaM && false) cajaM.insertAdjacentHTML('afterbegin', `<a class="cl-card cl-mision" href="#mision"><span class="cl-ico">🔭</span><b>Misión de la semana</b><small>Práctica · enciende estrellas</small><p id="mi-tarjeta-txt">Descubre a los autores del tema con su gancho para recordarlos y enciende sus estrellas.</p><span class="cl-estado"><span class="tq tq-practica">Práctica · sin calificación</span></span></a>`);
   textoMision();
   $$('.cl-pronto').forEach(x => x.addEventListener('click', e => e.preventDefault()));
   if (sesion) {
@@ -251,7 +252,7 @@ function ruta() {
   const volver = origen && TAREAS_DIG[origen] && origen !== a.id ? `<a class="cl-volver rt-volver" href="#${origen}">← Volver a la ${esc(TAREAS_DIG[origen].nombre.split(':')[0].toLowerCase())}</a>` : '<a class="cl-volver" href="#">← Todas las tareas</a>';
   if (a.tipo === 'ruta') { try { sessionStorage.setItem('ruta_origen', a.id); } catch { /* */ } }
   c.innerHTML = `${volver}<p class="cl-fecha">Tema ${esc(a.tema)} · ${esc(a.titulo)} · ${esc(a.fechaTexto)}</p><h2 class="cl-h2">${a.icono} ${esc(a.nombre)}</h2>
-    ${a.tipo === 'ruta' ? '<p class="cl-vale">📌 Cuenta como una tarea del Parcial 2.</p>' : a.tipo === 'coev' ? '<p class="cl-vale">🗣️ Cuenta en tu participación.</p>' : califica(a) ? '<p class="cl-vale">📌 Cuenta como una tarea del Parcial 2.</p>' : '<p class="cl-vale cl-vale-p">🎯 Práctica para repasar: no lleva calificación.</p>'}<div id="cl-cuerpo"></div>`;
+    ${a.tipo === 'coev' ? '<p class="cl-vale">🗣️ Cuenta en tu participación.</p>' : (a.tipo === 'ruta' || califica(a)) ? `<p class="cl-vale">📌 Cuenta como una tarea del ${esc(NOMBRE_P[parcialDeFecha(a.fecha)] || 'parcial')}.</p>` : '<p class="cl-vale cl-vale-p">🎯 Práctica para repasar: no lleva calificación.</p>'}<div id="cl-cuerpo"></div>`;
   if (a.tipo === 'practica' && !sesion) {   // para que el maestro lo vea en el Monitor y salga en el ranking
     JUEGO = null; $('#cl-acceso').innerHTML = '';
     formAcceso($('#cl-cuerpo'), () => ruta(), '🎮 Entra con tu nombre y PIN para jugar: así tu maestro ve tu avance y sales en el ranking');
