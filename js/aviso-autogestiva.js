@@ -4,7 +4,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
-import { TAREAS_DIG } from "./tareas-datos.js?v=2027010201";
+import { TAREAS_DIG } from "./tareas-datos.js?v=2027010202";
 import { RUTAS } from "./ruta-datos.js?v=2027010201";
 
 const SESSION_KEY = 'mp_sesion_alumno';

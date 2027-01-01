@@ -481,3 +481,6 @@ html[data-theme="dark"] .cu-ej b { color: #E9C46A; }
 .rt-red-fila input, .rt-red-fila textarea { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
 @media (max-width: 620px) { .rt-red-fila { grid-template-columns: 1fr; } .rt-lect-marco iframe { height: 65vh; } }
 .rt-guia-ej { margin-top: 6px; font-size: .9rem; }
+/* La clase autogestiva se distingue de los juegos y tareas de la clase */
+.cl-card[data-act^="autogestiva"] { border: 2px solid #2BA3A0; background: linear-gradient(135deg, #EAF7F5, #F6FBFA); box-shadow: 0 10px 24px -16px rgba(43,163,160,.9); }
+.cl-card[data-act^="autogestiva"]::before { content: "Tu clase autogestiva de la semana"; display: block; font: 800 .72rem var(--font-body); letter-spacing: .08em; text-transform: uppercase; color: #1E7F7C; margin-bottom: 4px; }

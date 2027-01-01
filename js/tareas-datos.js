@@ -5,11 +5,11 @@
 // Las tareas digitales de cada clase se agregan aquí cuando haya temario.
 export const TEMAS_TAREAS = [
   { tema: '1.1', titulo: 'Encuadre, diagnóstico y las tres rutas de la investigación', fecha: '2027-01-06', fechaTexto: 'Mié 6 de enero', acts: [
+    { id: 'autogestiva-1', tipo: 'ruta', icono: '🏠', nombre: 'Clase autogestiva 1: las diez etapas y la idea', modo: 'Autogestiva · del 6 al 12 de enero', cierre: '2027-01-12T23:59', desc: 'Tu clase de la semana, en casa y por estaciones: lectura del compendio, lecciones, video, red conceptual, juego, actividad escrita y avance de tu protocolo. Cuenta para Tareas.' },
     { id: 'es-investigar', tipo: 'practica', icono: '🔎', nombre: '¿Es investigar o todavía no?', modo: 'Juego de 5 minutos', desc: 'Situaciones del desarrollo de software: ¿ya es una investigación o todavía no? Calentamiento de la clase.' },
     { id: 'que-enfoque', tipo: 'practica', icono: '⚖️', nombre: '¿Números o significados?', modo: 'Juego de práctica', desc: 'Estudios y rasgos de investigación en tecnología: ¿enfoque cuantitativo o cualitativo?' },
     { id: 'tres-rutas', tipo: 'cuadro', icono: '🗺️', nombre: 'Cuadro de las tres rutas', modo: 'En equipo · en vivo', desc: 'Cuantitativo, cualitativo y mixto: para qué sirve, cómo son sus datos, su proceso, cómo analiza y un ejemplo de software.' },
     { id: 'en-que-ruta', tipo: 'practica', icono: '🧭', nombre: '¿En qué ruta estoy?', modo: 'Juego de cierre', desc: 'Una acción de investigación: ¿pertenece a la ruta cuantitativa, a la cualitativa o a la mixta?' },
-    { id: 'autogestiva-1', tipo: 'ruta', icono: '🧭', nombre: 'Clase autogestiva 1: las diez etapas y la idea', modo: 'Autogestiva · del 6 al 12 de enero', cierre: '2027-01-12T23:59', desc: 'Tu clase de la semana, en casa y por estaciones: lectura del compendio, lecciones, video, red conceptual, juego, actividad escrita y avance de tu protocolo. Cuenta para Tareas.' },
   ] },
 ];
 
