@@ -7,7 +7,7 @@
 //   error    { q, partes: [...], mal: índice de la parte equivocada, x }   → el alumno toca la parte con error
 //   ordenar  { q, partes: [... en el orden correcto], x }                  → el alumno las toca en orden
 // Los autores con apellidos como Pérez, Cauich, Ramírez o Uc son ficticios: sirven de ejemplo y no deben citarse.
-// Las obras reales (Freire, Popper, Kuhn, Bunge…) usan los mismos datos que el Laboratorio de la plataforma.
+// Las obras reales (Bunge, Hernández Sampieri, Popper, Kuhn…) usan los mismos datos que el Laboratorio de la plataforma.
 
 export const APA_APROBAR = 0.8;      // 80 % de aciertos para aprobar una lección
 export const APA_RETO = { preguntas: 20, minutos: 20, aprobar: 8 };
@@ -20,7 +20,7 @@ export const LECCIONES = [
         'Cuando escribes un trabajo académico entras a una conversación que empezó antes que tú. **Citar** es decir con claridad **qué ideas son de otros** y **dónde puede encontrarlas** tu lector.',
         'El estilo **APA** (American Psychological Association) es el más usado en educación, psicología y ciencias sociales. Este curso sigue su **7.ª edición** (2020), adaptada al español.' ] },
       { t: 'regla', h: 'Dos piezas que siempre van juntas', items: [
-        '**La cita en el texto**, junto a la idea: (Freire, 1970/2005).',
+        '**La cita en el texto**, junto a la idea: (Popper, 1934/2008).',
         '**La referencia en la lista**, al final del trabajo, con todos los datos para encontrar la obra.',
         'Toda cita tiene su referencia y **toda referencia tiene al menos una cita**. Si no la citaste, no va en la lista.' ] },
       { t: 'regla', h: '¿Qué se cita y qué no?', items: [
@@ -44,7 +44,7 @@ export const LECCIONES = [
       { tipo: 'vf', q: 'Si explicas con tus propias palabras la idea de un autor, ya no necesitas citarlo.', v: false, x: 'La idea sigue siendo suya: la paráfrasis **también se cita**.' },
       { tipo: 'vf', q: 'Toda obra que aparece en la lista de referencias debe estar citada al menos una vez en el texto.', v: true, x: 'En APA la lista solo incluye lo que citaste. No es una bibliografía de «lo que leí».' },
       { tipo: 'opcion', q: 'Copias un párrafo de un artículo, sin comillas, y pones el artículo en tus referencias. ¿Qué es?', o: ['Plagio', 'Una paráfrasis correcta', 'Una cita textual correcta', 'Conocimiento común'], c: 0, x: 'Si las palabras son del autor, van **entre comillas y con página**. Sin comillas es plagio, aunque esté en la lista.' },
-      { tipo: 'opcion', q: '¿Cuál de estas afirmaciones NO necesita cita?', o: ['La Revolución mexicana comenzó en 1910.', 'El 23 % de los alumnos de secundaria no comprende lo que lee.', 'La ciencia avanza por revoluciones que cambian de paradigma.', 'El aprendizaje significativo ocurre cuando lo nuevo se ancla en lo que ya sabes.'], c: 0, x: 'Es **conocimiento común**. Un dato, una teoría o un concepto de un autor sí se citan.' },
+      { tipo: 'opcion', q: '¿Cuál de estas afirmaciones NO necesita cita?', o: ['La Revolución mexicana comenzó en 1910.', 'Cerca de un tercio de los alimentos que se producen en el mundo se pierde o se desperdicia.', 'La ciencia avanza por revoluciones que cambian de paradigma.', 'Los datos de un estudio cuantitativo se analizan con estadística.'], c: 0, x: 'Es **conocimiento común**. Un dato, una teoría o un concepto de un autor sí se citan.' },
       { tipo: 'vf', q: 'Una IA puede inventar referencias que parecen reales pero no existen.', v: true, x: 'Por eso cada fuente se **localiza y se lee** antes de citarla.' },
       { tipo: 'opcion', q: 'Usaste una IA para que te sugiriera preguntas para tu entrevista. ¿Qué haces?', o: ['Lo declaro en mi metodología y escribo yo mi trabajo', 'No digo nada: solo fueron ideas', 'Pongo a la IA como coautora', 'Cito a la IA en cada párrafo'], c: 0, x: 'La IA puede apoyar; lo honesto es **declarar cómo la usaste** y que el texto y las ideas sean tuyos.' },
       { tipo: 'vf', q: 'Entregar en una materia un trabajo que ya presentaste en otra, sin avisar, también es una falta de honestidad académica.', v: true, x: 'Se llama **autoplagio**.' },
@@ -56,12 +56,12 @@ export const LECCIONES = [
   { id: 'l2', ico: '✍️', titulo: 'Citas en el texto', sub: 'Autor y año: narrativa y entre paréntesis', min: 15,
     secciones: [
       { t: 'regla', h: 'Dos maneras de citar', items: [
-        '**Entre paréntesis** (parentética): la idea primero y la cita al final de la oración. «La escuela puede transformar la realidad (Freire, 1970/2005).»',
-        '**Narrativa**: el autor forma parte de tu oración y el año va entre paréntesis. «Freire (1970/2005) sostiene que…»',
+        '**Entre paréntesis** (parentética): la idea primero y la cita al final de la oración. «Una teoría científica debe poder refutarse con la experiencia (Popper, 1934/2008).»',
+        '**Narrativa**: el autor forma parte de tu oración y el año va entre paréntesis. «Popper (1934/2008) sostiene que…»',
         'En la cita va **solo el apellido**, sin nombre ni iniciales: Bunge (1960), no Mario Bunge (1960).' ] },
       { t: 'tabla', h: '¿Cuántos autores?', cols: ['Autores', 'Entre paréntesis', 'Narrativa'], filas: [
         ['Uno', '(Bunge, 1960)', 'Bunge (1960)'],
-        ['Dos (siempre los dos)', '(Carr y Kemmis, 1988)', 'Carr y Kemmis (1988)'],
+        ['Dos (siempre los dos)', '(Goode y Hatt, 2012)', 'Goode y Hatt (2012)'],
         ['Tres o más (desde la primera vez)', '(Hernández Sampieri et al., 2014)', 'Hernández Sampieri et al. (2014)'],
         ['Institución', '(Instituto Nacional de Estadística y Geografía [INEGI], 2024); después (INEGI, 2024)', 'El Instituto Nacional de Estadística y Geografía (INEGI, 2024)'] ] },
       { t: 'regla', h: 'Casos especiales', items: [
@@ -70,17 +70,17 @@ export const LECCIONES = [
         '**Varias obras en un mismo paréntesis**: en orden alfabético y separadas por punto y coma: (Bunge, 1960; Kuhn, 1962/2013).',
         '**Mismo autor y mismo año**: se agregan letras: (Morin, 1999a, 1999b), y las mismas letras van en la lista.',
         '**Et al.** significa «y otros»: lleva punto, porque es abreviatura, y no lleva cursivas.' ] },
-      { t: 'bienmal', h: 'Errores frecuentes', mal: ['(Freire 1970)', '(Freire, P., 1970)', 'Wilhelm Dilthey (1883/1949) distingue…', '(Carr & Kemmis, 1988)', '(Hernández, Fernández y Baptista, 2014)'], bien: ['(Freire, 1970/2005)', '(Freire, 1970/2005)', 'Dilthey (1883/1949) distingue…', '(Carr y Kemmis, 1988)', '(Hernández Sampieri et al., 2014)'] },
+      { t: 'bienmal', h: 'Errores frecuentes', mal: ['(Popper 1934)', '(Popper, K., 1934)', 'Thomas S. Kuhn (1962/2013) distingue…', '(Goode & Hatt, 2012)', '(Hernández, Fernández y Baptista, 2014)'], bien: ['(Popper, 1934/2008)', '(Popper, 1934/2008)', 'Kuhn (1962/2013) distingue…', '(Goode y Hatt, 2012)', '(Hernández Sampieri et al., 2014)'] },
     ],
     ejercicios: [
       { tipo: 'opcion', q: '¿Cuál cita entre paréntesis está bien escrita?', o: ['(Bunge, 1960)', '(Bunge 1960)', '(Mario Bunge, 1960)', '(Bunge, M., 1960)'], c: 0, x: 'Apellido, **coma** y año. Sin nombre ni iniciales.' },
       { tipo: 'opcion', q: 'Un artículo sobre pruebas de software de Ana Pérez, Luis Cauich y Rosa Uc (2021). ¿Cómo se cita la primera vez?', o: ['(Pérez et al., 2021)', '(Pérez, Cauich y Uc, 2021)', '(Pérez y otros, 2021)', '(Pérez, 2021)'], c: 0, x: 'Con **tres o más autores** se usa el primero y **et al.** desde la primera cita.' },
-      { tipo: 'opcion', q: 'Una obra de dos autores, Carr y Kemmis (1988). ¿Cómo va en español?', o: ['(Carr y Kemmis, 1988)', '(Carr & Kemmis, 1988)', '(Carr et al., 1988)', '(Carr, Kemmis, 1988)'], c: 0, x: 'Dos autores van **siempre los dos**, unidos con **«y»** en un texto en español.' },
+      { tipo: 'opcion', q: 'Una obra de dos autores, Goode y Hatt (2012). ¿Cómo va en español?', o: ['(Goode y Hatt, 2012)', '(Goode & Hatt, 2012)', '(Goode et al., 2012)', '(Goode, Hatt, 2012)'], c: 0, x: 'Dos autores van **siempre los dos**, unidos con **«y»** en un texto en español.' },
       { tipo: 'vf', q: 'La forma (Popper, 1934/2008) indica que la obra se publicó en 1934 y que leíste la edición de 2008.', v: true, x: 'Primero el año original y después el de tu edición.' },
       { tipo: 'error', q: 'Toca la parte que está mal en esta oración.', partes: ['Según', 'Thomas S. Kuhn', '(1962/2013),', 'la ciencia normal', 'trabaja dentro de un paradigma.'], mal: 1, x: 'En la cita narrativa va **solo el apellido**: Kuhn (1962/2013).' },
       { tipo: 'opcion', q: 'Citas dos obras en el mismo paréntesis. ¿Cuál es correcta?', o: ['(Bunge, 1960; Kuhn, 1962/2013)', '(Kuhn, 1962/2013; Bunge, 1960)', '(Bunge, 1960, Kuhn, 1962/2013)', '(Bunge y Kuhn, 1960, 2013)'], c: 0, x: 'En **orden alfabético** y separadas por **punto y coma**.' },
       { tipo: 'opcion', q: 'Una página de la UNESCO que no tiene fecha:', o: ['(UNESCO, s. f.)', '(UNESCO, sin fecha)', '(UNESCO)', '(UNESCO, 2024)'], c: 0, x: '**s. f.** = sin fecha. No inventes el año.' },
-      { tipo: 'error', q: 'Toca la parte que está mal.', partes: ['La investigación-acción', 'busca transformar la práctica', '(Carr & Kemmis,', '1988).'], mal: 2, x: 'En español se escribe **«y»**: (Carr y Kemmis, 1988).' },
+      { tipo: 'error', q: 'Toca la parte que está mal.', partes: ['La investigación social', 'busca medir los hechos sociales', '(Goode & Hatt,', '2012).'], mal: 2, x: 'En español se escribe **«y»**: (Goode y Hatt, 2012).' },
       { tipo: 'opcion', q: 'Citas por primera vez una encuesta del Instituto Nacional de Estadística y Geografía de 2024 y la vas a citar varias veces. ¿Cómo empiezas?', o: ['(Instituto Nacional de Estadística y Geografía [INEGI], 2024)', '(INEGI, 2024)', '(Instituto, 2024)', '(INEGI [Instituto Nacional de Estadística y Geografía], 2024)'], c: 0, x: 'La primera vez, el nombre completo con la sigla entre **corchetes**; después, solo **(INEGI, 2024)**.' },
       { tipo: 'vf', q: '«Et al.» se escribe en cursivas y sin punto.', v: false, x: 'Es abreviatura: **et al.** con punto y sin cursivas.' },
       { tipo: 'opcion', q: 'Citas dos libros de Morin publicados en 1999. ¿Cómo los distingues?', o: ['(Morin, 1999a) y (Morin, 1999b)', '(Morin, 1999) y (Morin, 1999)', '(Morin 1, 1999) y (Morin 2, 1999)', 'No se pueden citar los dos'], c: 0, x: 'Se agregan **letras** al año, y las mismas letras van en la lista de referencias.' },
@@ -109,7 +109,7 @@ export const LECCIONES = [
       { t: 'bienmal', h: 'Compara', mal: ['«La lectura en voz alta no garantiza la comprensión» (Pérez, 2021).', 'La lectura en voz alta no garantiza la comprensión (Pérez, 2021, p. 15).', 'Pérez (2021) dice: la lectura en voz alta no garantiza la comprensión.'], bien: ['«La lectura en voz alta no garantiza la comprensión» (Pérez, 2021, p. 15).', 'Leer de corrido no significa entender lo que se lee (Pérez, 2021).', 'Pérez (2021) afirma que «la lectura en voz alta no garantiza la comprensión» (p. 15).'] },
     ],
     ejercicios: [
-      { tipo: 'opcion', q: '¿Qué le falta a esta cita textual? «La escuela no es para todos» (Ramírez, 2019).', o: ['El número de página', 'El nombre del autor', 'Las cursivas', 'Nada, está completa'], c: 0, x: 'Toda cita textual lleva **página**: (Ramírez, 2019, p. 33).' },
+      { tipo: 'opcion', q: '¿Qué le falta a esta cita textual? «Ninguna contraseña es totalmente segura» (Ramírez, 2019).', o: ['El número de página', 'El nombre del autor', 'Las cursivas', 'Nada, está completa'], c: 0, x: 'Toda cita textual lleva **página**: (Ramírez, 2019, p. 33).' },
       { tipo: 'vf', q: 'En una paráfrasis el número de página es obligatorio.', v: false, x: 'En la paráfrasis es **opcional** (recomendable). En la cita textual es **obligatorio**.' },
       { tipo: 'opcion', q: 'Una cita textual de 52 palabras va…', o: ['En párrafo aparte, con sangría y sin comillas', 'Entre comillas dentro del párrafo', 'En cursivas', 'En una nota al pie'], c: 0, x: 'Desde **40 palabras** es cita **en bloque**: párrafo aparte, sangría y sin comillas.' },
       { tipo: 'opcion', q: '¿Cómo se indican varias páginas?', o: ['(Pérez, 2021, pp. 15-16)', '(Pérez, 2021, p. 15-16)', '(Pérez, 2021, pág. 15 a 16)', '(Pérez, 2021: 15-16)'], c: 0, x: '**p.** para una página; **pp.** para varias.' },
@@ -153,7 +153,7 @@ export const LECCIONES = [
       { tipo: 'error', q: 'Toca la parte que está mal.', partes: ['Kuhn, T. S.', '(1962/2013).', '*La estructura de las revoluciones científicas*', '(4.ª ed.).', 'Fondo de Cultura Económica.'], mal: 1, x: 'En la lista va **un solo año**, el de tu edición: (2013). Al final: (Obra original publicada en 1962).' },
       { tipo: 'opcion', q: 'En la referencia de un artículo de revista, ¿qué va en cursivas?', o: ['El nombre de la revista y el volumen', 'El título del artículo', 'Solo el número', 'Nada'], c: 0, x: '*Nombre de la Revista*, *volumen*(número).' },
       { tipo: 'vf', q: 'En APA 7 ya no se escribe la ciudad de la editorial.', v: true, x: 'Antes: «México: Siglo XXI». Ahora: «Siglo XXI».' },
-      { tipo: 'error', q: 'Toca la parte que está mal.', partes: ['Freire, P.', '(2005).', '*Pedagogía del oprimido*', '(2.ª ed.).', 'México: Siglo XXI.', '(Obra original publicada en 1970).'], mal: 4, x: 'En APA 7 **no va la ciudad**: solo «Siglo XXI.»' },
+      { tipo: 'error', q: 'Toca la parte que está mal.', partes: ['Hernández Sampieri, R., Fernández Collado, C., y Baptista Lucio, P.', '(2014).', '*Metodología de la investigación*', '(6.ª ed.).', 'México: McGraw-Hill.'], mal: 4, x: 'En APA 7 **no va la ciudad**: solo «McGraw-Hill.»' },
       { tipo: 'opcion', q: '¿Cómo va el autor?', o: ['Kuhn, T. S.', 'Thomas S. Kuhn', 'Kuhn, Thomas S.', 'KUHN, T.'], c: 0, x: '**Apellido, iniciales** con punto y espacio.' },
       { tipo: 'ordenar', q: 'Ordena esta referencia de un capítulo en un libro con editor.', partes: ['Cauich, L.', '(2020).', 'La usabilidad en aplicaciones escolares.', 'En R. Uc (Ed.),', '*Diseñar software educativo*', '(pp. 45-60).', 'Editorial Ejemplo.'], x: 'El capítulo sin cursivas; el libro con cursivas y las páginas del capítulo.' },
       { tipo: 'opcion', q: 'Usaste ChatGPT y lo declaras. ¿Cuál referencia sigue el formato de APA?', o: ['OpenAI. (2024). *ChatGPT* (versión GPT-4o) [Modelo de lenguaje extenso]. https://chatgpt.com', 'ChatGPT. (2024). Respuesta a mi pregunta. Internet.', 'Inteligencia artificial (2024). chatgpt.com', 'No se puede poner en referencias'], c: 0, x: 'El autor es la **empresa** que la desarrolló, con la versión y la descripción entre corchetes.' },
@@ -177,20 +177,20 @@ export const LECCIONES = [
         'El **nombre de la revista** conserva sus mayúsculas: *Revista Mexicana de Investigación Educativa*.' ] },
       { t: 'ejemplo', h: 'Así se ve', lineas: [
         'Bunge, M. (1960). *La ciencia, su método y su filosofía*. Siglo Veinte.',
-        'Freire, P. (2005). *Pedagogía del oprimido* (2.ª ed.). Siglo XXI. (Obra original publicada en 1970).',
+        'Hernández Sampieri, R., Fernández Collado, C., y Baptista Lucio, P. (2014). *Metodología de la investigación* (6.ª ed.). McGraw-Hill.',
         'Kuhn, T. S. (2013). *La estructura de las revoluciones científicas* (4.ª ed.; C. Solís Santos, Trad.). Fondo de Cultura Económica. (Obra original publicada en 1962).',
         'Popper, K. R. (1994). *Conjeturas y refutaciones: el desarrollo del conocimiento científico*. Paidós. (Obra original publicada en 1963).',
         'Popper, K. R. (2008). *La lógica de la investigación científica* (V. Sánchez de Zavala, Trad.). Tecnos. (Obra original publicada en 1934).' ] },
     ],
     ejercicios: [
-      { tipo: 'ordenar', q: 'Ordena esta lista de referencias como debe ir.', partes: ['Bunge, M. (1960)…', 'Freire, P. (2005)…', 'Kuhn, T. S. (2013)…', 'Morin, E. (1994)…', 'Popper, K. R. (2008)…'], x: '**Orden alfabético** por el primer apellido.' },
+      { tipo: 'ordenar', q: 'Ordena esta lista de referencias como debe ir.', partes: ['Bunge, M. (1960)…', 'Hernández Sampieri, R. (2014)…', 'Kuhn, T. S. (2013)…', 'Morin, E. (1994)…', 'Popper, K. R. (2008)…'], x: '**Orden alfabético** por el primer apellido.' },
       { tipo: 'ordenar', q: 'Dos obras de Popper. Ordénalas.', partes: ['Popper, K. R. (1994). *Conjeturas y refutaciones*…', 'Popper, K. R. (2008). *La lógica de la investigación científica*…'], x: 'Mismo autor: de la **más antigua** a la más reciente (por el año de tu edición).' },
       { tipo: 'vf', q: 'En la lista de referencias se ponen todos los libros que leíste, aunque no los cites.', v: false, x: 'Solo lo que **citaste** en el texto.' },
       { tipo: 'opcion', q: '¿Qué es la sangría francesa?', o: ['La primera línea al margen y las siguientes hacia adentro', 'Todas las líneas hacia adentro', 'La primera línea hacia adentro y las demás al margen', 'Texto centrado'], c: 0, x: 'Así se distingue dónde empieza cada referencia.' },
       { tipo: 'error', q: 'Toca la referencia que está mal en esta lista.', partes: ['Bunge, M. (1960). *La ciencia, su método y su filosofía*. Siglo Veinte.', 'Dilthey, W. (1883/1949). *Introducción a las ciencias del espíritu*. Fondo de Cultura Económica.', 'Weber, M. (1973). *Ensayos sobre metodología sociológica*. Amorrortu. (Obra original publicada en 1922).'], mal: 1, x: 'En la lista va **un solo año**: Dilthey, W. (1949)… (Obra original publicada en 1883).' },
       { tipo: 'opcion', q: '¿Cómo se escribe el título de un libro en la lista?', o: ['*La estructura de las revoluciones científicas*', '*La Estructura de las Revoluciones Científicas*', 'La estructura de las revoluciones científicas', '«La estructura de las revoluciones científicas»'], c: 0, x: '**Cursivas** y **tipo oración**: solo la primera palabra con mayúscula (y los nombres propios).' },
       { tipo: 'vf', q: 'La lista de referencias va numerada o con viñetas.', v: false, x: 'Sin números ni viñetas: **orden alfabético y sangría francesa**.' },
-      { tipo: 'error', q: 'En esta lista hay un problema. Toca la referencia que sobra.', partes: ['Habermas, J. (1982). *Conocimiento e interés*. Taurus. (Obra original publicada en 1968).', 'Habermas, J. (1982). *Conocimiento e interés*. Taurus.', 'Kuhn, T. S. (2013). *La estructura de las revoluciones científicas* (4.ª ed.). Fondo de Cultura Económica. (Obra original publicada en 1962).'], mal: 1, x: 'Es la **misma obra repetida**. Cada referencia va una sola vez.' },
+      { tipo: 'error', q: 'En esta lista hay un problema. Toca la referencia que sobra.', partes: ['Hernández Sampieri, R., Fernández Collado, C., y Baptista Lucio, P. (2014). *Metodología de la investigación* (6.ª ed.). McGraw-Hill.', 'Hernández Sampieri, R., Fernández Collado, C., y Baptista Lucio, P. (2014). *Metodología de la investigación*. McGraw-Hill.', 'Kuhn, T. S. (2013). *La estructura de las revoluciones científicas* (4.ª ed.). Fondo de Cultura Económica. (Obra original publicada en 1962).'], mal: 1, x: 'Es la **misma obra repetida**. Cada referencia va una sola vez.' },
       { tipo: 'opcion', q: '¿Dónde va el título «Referencias»?', o: ['Centrado y en negritas, en página nueva', 'A la izquierda y subrayado', 'En mayúsculas y cursivas', 'No lleva título'], c: 0, x: 'Como un título de nivel 1: **centrado y en negritas**.' },
       { tipo: 'vf', q: 'El nombre de una revista conserva sus mayúsculas: *Revista Mexicana de Investigación Educativa*.', v: true, x: 'Los títulos de libros y artículos van en tipo oración; el **nombre de la revista**, no.' },
     ] },
@@ -236,7 +236,7 @@ export const LECCIONES = [
     secciones: [
       { t: 'regla', h: 'Dónde buscar', items: [
         '**Google Académico**, **Redalyc**, **SciELO** y **Dialnet**: artículos académicos gratuitos en español.',
-        '**Repositorios** de universidades (tesis) y **sitios oficiales**: SEP, INEGI, UNESCO, Diario Oficial de la Federación.',
+        '**Repositorios** de universidades (tesis) y **sitios oficiales**: INEGI, IFT, UNESCO, Diario Oficial de la Federación.',
         '**Wikipedia y los blogs** sirven para orientarte, no para citar: ve a las fuentes que ellos citan.' ] },
       { t: 'regla', h: 'Señales de una fuente confiable', items: [
         'Tiene **autor** o institución responsable identificable.',
@@ -261,7 +261,7 @@ export const LECCIONES = [
       { tipo: 'opcion', q: '¿Cuál de estas es una fuente académica para citar en tu ensayo?', o: ['Un artículo de una revista en Redalyc, con autor, volumen y DOI', 'Una página de Wikipedia', 'Un blog sin autor', 'Una publicación de Facebook'], c: 0, x: 'Las revistas académicas tienen **autor, revisión y datos completos**.' },
       { tipo: 'vf', q: 'Si una IA te da una referencia con autor, año, revista y DOI, puedes citarla sin buscarla.', v: false, x: 'Las IA **inventan referencias** que parecen reales. Verifica el DOI y el título, y **léela**.' },
       { tipo: 'opcion', q: 'Buscas el título exacto de un artículo entre comillas en Google Académico y no aparece por ningún lado. ¿Qué piensas?', o: ['Probablemente no existe: no lo cito', 'Que es muy nuevo: lo cito igual', 'Que Google Académico falla: lo cito', 'Que da igual'], c: 0, x: 'Una fuente que no puedes localizar **no se cita**.' },
-      { tipo: 'opcion', q: 'Para datos oficiales sobre educación en México, ¿qué fuente es más confiable?', o: ['SEP o INEGI', 'Un video de opinión', 'Un foro de internet', 'Un meme'], c: 0, x: 'Las fuentes **oficiales** publican datos con metodología.' },
+      { tipo: 'opcion', q: 'Para datos oficiales sobre el uso de internet en México, ¿qué fuente es más confiable?', o: ['El INEGI o el IFT', 'Un video de opinión', 'Un foro de internet', 'Un meme'], c: 0, x: 'Las fuentes **oficiales** publican datos con metodología.' },
       { tipo: 'vf', q: 'Wikipedia sirve para orientarte y encontrar fuentes, pero no se cita en un ensayo académico.', v: true, x: 'Ve a las **fuentes que cita** Wikipedia y léelas.' },
       { tipo: 'opcion', q: 'Revisando tu ensayo, encuentras «(Hernández Sampieri y Mendoza, 2018)» en el texto, pero esa obra no está en tu lista. ¿Qué haces?', o: ['La agrego a la lista, si la leí; si no, quito la cita', 'Nada: no importa', 'Borro la lista', 'Cambio el año'], c: 0, x: 'Toda cita **debe tener su referencia**, y solo citas lo que leíste.' },
       { tipo: 'opcion', q: '¿Para qué sirve el DOI?', o: ['Es un identificador permanente que lleva al artículo', 'Es el número de páginas', 'Es el nombre de la revista', 'Es el año de publicación'], c: 0, x: 'Pegado en https://doi.org te lleva **directo al artículo**.' },

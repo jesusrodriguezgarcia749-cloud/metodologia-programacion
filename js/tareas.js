@@ -9,12 +9,12 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/fireba
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { getFirestore, doc, getDoc, getDocFromServer, setDoc, updateDoc, onSnapshot, FieldPath, collection, getDocs, query, orderBy, serverTimestamp, increment } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
-import { TEMAS_TAREAS, TAREAS_DIG, califica, catalogoId, CUADROS, sugerirCuadro, MIN_PALABRAS_CELDA, QUE_PARADIGMA, PARADIGMAS_OP, QUE_ORIENTA, FUENTES_NEM, DE_DONDE_NEM, ARENA, COEV, COEV_NIV, TR_VER, TR_MIN_ARG, trLente, trPuntos, PRUEBA_ID, PRUEBA_NOMBRE, varianteDe, respuestasDe, AUTORES_T4, QUIEN_AVANZA, OBSTACULOS, QUE_OBSTACULO, NEURO_OP, NEUROMITOS, ES_INV_OP, ES_INVESTIGAR, ENFOQUE_OP, QUE_ENFOQUE, RUTA_OP, EN_QUE_RUTA, ETAPA_OP, QUE_ETAPA, FUENTE_IDEA_OP, DE_DONDE_IDEA, BUENA_IDEA_OP, BUENA_IDEA, DELIM_OP, AMPLIO_DELIMITADO, FALTA_OP, QUE_FALTA, ALCANCE_OP, QUE_ALCANCE, FUENTE_OP, FUENTE_CONFIABLE, VARIABLE_OP, QUE_VARIABLE, DISENO_OP, QUE_DISENO, MUESTRA_OP, QUE_MUESTRA, PREGUNTA_OP, BUENA_PREGUNTA, PARTE_OP, EN_QUE_PARTE, GRAFICA_OP, QUE_GRAFICA, CORREL_OP, QUE_CORREL } from "./tareas-datos.js?v=2027010208";
+import { TEMAS_TAREAS, TAREAS_DIG, califica, catalogoId, CUADROS, sugerirCuadro, MIN_PALABRAS_CELDA, QUE_PARADIGMA, PARADIGMAS_OP, QUE_ORIENTA, FUENTES_NEM, DE_DONDE_NEM, ARENA, COEV, COEV_NIV, TR_VER, TR_MIN_ARG, trLente, trPuntos, PRUEBA_ID, PRUEBA_NOMBRE, varianteDe, respuestasDe, AUTORES_T4, QUIEN_AVANZA, OBSTACULOS, QUE_OBSTACULO, NEURO_OP, NEUROMITOS, ES_INV_OP, ES_INVESTIGAR, ENFOQUE_OP, QUE_ENFOQUE, RUTA_OP, EN_QUE_RUTA, ETAPA_OP, QUE_ETAPA, FUENTE_IDEA_OP, DE_DONDE_IDEA, BUENA_IDEA_OP, BUENA_IDEA, DELIM_OP, AMPLIO_DELIMITADO, FALTA_OP, QUE_FALTA, ALCANCE_OP, QUE_ALCANCE, FUENTE_OP, FUENTE_CONFIABLE, VARIABLE_OP, QUE_VARIABLE, DISENO_OP, QUE_DISENO, MUESTRA_OP, QUE_MUESTRA, PREGUNTA_OP, BUENA_PREGUNTA, PARTE_OP, EN_QUE_PARTE, GRAFICA_OP, QUE_GRAFICA, CORREL_OP, QUE_CORREL } from "./tareas-datos.js?v=2027010216";
 import { cierreDe, prorrogaDe, estaAbierta } from "./cierre-tareas.js?v=2027010214";
 import { docCuadro } from "./cuadro-word.js?v=2026110601";
 import { clasificar, ordenar, memorama, armar, mision } from "./juegos-nuevos.js?v=2027010102";
-import { JUEGOS_NUEVOS } from "./juegos-datos.js?v=2027010201";
-import { RUTAS, sugerirRuta, MIN_SALIDA, MIN_BITACORA, bitacoraCompleta, bitacoraAvance } from "./ruta-datos.js?v=2027010208";
+import { JUEGOS_NUEVOS } from "./juegos-datos.js?v=2027010216";
+import { RUTAS, sugerirRuta, MIN_SALIDA, MIN_BITACORA, bitacoraCompleta, bitacoraAvance } from "./ruta-datos.js?v=2027010216";
 import { brillar, descubrir, miCielo, estadoAutor, misionPorFecha, autoresEn, recordarAlumno, olvidarAlumno, cieloLocal, encendidas, rango, TOTAL_ESTRELLAS, BRILLA, NOVA, TIPOS_PARA_ENCENDER, NOMBRE_TIPO, CLAVES_AUTOR } from "./cielo.js";
 import { formacionDe, formaciones, formacionDeTarea, abiertas as inscAbiertas, equipoDe, tareasDeFormacion, enEquipo } from "./equipos.js";
 
@@ -266,6 +266,7 @@ function ruta() {
   else if (a.tipo === 'ruta') actRuta($('#cl-cuerpo'), a);
   else if (a.tipo === 'coev') actCoev($('#cl-cuerpo'));
   else if (JUEGOS_NUEVOS[a.id]) juegoNuevo($('#cl-cuerpo'), a.id);
+  else if (a.tipo === 'vivo' && a.vivo) { location.hash = a.vivo; return; }
   else ({ 'que-paradigma': actQueParadigma, 'quien-lo-dijo': actQuienLoDijo, 'quien-avanza': actQuienAvanza, 'que-obstaculo': actQueObstaculo, neuromito: actNeuromito, 'es-investigar': actEsInvestigar, 'que-enfoque': actQueEnfoque, 'en-que-ruta': actEnQueRuta, 'que-etapa': actQueEtapa, 'de-donde-idea': actDeDondeIdea, 'buena-idea': actBuenaIdea, 'amplio-delimitado': actAmplioDelimitado, 'que-falta': actQueFalta, 'que-alcance': actQueAlcance, 'fuente-confiable': actFuenteConfiable, 'que-variable': actQueVariable, 'que-diseno': actQueDiseno, 'que-muestra': actQueMuestra, 'buena-pregunta': actBuenaPregunta, 'en-que-parte': actEnQueParte, 'que-grafica': actQueGrafica, 'que-correl': actQueCorrel, 'que-orienta': actQueOrienta, 'de-donde-nem': actDeDondeNem })[a.id]($('#cl-cuerpo'));
   window.scrollTo({ top: 0 });
 }

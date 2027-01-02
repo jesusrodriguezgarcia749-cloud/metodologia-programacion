@@ -6,7 +6,7 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getFirestore, doc, getDoc, setDoc, collection, getDocs, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
-import { LECCIONES, APA_APROBAR, APA_RETO, TIPOS_REF, CAMPOS_REF } from "./curso-apa-datos.js?v=2026111901";
+import { LECCIONES, APA_APROBAR, APA_RETO, TIPOS_REF, CAMPOS_REF } from "./curso-apa-datos.js?v=2027010216";
 
 const db = getFirestore(initializeApp(firebaseConfig));
 const RAIZ = document.getElementById('apa');
