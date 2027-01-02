@@ -1413,7 +1413,23 @@ function pintarConcentradoDiag(contConcentrado, filas, bancoDiag) {
     <div class="res-row"><span>Alumnos que entregaron</span><strong>${entregados} de ${filas.length}</strong></div>
     <div class="res-row"><span>Promedio general del grupo</span><strong>${(sumaCalif / entregados).toFixed(1)} / 10</strong></div>
     ${filasCategoria}
-    <p class="field-hint" style="margin-top:10px;">Porcentaje de aciertos promedio por sección, considerando solo a quienes ya entregaron.</p>`;
+    <p class="field-hint" style="margin-top:10px;">Porcentaje de aciertos promedio por sección, considerando solo a quienes ya entregaron.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin-top:12px;">
+      <button type="button" class="btn btn-primary" id="btn-informe-diag-ites">⬇ Informe para Coordinación (formato ITES, Word)</button>
+      <button type="button" class="btn" id="btn-informe-diag-docente">⬇ Mi reporte detallado (Word)</button>
+    </div>
+    <p class="field-hint" id="informe-diag-msg" style="margin-top:6px;">El informe se llena solo con estos resultados. Ábrelo en Word, revísalo, ajusta lo que quieras y fírmalo.</p>`;
+  const accion = async (btn, tipo) => {
+    const msg = document.getElementById('informe-diag-msg'), txt = btn.textContent; btn.disabled = true; btn.textContent = 'Armando el Word…';
+    try {
+      const m = await import('./informe-diag.js?v=2027010215');
+      const A = await m[tipo]({ filas, banco: bancoDiag, nombreGrupo: nombreDelGrupo() });
+      msg.textContent = `Listo: ${A.entregados} de ${A.total} alumnos, promedio ${A.prom.toFixed(1)}.`;
+    } catch (e) { console.error(e); msg.textContent = 'No se pudo armar el Word: ' + (e.message || e); }
+    finally { btn.disabled = false; btn.textContent = txt; }
+  };
+  contConcentrado.querySelector('#btn-informe-diag-ites').addEventListener('click', e => accion(e.currentTarget, 'informeOficial'));
+  contConcentrado.querySelector('#btn-informe-diag-docente').addEventListener('click', e => accion(e.currentTarget, 'reporteDocente'));
 }
 
 async function cargarIntentos() {
