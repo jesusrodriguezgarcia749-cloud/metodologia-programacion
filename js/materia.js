@@ -23,6 +23,8 @@ export const MATERIA = {
   actividadesParcial: { p1: [1, 2, 3, 4, 5, 6, 7, 8], final: [9, 10, 11, 12, 13, 14, 15, 16] },
   // Lo terminado después de esta fecha ya no suma a la participación de ese parcial.
   cierreActividades: { p1: '2027-01-19T23:59', final: '2027-02-16T23:59' },
+  // Examen Final (ejecutivo): el 40 % de «examen o proyecto» se reparte en examen 20 y protocolo 20.
+  finalEjecutivo: { examen: 20, proyecto: 20, entregas: { entregaFinal: 20 } },
 };
 export const PARCIALES_M = MATERIA.parciales;
 export const NOMBRE_P = { p1: 'Parcial 1', p2: 'Parcial 2', final: 'Examen Final' };

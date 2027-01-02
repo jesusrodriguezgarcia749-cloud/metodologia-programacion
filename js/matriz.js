@@ -494,6 +494,7 @@ function capturadoDelParcial(parcial, r) {
     return { obtenidos, posibles };
   }
   sumar(r.examen, r.examen.calificacion !== null);
+  if (r.proyecto) Object.values(r.proyecto.detalle).forEach(d => sumar(d, d.calificacion !== null));
   sumar(r.tareas, (r.tareas.esperadas || 0) > 0 || (r.tareas.lista || []).length > 0);
   sumar(r.participacion, r.participacion.cantidad > 0);
   sumar(r.asistencia, r.asistencia.total > 0);

@@ -2,7 +2,7 @@ import { MATERIA, PARCIALES_M, NOMBRE_P, parcialDeFecha, finalEspecial } from '.
 // reporte.js — reporte de calificaciones en PDF (grupo o por alumno) y examen
 // resuelto, para Metodología de la Investigación.
 
-import { calcularParcial, calcularCuatrimestreRedondeado, NOMBRES_PARCIAL, NOMBRES_ENTREGA_PROYECTO, parcialAsistencia } from "./calculo.js";
+import { calcularParcial, calcularCuatrimestreRedondeado, NOMBRES_PARCIAL, NOMBRES_ENTREGA_PROYECTO, parcialAsistencia, TOPES } from "./calculo.js";
 
 export const ESCUELA = {
   nombre: 'Instituto Tecnológico y de Estudios Superiores René Descartes',
@@ -129,6 +129,8 @@ async function logoComoDataUrl() {
 
 function columnasParcial(parcial) {
   if (finalEspecial(parcial)) return ['Alumno', 'Examen<br>/40', 'Ensayo<br>/40', 'Tareas y<br>Particip. /15', 'Asist.<br>/5', 'Total<br>/100', 'Calif.'];
+  const T = TOPES[parcial] || {};
+  if (T.proyecto) return ['Alumno', `Examen<br>/${T.examen}`, `Protocolo<br>/${T.proyecto}`, 'Tareas<br>/25', 'Particip.<br>/25', 'Asist.<br>/5', 'Unif.<br>/5', 'Total<br>/100', 'Calif.'];
   return ['Alumno', 'Examen<br>/40', 'Tareas<br>/25', 'Particip.<br>/25', 'Asist.<br>/5', 'Unif.<br>/5', 'Total<br>/100', 'Calif.'];
 }
 
@@ -136,7 +138,7 @@ function columnasParcial(parcial) {
 function celdasRubros(r) {
   if (finalEspecial(r.parcial)) return [r.examen.pts.toFixed(1), r.proyecto.pts.toFixed(1), r.tareasParticipacion.pts.toFixed(1), r.asistencia.pts.toFixed(2)];
   if (r.externa) return ['—', '—', '—', '—', '—'];
-  return [r.examen.pts.toFixed(1), r.tareas.pts.toFixed(1), r.participacion.pts.toFixed(1), r.asistencia.pts.toFixed(2), r.uniformes.pts.toFixed(1)];
+  return [r.examen.pts.toFixed(1), ...(r.proyecto ? [r.proyecto.pts.toFixed(1)] : []), r.tareas.pts.toFixed(1), r.participacion.pts.toFixed(1), r.asistencia.pts.toFixed(2), r.uniformes.pts.toFixed(1)];
 }
 
 function filaParcial(nombre, r) {

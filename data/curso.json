@@ -377,7 +377,7 @@
   "nombre": "Protocolo de investigación",
   "lema": "Del tema a la pregunta, de la pregunta al método.",
   "descripcion": "Cada alumno construye, paso a paso en «Mi protocolo», su propio protocolo de investigación sobre un tema de tecnología: de la idea al instrumento diseñado y probado con una prueba piloto. Elige su ruta: cuantitativa (la que sugiere la institución), cualitativa o mixta.",
-  "peso": "Vale 40 de los 100 puntos del Examen Final.",
+  "peso": "Vale 20 de los 100 puntos del Examen Final; el examen final vale otros 20.",
   "entregas": [
    {
     "fecha": "2027-02-17",
@@ -388,7 +388,7 @@
  "rubricas": [
   {
    "id": "protocolo",
-   "nombre": "Protocolo de investigación (entrega final, 17 de febrero)",
+   "nombre": "Protocolo de investigación (entrega final, 17 de febrero · 20 puntos del Examen Final)",
    "criterios": [
     [
      "Tema y planteamiento",

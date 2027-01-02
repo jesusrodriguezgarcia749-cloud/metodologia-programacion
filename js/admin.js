@@ -11,7 +11,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
 import { firebaseConfig } from "./firebase-config.js";
-import { parcialAsistencia, textoAsistencia, asistenciaHTML, ACTIVIDADES_PARCIAL, calcularParcial, calcularCuatrimestre, calcularCuatrimestreRedondeado, zonaDeDecision, textoCalificacion, NOMBRES_PARCIAL, NOMBRES_REDONDEO, TOPES } from "./calculo.js";
+import { parcialAsistencia, textoAsistencia, asistenciaHTML, ACTIVIDADES_PARCIAL, calcularParcial, calcularCuatrimestre, calcularCuatrimestreRedondeado, zonaDeDecision, textoCalificacion, NOMBRES_PARCIAL, NOMBRES_REDONDEO, TOPES, TOPES_PROYECTO } from "./calculo.js";
 import { reporteGrupo, reporteAlumno, reporteExamenAlumno, reporteExamenGrupo } from "./reporte.js?v=2026120102";
 import { resumenGeneral } from "./resumen-tareas.js?v=2026111801";
 import { resumenSemana } from "./resumen-semana.js?v=2026112001";
@@ -816,7 +816,7 @@ async function guardarPractico() {
 }
 
 // ---------- PROYECTO: MI PLATO, MI HISTORIA ----------
-const ENTREGAS_PROYECTO = ['entrega1', 'entrega2', 'entregaFinal'];
+const ENTREGAS_PROYECTO = Object.keys(TOPES_PROYECTO);
 ENTREGAS_PROYECTO.forEach(entrega => { on(`btn-guardar-${entrega}`, 'click', () => guardarEntregaProyecto(entrega)); });
 
 // ---------- CONCENTRADO DE TRABAJOS ----------
@@ -1960,6 +1960,7 @@ async function mostrarResumenAlumno(alumno) {
         cuerpo = filaRubro('Calificación capturada del docente del primer bloque', r.total, 100);
       } else {
         cuerpo = filaRubro('Examen', r.examen.pts, r.examen.tope) +
+          (r.proyecto ? filaRubro('Protocolo de investigación', r.proyecto.pts, r.proyecto.tope) : '') +
           filaRubro(etiquetaTareas(r.tareas), r.tareas.pts, r.tareas.tope) +
           filaRubro(`Participación (${r.participacion.texto})`, r.participacion.pts, r.participacion.tope) +
           filaRubro(`Asistencia (${textoAsistencia(r.asistencia)})`, r.asistencia.pts, r.asistencia.tope) +
@@ -1995,7 +1996,7 @@ async function exportarCalificaciones() {
       } else if (r.externa) {
         filas.push([alumno.nombre, NOMBRES_PARCIAL[p], '—', String(r.externa.calificacion), '—', '—', '—', '—', '—', '—', r.total.toFixed(1), ...califs]);
       } else {
-        filas.push([alumno.nombre, NOMBRES_PARCIAL[p], r.examen.pts.toFixed(1), '—', '—', r.tareas.pts.toFixed(1), `${r.tareas.entregadas ?? 0} de ${r.tareas.esperadas ?? 0}`, r.participacion.pts.toFixed(1), r.asistencia.pts.toFixed(1), r.uniformes.pts.toFixed(1), r.total.toFixed(1), ...califs]);
+        filas.push([alumno.nombre, NOMBRES_PARCIAL[p], r.examen.pts.toFixed(1), '—', r.proyecto ? r.proyecto.pts.toFixed(1) : '—', r.tareas.pts.toFixed(1), `${r.tareas.entregadas ?? 0} de ${r.tareas.esperadas ?? 0}`, r.participacion.pts.toFixed(1), r.asistencia.pts.toFixed(1), r.uniformes.pts.toFixed(1), r.total.toFixed(1), ...califs]);
       }
     });
     const cuatri = calcularCuatrimestreRedondeado(resultados, datos.redondeos);
@@ -3234,3 +3235,18 @@ document.querySelectorAll('[data-banco]').forEach(b => b.addEventListener('click
   } catch (e) { console.error(e); msg.textContent = 'No se pudo armar el Word. Revisa tu conexión e intenta de nuevo.'; msg.hidden = false; }
   finally { b.disabled = false; b.textContent = txt; }
 }));
+
+// ---- Pestaña Proyecto: solo las entregas que usa esta materia, con su valor real.
+(() => {
+  const claves = Object.keys(TOPES_PROYECTO);
+  const btn = document.querySelector('.tab-btn[data-tab="proyecto"]');
+  if (btn && claves.length) btn.hidden = false;
+  ['entrega1', 'entrega2', 'entregaFinal'].forEach(k => {
+    const card = document.getElementById(`proyecto-${k}-lista`)?.closest('.bloques-activos-card');
+    if (!card) return;
+    if (!claves.includes(k)) { card.hidden = true; return; }
+    const h = card.querySelector('h3'); if (h) h.textContent = `${k === 'entregaFinal' && claves.length === 1 ? 'Protocolo de investigación · entrega final' : h.textContent.split(' · ')[0]} · vale ${TOPES_PROYECTO[k]} pts`;
+  });
+  const v = document.getElementById('proyecto-valor');
+  if (v) v.textContent = `El protocolo de investigación vale ${TOPES.final && TOPES.final.proyecto || 0} de los 100 puntos del Examen Final${TOPES.final && TOPES.final.proyecto && TOPES.final.examen ? `; el examen vale otros ${TOPES.final.examen}` : ''}. Califícalo aquí o desde el Concentrado de trabajos.`;
+})();

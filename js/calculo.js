@@ -32,15 +32,18 @@ export const PARCIALES = MATERIA.parciales;               // ['p1','final'] o ['
 export const ES_EJECUTIVO = MATERIA.turno === 'ejecutivo';
 
 const ORDINARIO = { examen: 40, tareas: 25, participacion: 25, asistencia: 5, uniformes: 5 };
+// Ejecutivo: si la materia reparte el «examen o proyecto» del Final (MATERIA.finalEjecutivo), el examen y el protocolo comparten el 40 %.
+const FE = ES_EJECUTIVO ? MATERIA.finalEjecutivo : null;
 export const TOPES = Object.fromEntries(PARCIALES.map(p => [p,
-  p === 'final' && !ES_EJECUTIVO ? { examen: 40, proyecto: 40, tareasParticipacion: 15, asistencia: 5 } : { ...ORDINARIO }]));
+  p === 'final' && !ES_EJECUTIVO ? { examen: 40, proyecto: 40, tareasParticipacion: 15, asistencia: 5 }
+    : p === 'final' && FE ? { ...ORDINARIO, examen: FE.examen, proyecto: FE.proyecto } : { ...ORDINARIO }]));
 
 // Proyecto del Examen Final (solo escolarizado). Entregas y puntos: se ajustan al definir el proyecto.
-export const TOPES_PROYECTO = ES_EJECUTIVO ? {} : { entrega1: 15, entrega2: 15, entregaFinal: 10 };
+export const TOPES_PROYECTO = ES_EJECUTIVO ? ((FE && FE.entregas) || {}) : { entrega1: 15, entrega2: 15, entregaFinal: 10 };
 export const NOMBRES_ENTREGA_PROYECTO = {
   entrega1: 'Protocolo · Entrega 1',
   entrega2: 'Protocolo · Entrega 2',
-  entregaFinal: 'Protocolo · Entrega final',
+  entregaFinal: ES_EJECUTIVO ? 'Protocolo de investigación' : 'Protocolo · Entrega final',
 };
 
 // Participación: 10 pts en clase (meta de participaciones) + 15 pts de actividades de aprendizaje.
@@ -231,8 +234,9 @@ function calcularParcialBase(parcial, datos) {
   const asistencia = calcularAsistencia(asistenciaDelParcial, tope.asistencia);
   const uniformes = calcularUniformes((datos.uniformes || {})[parcial], tope.uniformes);
   const examen = calcularExamen((datos.examenes || {})[parcial], tope.examen);
-  const total = tareas.pts + participacion.pts + asistencia.pts + uniformes.pts + examen.pts;
-  return { parcial, examen, tareas, participacion, asistencia, uniformes, total };
+  const proyecto = tope.proyecto ? calcularProyecto(datos.proyecto) : null;   // Final ejecutivo con protocolo
+  const total = tareas.pts + participacion.pts + asistencia.pts + uniformes.pts + examen.pts + (proyecto ? proyecto.pts : 0);
+  return { parcial, examen, tareas, participacion, asistencia, uniformes, total, ...(proyecto ? { proyecto } : {}) };
 }
 
 // Promedio sin redondear, escala de 100.

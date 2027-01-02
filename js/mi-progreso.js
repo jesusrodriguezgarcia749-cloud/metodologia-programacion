@@ -206,6 +206,7 @@ function renderParciales() {
     } else {
       filasDetalle =
         filaRubro('Examen', r.examen.pts, r.examen.tope, r.examen.calificacion !== null ? `${r.examen.calificacion}/10` : 'sin capturar') +
+        (r.proyecto ? filaRubro('Protocolo de investigación', r.proyecto.pts, r.proyecto.tope, (r.proyecto.detalle.entregaFinal || {}).calificacion != null ? `${r.proyecto.detalle.entregaFinal.calificacion}/10` : 'sin capturar') : '') +
         filaRubro('Tareas', r.tareas.pts, r.tareas.tope, textoTareas(r.tareas)) +
         filaRubro('Participación', r.participacion.pts, r.participacion.tope, r.participacion.texto) +
         filaRubro('Asistencia', r.asistencia.pts, r.asistencia.tope, textoAsistencia(r.asistencia)) +
