@@ -114,5 +114,33 @@ service cloud.firestore {
         }
       }
     }
+    // Pase de lista con QR. El docente abre el pase del día (pases/{grupo}_{fecha}) y cambia el
+    // código cada 20 segundos. Nadie más puede leer el código: solo lo ve quien está en el salón.
+    // Un alumno solo puede registrarse a sí mismo, con su PIN, con el código vigente (o el
+    // anterior), antes de que cierre (10 minutos) y desde un celular que ese día no registró a otro.
+    match /pases/{paseId} {
+      function pase() { return get(/databases/$(database)/documents/pases/$(paseId)).data; }
+      function pinDe(alumnoId) { return get(/databases/$(database)/documents/grupos/$(pase().grupo)/alumnos/$(alumnoId)).data.pin; }
+      allow read, write: if esDocente();
+
+      match /dispositivos/{dev} {
+        allow read: if true;
+        allow write: if esDocente();
+        allow create: if pase().abierto == true && request.time < pase().fin
+          && request.resource.data.keys().hasOnly(['alumno', 'pinVerificado', 'hora'])
+          && request.resource.data.alumno is string
+          && request.resource.data.pinVerificado == pinDe(request.resource.data.alumno);
+      }
+      match /registros/{alumnoId} {
+        allow read: if true;
+        allow write: if esDocente();
+        allow create: if pase().abierto == true && request.time < pase().fin
+          && request.resource.data.keys().hasOnly(['codigo', 'dispositivo', 'nombre', 'pinVerificado', 'hora'])
+          && request.resource.data.codigo is string && request.resource.data.codigo.size() == 4
+          && (request.resource.data.codigo == pase().codigo || request.resource.data.codigo == pase().codigoPrev)
+          && request.resource.data.pinVerificado == pinDe(alumnoId)
+          && getAfter(/databases/$(database)/documents/pases/$(paseId)/dispositivos/$(request.resource.data.dispositivo)).data.alumno == alumnoId;
+      }
+    }
   }
 }

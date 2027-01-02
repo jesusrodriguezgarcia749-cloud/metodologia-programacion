@@ -47,6 +47,7 @@
       <a href="biblioteca.html">Biblioteca</a>
       <a href="rubricas.html">Rúbricas</a>
       <a href="examen.html">Examen</a>
+      <a href="asistencia.html">Asistencia</a>
       <a href="mi-progreso.html">Mi progreso</a>
       <a href="admin.html" class="nav-admin" aria-current="page">Panel docente</a>
     </nav>
@@ -300,6 +301,11 @@
 
   <!-- ===== ASISTENCIA ===== -->
   <div id="tab-asistencia" class="tab-panel">
+    <div class="bloques-activos-card">
+      <h3 class="section-title" style="margin-top:0;">📲 Pase de lista con QR</h3>
+      <p class="field-hint">Ábrelo al empezar la clase y proyéctalo. Cada alumno escanea el código con su celular (la primera vez entra con su PIN). El código cambia cada veinte segundos, el registro cierra a los diez minutos del inicio de la clase y cada celular registra a un solo alumno por día. Al cerrar se guarda sola la asistencia: quien se registró, presente; los demás, falta.</p>
+      <button id="btn-pase-qr" type="button" class="btn btn-primary btn-block">Abrir el pase de lista</button>
+    </div>
     <label for="asis-parcial" class="field-label">Parcial</label>
     <select id="asis-parcial">
       <option value="p1">Parcial 1</option>
@@ -307,13 +313,13 @@
     </select>
     <label for="asis-fecha" class="field-label">Fecha</label>
     <input id="asis-fecha" type="date">
-    <p class="field-hint">Todos inician como <strong>presente</strong>. Toca a un alumno para ciclar: Presente → Retardo → Justificado → Falta.</p>
+    <p class="field-hint">Para pasarla a mano: todos inician como <strong>presente</strong>. Toca a un alumno para ciclar: Presente → Retardo → Justificado → Falta.</p>
     <div id="asistencia-lista" class="asis-list"></div>
     <p id="asistencia-empty" class="empty-state" hidden>Elige un grupo primero.</p>
     <button id="btn-guardar-asistencia" class="btn btn-primary btn-block">Guardar asistencia del día</button>
     <p id="asis-msg" class="save-msg" hidden></p>
     <h3 class="section-title">Listas guardadas</h3>
-    <p class="field-hint">Si te equivocaste de fecha, cambia la lista de día o elimínala. La asistencia cuenta para el parcial según su fecha: hasta el 24 de noviembre, Parcial 2; después, Examen Final.</p>
+    <p class="field-hint">Si te equivocaste de fecha, cambia la lista de día o elimínala. La asistencia cuenta para el parcial que corresponde a su fecha.</p>
     <div id="asis-listas"></div>
   </div>
 
@@ -472,6 +478,6 @@
 <script src="js/vendor/qrcode.js"></script>
 <script src="js/app.js?v=2026120102"></script>
 <div id="jv-proy" class="qr-proyeccion jv-proy" hidden role="dialog" aria-label="Ranking del juego"></div>
-<script type="module" src="js/admin.js?v=2027010218"></script>
+<script type="module" src="js/admin.js?v=2027010219"></script>
 </body>
 </html>

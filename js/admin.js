@@ -27,6 +27,7 @@ import { BASE, enEquipo, formacionDe, formaciones, ordenFormaciones, formacionDe
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+import { nombreClase } from './pase-lista.js?v=2027010219';
 
 // PARCIALES: usado únicamente para todo lo que depende de calculo.js
 // (Historial, exportar CSV, resumen del alumno) — el Diagnóstico NO
@@ -231,6 +232,15 @@ function generarPIN() { return String(Math.floor(1000 + Math.random() * 9000)); 
 
 on('form-alumno', 'submit', agregarAlumno);
 on('btn-carga-masiva', 'click', cargaMasiva);
+on('btn-pase-qr', 'click', async () => {
+  if (!grupoActivo) { alert('Elige un grupo primero.'); return; }
+  if (!alumnosCache.length) { alert('Este grupo todavía no tiene alumnos.'); return; }
+  const { abrirPaseLista } = await import('./pase-lista.js?v=2027010219');
+  abrirPaseLista({ db, grupoId: grupoActivo, nombreGrupo: nombreDelGrupo(), alumnos: alumnosCache, alGuardar: fecha => {
+    const f = document.getElementById('asis-fecha'); if (f) { f.value = fecha; cargarAsistencia(); }
+    cargarListasAsistencia();
+  } });
+});
 
 // Limpia un renglón copiado de una lista (foto con «Copiar texto», Excel o PDF): quita el número de lista,
 // la matrícula y las columnas de más, y pasa a mayúsculas y minúsculas los nombres escritos todo en mayúsculas.
@@ -673,7 +683,7 @@ function renderAsistenciaLista() {
     const estado = asistenciaEstados[a.id] || 'presente';
     const row = document.createElement('button');
     row.type = 'button'; row.className = `asis-row asis-${estado}`;
-    row.innerHTML = `<span class="asis-dot"></span><span class="student-name">${escaparHTML(a.nombre)}</span><span class="asis-estado-label">${ETIQUETA_ESTADO[estado]}</span>`;
+    row.innerHTML = `<span class="asis-dot"></span><span class="student-name">${escaparHTML(nombreClase(a.nombre))}</span><span class="asis-estado-label">${ETIQUETA_ESTADO[estado]}</span>`;
     row.addEventListener('click', () => { asistenciaEstados[a.id] = CICLO_ESTADO[estado]; renderAsistenciaLista(); });
     cont.appendChild(row);
   });
