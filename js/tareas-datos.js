@@ -23,6 +23,12 @@ export const TEMAS_TAREAS = [
     { id: 'fuentes-apa', tipo: 'cuadro', individual: true, icono: '📚', nombre: 'Mis fuentes en APA', modo: 'Individual · en vivo', desc: 'Tres fuentes académicas de tu tema: la búsqueda, la referencia en APA, la cita dentro del texto, el hallazgo y para qué te sirve.' },
     { id: 'que-alcance', tipo: 'practica', icono: '🎯', nombre: '¿Qué alcance es?', modo: 'Juego de cierre', desc: 'Objetivos de software: ¿exploratorio, descriptivo, correlacional o explicativo?' },
   ] },
+  { tema: '2.3', titulo: 'Hipótesis, variables y diseño de la investigación', fecha: '2027-01-27', fechaTexto: 'Mié 27 de enero', acts: [
+    { id: 'autogestiva-4', tipo: 'ruta', icono: '🏠', nombre: 'Clase autogestiva 4: la muestra y las medidas básicas', modo: 'Autogestiva · del 27 de enero al 2 de febrero', cierre: '2027-02-02T23:59', desc: 'Tu clase de la semana, en casa: lectura del compendio, lecciones, red conceptual, el juego de las muestras, el cálculo de tu muestra y tus hipótesis en el protocolo. Cuenta para Tareas.' },
+    { id: 'que-variable', tipo: 'practica', icono: '🎚️', nombre: '¿Qué variable es?', modo: 'Juego de 5 minutos', desc: 'Hipótesis de software: ¿la parte marcada es la variable independiente, la dependiente o no es una variable? Calentamiento de la clase.' },
+    { id: 'tabla-variables', tipo: 'cuadro', icono: '🧮', nombre: 'Tabla de variables', modo: 'En equipo · en vivo', desc: 'Tres preguntas de investigación con su hipótesis, su nula, sus variables, sus definiciones y su diseño.' },
+    { id: 'que-diseno', tipo: 'practica', icono: '🧪', nombre: '¿Qué diseño es?', modo: 'Juego de cierre', desc: 'Estudios de software: ¿experimento puro, cuasiexperimento, preexperimento, transversal o longitudinal?' },
+  ] },
 ];
 
 export const TAREAS_DIG = Object.fromEntries(TEMAS_TAREAS.flatMap(t => t.acts.map(a => [a.id, { ...a, tema: t.tema, titulo: t.titulo, fecha: t.fecha, fechaTexto: t.fechaTexto, ...(t.cierre && a.tipo === 'cuadro' ? { cierre: t.cierre } : {}) }])));
@@ -1500,3 +1506,83 @@ export const QUE_VARIABLE = [
   { e: '🛒', q: 'Los usuarios de celular abandonan más el carrito que los de computadora. ¿Qué es «el abandono del carrito»?', c: 'D', niv: 2, x: 'Es lo que se mide en cada grupo: dependiente.' },
   { e: '📋', q: 'En una encuesta a estudiantes de octavo de Programación, ¿qué es «ser estudiante de octavo de Programación», si todos lo son?', c: 'N', niv: 2, x: 'Todos los participantes lo comparten; no cambia, así que no es una variable del estudio.' },
 ];
+
+// ---- «¿Qué diseño es?» (Programación, compendio 2.3.2)
+export const DISENO_OP = [['P', 'Experimento puro', '#C0503F'], ['C', 'Cuasiexperimento', '#E07B39'], ['R', 'Preexperimento', '#8E5BA8'], ['T', 'No experimental transversal', '#2E6FA8'], ['L', 'No experimental longitudinal', '#3F7A4F']];
+export const QUE_DISENO = [
+  { e: '🅰️', q: 'A la mitad de los visitantes, elegida al azar, se le muestra el botón naranja y a la otra mitad el gris; se compara cuántos compran.', c: 'P', niv: 1, x: 'Se manipula el botón y los grupos se forman al azar: experimento puro, como una prueba A y B.' },
+  { e: '📋', q: 'En febrero se aplica una encuesta a los estudiantes sobre su satisfacción con la plataforma escolar.', c: 'T', niv: 1, x: 'No se cambia nada y se mide una sola vez: no experimental transversal.' },
+  { e: '📅', q: 'Se registran los usuarios activos de la aplicación cada mes durante un año.', c: 'L', niv: 1, x: 'No se manipula nada y se mide varias veces: longitudinal.' },
+  { e: '🏫', q: 'El grupo del turno matutino usa el nuevo editor de código y el del vespertino el anterior; se comparan los errores.', c: 'C', niv: 1, x: 'Hay manipulación, pero los grupos ya estaban formados: cuasiexperimento.' },
+  { e: '🔁', q: 'Se mide la satisfacción de los usuarios antes y después de lanzar la nueva versión, sin grupo de comparación.', c: 'R', niv: 1, x: 'Un solo grupo y poco control: preexperimento.' },
+  { e: '📊', q: 'Se revisan los registros de marzo para ver si el tiempo de carga se relaciona con el abandono.', c: 'T', niv: 1, x: 'Se observa lo que ya pasó, en un momento dado: transversal, con alcance correlacional.' },
+  { e: '🧪', q: 'Se sortea a veinte compañeros: diez prueban el prototipo con modo oscuro y diez sin él; se mide cuánto leen.', c: 'P', niv: 2, x: 'Manipulación y asignación al azar: experimento puro.' },
+  { e: '🧑‍🏫', q: 'Dos grupos escolares que ya existen: uno recibe un taller de revisión de código y otro no; se comparan sus errores.', c: 'C', niv: 2, x: 'Se manipula el taller, pero no se eligió al azar quién va en cada grupo: cuasiexperimento.' },
+  { e: '👥', q: 'Se entrevista a los mismos diez usuarios en enero, en abril y en julio para ver cómo cambia su uso.', c: 'L', niv: 2, x: 'Se mide varias veces a las mismas personas: longitudinal de panel.' },
+  { e: '📱', q: 'Se pregunta una vez a los usuarios si usan más el celular o la computadora y cuánto tiempo.', c: 'T', niv: 2, x: 'Una sola medición sin manipular: transversal, aunque se comparen grupos.' },
+  { e: '🛠️', q: 'Se aplica un curso de seguridad a un grupo y se mide cuántos usan contraseñas fuertes, solo después del curso.', c: 'R', niv: 2, x: 'Un solo grupo, sin medición previa ni comparación: preexperimento.' },
+  { e: '📈', q: 'Se comparan las descargas de la aplicación de cada trimestre de 2024 a 2026.', c: 'L', niv: 2, x: 'Se observa la tendencia a lo largo del tiempo, sin manipular: longitudinal.' },
+];
+
+// ---- «¿Qué muestra es?» (Programación, compendio 2.4)
+export const MUESTRA_OP = [['A', 'Probabilística', '#2E6FA8'], ['D', 'No probabilística', '#E07B39']];
+export const QUE_MUESTRA = [
+  { e: '🎲', q: 'Se sortean ciento cincuenta estudiantes de la lista completa de control escolar.', c: 'A', niv: 1, x: 'Todos tenían la misma posibilidad de salir: probabilística, aleatoria simple.' },
+  { e: '👫', q: 'Se aplica el cuestionario a los amigos del investigador y a sus compañeros de grupo.', c: 'D', niv: 1, x: 'Se eligió a quienes estaban a la mano: no probabilística por conveniencia.' },
+  { e: '📣', q: 'Se publica el cuestionario en un grupo de redes sociales y contesta quien quiere.', c: 'D', niv: 1, x: 'Se eligieron solos; no todos tenían la misma posibilidad: no probabilística.' },
+  { e: '🧮', q: 'Se divide a la población por licenciatura y se sortea el mismo porcentaje en cada una.', c: 'A', niv: 1, x: 'Hay sorteo dentro de cada grupo: probabilística estratificada.' },
+  { e: '🧑‍💻', q: 'Se elige a cinco programadores con más de diez años de experiencia para entrevistarlos.', c: 'D', niv: 1, x: 'Se eligieron por sus características, a propósito: no probabilística de expertos.' },
+  { e: '🏫', q: 'Se sortean tres grupos escolares completos de entre todos los del ITES y se encuesta a todos sus alumnos.', c: 'A', niv: 2, x: 'El sorteo es de grupos completos: probabilística por racimos.' },
+  { e: '🔗', q: 'Cada entrevistado recomienda a otro usuario de la aplicación que también pueda participar.', c: 'D', niv: 2, x: 'Un participante lleva a otro: no probabilística en cadena.' },
+  { e: '🔢', q: 'De la lista de usuarios registrados, el sistema elige al azar doscientos dieciocho números de registro.', c: 'A', niv: 2, x: 'Elección al azar desde la lista completa: probabilística.' },
+  { e: '⏰', q: 'Se encuesta a los primeros cien usuarios que entran a la plataforma el lunes por la mañana.', c: 'D', niv: 2, x: 'Quien entra el lunes temprano no representa a todos: no probabilística.' },
+  { e: '🗂️', q: 'Se eligen a propósito usuarios muy distintos: uno nuevo, uno frecuente y uno que dejó de usar la aplicación.', c: 'D', niv: 2, x: 'Casos elegidos por su diversidad, a propósito: no probabilística de casos diversos.' },
+];
+
+CUADROS['tabla-variables'] = {
+  id: 'act-tabla-variables', ind: 'tarea-tabla-variables', clave: 'tablaVariables',
+  titulo: 'De la pregunta a la tabla de variables', kicker: 'Programa ITES 2.1 · Etapas cinco y seis: hipótesis, variables y diseño', archivo: 'Tabla-variables',
+  ayuda: 'En equipo. Elijan las preguntas de investigación de tres integrantes, tal como están en su protocolo. Para cada una escriban la hipótesis, la nula, las variables con sus definiciones y el diseño (compendio, apartados 2.3.1 y 2.3.2). Si un estudio es exploratorio o cualitativo, expliquen en la fila de la hipótesis por qué no lleva.',
+  columnas: [['uno', 'Pregunta uno', '#2E6FA8'], ['dos', 'Pregunta dos', '#3F7A4F'], ['tres', 'Pregunta tres', '#8E5BA8']],
+  filas: [
+    ['pregunta', 'La pregunta de investigación', 'Cópienla del planteamiento del integrante.'],
+    ['hipotesis', 'Hipótesis de investigación', 'Una afirmación que se pueda medir, o por qué este estudio no lleva hipótesis.'],
+    ['nula', 'Hipótesis nula', 'La misma idea, negando la relación o la diferencia.'],
+    ['variables', 'Variables independiente y dependiente', 'Cuál influye y cuál recibe el efecto. Si solo describe, la variable que se mide.'],
+    ['conceptual', 'Definición conceptual de la dependiente', 'Qué es, según la literatura. Citen con apellido y año.'],
+    ['operacional', 'Definición operacional de la dependiente', 'Cómo la van a medir: con qué instrumento, en qué unidades o con qué escala.'],
+    ['diseno', 'Diseño y por qué', '¿Experimental o no experimental? ¿Transversal o longitudinal? Justifíquenlo con su hipótesis.'],
+  ],
+  respuestas: {
+    pregunta: ['La pregunta tal como está en el protocolo.', 'La pregunta tal como está en el protocolo.', 'La pregunta tal como está en el protocolo.'],
+    hipotesis: ['Afirmación medible que responde la pregunta.', 'Afirmación medible que responde la pregunta.', 'Afirmación medible que responde la pregunta.'],
+    nula: ['Niega la relación o la diferencia.', 'Niega la relación o la diferencia.', 'Niega la relación o la diferencia.'],
+    variables: ['Independiente y dependiente bien identificadas.', 'Independiente y dependiente bien identificadas.', 'Independiente y dependiente bien identificadas.'],
+    conceptual: ['Definición de la literatura, con cita.', 'Definición de la literatura, con cita.', 'Definición de la literatura, con cita.'],
+    operacional: ['Instrumento, unidad o escala concretos.', 'Instrumento, unidad o escala concretos.', 'Instrumento, unidad o escala concretos.'],
+    diseno: ['Diseño coherente con la hipótesis y el alcance.', 'Diseño coherente con la hipótesis y el alcance.', 'Diseño coherente con la hipótesis y el alcance.'],
+  },
+  ejemplo: { caso: '📶 La conexión a internet en las escuelas (ustedes escriban sobre sus propias preguntas)', celdas: {
+    pregunta_uno: '¿La velocidad de la red cambia según la planta del edificio?',
+    pregunta_dos: '¿Cuántos megas por semana usan los alumnos para sus tareas?',
+    pregunta_tres: '¿Un tutorial en video mejora la conexión de los alumnos a la red escolar?',
+    hipotesis_uno: 'La velocidad de la red es menor en la planta alta que en la planta baja.',
+    hipotesis_dos: 'Más de la mitad de los alumnos usa menos de un giga por semana para sus tareas.',
+    hipotesis_tres: 'Los alumnos que ven el tutorial se conectan en menos intentos que los que no lo ven.',
+    nula_uno: 'No hay diferencia de velocidad entre las dos plantas.',
+    nula_dos: 'La mitad o menos de los alumnos usa menos de un giga por semana.',
+    nula_tres: 'No hay diferencia en los intentos entre quienes ven el tutorial y quienes no.',
+    variables_uno: 'Independiente: la planta. Dependiente: la velocidad de descarga.',
+    variables_dos: 'Se mide una sola variable: los megas usados por semana para tareas.',
+    variables_tres: 'Independiente: ver o no el tutorial. Dependiente: el número de intentos para conectarse.',
+    conceptual_uno: 'Cantidad de datos que la red transfiere por segundo (Pérez, 2022).',
+    conceptual_dos: 'Volumen de datos móviles consumido por un usuario (Méndez et al., 2023).',
+    conceptual_tres: 'Facilidad con que un usuario logra acceder a una red (Gómez y Cruz, 2021).',
+    operacional_uno: 'Megabits por segundo con una aplicación de medición, tres veces al día por salón.',
+    operacional_dos: 'Megas que marca el celular en la semana, reportados en un cuestionario.',
+    operacional_tres: 'Número de intentos hasta conectarse, registrado por un observador.',
+    diseno_uno: 'No experimental transversal: se mide lo que ya pasa, durante dos semanas.',
+    diseno_dos: 'No experimental transversal, descriptivo: una sola medición.',
+    diseno_tres: 'Experimental: se sortea quién ve el tutorial y quién no.',
+  } },
+};

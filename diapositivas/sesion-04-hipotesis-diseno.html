@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hipótesis y diseño · Métodos de la investigación</title>
+</head>
+<body>
+<!-- =====================================================================
+     Sesión 4 · Miércoles 27 de enero, 7:00 a 10:00 · Hipótesis, variables y diseño
+     ===================================================================== -->
+<script>
+const PRESENTACION = {
+  materia: "Métodos de la investigación",
+
+  diapositivas: [
+    { tipo: "portadaDia",
+      tema: "Programa ITES 2.1 · Etapas cinco y seis",
+      dia: "Miércoles 27 de enero · Sesión 4 de 7",
+      titulo: "Hipótesis y diseño",
+      subtitulo: "Variables, experimentos y las pruebas A y B",
+      duracion: "3 horas",
+      imagen: "img/metodo/08-hipotesis.jpg",
+      mascota: { accion: "saludar", texto: ["¡Hola! Hoy empezamos a <b>planear</b>.", "Vamos a escribir hipótesis… y a hacer <b>experimentos</b>."] },
+      minutos: "0-2" },
+
+    { tipo: "plataforma",
+      etiqueta: "Calentamiento", tipoAct: "Juego · sin calificación",
+      titulo: "¿Qué variable es?",
+      enlace: "../tareas.html#que-variable", textoEnlace: "Tareas → ¿Qué variable es?",
+      pasos: [
+        "Entra a **Tareas → ¿Qué variable es?**",
+        "Nivel **Básico**, con **Modo reto**.",
+        "¿La parte marcada es la **independiente**, la **dependiente** o **no es una variable**?"
+      ],
+      pasoAPaso: true,
+      evaluacion: "Formativo",
+      notas: "Cinco minutos. Lo jugaron en la autogestiva tres; hoy en modo reto. Antes de clase, revisa en el Panel → Tareas quién entregó la autogestiva tres y lee algunos borradores de hipótesis, sin decir de quién son.",
+      minutos: "2-7" },
+
+    { tipo: "objetivos",
+      intro: "En casa escribiste el borrador de tu hipótesis. Hoy la afinamos y decidimos cómo ponerla a prueba.",
+      puntos: [
+        "Saber **para qué** usa la industria del software la metodología cuantitativa.",
+        "Escribir **hipótesis** que se puedan medir, con su **nula**.",
+        "Identificar y definir las **variables**.",
+        "Elegir un **diseño**: experimental o no experimental.",
+        "Armar en equipo una **tabla de variables**."
+      ],
+      pasoAPaso: true,
+      minutos: "7-8" },
+
+    { tipo: "repaso",
+      titulo: "¿Qué estudiaste en tu autogestiva tres?",
+      preguntas: [
+        { pregunta: "¿Qué es una hipótesis?", respuesta: "Una **explicación tentativa**, escrita como **afirmación**, que los datos apoyan o no." },
+        { pregunta: "¿Cuál es la diferencia entre la variable independiente y la dependiente?", respuesta: "La **independiente** es la que se supone que **influye**; la **dependiente**, la que **recibe el efecto**." },
+        { pregunta: "¿Qué dice la definición operacional?", respuesta: "**Cómo vas a medir** la variable en tu estudio." }
+      ],
+      minutos: "8-11" },
+
+    { tipo: "pregunta",
+      pregunta: "En sus boletos de salida, ¿qué decisión podría tomar alguien con los resultados de su estudio?",
+      respuesta: "Si tu estudio **ayuda a decidir algo** (qué corregir, qué programar primero, a quién capacitar), tu justificación ya tiene **implicaciones prácticas**.",
+      evaluacion: "Participación",
+      notas: "Lee dos o tres respuestas de los boletos de salida, sin decir quién las escribió.",
+      minutos: "11-14" },
+
+    { tipo: "viajeMapa",
+      titulo: "Hoy: etapas cinco y seis",
+      etapa: 5,
+      texto: "Empieza el momento de **planear**: la **etapa cinco**, hipótesis y variables, y la **etapa seis**, el diseño.",
+      minutos: "14-15" },
+
+    { tipo: "observa",
+      titulo: "Decidir con datos, no con corazonadas",
+      etiqueta: "Programa ITES 2.1",
+      imagen: "img/metodo/02-cuantitativo.jpg",
+      puntos: [
+        "La metodología cuantitativa produce **datos precisos** para **decidir, comparar y predecir**.",
+        "Con una muestra bien elegida, sus resultados se pueden **generalizar**.",
+        "Las empresas de software investigan siempre: **pruebas A y B**, encuestas dentro de la aplicación, registros de uso.",
+        "Su límite: los números dicen **cuánto**, pero no siempre **por qué**."
+      ],
+      pasoAPaso: true,
+      mascota: { accion: "cruzar", texto: ["Yo no programo por <b>corazonadas</b>…", "…programo con <b>datos</b>."] },
+      minutos: "15-18" },
+
+    { tipo: "tabla",
+      titulo: "Decisiones que se toman con números",
+      columnas: ["Decisión de producto", "Qué puede medir un estudio"],
+      filas: [
+        ["Qué función programar primero", "Cuántos usuarios la piden y cuánto usan las funciones parecidas"],
+        ["Si el sistema aguanta la carga", "Tiempos de respuesta con distintos números de usuarios"],
+        ["Qué pantalla rediseñar", "En qué paso abandonan los usuarios y qué porcentaje lo hace"],
+        ["Si el cambio funcionó", "La diferencia entre la versión nueva y la anterior, con una prueba A y B"]
+      ],
+      pasoAPaso: true,
+      notas: "Compendio, apartado dos punto uno.",
+      minutos: "18-21" },
+
+    { tipo: "pregunta",
+      pregunta: "Una empresa publica: «¡El noventa por ciento de nuestros usuarios recomienda la aplicación!». Preguntaron a diez personas, todas empleadas. ¿Qué opinan?",
+      respuesta: "El número **no vale nada**: la muestra es **muy pequeña** y **no representa** a los usuarios. Un porcentaje solo sirve si sabes **a quiénes**, **a cuántos** y **cómo** se midió.",
+      evaluacion: "Participación",
+      mascota: { accion: "asomar", texto: ["¿Noventa por ciento de <b>diez empleados</b>?", "Eso no es un dato… es <b>publicidad</b>."] },
+      minutos: "21-24" },
+
+    { tipo: "tema",
+      titulo: "La hipótesis: una respuesta tentativa",
+      etiqueta: "Etapa cinco",
+      puntos: [
+        "Es una **explicación tentativa**, escrita como **afirmación** (Hernández Sampieri et al., 2014).",
+        "Sale de tu **pregunta** y de lo que encontraste en la **literatura**.",
+        "Se escribe para **ponerla a prueba**: los datos la **apoyan** o **no la apoyan**.",
+        "Nunca se «demuestra» para siempre: vale para **esa muestra** y **ese contexto**."
+      ],
+      pasoAPaso: true,
+      minutos: "24-26" },
+
+    { tipo: "tabla",
+      titulo: "¿Tu estudio lleva hipótesis?",
+      columnas: ["Alcance", "¿Lleva?", "Ejemplo"],
+      filas: [
+        ["**Exploratorio**", "No", "Se sabe tan poco que no hay qué afirmar"],
+        ["**Descriptivo**", "Solo si pronostica un dato", "Más de la mitad usa un asistente cada semana"],
+        ["**Correlacional**", "Sí", "A mayor tiempo de carga, mayor abandono"],
+        ["**Explicativo**", "Sí", "El nuevo formulario aumenta los registros"]
+      ],
+      pasoAPaso: true,
+      notas: "Si su estudio es cualitativo, las hipótesis surgen durante el estudio; no se prueban al inicio.",
+      minutos: "26-29" },
+
+    { tipo: "pregunta",
+      pregunta: "Conviertan esta pregunta en hipótesis: «¿Las páginas que tardan más en cargar pierden más usuarios?»",
+      respuesta: "Por ejemplo: **«A mayor tiempo de carga de la página, mayor porcentaje de usuarios que la abandonan antes de que termine de cargar».** Es una afirmación y dice qué se va a medir.",
+      evaluacion: "Participación",
+      minutos: "29-32" },
+
+    { tipo: "tema",
+      titulo: "Las variables: la entrada y la salida",
+      puntos: [
+        "Una **variable** es algo que **cambia** y se puede **medir**: el tiempo de carga, los errores, la satisfacción.",
+        "La **independiente** es la que se supone que **influye**: como la **entrada** de una función.",
+        "La **dependiente** es la que **recibe el efecto**: como la **salida**.",
+        "La **de control** se registra para revisar si influye, aunque no esté en la hipótesis."
+      ],
+      pasoAPaso: true,
+      mascota: { accion: "cruzar", texto: ["<b>f(x) = y</b>…", "La independiente entra, la dependiente <b>sale</b>."] },
+      minutos: "32-34" },
+
+    { tipo: "pregunta",
+      pregunta: "«Los mensajes de error claros reducen el tiempo para llenar el formulario.» ¿Cuál es la independiente y cuál la dependiente?",
+      respuesta: "**Independiente:** el tipo de mensaje de error. **Dependiente:** el tiempo para llenar el formulario, que es lo que se mide para ver si cambió.",
+      evaluacion: "Participación",
+      minutos: "34-36" },
+
+    { tipo: "tabla",
+      titulo: "Tipos de hipótesis",
+      columnas: ["Tipo", "Qué dice", "Ejemplo"],
+      filas: [
+        ["**De investigación**", "La afirmación que propones", "Los usuarios de celular abandonan más el carrito"],
+        ["**Nula**", "Niega la relación o la diferencia", "No hay diferencia entre celular y computadora"],
+        ["**Alternativa**", "Otra explicación posible", "La diferencia se debe al método de pago"],
+        ["**Estadística**", "La misma idea en símbolos", "Se verá en la etapa nueve"]
+      ],
+      pasoAPaso: true,
+      notas: "En su protocolo escriben la de investigación y la nula.",
+      minutos: "36-39" },
+
+    { tipo: "tabla",
+      titulo: "Cada variable se define dos veces",
+      columnas: ["Definición", "Qué dice", "Satisfacción con la aplicación"],
+      filas: [
+        ["**Conceptual**", "Qué es, según la literatura", "El grado en que cumple lo que el usuario esperaba"],
+        ["**Operacional**", "Cómo la vas a medir", "El promedio de cinco preguntas con escala del uno al cinco"]
+      ],
+      pasoAPaso: true,
+      pie: "La definición operacional es el **puente** hacia tu cuestionario.",
+      notas: "Compendio, apartado dos punto tres punto uno.",
+      minutos: "39-41" },
+
+    { tipo: "tablaPasos",
+      titulo: "De la pregunta a las variables",
+      revelar: "fila",
+      columnas: ["Paso", "Los mensajes de error del formulario"],
+      filas: [
+        ["**Pregunta**", "¿Los mensajes de error claros reducen el tiempo para completar el formulario?"],
+        ["**Borrador**", "Los usuarios terminan más rápido si el mensaje explica qué corregir"],
+        ["**Literatura**", "Los estudios de usabilidad apoyan que los mensajes específicos ayudan"],
+        ["**Hipótesis**", "Con mensajes específicos, los usuarios completan el formulario en menos tiempo que con mensajes genéricos"],
+        ["**Nula**", "No hay diferencia en el tiempo entre los dos tipos de mensaje"],
+        ["**Variables**", "Independiente: tipo de mensaje. Dependiente: segundos para completar. Control: experiencia con computadoras"]
+      ],
+      pie: "Antes de cada clic: **¿cómo lo escribirías tú?**",
+      notas: "Es el ejemplo resuelto del compendio.",
+      minutos: "41-46" },
+
+    { tipo: "pregunta",
+      pregunta: "Una estudiante escribe: «Python es mejor que Java para aprender a programar». ¿Qué le falta a esa hipótesis?",
+      respuesta: "«Mejor» **no dice qué se va a medir**. Por ejemplo: **«Los estudiantes de primer semestre que aprenden con Python resuelven más ejercicios en una hora que los que aprenden con Java».**",
+      evaluacion: "Participación",
+      mascota: { accion: "asomar", texto: ["¿«Mejor»? Eso <b>no se puede medir</b>…", "Digan <b>qué</b>, <b>en quiénes</b> y <b>cómo</b>."] },
+      minutos: "46-49" },
+
+    { tipo: "encuesta",
+      id: "p4-hipotesis",
+      pregunta: "¿Cómo va tu hipótesis?",
+      opciones: ["Ya la tengo", "Tengo un borrador", "Mi estudio no lleva", "No sé por dónde empezar"],
+      notas: "Si muchos no saben por dónde empezar, haz con el grupo el camino de la pregunta a las variables con el tema de uno de ellos.",
+      minutos: "49-51" },
+
+    { tipo: "pausa",
+      titulo: "¡Pausa activa!",
+      duracion: "2 minutos",
+      texto: "De pie. Pon las manos en la cintura y gira el tronco despacio hacia un lado y hacia el otro, cinco veces. Luego, sube los talones, quédate de puntas tres segundos y baja. Repite diez veces. Termina con tres respiraciones profundas.",
+      mascota: { accion: "celebrar", texto: ["¡Pausa activa!", "Hasta un robot necesita <b>estirar los circuitos</b>."] },
+      minutos: "51-53" },
+
+    { tipo: "viajeMapa",
+      titulo: "Ahora: etapa seis",
+      etapa: 6,
+      texto: "Con la hipótesis lista, decides **cómo** la vas a poner a prueba: el **diseño**.",
+      minutos: "53-54" },
+
+    { tipo: "tabla",
+      titulo: "¿Provocar o observar?",
+      columnas: ["Tipo", "Qué hace el investigador", "Ejemplo"],
+      filas: [
+        ["**Experimental**", "Cambia algo a propósito y mide el efecto", "Muestra dos versiones de una pantalla a dos grupos elegidos al azar"],
+        ["**No experimental**", "Observa lo que ya pasa, sin cambiar nada", "Pregunta a los usuarios qué tan satisfechos están"]
+      ],
+      pasoAPaso: true,
+      notas: "Compendio, apartado dos punto tres punto dos. El diseño es el plan para responder el planteamiento (Hernández Sampieri et al., 2014).",
+      minutos: "54-57" },
+
+    { tipo: "tema",
+      titulo: "Los diseños experimentales",
+      etiqueta: "Etapa seis",
+      puntos: [
+        "Un experimento **manipula** la independiente, **mide** la dependiente y **controla** que el efecto venga del cambio.",
+        "**Experimento puro:** grupos formados **al azar**. Es el que tiene más control.",
+        "**Cuasiexperimento:** hay manipulación, pero los grupos **ya estaban formados**.",
+        "**Preexperimento:** un solo grupo, con **poco control**, como medir antes y después."
+      ],
+      pasoAPaso: true,
+      minutos: "57-60" },
+
+    { tipo: "observa",
+      titulo: "La prueba A y B: un experimento de todos los días",
+      imagen: "img/metodo/08-hipotesis.jpg",
+      puntos: [
+        "Los usuarios se reparten **al azar** entre la versión **A** y la versión **B**.",
+        "No saben qué versión ven.",
+        "Se mide qué porcentaje hace lo que se busca: **registrarse**, **comprar**, **hacer clic**.",
+        "Como el reparto es al azar, la diferencia se debe **al cambio** y no al día o al tipo de usuario."
+      ],
+      pasoAPaso: true,
+      mascota: { accion: "asomar", texto: ["¿Versión A o versión B?", "No lo adivines: <b>¡pruébalo!</b>"] },
+      minutos: "60-63" },
+
+    { tipo: "tablaPasos",
+      titulo: "Una prueba A y B bien diseñada",
+      revelar: "fila",
+      columnas: ["Parte", "El formulario de registro de una plataforma escolar"],
+      filas: [
+        ["**Hipótesis**", "El formulario de tres pasos cortos logra más registros que el de una sola página larga"],
+        ["**Variables**", "Independiente: el tipo de formulario. Dependiente: el porcentaje de registros completos"],
+        ["**Grupos**", "Los visitantes nuevos se asignan al azar a la versión A o a la B"],
+        ["**Medición**", "Durante dos semanas, el sistema registra cuántos terminan el registro en cada versión"],
+        ["**Control**", "Las dos versiones se muestran al mismo tiempo, con los mismos campos"],
+        ["**Conclusión**", "Si la diferencia es clara, se apoya la hipótesis; si no, se mantiene el formulario actual"]
+      ],
+      pie: "Antes de cada clic: **¿qué harías tú?**",
+      notas: "Es el caso completo del compendio.",
+      minutos: "63-68" },
+
+    { tipo: "pregunta",
+      pregunta: "¿Por qué no basta con lanzar el formulario nuevo un mes y comparar con el mes anterior?",
+      respuesta: "Porque **otras cosas cambian** entre un mes y otro: la temporada, la publicidad, el tipo de visitante. Al repartir **al azar** y **al mismo tiempo**, la única diferencia entre los grupos es el formulario.",
+      evaluacion: "Participación",
+      minutos: "68-71" },
+
+    { tipo: "tabla",
+      titulo: "Los diseños no experimentales",
+      columnas: ["Diseño", "Cuándo se mide", "Ejemplo"],
+      filas: [
+        ["**Transversal**", "Una sola vez, en un momento dado", "Una encuesta a los usuarios en febrero"],
+        ["**Longitudinal**", "Varias veces a lo largo del tiempo", "Los usuarios activos cada mes durante un año"]
+      ],
+      pasoAPaso: true,
+      pie: "En siete semanas, lo más realista suele ser **no experimental transversal**.",
+      notas: "Los transversales pueden ser exploratorios, descriptivos o correlacionales. Un experimento también es posible, por ejemplo con dos versiones de un prototipo entre compañeros.",
+      minutos: "71-74" },
+
+    { tipo: "tablaPasos",
+      titulo: "Cómo elegir tu diseño",
+      revelar: "fila",
+      columnas: ["Pregunta", "Si la respuesta es…"],
+      filas: [
+        ["**¿Vas a cambiar algo a propósito?**", "Sí: experimental. No: no experimental"],
+        ["**¿Puedes sortear quién recibe el cambio?**", "Sí: experimento puro. No: cuasiexperimento"],
+        ["**Si no cambias nada, ¿cuántas veces medirás?**", "Una vez: transversal. Varias: longitudinal"],
+        ["**¿Cuadra con tu hipótesis?**", "Si tu hipótesis habla de causa, necesitas un experimento"]
+      ],
+      notas: "Es el flujo del compendio, apartado dos punto tres punto dos.",
+      minutos: "74-78" },
+
+    { tipo: "pregunta",
+      pregunta: "Un estudiante quiere probar que «el modo oscuro hace que los usuarios pasen más tiempo en la aplicación», con una encuesta que pregunta cuánto la usan. ¿Qué problema tiene?",
+      respuesta: "Su hipótesis habla de **causa** y su diseño es **no experimental**: con una encuesta solo puede decir que van juntos. Necesita un **experimento**: dos grupos al azar, uno con modo oscuro y otro sin él.",
+      evaluacion: "Participación",
+      mascota: { accion: "asomar", texto: ["Si dices que algo <b>causa</b>…", "…necesitas un <b>experimento</b>."] },
+      minutos: "78-81" },
+
+    { tipo: "repaso",
+      titulo: "Repaso relámpago",
+      preguntas: [
+        { pregunta: "¿Qué hace la hipótesis nula?", respuesta: "**Niega** la relación o la diferencia que propones." },
+        { pregunta: "¿Qué distingue a un experimento puro de un cuasiexperimento?", respuesta: "En el puro, los grupos se forman **al azar**; en el cuasi, **ya estaban formados**." },
+        { pregunta: "Una encuesta que se aplica una sola vez, ¿qué diseño tiene?", respuesta: "**No experimental transversal.**" }
+      ],
+      minutos: "81-84" },
+
+    { tipo: "pausa",
+      titulo: "¡Pausa activa!",
+      duracion: "2 minutos",
+      texto: "Sentados. Junta las manos y entrelaza los dedos; gira las muñecas en círculos, cinco hacia un lado y cinco hacia el otro. Después, estira las piernas, sube la punta de los pies hacia ti y sostén cinco segundos. Termina con tres respiraciones lentas.",
+      minutos: "84-86" },
+
+    { tipo: "tema",
+      titulo: "Cómo llenar la tabla de variables",
+      etiqueta: "Antes de empezar",
+      puntos: [
+        "Usen las **preguntas de investigación** de tres integrantes, como están en su protocolo.",
+        "Para cada una: **hipótesis**, **nula**, **variables**, **definiciones** y **diseño**.",
+        "Si un estudio no lleva hipótesis, **explíquenlo** en esa fila.",
+        "Debajo de cada espacio hay un **ejemplo guía** sobre internet en las escuelas: ustedes escriban sobre **sus temas**."
+      ],
+      pasoAPaso: true,
+      minutos: "86-88" },
+
+    { tipo: "plataforma",
+      etiqueta: "Tarea en equipo · cuenta para Tareas", tipoAct: "Cuadro en equipo · en vivo",
+      titulo: "Tabla de variables",
+      enlace: "../tareas.html#tabla-variables", textoEnlace: "Tareas → Tabla de variables",
+      cronometro: 35,
+      pasos: [
+        "Formen **equipos de tres**. Un integrante crea el equipo y los demás se unen con el **código de cuatro letras**.",
+        "Llenen las **siete filas** para las tres preguntas.",
+        "En la definición conceptual, **citen** a un autor de sus fuentes, con apellido y año.",
+        "Presionen **Guardar** y revisen que diga que llegó. Se cierra hoy a las once cincuenta y nueve de la noche."
+      ],
+      pasoAPaso: true,
+      evaluacion: "Tarea en equipo (cuenta para Tareas)",
+      mascota: { accion: "saludar", texto: ["¡A trabajar en equipo!", "Hipótesis medibles… y no olviden <b>Guardar</b>."] },
+      notas: "Tiempo flexible. Los errores más comunes: hipótesis escritas como pregunta, variables confundidas y diseños no experimentales con hipótesis de causa. Proyecta el Panel → Tareas para ver el avance.",
+      minutos: "88-123" },
+
+    { tipo: "ruleta",
+      titulo: "¿Qué equipo comparte?",
+      pregunta: "La ruleta elige quién lee una hipótesis, sus variables y su diseño.",
+      notas: "Gira tres o cuatro veces. El grupo revisa: ¿se puede medir?, ¿las variables están bien identificadas?, ¿el diseño cuadra con la hipótesis?",
+      minutos: "123-125" },
+
+    { tipo: "pregunta",
+      pregunta: "En lo que escuchamos: ¿alguna hipótesis habla de causa con un diseño no experimental?",
+      respuesta: "Si es así, hay dos caminos: **cambiar el diseño** a experimental o **cambiar la hipótesis** para que hable de **relación** y no de causa.",
+      evaluacion: "Participación",
+      minutos: "125-128" },
+
+    { tipo: "plataforma",
+      etiqueta: "Individual · en clase", tipoAct: "Mi protocolo",
+      titulo: "Etapas cinco y seis en «Mi protocolo»",
+      enlace: "../protocolo.html", textoEnlace: "Mi protocolo → Hipótesis y variables",
+      cronometro: 20,
+      pasos: [
+        "Entra a **Mi protocolo** con tu nombre y PIN.",
+        "En **Hipótesis y variables**, escribe tu hipótesis y tu nula, o explica por qué no lleva.",
+        "Llena tu **tabla de variables**, con sus dos definiciones.",
+        "En **Diseño**, elige el tuyo y justifícalo con tu hipótesis."
+      ],
+      pasoAPaso: true,
+      notas: "Veinte minutos. Pasa por los lugares. Lo que no terminen, lo completan en su autogestiva cuatro.",
+      minutos: "128-148" },
+
+    { tipo: "tema",
+      titulo: "Esto va a tu protocolo",
+      puntos: [
+        "Tu **hipótesis** y tus **variables** son la etapa cinco de «Mi protocolo».",
+        "Tu **diseño** es la etapa seis.",
+        "De tu **definición operacional** saldrán las preguntas de tu **cuestionario**, en la etapa ocho."
+      ],
+      pasoAPaso: true,
+      minutos: "148-150" },
+
+    { tipo: "plataforma",
+      etiqueta: "Juego de cierre", tipoAct: "Práctica · sin calificación",
+      titulo: "Cierre: ¿Qué diseño es?",
+      enlace: "../tareas.html#que-diseno", textoEnlace: "Tareas → ¿Qué diseño es?",
+      pasos: [
+        "Entra a **Tareas → ¿Qué diseño es?**",
+        "Nivel **Experto**.",
+        "¿Se cambia algo a propósito? ¿Los grupos son al azar? ¿Cuántas veces se mide?"
+      ],
+      pasoAPaso: true,
+      evaluacion: "Formativo",
+      notas: "Tiempo flexible: si la tabla o el protocolo se llevaron más tiempo, este juego puede quedar para casa.",
+      minutos: "150-156" },
+
+    { tipo: "tema",
+      titulo: "Tu semana en casa",
+      etiqueta: "Autogestiva cuatro · del 27 de enero al 2 de febrero",
+      puntos: [
+        "Hoy al salir se abre tu **autogestiva cuatro**: la **muestra** y las **cinco medidas básicas**.",
+        "Vas a calcular el **tamaño de tu muestra** y practicar la **media**, la **mediana** y la **moda**.",
+        "Termina tu **hipótesis** y tu **diseño** en «Mi protocolo».",
+        "Se cierra el **martes 2 de febrero** a las once cincuenta y nueve de la noche."
+      ],
+      pasoAPaso: true,
+      minutos: "156-158" },
+
+    { tipo: "palabrasHoy",
+      titulo: "Palabras de hoy",
+      pasoAPaso: false,
+      notas: "Repásenlas en voz alta. Están en el Glosario del Aula Virtual.",
+      terminos: ["Hipótesis", "Hipótesis nula", "Variable", "Variable independiente", "Variable dependiente", "Definición operacional", "Diseño de investigación", "Experimento", "Cuasiexperimento", "Prueba A y B", "Diseño transversal", "Diseño longitudinal"],
+      minutos: "158-160" },
+
+    { tipo: "viajeMapa",
+      titulo: "El miércoles 3: etapas siete y ocho",
+      etapa: 7,
+      texto: "La **muestra**, que estudias en casa, y la **recolección de los datos**: el **cuestionario** y la **escala de Likert**.",
+      minutos: "160-161" },
+
+    { tipo: "cierre",
+      evidencia: "Tabla de variables guardada y etapas cinco y seis en «Mi protocolo».",
+      materiales: "Aula Virtual (celular o computadora).",
+      proxima: "**Miércoles 3 de febrero:** la muestra y el cuestionario. Antes, tu autogestiva cuatro.",
+      mascota: { accion: "celebrar", texto: ["¡Su hipótesis ya tiene <b>diseño</b>!", "La próxima: <b>a quiénes</b> le vamos a preguntar. ¡Nos vemos!"] },
+      minutos: "161-180" }
+  ]
+};
+</script>
+<script src="motor.js?v=2027010107"></script>
+</body>
+</html>

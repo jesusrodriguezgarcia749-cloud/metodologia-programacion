@@ -154,7 +154,7 @@
     "Taller: tus hipótesis y tu tabla de variables."
    ],
    "independiente": [
-    "Leer el compendio, apartados dos punto uno a dos punto tres punto dos.",
+    "Clase autogestiva 4 (cuenta para Tareas): la muestra y las medidas básicas, apartado dos punto cuatro. Cierra el martes 2 de febrero a las 23:59.",
     "Completar las etapas cinco y seis de «Mi protocolo»."
    ],
    "proyecto": [
@@ -312,6 +312,13 @@
    "titulo": "Cierra la clase autogestiva 3",
    "fechaTexto": "Martes 26 de enero",
    "detalle": "A las 23:59. Para qué sirven los números, las hipótesis y las variables. Cuenta para Tareas."
+  },
+  {
+   "tipo": "entrega",
+   "fecha": "2027-02-02",
+   "titulo": "Cierra la clase autogestiva 4",
+   "fechaTexto": "Martes 2 de febrero",
+   "detalle": "A las 23:59. La muestra y las medidas básicas. Cuenta para Tareas."
   },
   {
    "tipo": "examen",
