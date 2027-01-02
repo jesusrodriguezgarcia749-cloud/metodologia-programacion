@@ -980,7 +980,38 @@
       return null;
     });
     const timers = [];
-    const quitar = () => { timers.splice(0).forEach(clearTimeout); document.querySelectorAll('.masc').forEach(m => m.remove()); };
+    // ---- la voz de la mascota: la del propio dispositivo, en español (de México si la hay)
+    let vozOn = true; try { vozOn = localStorage.getItem('diap_voz') !== '0'; } catch (x) { /* */ }
+    const synth = 'speechSynthesis' in window ? window.speechSynthesis : null;
+    const ES_ROBOT = /bit/i.test(NOMBRE);
+    let laVoz = null;
+    const elegirVoz = () => {
+      if (!synth) return;
+      const vs = synth.getVoices().filter(v => /^es([-_]|$)/i.test(v.lang)); if (!vs.length) return;
+      const rango = v => (/MX/i.test(v.lang) ? 0 : /US|419/i.test(v.lang) ? 1 : 2) + (/natural|online|neural/i.test(v.name) ? -0.5 : 0);
+      laVoz = vs.sort((a, b) => rango(a) - rango(b))[0];
+    };
+    if (synth) { elegirVoz(); synth.addEventListener('voiceschanged', elegirVoz); }
+    // Texto del globo listo para decirse: sin etiquetas ni emojis, y con «Bit» pronunciado como se escribe.
+    const paraDecir = h => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, '').replace(/\s+/g, ' ').trim(); };
+    let turno = 0;
+    const callar = () => { turno++; if (synth) synth.cancel(); };
+    const hablar = (html, alTerminar, minimo) => {
+      const yo = ++turno, texto = paraDecir(html);
+      let hecho = false; const fin = () => { if (hecho || yo !== turno) return; hecho = true; alTerminar(); };
+      if (!vozOn || !synth || !texto) { timers.push(setTimeout(fin, minimo)); return; }
+      synth.cancel();
+      const u = new SpeechSynthesisUtterance(texto);
+      u.lang = laVoz ? laVoz.lang : 'es-MX'; if (laVoz) u.voice = laVoz;
+      u.rate = ES_ROBOT ? 1.05 : 1; u.pitch = ES_ROBOT ? 1.45 : 1.15; u.volume = 1;
+      const t0 = Date.now();
+      u.onend = () => timers.push(setTimeout(fin, Math.max(0, 1200 - (Date.now() - t0))));
+      u.onerror = () => timers.push(setTimeout(fin, Math.max(0, minimo - (Date.now() - t0))));
+      // Por si el navegador no avisa que terminó: un tope según lo largo del texto.
+      timers.push(setTimeout(fin, 2500 + texto.length * 110));
+      synth.speak(u);
+    };
+    const quitar = () => { callar(); timers.splice(0).forEach(clearTimeout); document.querySelectorAll('.masc').forEach(m => m.remove()); };
     const poner = () => {
       quitar(); if (!on) return;
       const sec = Reveal.getCurrentSlide(), i = secciones.indexOf(sec), m = datos[i]; if (!m) return;
@@ -1005,18 +1036,22 @@
         requestAnimationFrame(() => requestAnimationFrame(() => mover(m.para || '52%', ENTRA)));
         // Llega y se detiene: deja de caminar, saluda y empieza a hablar.
         t(ENTRA, () => { el.classList.remove('camina'); el.classList.add('quieto', m.accion === 'celebrar' ? 'celebra' : 'saluda'); });
-        t(ENTRA + 350, () => el.classList.add('habla'));
         t(ENTRA + 2200, () => el.classList.remove('saluda'));
-        let fin = ENTRA + 350 + HABLA;
-        if (frases[1]) {
-          const g = el.querySelector('.globo');
-          t(fin, () => g.classList.add('cambia'));
-          t(fin + 320, () => { g.innerHTML = frases[1]; g.classList.remove('cambia'); });
-          fin += 320 + HABLA;
-        }
+        const g = el.querySelector('.globo');
         // Se despide y sigue caminando hasta salir de escena.
-        t(fin, () => { el.classList.remove('habla', 'celebra', 'quieto'); el.classList.add('camina'); mover('112%', SALE); });
-        t(fin + SALE + 200, () => el.remove());
+        const irse = () => { if (!el.isConnected) return; el.classList.remove('habla', 'celebra', 'quieto'); el.classList.add('camina'); mover('112%', SALE); t(SALE + 200, () => el.remove()); };
+        // Cada globo se queda lo que tarda la voz en decirlo (o un tiempo fijo si la voz está apagada).
+        const decir = (k) => {
+          if (!el.isConnected) return;
+          if (k >= frases.length) return irse();
+          const siguiente = () => t(k + 1 < frases.length ? 450 : 700, () => {
+            if (k + 1 < frases.length) { g.classList.add('cambia'); t(320, () => { g.innerHTML = frases[k + 1]; g.classList.remove('cambia'); decir(k + 1); }); }
+            else irse();
+          });
+          hablar(frases[k], siguiente, HABLA);
+        };
+        t(ENTRA + 350, () => { el.classList.add('habla'); decir(0); });
+        if (!frases.length) t(ENTRA + 1800, irse);
       };
       const alTerminar = () => t(150, arrancar);
       Reveal.on('slidetransitionend', alTerminar);
@@ -1024,6 +1059,13 @@
     };
     Reveal.on('slidechanged', poner); Reveal.on('ready', poner);
     document.addEventListener('keydown', e => {
+      if ((e.key === 'v' || e.key === 'V') && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        vozOn = !vozOn; try { localStorage.setItem('diap_voz', vozOn ? '1' : '0'); } catch (x) { /* */ }
+        if (!vozOn) callar();
+        const a = document.createElement('div'); a.textContent = vozOn ? `Voz de ${NOMBRE}: encendida` : `Voz de ${NOMBRE}: apagada`;
+        a.style.cssText = 'position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99995;background:#16213A;color:#fff;font:600 18px "Public Sans",sans-serif;padding:.5em 1.1em;border-radius:999px';
+        document.body.appendChild(a); setTimeout(() => a.remove(), 1600); return;
+      }
       if (e.key !== 'm' && e.key !== 'M') return;
       on = !on; try { localStorage.setItem('diap_mascota', on ? '1' : '0'); } catch (x) { /* */ }
       if (on) poner(); else quitar();
