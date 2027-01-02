@@ -237,7 +237,7 @@
     "Repaso para el examen final."
    ],
    "independiente": [
-    "Leer el compendio, apartado dos punto tres.",
+    "Clase autogestiva 6 (cuenta para Tareas): codificar, tabular y analizar, apartados tres punto uno y tres punto dos, con repaso para el examen final. Cierra el martes 16 de febrero a las 23:59.",
     "Terminar «Mi protocolo» para la entrega.",
     "Estudiar para el examen final."
    ],
@@ -326,6 +326,13 @@
    "titulo": "Cierra la clase autogestiva 5",
    "fechaTexto": "Martes 9 de febrero",
    "detalle": "A las 23:59. La propuesta completa, el cronograma, el presupuesto y la prueba piloto. Cuenta para Tareas."
+  },
+  {
+   "tipo": "entrega",
+   "fecha": "2027-02-16",
+   "titulo": "Cierra la clase autogestiva 6",
+   "fechaTexto": "Martes 16 de febrero",
+   "detalle": "A las 23:59. Codificar, tabular, analizar y el repaso para el examen final. Cuenta para Tareas."
   },
   {
    "tipo": "examen",

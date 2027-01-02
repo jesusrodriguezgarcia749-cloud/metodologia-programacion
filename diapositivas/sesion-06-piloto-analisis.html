@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Probar y analizar · Métodos de la investigación</title>
+</head>
+<body>
+<!-- =====================================================================
+     Sesión 6 · Miércoles 10 de febrero, 7:00 a 10:00 · La propuesta completa, la prueba piloto y el plan de análisis
+     ===================================================================== -->
+<script>
+const PRESENTACION = {
+  materia: "Métodos de la investigación",
+
+  diapositivas: [
+    { tipo: "portadaDia",
+      tema: "Programa ITES 2.3, 2.5, 3.1 y 3.2 · Etapas ocho y nueve",
+      dia: "Miércoles 10 de febrero · Sesión 6 de 7",
+      titulo: "Probar y analizar",
+      subtitulo: "La propuesta completa, la prueba piloto y el plan de análisis",
+      duracion: "3 horas",
+      imagen: "img/metodo/11-analisis.jpg",
+      mascota: { accion: "saludar", texto: ["¡Hola! Hoy ponemos a prueba su <b>instrumento</b>.", "Y aprendemos qué hacer con los <b>datos</b>."] },
+      minutos: "0-2" },
+
+    { tipo: "plataforma",
+      etiqueta: "Calentamiento", tipoAct: "Juego · sin calificación",
+      titulo: "¿En qué parte va?",
+      enlace: "../tareas.html#en-que-parte", textoEnlace: "Tareas → ¿En qué parte va?",
+      pasos: [
+        "Entra a **Tareas → ¿En qué parte va?**",
+        "Nivel **Experto**, con **Modo reto**.",
+        "¿Planteamiento, marco teórico, método o cronograma y presupuesto?"
+      ],
+      pasoAPaso: true,
+      evaluacion: "Formativo",
+      notas: "Cinco minutos. Lo jugaron en la autogestiva cinco. Antes de clase, revisa en el Panel → Tareas los cronogramas de la actividad escrita: ¿a quién no le alcanza el tiempo?",
+      minutos: "2-7" },
+
+    { tipo: "objetivos",
+      intro: "En casa armaste tu cronograma y tu presupuesto. Hoy probamos tu instrumento y planeamos qué harás con los datos.",
+      puntos: [
+        "Ver la **propuesta completa** de principio a fin.",
+        "Hacer la **prueba piloto** de tu instrumento con tus compañeros.",
+        "**Codificar** y **tabular** datos con una matriz.",
+        "Elegir las **medidas** y las **gráficas** de tu análisis."
+      ],
+      pasoAPaso: true,
+      minutos: "7-8" },
+
+    { tipo: "repaso",
+      titulo: "¿Qué estudiaste en tu autogestiva cinco?",
+      preguntas: [
+        { pregunta: "¿En qué tiempo verbal se escribe la propuesta?", respuesta: "En **futuro**: «se aplicará», «se medirá». El reporte, en pasado." },
+        { pregunta: "¿Para qué sirve el cronograma?", respuesta: "Para ver si el plan **cabe** en el tiempo que tienes, y ajustarlo a tiempo." },
+        { pregunta: "¿Qué te dice una prueba piloto?", respuesta: "Qué preguntas **no se entienden**, **cuánto tarda** y si las **opciones alcanzan**." }
+      ],
+      minutos: "8-11" },
+
+    { tipo: "pregunta",
+      pregunta: "Según sus cronogramas, ¿a alguien no le alcanza el tiempo? ¿Qué se puede ajustar?",
+      respuesta: "Se puede reducir la **muestra** dentro de lo razonable, hacer el **instrumento más corto** o quitar un **objetivo específico**. Es mejor ajustar hoy que descubrirlo al final.",
+      evaluacion: "Participación",
+      notas: "Lee dos o tres cronogramas sin decir de quién son.",
+      minutos: "11-13" },
+
+    { tipo: "viajeMapa",
+      titulo: "Hoy: la propuesta completa y la etapa nueve",
+      etapa: 8,
+      texto: "Cerramos la **etapa ocho** con la **prueba piloto** y planeamos la **etapa nueve**: el **análisis de los datos**.",
+      minutos: "13-14" },
+
+    { tipo: "tabla",
+      titulo: "La propuesta sigue las etapas",
+      columnas: ["Parte", "Qué contiene", "Etapa"],
+      filas: [
+        ["**Planteamiento**", "Objetivos, preguntas, justificación y viabilidad", "2"],
+        ["**Marco teórico**", "Antecedentes y teorías, con citas en APA", "3"],
+        ["**Alcance e hipótesis**", "Hasta dónde llega y qué se espera", "4 y 5"],
+        ["**Método**", "Diseño, muestra e instrumento", "6 a 8"],
+        ["**Plan de análisis**", "Qué se hará con los datos", "9"],
+        ["**Cronograma, presupuesto y referencias**", "Cuándo, cuánto cuesta y las fuentes", "—"]
+      ],
+      pasoAPaso: true,
+      notas: "Compendio, apartado dos punto tres. «Mi protocolo» ya sigue estas partes.",
+      minutos: "14-17" },
+
+    { tipo: "tablaPasos",
+      titulo: "Una propuesta pequeña, completa",
+      revelar: "fila",
+      columnas: ["Parte", "El abandono del carrito en una papelería de Campeche"],
+      filas: [
+        ["**Planteamiento**", "Determinar en qué paso de la compra abandonan los clientes, durante febrero"],
+        ["**Marco teórico**", "El registro obligatorio y los costos inesperados como causas del abandono"],
+        ["**Alcance**", "Descriptivo, con una hipótesis: la mayoría abandona en el registro"],
+        ["**Método**", "No experimental transversal; todos los carritos de febrero; registros de la tienda"],
+        ["**Análisis**", "Frecuencias y porcentajes por paso; una gráfica de barras"],
+        ["**Cronograma y presupuesto**", "Cinco semanas; ciento veinte pesos de transporte"]
+      ],
+      pie: "Antes de cada clic: **¿qué pondrías tú?**",
+      notas: "Es el ejemplo resuelto del compendio.",
+      minutos: "17-22" },
+
+    { tipo: "pregunta",
+      pregunta: "Un compañero quiere hacer pruebas de usabilidad con cincuenta usuarios en dos semanas, él solo y sin presupuesto. ¿Qué parte le ayuda a ver que no es viable?",
+      respuesta: "El **cronograma** y el **presupuesto**. Al poner las actividades en semanas, ve que **no le alcanza el tiempo**; al anotar lo que necesita, que **no tiene con qué**. Debe reducir la muestra o cambiar de instrumento.",
+      evaluacion: "Participación",
+      mascota: { accion: "asomar", texto: ["¿Cincuenta usuarios en dos semanas, tú solo?", "Eso no <b>compila</b>… revisa tu <b>cronograma</b>."] },
+      minutos: "22-25" },
+
+    { tipo: "tema",
+      titulo: "Cómo se ve tu protocolo al final",
+      puntos: [
+        "Todo en **futuro**: «se aplicará», «se medirá», «se analizará».",
+        "El **método corresponde con los objetivos**: cada objetivo tiene cómo medirse.",
+        "Cada cita en el texto tiene su **referencia** en APA, y al revés.",
+        "En este curso llega hasta el **instrumento**: queda listo para aplicarse."
+      ],
+      pasoAPaso: true,
+      notas: "El miércoles diecisiete se entrega desde «Mi protocolo». Recuérdales que el documento se descarga en Word con formato APA.",
+      minutos: "25-27" },
+
+    { tipo: "observa",
+      titulo: "La prueba piloto, hoy y aquí",
+      etiqueta: "Etapa ocho",
+      imagen: "img/metodo/10-recoleccion.jpg",
+      puntos: [
+        "Cada quien aplica su instrumento a **al menos seis compañeros**.",
+        "Tú **no explicas** las preguntas: si alguien pregunta qué significa algo, **anótalo**.",
+        "Mide **cuántos minutos** tardan.",
+        "Al final: qué **no se entendió**, qué opciones **no alcanzaron** y qué vas a **corregir**."
+      ],
+      pasoAPaso: true,
+      mascota: { accion: "cruzar", texto: ["Hoy son <b>probadores beta</b>…", "…de los instrumentos de sus compañeros."] },
+      minutos: "27-29" },
+
+    { tipo: "tema",
+      titulo: "Cómo llenar el cuadro de la prueba piloto",
+      etiqueta: "Antes de empezar",
+      puntos: [
+        "En equipo de tres: **un instrumento por columna**.",
+        "Cómo se aplicó, lo que **falló** y lo que van a **corregir**.",
+        "El **libro de códigos** de dos preguntas y la **tabla de frecuencias** de una.",
+        "**Sin nombres** de quienes contestaron. Debajo de cada espacio hay un **ejemplo guía**."
+      ],
+      pasoAPaso: true,
+      minutos: "29-31" },
+
+    { tipo: "plataforma",
+      etiqueta: "Tarea en equipo · cuenta para Tareas", tipoAct: "Cuadro en equipo · en vivo",
+      titulo: "Nuestra prueba piloto",
+      enlace: "../tareas.html#prueba-piloto", textoEnlace: "Tareas → Nuestra prueba piloto",
+      cronometro: 45,
+      pasos: [
+        "Formen **equipos de tres** y únanse con el **código de cuatro letras**.",
+        "Primeros veinte minutos: cada quien **aplica su instrumento** a compañeros de otros equipos.",
+        "Después: llenen las **seis filas** para los tres instrumentos.",
+        "Presionen **Guardar** y revisen que diga que llegó. Se cierra hoy a las once cincuenta y nueve de la noche."
+      ],
+      pasoAPaso: true,
+      evaluacion: "Tarea en equipo (cuenta para Tareas)",
+      mascota: { accion: "saludar", texto: ["¡A probar sus instrumentos!", "Anoten todo lo que falle… y no olviden <b>Guardar</b>."] },
+      notas: "Tiempo flexible. Si los instrumentos están en línea, que compartan el enlace; si no, en papel. Pasa por los equipos y pide que te muestren su libro de códigos." },
+
+    { tipo: "ruleta",
+      titulo: "¿Qué equipo comparte?",
+      pregunta: "La ruleta elige quién cuenta qué falló en su prueba piloto y cómo lo va a corregir.",
+      notas: "Gira tres veces. Lo más valioso es que el grupo escuche errores reales y cómo se corrigen.",
+      minutos: "76-79" },
+
+    { tipo: "pausa",
+      titulo: "¡Pausa activa!",
+      duracion: "3 minutos",
+      texto: "De pie. Aplaude al ritmo que marque el maestro: lento, rápido, muy rápido y lento otra vez. Después, estira los brazos por detrás de la espalda, entrelaza los dedos y abre el pecho diez segundos. Termina con tres respiraciones largas.",
+      mascota: { accion: "celebrar", texto: ["¡Pausa activa!", "Sus instrumentos ya pasaron la <b>versión beta</b>."] },
+      minutos: "79-82" },
+
+    { tipo: "viajeMapa",
+      titulo: "Ahora: etapa nueve",
+      etapa: 9,
+      texto: "Cuando tengas tus respuestas, ¿qué haces con ellas? **Codificar**, **tabular** y **analizar**.",
+      minutos: "82-83" },
+
+    { tipo: "tema",
+      titulo: "Del papel a los números",
+      etiqueta: "Programa ITES 3.1",
+      puntos: [
+        "**Codificar:** asignar un número a cada respuesta posible.",
+        "**Tabular:** acomodar esos números en una tabla y contarlos.",
+        "Primero se revisa que los instrumentos estén **completos** y **legibles**.",
+        "Después se hace el **libro de códigos**, se **captura** y se **limpia**."
+      ],
+      pasoAPaso: true,
+      minutos: "83-85" },
+
+    { tipo: "tabla",
+      titulo: "El libro de códigos",
+      columnas: ["Pregunta", "Respuestas y códigos"],
+      filas: [
+        ["¿Desde cuándo la usa?", "1 frecuente · 2 nuevo · 9 no contestó"],
+        ["¿Qué edad tiene?", "Los años, tal cual · 99 no contestó"],
+        ["«La aplicación me es útil»", "5 totalmente de acuerdo… 1 · 9 no contestó"],
+        ["¿Qué mejoraría? (abierta)", "1 facilidad · 2 velocidad · 3 funciones · 4 nada · 9 no contestó"]
+      ],
+      pasoAPaso: true,
+      pie: "«No contestó» lleva **nueve**, nunca cero: sería como un **valor nulo**.",
+      notas: "Compendio, apartado tres punto uno.",
+      minutos: "85-88" },
+
+    { tipo: "tabla",
+      titulo: "La matriz de datos",
+      columnas: ["Folio", "Tipo", "Edad", "Utilidad", "Facilidad", "Sugerencia"],
+      filas: [
+        ["U01", "1", "34", "5", "4", "4"],
+        ["U02", "2", "27", "5", "2", "1"],
+        ["U03", "1", "45", "4", "3", "3"],
+        ["U04", "2", "31", "4", "2", "1"],
+        ["U05", "1", "52", "5", "5", "9"]
+      ],
+      pasoAPaso: true,
+      notas: "Cada fila es una persona; cada columna, una pregunta: como una tabla de base de datos. Son las primeras cinco de diez. La matriz completa de los diez usuarios está en el compendio, apartado tres punto uno. Tipo: uno, frecuente; dos, nuevo.",
+      minutos: "88-91" },
+
+    { tipo: "pregunta",
+      pregunta: "En la columna de facilidad aparece un cuarenta y cuatro. ¿Qué hacen?",
+      respuesta: "Es un **error de captura**: la escala va del uno al cinco. Se **revisa el cuestionario original** y se corrige. **Limpiar** no es cambiar lo que la persona contestó.",
+      evaluacion: "Participación",
+      minutos: "91-93" },
+
+    { tipo: "tabla",
+      titulo: "Tabular: la tabla de frecuencias",
+      columnas: ["Sugerencia", "Frecuencia", "Porcentaje"],
+      filas: [
+        ["Facilidad de uso", "4", "44.4"],
+        ["Velocidad", "2", "22.2"],
+        ["Nada", "2", "22.2"],
+        ["Más funciones", "1", "11.1"],
+        ["**Total que contestó**", "**9**", "**100.0**"]
+      ],
+      pasoAPaso: true,
+      notas: "El porcentaje se calcula sobre los que contestaron: nueve, no diez. Uno de los diez no contestó; se reporta aparte. Dilo en voz alta al mostrar el total.",
+      minutos: "93-96" },
+
+    { tipo: "tabla",
+      titulo: "La tabla cruzada",
+      columnas: ["Sugerencia", "Frecuentes", "Nuevos"],
+      filas: [
+        ["Facilidad de uso", "0", "4"],
+        ["Velocidad", "1", "1"],
+        ["Más funciones", "1", "0"],
+        ["Nada", "2", "0"]
+      ],
+      pasoAPaso: true,
+      mascota: { accion: "asomar", texto: ["Es como un <b>GROUP BY</b> con dos campos…", "¿Ya vieron quiénes se quejan de la facilidad?"] },
+      minutos: "96-99" },
+
+    { tipo: "pregunta",
+      pregunta: "¿Qué revela la tabla cruzada que la de frecuencias escondía?",
+      respuesta: "Que **las cuatro quejas sobre la facilidad de uso vienen de usuarios nuevos**. Ningún frecuente la mencionó. Es una pista para el análisis: quizá la aplicación es difícil **al principio**.",
+      evaluacion: "Participación",
+      minutos: "99-101" },
+
+    { tipo: "tema",
+      titulo: "Analizar es responder tus preguntas",
+      etiqueta: "Programa ITES 3.2",
+      puntos: [
+        "No es calcular todo lo posible: es **responder tus preguntas** y **probar tus hipótesis**.",
+        "Se empieza **releyendo los objetivos**.",
+        "**Tendencia central:** media, mediana y moda. **Variabilidad:** rango y desviación estándar.",
+        "Después de cada tabla: **¿qué responde esto de mi pregunta?**"
+      ],
+      pasoAPaso: true,
+      minutos: "101-104" },
+
+    { tipo: "tabla",
+      titulo: "El mismo promedio, otra historia",
+      columnas: ["Versión", "Calificaciones", "Media", "Rango", "Desviación"],
+      filas: [
+        ["**Computadora**", "3, 3, 3, 3, 3", "3", "0", "0"],
+        ["**Celular**", "1, 1, 3, 5, 5", "3", "4", "2"]
+      ],
+      pasoAPaso: true,
+      pie: "Con solo el promedio dirías que están igual. La **variabilidad** muestra el problema del celular.",
+      notas: "La desviación estándar de la versión para celular es dos, la que da la función DESVEST de la hoja de cálculo.",
+      minutos: "104-107" },
+
+    { tipo: "tabla",
+      titulo: "Los diez usuarios, analizados",
+      columnas: ["Medida", "Facilidad, frecuentes", "Facilidad, nuevos"],
+      filas: [
+        ["**Media**", "4.0", "2.0"],
+        ["**Mediana**", "4.0", "2.0"],
+        ["**Moda**", "4", "2"],
+        ["**Casos**", "5", "5"]
+      ],
+      pasoAPaso: true,
+      pie: "Los números **confirman** la pista: a los nuevos les cuesta más.",
+      notas: "La utilidad, en cambio, tiene una media de cuatro punto tres para todos: la aplicación sirve, pero cuesta aprender a usarla.",
+      minutos: "107-110" },
+
+    { tipo: "tabla",
+      titulo: "Cada dato, su gráfica",
+      columnas: ["Lo que quieres mostrar", "Gráfica"],
+      filas: [
+        ["Cuántos hay en cada categoría", "**Barras**"],
+        ["Partes de un todo, con pocas categorías", "**Pastel**"],
+        ["Cómo se reparten valores numéricos", "**Histograma**"],
+        ["Cómo cambia algo con el tiempo", "**Líneas**"],
+        ["Si dos variables numéricas van juntas", "**Dispersión**"],
+        ["Comparar grupos en varias variables", "**Barras agrupadas**"]
+      ],
+      pasoAPaso: true,
+      pie: "Título, nombres en los ejes, el eje **empieza en cero** y **sin efectos de tres dimensiones**.",
+      minutos: "110-113" },
+
+    { tipo: "tabla",
+      titulo: "El coeficiente de correlación",
+      columnas: ["Valor", "Cómo se interpreta"],
+      filas: [
+        ["Cerca de **uno**", "Positiva muy fuerte: suben juntas"],
+        ["Alrededor de **cero punto cinco**", "Positiva moderada"],
+        ["Cerca de **cero**", "No hay relación lineal"],
+        ["Alrededor de **menos cero punto cinco**", "Negativa moderada"],
+        ["Cerca de **menos uno**", "Negativa muy fuerte: una sube, la otra baja"]
+      ],
+      pasoAPaso: true,
+      pie: "Segundos de carga y calificación: **menos cero punto noventa y ocho**. Muy fuerte… pero **no prueba causa**.",
+      notas: "En la hoja de cálculo, la función COEF.DE.CORREL.",
+      minutos: "113-116" },
+
+    { tipo: "pregunta",
+      pregunta: "Una aplicación tiene un promedio de cuatro sobre cinco y el equipo concluye que todo va bien. Un practicante revisa y ve muchos cincos y muchos unos. ¿Qué pasó?",
+      respuesta: "El **promedio escondía** dos grupos opuestos: a unos les encanta y a otros no les funciona. La **variabilidad** y una **gráfica** de las calificaciones lo habrían mostrado de inmediato.",
+      evaluacion: "Participación",
+      mascota: { accion: "asomar", texto: ["El promedio dice <b>todo bien</b>…", "…pero la distribución dice <b>otra cosa</b>."] },
+      minutos: "116-119" },
+
+    { tipo: "tema",
+      titulo: "¿La diferencia es real o es casualidad?",
+      puntos: [
+        "Con cinco personas por grupo, una diferencia podría salir **por casualidad**.",
+        "Las **pruebas estadísticas** dan un **valor p**.",
+        "Si el valor p es **menor a cero punto cero cinco**, la diferencia es **estadísticamente significativa**.",
+        "Y en un estudio cualitativo, se analizan **palabras**: códigos, categorías y temas."
+      ],
+      pasoAPaso: true,
+      notas: "No hace falta que calculen pruebas estadísticas en este curso; basta con entender qué significan.",
+      minutos: "119-121" },
+
+    { tipo: "repaso",
+      titulo: "Repaso relámpago",
+      preguntas: [
+        { pregunta: "¿Por qué «no contestó» lleva nueve y no cero?", respuesta: "Porque un cero se sumaría como dato y **bajaría el promedio**." },
+        { pregunta: "¿Qué gráfica usas para mostrar cambios a lo largo del tiempo?", respuesta: "Una gráfica de **líneas**." },
+        { pregunta: "¿Qué indica una correlación de menos cero punto nueve?", respuesta: "Una relación **negativa muy fuerte**: cuando una sube, la otra baja." }
+      ],
+      minutos: "121-124" },
+
+    { tipo: "pausa",
+      titulo: "¡Pausa activa!",
+      duracion: "2 minutos",
+      texto: "Sentados. Lleva la barbilla al pecho, despacio, y sostén cinco segundos; luego mira al techo otros cinco. Gira los tobillos en círculos, cinco hacia cada lado. Termina con tres respiraciones en las que exhalas más lento de lo que inhalas.",
+      minutos: "124-126" },
+
+    { tipo: "plataforma",
+      etiqueta: "Individual · en clase", tipoAct: "Mi protocolo",
+      titulo: "Tu instrumento corregido",
+      enlace: "../protocolo.html", textoEnlace: "Mi protocolo → Recolección de los datos",
+      cronometro: 24,
+      pasos: [
+        "Entra a **Mi protocolo** con tu nombre y PIN.",
+        "En **Recolección de los datos**, aplica los **cambios** del piloto.",
+        "Revisa que **todos tus pasos** estén completos.",
+        "Revisa la **vista previa** de tu documento."
+      ],
+      pasoAPaso: true,
+      notas: "Veinticuatro minutos. Pasa por los lugares y revisa que el método corresponda con los objetivos.",
+      minutos: "126-150" },
+
+    { tipo: "plataforma",
+      etiqueta: "Juego de cierre", tipoAct: "Práctica · sin calificación",
+      titulo: "Cierre: ¿Qué gráfica uso?",
+      enlace: "../tareas.html#que-grafica", textoEnlace: "Tareas → ¿Qué gráfica uso?",
+      pasos: [
+        "Entra a **Tareas → ¿Qué gráfica uso?**",
+        "Nivel **Experto**.",
+        "¿Barras, pastel, histograma, líneas, dispersión o barras agrupadas?"
+      ],
+      pasoAPaso: true,
+      evaluacion: "Formativo",
+      notas: "Tiempo flexible: si la prueba piloto se alargó, este juego puede quedar para casa.",
+      minutos: "150-156" },
+
+    { tipo: "tema",
+      titulo: "Tu última semana",
+      etiqueta: "Autogestiva seis · del 10 al 16 de febrero",
+      puntos: [
+        "Hoy al salir se abre tu **autogestiva seis**: codificar, analizar y un **repaso** para el examen final.",
+        "Deja tu protocolo **listo para entregar**, con el instrumento corregido.",
+        "Se cierra el **martes 16** a las once cincuenta y nueve de la noche.",
+        "El **miércoles 17**: **examen final** y **entrega del protocolo**."
+      ],
+      pasoAPaso: true,
+      minutos: "156-158" },
+
+    { tipo: "palabrasHoy",
+      titulo: "Palabras de hoy",
+      pasoAPaso: false,
+      notas: "Repásenlas en voz alta. Están en el Glosario del Aula Virtual.",
+      terminos: ["Propuesta de investigación", "Cronograma", "Presupuesto", "Prueba piloto", "Codificar", "Libro de códigos", "Matriz de datos", "Limpiar los datos", "Tabla de frecuencias", "Tabla cruzada", "Desviación estándar", "Coeficiente de correlación", "Valor p"],
+      minutos: "158-160" },
+
+    { tipo: "viajeMapa",
+      titulo: "El miércoles 17: examen final y entrega",
+      etapa: 10,
+      texto: "El **examen final** en la plataforma y la **entrega de tu protocolo**: tu investigación, lista para hacerse.",
+      minutos: "160-161" },
+
+    { tipo: "cierre",
+      evidencia: "Cuadro «Nuestra prueba piloto» guardado y el instrumento corregido en «Mi protocolo».",
+      materiales: "Aula Virtual (celular o computadora).",
+      proxima: "**Miércoles 17 de febrero:** examen final y entrega del protocolo. Antes, tu autogestiva seis.",
+      mascota: { accion: "celebrar", texto: ["¡Su instrumento ya pasó las <b>pruebas</b>!", "Última semana: <b>¡a cerrar con todo!</b>"] },
+      minutos: "161-180" }
+  ]
+};
+</script>
+<script src="motor.js?v=2027010107"></script>
+</body>
+</html>

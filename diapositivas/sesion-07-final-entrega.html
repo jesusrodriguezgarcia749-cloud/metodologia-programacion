@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tu investigación, lista · Métodos de la investigación</title>
+</head>
+<body>
+<!-- =====================================================================
+     Sesión 7 · Miércoles 17 de febrero, 7:00 a 10:00 · Examen final, entrega del protocolo y cierre
+     ===================================================================== -->
+<script>
+const PRESENTACION = {
+  materia: "Métodos de la investigación",
+
+  diapositivas: [
+    { tipo: "portadaDia",
+      tema: "Cierre del curso · Las diez etapas",
+      dia: "Miércoles 17 de febrero · Sesión 7 de 7",
+      titulo: "Tu investigación, lista",
+      subtitulo: "Examen final y entrega del protocolo",
+      duracion: "3 horas",
+      imagen: "img/metodo/12-reporte.jpg",
+      mascota: { accion: "saludar", texto: ["¡Último día! Hoy cerramos el <b>curso</b>.", "Respiren hondo: ustedes ya saben <b>investigar</b>."] },
+      minutos: "0-1" },
+
+    { tipo: "plataforma",
+      etiqueta: "Examen · cuenta para la calificación", tipoAct: "Examen final · en la plataforma",
+      titulo: "Examen final",
+      enlace: "../examen.html", textoEnlace: "Aula Virtual → Examen",
+      cronometro: 60,
+      pasos: [
+        "Entra a **Examen** con tu nombre y tu PIN.",
+        "Tienes **sesenta minutos**.",
+        "Cada quien tiene **preguntas distintas**, en distinto orden.",
+        "Al terminar verás tu calificación y la explicación de cada respuesta."
+      ],
+      pasoAPaso: true,
+      evaluacion: "Examen final (cuarenta por ciento del parcial)",
+      notas: "Antes de proyectar esta diapositiva, abre el examen final en el Panel → Exámenes. Cuando todos terminen, ciérralo.",
+      minutos: "1-60" },
+
+    { tipo: "pausa",
+      titulo: "¡Pausa activa!",
+      duracion: "3 minutos",
+      texto: "De pie. Sacude las manos, luego los brazos y luego una pierna y la otra, como si te quitaras el agua de encima. Estira los brazos hacia arriba y bosteza a propósito, muy grande. Termina con tres respiraciones largas.",
+      mascota: { accion: "celebrar", texto: ["¡Terminaron el examen final!", "Sacúdanse los nervios… <b>ya pasó</b>."] },
+      minutos: "60-63" },
+
+    { tipo: "viajeMapa",
+      titulo: "El camino que recorriste",
+      etapa: 10,
+      texto: "En siete semanas recorriste el proceso: de una **idea vaga** a un **protocolo** listo para aplicarse.",
+      minutos: "63-64" },
+
+    { tipo: "tablaPasos",
+      titulo: "Lo que construiste",
+      revelar: "fila",
+      columnas: ["Momento", "Lo que ya tienes"],
+      filas: [
+        ["**Pensar**", "Un tema delimitado, un planteamiento, un marco teórico con fuentes en APA y un alcance"],
+        ["**Planear**", "Hipótesis y variables, un diseño y una muestra calculada"],
+        ["**Hacer**", "Un instrumento probado en una prueba piloto y un plan de análisis"]
+      ],
+      pie: "Es lo mismo que se hace en la industria antes de **decidir con datos**.",
+      mascota: { accion: "cruzar", texto: ["Pensar, planear y hacer…", "…igual que un <b>proyecto de software</b>."] },
+      minutos: "64-67" },
+
+    { tipo: "plataforma",
+      etiqueta: "Entrega · cuenta para la calificación", tipoAct: "Mi protocolo · revisión final",
+      titulo: "Tu protocolo, completo",
+      enlace: "../protocolo.html", textoEnlace: "Aula Virtual → Mi protocolo",
+      cronometro: 30,
+      pasos: [
+        "Entra a **Mi protocolo** y revisa que **todos los pasos** digan completo.",
+        "Lee tu **vista previa** de principio a fin: todo en **futuro** y con citas en **APA**.",
+        "Revisa que tu **método** responda a cada **objetivo**.",
+        "**Descarga tu Word**: tu maestro ve tu protocolo en su panel."
+      ],
+      pasoAPaso: true,
+      evaluacion: "Protocolo de investigación",
+      notas: "Treinta minutos para la última revisión. Proyecta el panel de protocolos para ver quién tiene todos los pasos completos y ayuda primero a quien le falte más.",
+      minutos: "67-97" },
+
+    { tipo: "tema",
+      titulo: "Presentaciones relámpago",
+      etiqueta: "Un minuto cada quien",
+      puntos: [
+        "Tu **tema delimitado** en una frase.",
+        "Tu **pregunta de investigación**.",
+        "Tu **diseño** y tu **instrumento**.",
+        "Qué **decisión** podría tomar alguien con tus resultados."
+      ],
+      pasoAPaso: true,
+      notas: "Si el grupo es grande, usa la ruleta para que pasen unos diez o doce. Aplausos al final de cada uno.",
+      minutos: "97-99" },
+
+    { tipo: "ruleta",
+      titulo: "¿Quién presenta?",
+      pregunta: "La ruleta elige quién presenta su protocolo en un minuto.",
+      cronometro: 35,
+      notas: "Tiempo flexible: este es el bloque que ajusta la clase. Después de cada presentación, una pregunta del grupo.",
+      minutos: "99-134" },
+
+    { tipo: "pausa",
+      titulo: "¡Pausa activa!",
+      duracion: "2 minutos",
+      texto: "Sentados. Estira los brazos al frente y dibuja con las manos un círculo grande, tres veces hacia cada lado. Después, masajea tus hombros con las manos contrarias diez segundos. Termina con tres respiraciones profundas.",
+      minutos: "134-136" },
+
+    { tipo: "pregunta",
+      pregunta: "Piensa en tu primer día: ¿qué sabías de investigar y qué sabes ahora?",
+      respuesta: "Muchos llegan pensando que investigar es **buscar en internet**. Ahora saben que es un proceso **sistemático, crítico y empírico**, y que sirve para **decidir con datos**.",
+      evaluacion: "Participación",
+      mascota: { accion: "asomar", texto: ["¿Se acuerdan del primer día?", "Miren todo lo que <b>compilaron</b> desde entonces."] },
+      minutos: "136-142" },
+
+    { tipo: "encuesta",
+      id: "p7-llevo",
+      pregunta: "¿Qué te llevas del curso?",
+      opciones: ["Plantear un problema", "Buscar y citar fuentes", "Diseñar un instrumento", "Decidir con datos"],
+      notas: "Comenta los resultados con el grupo.",
+      minutos: "142-145" },
+
+    { tipo: "tema",
+      titulo: "Y después, ¿qué sigue?",
+      puntos: [
+        "Tu protocolo está **listo para aplicarse**: en tu servicio social, tus prácticas o tu trabajo.",
+        "Faltarían la **etapa nueve**, analizar, y la **etapa diez**, el reporte.",
+        "Cada vez que tengas que **decidir** algo de un sistema, pregúntate: **¿qué datos necesito?**"
+      ],
+      pasoAPaso: true,
+      minutos: "145-148" },
+
+    { tipo: "palabrasHoy",
+      titulo: "Las palabras del curso",
+      pasoAPaso: false,
+      notas: "Repásenlas en voz alta por última vez.",
+      terminos: ["Investigación", "Enfoque cuantitativo", "Tema delimitado", "Planteamiento del problema", "Marco teórico", "Formato APA", "Alcance", "Hipótesis", "Variable", "Diseño de investigación", "Muestra", "Instrumento", "Prueba piloto", "Análisis de los datos"],
+      minutos: "148-152" },
+
+    { tipo: "cierre",
+      evidencia: "Examen final y protocolo de investigación completo.",
+      materiales: "Aula Virtual (celular o computadora).",
+      proxima: "**¡Fin del curso!** Gracias por su trabajo. Su protocolo queda en la plataforma para consultarlo cuando lo necesiten.",
+      mascota: { accion: "celebrar", texto: ["¡Fue un gusto <b>investigar</b> con ustedes!", "Ya saben decidir con datos. <b>¡Éxito, programadores!</b>"] },
+      minutos: "152-180" }
+  ]
+};
+</script>
+<script src="motor.js?v=2027010107"></script>
+</body>
+</html>

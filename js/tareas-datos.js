@@ -35,6 +35,12 @@ export const TEMAS_TAREAS = [
     { id: 'cuestionario', tipo: 'cuadro', icono: '📋', nombre: 'De la variable al cuestionario', modo: 'En equipo · en vivo', desc: 'Tres variables con sus dimensiones, indicadores, afirmaciones tipo Likert, una pregunta cerrada, una abierta y cómo lo aplicarían.' },
     { id: 'buena-pregunta', tipo: 'practica', icono: '🔎', nombre: '¿Buena pregunta?', modo: 'Juego de cierre', desc: 'Preguntas de cuestionario: ¿está bien, pregunta dos cosas, induce la respuesta, sus opciones se enciman o es vaga?' },
   ] },
+  { tema: '3.1', titulo: 'La propuesta completa, la prueba piloto y el plan de análisis', fecha: '2027-02-10', fechaTexto: 'Mié 10 de febrero', acts: [
+    { id: 'autogestiva-6', tipo: 'ruta', icono: '🏠', nombre: 'Clase autogestiva 6: codificar, analizar y repasar', modo: 'Autogestiva · del 10 al 16 de febrero', cierre: '2027-02-16T23:59', desc: 'Tu clase de la semana, en casa: lectura del compendio, lecciones, red conceptual, el juego de las correlaciones, la práctica con la matriz de datos, tu plan de análisis y un repaso para el examen final. Cuenta para Tareas.' },
+    { id: 'en-que-parte', tipo: 'practica', icono: '🧩', nombre: '¿En qué parte va?', modo: 'Juego de 5 minutos', desc: 'Fragmentos de una propuesta de investigación: ¿planteamiento, marco teórico, método o cronograma y presupuesto? Calentamiento de la clase.' },
+    { id: 'prueba-piloto', tipo: 'cuadro', icono: '🧪', nombre: 'Nuestra prueba piloto', modo: 'En equipo · en vivo', desc: 'Tres instrumentos probados con compañeros: cómo se aplicaron, lo que falló, lo que se corrige, el libro de códigos y la tabla de frecuencias.' },
+    { id: 'que-grafica', tipo: 'practica', icono: '📊', nombre: '¿Qué gráfica uso?', modo: 'Juego de cierre', desc: 'Lo que quieres mostrar: ¿barras, pastel, histograma, líneas, dispersión o barras agrupadas?' },
+  ] },
 ];
 
 export const TAREAS_DIG = Object.fromEntries(TEMAS_TAREAS.flatMap(t => t.acts.map(a => [a.id, { ...a, tema: t.tema, titulo: t.titulo, fecha: t.fecha, fechaTexto: t.fechaTexto, ...(t.cierre && a.tipo === 'cuadro' ? { cierre: t.cierre } : {}) }])));
@@ -1670,5 +1676,80 @@ CUADROS['cuestionario'] = {
     aplicar_uno: 'En línea, a los veinticuatro maestros, con permiso de la dirección.',
     aplicar_dos: 'En línea, a tres grupos sorteados, con permiso del orientador.',
     aplicar_tres: 'En papel, en la sala de cómputo, a los alumnos de primero.',
+  } },
+};
+
+// ---- «¿Qué gráfica uso?» (Programación, compendio 3.2)
+export const GRAFICA_OP = [['B', 'Barras', '#2E6FA8'], ['P', 'Pastel', '#E07B39'], ['H', 'Histograma', '#3F7A4F'], ['L', 'Líneas', '#8E5BA8'], ['D', 'Dispersión', '#C0503F'], ['G', 'Barras agrupadas', '#16213A']];
+export const QUE_GRAFICA = [
+  { e: '💡', q: 'Cuántos usuarios sugirieron cada una de cuatro mejoras.', c: 'B', niv: 1, x: 'Cuántos hay en cada categoría: barras.' },
+  { e: '📱', q: 'Qué proporción de los usuarios tiene Android y qué proporción iPhone.', c: 'P', niv: 1, x: 'Partes de un todo, con pocas categorías: pastel.' },
+  { e: '⏱️', q: 'Cuántas consultas tardan de cero a dos segundos, de dos a cuatro, de cuatro a seis…', c: 'H', niv: 1, x: 'Cómo se reparten valores numéricos en rangos: histograma.' },
+  { e: '📅', q: 'Los usuarios activos de cada mes del año.', c: 'L', niv: 1, x: 'Cómo cambia algo con el tiempo: líneas.' },
+  { e: '🔗', q: 'Los segundos de carga y la calificación de cada uno de ochenta usuarios.', c: 'D', niv: 1, x: 'Si dos variables numéricas van juntas: dispersión, un punto por usuario.' },
+  { e: '👥', q: 'La utilidad y la facilidad de uso, comparando usuarios frecuentes contra nuevos.', c: 'G', niv: 1, x: 'Comparar grupos en varias variables: barras agrupadas.' },
+  { e: '💻', q: 'Cuántos estudiantes prefieren cada uno de cinco lenguajes de programación.', c: 'B', niv: 2, x: 'Categorías con su cantidad: barras. Con cinco categorías, el pastel ya cuesta leerlo.' },
+  { e: '🐞', q: 'El número de errores reportados cada semana desde el lanzamiento de la aplicación.', c: 'L', niv: 2, x: 'Una cantidad a lo largo del tiempo: líneas.' },
+  { e: '🎂', q: 'Cómo se reparten las edades de los doscientos encuestados.', c: 'H', niv: 2, x: 'Una variable numérica repartida en rangos de edad: histograma.' },
+  { e: '📈', q: 'Las horas de práctica semanales y la calificación en el examen de cada estudiante.', c: 'D', niv: 2, x: 'Dos variables numéricas por persona: dispersión.' },
+  { e: '🌐', q: 'Qué parte de las visitas llega desde el buscador, desde redes sociales o escribiendo la dirección.', c: 'P', niv: 2, x: 'Tres partes de un todo: pastel.' },
+  { e: '🏫', q: 'La satisfacción con la rapidez, la facilidad y la confianza, por cada licenciatura.', c: 'G', niv: 2, x: 'Varios grupos comparados en varias variables: barras agrupadas.' },
+];
+
+// ---- «¿Qué tan fuerte?» (Programación, compendio 3.2): interpretar un coeficiente de correlación
+export const CORREL_OP = [['PF', 'Positiva muy fuerte', '#3F7A4F'], ['PM', 'Positiva moderada', '#7FA86A'], ['N', 'No hay relación', '#5B6B86'], ['NM', 'Negativa moderada', '#E07B39'], ['NF', 'Negativa muy fuerte', '#C0503F']];
+export const QUE_CORREL = [
+  { e: '📈', q: 'Horas de práctica y ejercicios resueltos: cero punto noventa y dos.', c: 'PF', niv: 1, x: 'Cerca de uno y positivo: suben juntas con mucha fuerza.' },
+  { e: '🐢', q: 'Segundos de carga y calificación de la página: menos cero punto noventa y ocho.', c: 'NF', niv: 1, x: 'Cerca de menos uno: cuando el tiempo sube, la calificación baja con mucha fuerza.' },
+  { e: '🎲', q: 'Número de zapato y calificación en programación: cero punto cero dos.', c: 'N', niv: 1, x: 'Cerca de cero: no hay relación lineal.' },
+  { e: '🙂', q: 'Facilidad de uso y satisfacción general: cero punto cincuenta y uno.', c: 'PM', niv: 1, x: 'Alrededor de cero punto cinco y positivo: relación moderada.' },
+  { e: '📉', q: 'Número de pasos del registro y porcentaje que lo termina: menos cero punto cuarenta y ocho.', c: 'NM', niv: 1, x: 'Alrededor de menos cero punto cinco: relación negativa moderada.' },
+  { e: '🔋', q: 'Tiempo de uso diario y batería restante al final del día: menos cero punto ochenta y nueve.', c: 'NF', niv: 2, x: 'Cerca de menos uno: relación negativa muy fuerte.' },
+  { e: '📚', q: 'Fuentes consultadas y calificación del marco teórico: cero punto cincuenta y cinco.', c: 'PM', niv: 2, x: 'Positiva moderada: tienden a subir juntas, pero con muchas excepciones.' },
+  { e: '🌦️', q: 'Temperatura del día y número de errores del servidor: menos cero punto cero cinco.', c: 'N', niv: 2, x: 'Tan cerca de cero que no hay relación lineal.' },
+  { e: '⭐', q: 'Funciones usadas y probabilidad de recomendar la aplicación: cero punto ochenta y siete.', c: 'PF', niv: 2, x: 'Positiva muy fuerte. Ojo: que vayan juntas no prueba que una cause la otra.' },
+  { e: '📨', q: 'Notificaciones por día y tiempo hasta que el usuario desinstala: menos cero punto cincuenta y dos.', c: 'NM', niv: 2, x: 'Negativa moderada: con más notificaciones, tiende a desinstalar antes.' },
+];
+
+CUADROS['prueba-piloto'] = {
+  id: 'act-prueba-piloto', ind: 'tarea-prueba-piloto', clave: 'pruebaPiloto',
+  titulo: 'Nuestra prueba piloto', kicker: 'Programa ITES 2.5 y 3.1 · Etapas ocho y nueve: probar, codificar y tabular', archivo: 'Prueba-piloto',
+  ayuda: 'En equipo. Cada integrante aplica su instrumento a los compañeros del grupo (al menos seis). Después, para cada instrumento, anoten lo que pasó, lo que van a corregir, el libro de códigos de dos preguntas y la tabla de frecuencias de una (compendio, apartados 2.5 y 3.1). No escriban nombres de quienes contestaron.',
+  columnas: [['uno', 'Instrumento uno', '#2E6FA8'], ['dos', 'Instrumento dos', '#3F7A4F'], ['tres', 'Instrumento tres', '#8E5BA8']],
+  filas: [
+    ['cual', 'De quién y qué mide', 'El integrante y la variable que mide su instrumento.'],
+    ['aplicacion', 'Cómo se aplicó', 'A cuántos compañeros, en línea o en papel, y cuántos minutos tardaron en promedio.'],
+    ['problemas', 'Lo que no funcionó', 'Preguntas que no se entendieron, opciones que no alcanzaron o que se enciman.'],
+    ['cambios', 'Lo que van a corregir', 'Cada cambio, con la pregunta como quedará.'],
+    ['codigos', 'Libro de códigos de dos preguntas', 'Qué número corresponde a cada respuesta, y el código de «no contestó».'],
+    ['frecuencias', 'Tabla de frecuencias de una pregunta', 'Cada respuesta con su frecuencia y su porcentaje, y el total.'],
+  ],
+  respuestas: {
+    cual: ['Integrante y variable.', 'Integrante y variable.', 'Integrante y variable.'],
+    aplicacion: ['Número de participantes, forma y tiempo.', 'Número de participantes, forma y tiempo.', 'Número de participantes, forma y tiempo.'],
+    problemas: ['Problemas concretos que aparecieron.', 'Problemas concretos que aparecieron.', 'Problemas concretos que aparecieron.'],
+    cambios: ['Correcciones concretas, con la nueva redacción.', 'Correcciones concretas, con la nueva redacción.', 'Correcciones concretas, con la nueva redacción.'],
+    codigos: ['Códigos completos, con «no contestó».', 'Códigos completos, con «no contestó».', 'Códigos completos, con «no contestó».'],
+    frecuencias: ['Frecuencias y porcentajes que suman cien.', 'Frecuencias y porcentajes que suman cien.', 'Frecuencias y porcentajes que suman cien.'],
+  },
+  ejemplo: { caso: '📶 La conexión a internet en las escuelas (ustedes escriban sobre sus propios instrumentos)', celdas: {
+    cual_uno: 'De la integrante uno: satisfacción de los maestros con la red escolar.',
+    cual_dos: 'Del integrante dos: uso de datos móviles para tareas.',
+    cual_tres: 'De la integrante tres: facilidad para conectarse a la red.',
+    aplicacion_uno: 'A ocho compañeros, en línea; tardaron cinco minutos en promedio.',
+    aplicacion_dos: 'A siete compañeros, en papel; tardaron cuatro minutos.',
+    aplicacion_tres: 'A seis compañeros, en línea; tardaron tres minutos.',
+    problemas_uno: 'Dos no entendieron «estabilidad de la conexión».',
+    problemas_dos: 'Las opciones «de quinientos a mil» y «de mil a dos mil» se enciman en mil.',
+    problemas_tres: 'Nadie eligió «más de tres intentos»; faltó la opción «no lo recuerdo».',
+    cambios_uno: '«La conexión no se cae durante mi clase», en lugar de hablar de estabilidad.',
+    cambios_dos: '«De quinientos a novecientos noventa y nueve» y «de mil a dos mil».',
+    cambios_tres: 'Agregar «no lo recuerdo», con su código.',
+    codigos_uno: 'Planta: uno, baja; dos, alta; nueve, no contestó. Afirmaciones: cinco, totalmente de acuerdo, hasta uno, totalmente en desacuerdo; nueve, no contestó.',
+    codigos_dos: 'Megas: uno, menos de quinientos; dos, de quinientos a novecientos noventa y nueve; tres, mil o más; cuatro, no sé; nueve, no contestó.',
+    codigos_tres: 'Intentos: uno, uno; dos, dos o tres; tres, más de tres; cuatro, no pude; nueve, no contestó.',
+    frecuencias_uno: 'Planta baja: cinco, sesenta y dos punto cinco por ciento. Planta alta: tres, treinta y siete punto cinco por ciento. Total: ocho, cien por ciento.',
+    frecuencias_dos: 'Menos de quinientos: cuatro, cincuenta y siete punto uno. De quinientos a novecientos noventa y nueve: dos, veintiocho punto seis. Mil o más: uno, catorce punto tres. Total: siete.',
+    frecuencias_tres: 'Un intento: tres, cincuenta por ciento. Dos o tres: dos, treinta y tres punto tres. No pude: uno, dieciséis punto siete. Total: seis.',
   } },
 };
