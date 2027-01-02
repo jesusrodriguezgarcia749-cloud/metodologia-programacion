@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A quiénes y con qué · Métodos de la investigación</title>
+</head>
+<body>
+<!-- =====================================================================
+     Sesión 5 · Miércoles 3 de febrero, 7:00 a 10:00 · La muestra y el instrumento de medición
+     ===================================================================== -->
+<script>
+const PRESENTACION = {
+  materia: "Métodos de la investigación",
+
+  diapositivas: [
+    { tipo: "portadaDia",
+      tema: "Programa ITES 2.4 y 2.5 · Etapas siete y ocho",
+      dia: "Miércoles 3 de febrero · Sesión 5 de 7",
+      titulo: "A quiénes y con qué",
+      subtitulo: "La muestra y el cuestionario",
+      duracion: "3 horas",
+      imagen: "img/metodo/10-recoleccion.jpg",
+      mascota: { accion: "saludar", texto: ["¡Hola! Hoy construimos su <b>instrumento</b>.", "Preguntas bien hechas dan <b>datos bien hechos</b>."] },
+      minutos: "0-2" },
+
+    { tipo: "plataforma",
+      etiqueta: "Calentamiento", tipoAct: "Juego · sin calificación",
+      titulo: "¿Qué muestra es?",
+      enlace: "../tareas.html#que-muestra", textoEnlace: "Tareas → ¿Qué muestra es?",
+      pasos: [
+        "Entra a **Tareas → ¿Qué muestra es?**",
+        "Nivel **Experto**, con **Modo reto**.",
+        "¿Todos tenían **la misma posibilidad** de ser elegidos?"
+      ],
+      pasoAPaso: true,
+      evaluacion: "Formativo",
+      notas: "Cinco minutos. Lo jugaron en la autogestiva cuatro. Antes de clase, revisa en el Panel → Tareas la estación de práctica de las cinco medidas: qué cálculo falló más.",
+      minutos: "2-7" },
+
+    { tipo: "objetivos",
+      intro: "En casa calculaste tu muestra. Hoy la revisamos y construimos con qué vas a medir.",
+      puntos: [
+        "Revisar tu **población** y tu **muestra**.",
+        "Entender qué hace **confiable** y **válido** a un instrumento.",
+        "Pasar de la **variable** a la **pregunta**.",
+        "Escribir **afirmaciones tipo Likert** que no induzcan la respuesta.",
+        "Armar en equipo el **borrador de un cuestionario**."
+      ],
+      pasoAPaso: true,
+      minutos: "7-8" },
+
+    { tipo: "repaso",
+      titulo: "¿Qué estudiaste en tu autogestiva cuatro?",
+      preguntas: [
+        { pregunta: "¿Cuál es la diferencia entre población y muestra?", respuesta: "La **población** son **todos los casos**; la **muestra**, el **subgrupo** que de verdad estudias." },
+        { pregunta: "¿Cuándo conviene una muestra probabilística?", respuesta: "Cuando quieres **generalizar** a toda la población: todos deben tener **la misma posibilidad** de ser elegidos." },
+        { pregunta: "¿Por qué a veces la mediana describe mejor que la media?", respuesta: "Porque **no le afectan los valores extremos**." }
+      ],
+      minutos: "8-11" },
+
+    { tipo: "pregunta",
+      pregunta: "Tiempos de carga: dos, tres, tres, cuatro y cuarenta segundos. ¿Media o mediana? ¿Por qué?",
+      respuesta: "La **media** sale de **diez punto cuatro** por culpa del cuarenta; la **mediana**, **tres**, describe lo que le pasa a casi todos. Con valores extremos, conviene la mediana.",
+      evaluacion: "Participación",
+      notas: "Si en la autogestiva falló más otro cálculo, resuélvelo aquí con el grupo.",
+      minutos: "11-14" },
+
+    { tipo: "viajeMapa",
+      titulo: "Hoy: etapas siete y ocho",
+      etapa: 7,
+      texto: "Cerramos la **etapa siete**, la muestra, y entramos a la **etapa ocho**, la recolección de los datos.",
+      minutos: "14-15" },
+
+    { tipo: "observa",
+      titulo: "Una cucharada bien revuelta",
+      etiqueta: "Etapa siete",
+      imagen: "img/metodo/09-muestra.jpg",
+      puntos: [
+        "No necesitas comerte toda la olla para saber si la sopa está salada.",
+        "Basta una **cucharada**, si antes **revolviste** bien: eso es el **azar**.",
+        "Una muestra grande pero **mal elegida** no sirve para generalizar.",
+        "Importa más **cómo** eliges que **cuántos** eliges."
+      ],
+      pasoAPaso: true,
+      mascota: { accion: "cruzar", texto: ["¿Probar toda la olla?", "No: una <b>cucharada bien revuelta</b> basta."] },
+      minutos: "15-17" },
+
+    { tipo: "tablaPasos",
+      titulo: "Elegir la muestra, paso a paso",
+      revelar: "fila",
+      columnas: ["Paso", "La satisfacción con la plataforma de control escolar"],
+      filas: [
+        ["**Unidad de análisis**", "Cada estudiante inscrito que usa la plataforma"],
+        ["**Población**", "Los trescientos estudiantes inscritos en el ITES, en febrero"],
+        ["**Tamaño**", "Con la tabla, noventa y cinco por ciento de confianza y cinco de error: ciento sesenta y nueve"],
+        ["**Tipo**", "Probabilística: se sortean con la lista de matrículas"],
+        ["**Cómo se eligen**", "Una hoja de cálculo elige ciento sesenta y nueve números al azar"]
+      ],
+      pie: "Antes de cada clic: **¿cómo sería con tu tema?**",
+      notas: "Es el ejemplo resuelto del compendio, apartado dos punto cuatro.",
+      minutos: "17-21" },
+
+    { tipo: "pregunta",
+      pregunta: "Un estudiante publica su cuestionario en un grupo de programadores de Python y recibe doscientas respuestas: el noventa por ciento dice que su lenguaje favorito es Python. ¿Qué pasó?",
+      respuesta: "La muestra **no representa** a los programadores de Campeche: solo contestaron los de **un grupo de Python**. Doscientas respuestas mal elegidas no sirven para generalizar.",
+      evaluacion: "Participación",
+      mascota: { accion: "asomar", texto: ["¿Preguntar en un grupo de Python…", "…cuál es el lenguaje favorito? <b>¡Sesgo detectado!</b>"] },
+      minutos: "21-24" },
+
+    { tipo: "encuesta",
+      id: "p5-muestra",
+      pregunta: "¿Qué muestra tendrá tu estudio?",
+      opciones: ["Probabilística", "No probabilística", "Toda la población", "No lo sé aún"],
+      notas: "Si muchos no lo saben, pide que saquen su actividad escrita de la autogestiva cuatro y revísenla en parejas dos minutos.",
+      minutos: "24-26" },
+
+    { tipo: "plataforma",
+      etiqueta: "Individual · en clase", tipoAct: "Mi protocolo",
+      titulo: "Revisa tu muestra en «Mi protocolo»",
+      enlace: "../protocolo.html", textoEnlace: "Mi protocolo → Selección de la muestra",
+      cronometro: 6,
+      pasos: [
+        "Abre el paso **Selección de la muestra**.",
+        "Revisa tu **población**: qué casos, dónde y cuándo.",
+        "Revisa el **tamaño** con la tabla y el **tipo** de muestra."
+      ],
+      pasoAPaso: true,
+      notas: "Seis minutos. Pasa por los lugares; el error más común es no definir la población.",
+      minutos: "26-32" },
+
+    { tipo: "viajeMapa",
+      titulo: "Ahora: etapa ocho",
+      etapa: 8,
+      texto: "Ya sabes **a quiénes**. Ahora decides **con qué** vas a medir: tu **instrumento**.",
+      minutos: "32-33" },
+
+    { tipo: "tema",
+      titulo: "Medir lo que no se ve",
+      etiqueta: "Programa ITES 2.5",
+      puntos: [
+        "**Medir** es asignar números o categorías a las características, siguiendo reglas (Hernández Sampieri et al., 2014).",
+        "El **instrumento** es la herramienta: un **cuestionario**, una **escala**, una **guía de observación**, un **formato de registro**.",
+        "La satisfacción no se ve, pero se puede medir con **preguntas bien hechas**."
+      ],
+      pasoAPaso: true,
+      minutos: "33-35" },
+
+    { tipo: "tabla",
+      titulo: "Lo que todo instrumento necesita",
+      columnas: ["Requisito", "Qué significa", "Como una prueba automatizada"],
+      filas: [
+        ["**Confiabilidad**", "Da resultados parecidos si se aplica otra vez igual", "Da el mismo resultado cada vez que se corre"],
+        ["**Validez**", "Mide realmente lo que quiere medir", "Prueba de verdad la función que dice probar"],
+        ["**Objetividad**", "No depende de quien lo aplica o lo califica", "Da igual quién corra la prueba"]
+      ],
+      pasoAPaso: true,
+      notas: "Compendio, apartado dos punto cinco.",
+      minutos: "35-38" },
+
+    { tipo: "pregunta",
+      pregunta: "Para medir la satisfacción con una aplicación, un estudiante pregunta «¿Cuántas horas al día la usas?». ¿Qué problema tiene?",
+      respuesta: "Le falta **validez**: mide **uso**, no **satisfacción**. Alguien puede usarla mucho porque la necesita y estar muy insatisfecho.",
+      evaluacion: "Participación",
+      minutos: "38-40" },
+
+    { tipo: "tablaPasos",
+      titulo: "De la variable a la pregunta",
+      revelar: "fila",
+      columnas: ["Nivel", "Satisfacción con la aplicación"],
+      filas: [
+        ["**Variable**", "Satisfacción con la aplicación"],
+        ["**Dimensiones**", "Rapidez, facilidad y confianza"],
+        ["**Indicadores**", "Tiempo de respuesta percibido; hacer las tareas sin ayuda; sentirse seguro"],
+        ["**Afirmaciones**", "«La aplicación responde rápido.» «Pude hacer lo que necesitaba sin ayuda.» «Me sentí seguro al pagar.»"]
+      ],
+      pie: "Cada **dimensión** lleva sus **indicadores**, y cada indicador, **una o dos preguntas**.",
+      mascota: { accion: "asomar", texto: ["Variable, dimensión, indicador…", "…y al final, la <b>pregunta</b>. ¡Como bajar de nivel en un árbol!"] },
+      minutos: "40-44" },
+
+    { tipo: "tabla",
+      titulo: "Preguntas cerradas y abiertas",
+      columnas: ["Tipo", "Cómo es", "Ejemplo"],
+      filas: [
+        ["**Cerrada**", "Opciones ya definidas; fácil de contestar y de analizar", "¿Con qué frecuencia usas un asistente de inteligencia artificial? Nunca · Una vez por semana · Dos o tres · Más de tres"],
+        ["**Abierta**", "Responde con sus palabras; más información, más trabajo para analizar", "¿Qué mejorarías de esta aplicación?"]
+      ],
+      pasoAPaso: true,
+      notas: "En un estudio cuantitativo casi todas son cerradas; una o dos abiertas al final ayudan a entender los números.",
+      minutos: "44-47" },
+
+    { tipo: "tema",
+      titulo: "Una buena pregunta es…",
+      puntos: [
+        "**Clara** y **breve**.",
+        "Pregunta **una sola cosa**.",
+        "**No induce** la respuesta.",
+        "Usa el **lenguaje** de quien contesta.",
+        "Si es cerrada, sus opciones **no se enciman** y **cubren todos los casos**."
+      ],
+      pasoAPaso: true,
+      notas: "Hernández Sampieri et al. (2014), capítulo nueve.",
+      minutos: "47-49" },
+
+    { tipo: "tabla",
+      titulo: "Preguntas que fallan",
+      columnas: ["Mal escrita", "Qué falla", "Corregida"],
+      filas: [
+        ["¿Le gustó el diseño y la velocidad?", "Pregunta dos cosas", "Dos afirmaciones: una del diseño, otra de la velocidad"],
+        ["¿No cree que es fácil de usar?", "Induce el sí", "«La aplicación es fácil de usar», con escala de acuerdo"],
+        ["De una a dos horas · De dos a tres", "Las opciones se enciman", "Menos de una · De una a menos de dos · Dos o más"],
+        ["¿Qué tal la latencia del backend?", "Lenguaje técnico", "«La aplicación responde rápido»"]
+      ],
+      pasoAPaso: true,
+      minutos: "49-53" },
+
+    { tipo: "pregunta",
+      pregunta: "Corrijan: «¿Está de acuerdo en que nuestra increíble aplicación es la mejor del mercado?»",
+      respuesta: "Tiene dos problemas: **«increíble»** empuja la respuesta y **«la mejor del mercado»** no se puede comparar. Por ejemplo: **«La aplicación me permite hacer lo que necesito»**, con escala de acuerdo.",
+      evaluacion: "Participación",
+      mascota: { accion: "asomar", texto: ["¿«Nuestra increíble aplicación»?", "Eso es <b>publicidad</b>, no una pregunta."] },
+      minutos: "53-56" },
+
+    { tipo: "pausa",
+      titulo: "¡Pausa activa!",
+      duracion: "2 minutos",
+      texto: "De pie. Estira el brazo derecho hacia el frente, con la palma hacia arriba, y con la otra mano jala suavemente los dedos hacia abajo diez segundos; cambia de brazo. Después, haz diez círculos con los hombros hacia atrás. Termina con tres respiraciones largas.",
+      mascota: { accion: "celebrar", texto: ["¡Pausa activa!", "Estiren los dedos… que hoy van a <b>teclear mucho</b>."] },
+      minutos: "56-58" },
+
+    { tipo: "tabla",
+      titulo: "La escala de Likert",
+      columnas: ["Opción", "Valor"],
+      filas: [
+        ["Totalmente de acuerdo", "5"],
+        ["De acuerdo", "4"],
+        ["Ni de acuerdo ni en desacuerdo", "3"],
+        ["En desacuerdo", "2"],
+        ["Totalmente en desacuerdo", "1"]
+      ],
+      pasoAPaso: true,
+      pie: "Se presentan **afirmaciones**; el promedio de varias da la medida de la variable.",
+      notas: "Es la forma más común de medir actitudes y opiniones. Si una afirmación está en sentido negativo, sus valores se invierten al capturar.",
+      minutos: "58-61" },
+
+    { tipo: "tema",
+      titulo: "Likert en la banca en línea",
+      etiqueta: "En la industria del software",
+      puntos: [
+        "«Encontré fácil la opción que buscaba.»",
+        "«La aplicación respondió rápido.»",
+        "«Me sentí seguro al transferir.»"
+      ],
+      pasoAPaso: true,
+      notas: "Otra afirmación posible: «Recomendaría la aplicación a un familiar». Cada una mide una sola cosa y no empuja la respuesta. Hay escalas ya probadas para medir la usabilidad; se pueden citar y adaptar.",
+      minutos: "61-63" },
+
+    { tipo: "pregunta",
+      pregunta: "Entre todos: escriban tres afirmaciones tipo Likert para medir «la facilidad de uso de la plataforma del ITES».",
+      respuesta: "Por ejemplo: **«Encuentro mis calificaciones sin pedir ayuda.»** **«Los botones dicen claramente lo que hacen.»** **«Puedo entregar una tarea en pocos pasos.»** Revisen que cada una mida **una sola cosa**.",
+      evaluacion: "Participación",
+      notas: "Escribe en el pizarrón lo que propongan y corrige en voz alta las que pregunten dos cosas o induzcan.",
+      minutos: "63-67" },
+
+    { tipo: "tabla",
+      titulo: "Otras formas de recoger datos",
+      columnas: ["Forma", "Cuándo sirve", "Ejemplo"],
+      filas: [
+        ["**Entrevista estructurada**", "Cuando no pueden contestar solos", "Leer las mismas preguntas cerradas a todos"],
+        ["**Observación cuantitativa**", "Para registrar lo que hacen", "Cuántos errores comete un usuario al hacer una tarea"],
+        ["**Registros que ya existen**", "Para datos de uso de un sistema", "Analítica web, reportes de errores, historial de un repositorio"]
+      ],
+      pasoAPaso: true,
+      pie: "Los registros necesitan **permiso** y **sin datos personales**.",
+      notas: "Si su estudio es cualitativo: entrevista semiestructurada, observación con notas de campo o pensar en voz alta.",
+      minutos: "67-70" },
+
+    { tipo: "observa",
+      titulo: "La prueba piloto: probar antes de lanzar",
+      imagen: "img/metodo/10-recoleccion.jpg",
+      puntos: [
+        "Aplica tu instrumento a **diez o quince personas** parecidas a tu muestra.",
+        "Descubre qué preguntas **no se entienden** y **cuánto tarda**.",
+        "Revisa si las **opciones alcanzan**.",
+        "**Corrige** y entonces aplica de verdad."
+      ],
+      pasoAPaso: true,
+      mascota: { accion: "cruzar", texto: ["Nadie lanza una aplicación <b>sin probarla</b>…", "…con un cuestionario pasa igual."] },
+      minutos: "70-72" },
+
+    { tipo: "pregunta",
+      pregunta: "En su prueba piloto, tres de seis compañeros no entendieron «¿Qué tan intuitiva es la interfaz?». ¿Qué debería hacer el estudiante?",
+      respuesta: "**Cambiar la pregunta** por palabras más sencillas, por ejemplo **«Supe qué hacer en cada pantalla sin ayuda»**, y volver a probarla antes de aplicar el cuestionario.",
+      evaluacion: "Participación",
+      minutos: "72-74" },
+
+    { tipo: "repaso",
+      titulo: "Repaso relámpago",
+      preguntas: [
+        { pregunta: "¿Qué es la validez de un instrumento?", respuesta: "Que **mida realmente** lo que quiere medir." },
+        { pregunta: "¿En qué orden se baja de la variable a la pregunta?", respuesta: "**Variable, dimensiones, indicadores y preguntas.**" },
+        { pregunta: "¿Qué tiene de malo «¿Le gustaron el diseño y la velocidad?»?", respuesta: "**Pregunta dos cosas** a la vez." }
+      ],
+      minutos: "74-77" },
+
+    { tipo: "pausa",
+      titulo: "¡Pausa activa!",
+      duracion: "2 minutos",
+      texto: "Sentados. Cierra los ojos y respira cuatro tiempos por la nariz, sostén cuatro y suelta en seis: tres veces. Abre los ojos, mira un punto lejano diez segundos y luego uno cercano otros diez. Termina frotando las palmas y poniéndolas sobre los ojos.",
+      minutos: "77-79" },
+
+    { tipo: "tema",
+      titulo: "Cómo llenar el cuadro",
+      etiqueta: "Antes de empezar",
+      puntos: [
+        "Usen la **variable dependiente** de tres integrantes, como está en su tabla de variables.",
+        "Para cada una: **dimensiones**, **indicadores**, **tres afirmaciones Likert**, una **cerrada** y una **abierta**.",
+        "Al final, **cómo lo aplicarían** y con qué permiso.",
+        "Debajo de cada espacio hay un **ejemplo guía** sobre internet en las escuelas: ustedes escriban sobre **sus variables**."
+      ],
+      pasoAPaso: true,
+      minutos: "79-81" },
+
+    { tipo: "plataforma",
+      etiqueta: "Tarea en equipo · cuenta para Tareas", tipoAct: "Cuadro en equipo · en vivo",
+      titulo: "De la variable al cuestionario",
+      enlace: "../tareas.html#cuestionario", textoEnlace: "Tareas → De la variable al cuestionario",
+      cronometro: 40,
+      pasos: [
+        "Formen **equipos de tres**. Un integrante crea el equipo y los demás se unen con el **código de cuatro letras**.",
+        "Llenen las **siete filas** para las tres variables.",
+        "Revisen cada afirmación: ¿mide **una sola cosa**?, ¿**induce** la respuesta?",
+        "Presionen **Guardar** y revisen que diga que llegó. Se cierra hoy a las once cincuenta y nueve de la noche."
+      ],
+      pasoAPaso: true,
+      evaluacion: "Tarea en equipo (cuenta para Tareas)",
+      mascota: { accion: "saludar", texto: ["¡A construir su cuestionario!", "Una idea por afirmación… y no olviden <b>Guardar</b>."] },
+      notas: "Tiempo flexible. Los errores más comunes: afirmaciones dobles, opciones que se enciman y preguntas que no corresponden a ninguna variable. Proyecta el Panel → Tareas para ver el avance.",
+      minutos: "81-121" },
+
+    { tipo: "ruleta",
+      titulo: "¿Qué equipo comparte?",
+      pregunta: "La ruleta elige quién lee sus tres afirmaciones Likert de una variable.",
+      notas: "Gira tres o cuatro veces. El grupo revisa cada afirmación con las reglas de una buena pregunta.",
+      minutos: "121-123" },
+
+    { tipo: "pregunta",
+      pregunta: "En lo que escuchamos: ¿alguna afirmación preguntaba dos cosas o empujaba la respuesta?",
+      respuesta: "Corregir ahora les ahorra tiempo: estas afirmaciones son el **borrador** del instrumento de su protocolo, y el miércoles diez harán su **prueba piloto**.",
+      evaluacion: "Participación",
+      minutos: "123-126" },
+
+    { tipo: "plataforma",
+      etiqueta: "Individual · en clase", tipoAct: "Mi protocolo",
+      titulo: "Tu instrumento en «Mi protocolo»",
+      enlace: "../protocolo.html", textoEnlace: "Mi protocolo → Recolección de los datos",
+      cronometro: 24,
+      pasos: [
+        "Entra a **Mi protocolo** con tu nombre y PIN.",
+        "En **Recolección de los datos**, elige tu **tipo de instrumento**.",
+        "Escribe tus **preguntas** o afirmaciones, a partir de tu variable.",
+        "Anota cómo revisarás la **confiabilidad** y la **validez**."
+      ],
+      pasoAPaso: true,
+      notas: "Veinticuatro minutos. Pasa por los lugares. Lo que no terminen, lo completan en su autogestiva cinco.",
+      minutos: "126-150" },
+
+    { tipo: "tema",
+      titulo: "Esto va a tu protocolo",
+      puntos: [
+        "Tu **muestra** es la etapa siete de «Mi protocolo».",
+        "Tu **instrumento** es la etapa ocho.",
+        "El **miércoles diez** harán la **prueba piloto** con sus compañeros: traigan el instrumento listo."
+      ],
+      pasoAPaso: true,
+      minutos: "150-152" },
+
+    { tipo: "plataforma",
+      etiqueta: "Juego de cierre", tipoAct: "Práctica · sin calificación",
+      titulo: "Cierre: ¿Buena pregunta?",
+      enlace: "../tareas.html#buena-pregunta", textoEnlace: "Tareas → ¿Buena pregunta?",
+      pasos: [
+        "Entra a **Tareas → ¿Buena pregunta?**",
+        "Nivel **Experto**.",
+        "¿Está bien, pregunta dos cosas, induce, sus opciones se enciman o es vaga?"
+      ],
+      pasoAPaso: true,
+      evaluacion: "Formativo",
+      notas: "Tiempo flexible: si el cuadro o el protocolo se llevaron más tiempo, este juego puede quedar para casa.",
+      minutos: "152-158" },
+
+    { tipo: "tema",
+      titulo: "Tu semana en casa",
+      etiqueta: "Autogestiva cinco · del 3 al 9 de febrero",
+      puntos: [
+        "Hoy al salir se abre tu **autogestiva cinco**: la **propuesta completa**.",
+        "Vas a armar tu **cronograma**, tu **presupuesto** y el plan de tu **prueba piloto**.",
+        "Termina tu **muestra** y tu **instrumento** en «Mi protocolo».",
+        "Se cierra el **martes 9 de febrero** a las once cincuenta y nueve de la noche."
+      ],
+      pasoAPaso: true,
+      minutos: "158-160" },
+
+    { tipo: "palabrasHoy",
+      titulo: "Palabras de hoy",
+      pasoAPaso: false,
+      notas: "Repásenlas en voz alta. Están en el Glosario del Aula Virtual.",
+      terminos: ["Población", "Muestra", "Muestra probabilística", "Medir", "Instrumento", "Confiabilidad", "Validez", "Dimensión", "Indicador", "Cuestionario", "Pregunta cerrada", "Escala de Likert", "Prueba piloto"],
+      minutos: "160-162" },
+
+    { tipo: "viajeMapa",
+      titulo: "El miércoles 10: la propuesta completa",
+      etapa: 9,
+      texto: "La **prueba piloto** con sus compañeros y el **plan de análisis**: cómo vas a **tabular** y a **describir** tus datos.",
+      minutos: "162-163" },
+
+    { tipo: "cierre",
+      evidencia: "Cuadro «De la variable al cuestionario» guardado y etapas siete y ocho en «Mi protocolo».",
+      materiales: "Aula Virtual (celular o computadora).",
+      proxima: "**Miércoles 10 de febrero:** la propuesta completa, la prueba piloto y el plan de análisis. Antes, tu autogestiva cinco.",
+      mascota: { accion: "celebrar", texto: ["¡Ya tienen su <b>instrumento</b>!", "La próxima lo ponemos a prueba. <b>¡Nos vemos el miércoles!</b>"] },
+      minutos: "163-180" }
+  ]
+};
+</script>
+<script src="motor.js?v=2027010107"></script>
+</body>
+</html>

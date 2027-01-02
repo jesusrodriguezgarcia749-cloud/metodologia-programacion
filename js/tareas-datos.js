@@ -29,6 +29,12 @@ export const TEMAS_TAREAS = [
     { id: 'tabla-variables', tipo: 'cuadro', icono: '🧮', nombre: 'Tabla de variables', modo: 'En equipo · en vivo', desc: 'Tres preguntas de investigación con su hipótesis, su nula, sus variables, sus definiciones y su diseño.' },
     { id: 'que-diseno', tipo: 'practica', icono: '🧪', nombre: '¿Qué diseño es?', modo: 'Juego de cierre', desc: 'Estudios de software: ¿experimento puro, cuasiexperimento, preexperimento, transversal o longitudinal?' },
   ] },
+  { tema: '2.5', titulo: 'La muestra y el instrumento de medición', fecha: '2027-02-03', fechaTexto: 'Mié 3 de febrero', acts: [
+    { id: 'autogestiva-5', tipo: 'ruta', icono: '🏠', nombre: 'Clase autogestiva 5: la propuesta completa', modo: 'Autogestiva · del 3 al 9 de febrero', cierre: '2027-02-09T23:59', desc: 'Tu clase de la semana, en casa: lectura del compendio, lecciones, red conceptual, el juego de las partes de la propuesta, tu cronograma y tu presupuesto, y la muestra y el instrumento en tu protocolo. Cuenta para Tareas.' },
+    { id: 'que-muestra', tipo: 'practica', icono: '🎲', nombre: '¿Qué muestra es?', modo: 'Juego de 5 minutos', desc: '¿Cómo se eligió a los participantes? ¿Muestra probabilística o no probabilística? Calentamiento de la clase.' },
+    { id: 'cuestionario', tipo: 'cuadro', icono: '📋', nombre: 'De la variable al cuestionario', modo: 'En equipo · en vivo', desc: 'Tres variables con sus dimensiones, indicadores, afirmaciones tipo Likert, una pregunta cerrada, una abierta y cómo lo aplicarían.' },
+    { id: 'buena-pregunta', tipo: 'practica', icono: '🔎', nombre: '¿Buena pregunta?', modo: 'Juego de cierre', desc: 'Preguntas de cuestionario: ¿está bien, pregunta dos cosas, induce la respuesta, sus opciones se enciman o es vaga?' },
+  ] },
 ];
 
 export const TAREAS_DIG = Object.fromEntries(TEMAS_TAREAS.flatMap(t => t.acts.map(a => [a.id, { ...a, tema: t.tema, titulo: t.titulo, fecha: t.fecha, fechaTexto: t.fechaTexto, ...(t.cierre && a.tipo === 'cuadro' ? { cierre: t.cierre } : {}) }])));
@@ -1584,5 +1590,85 @@ CUADROS['tabla-variables'] = {
     diseno_uno: 'No experimental transversal: se mide lo que ya pasa, durante dos semanas.',
     diseno_dos: 'No experimental transversal, descriptivo: una sola medición.',
     diseno_tres: 'Experimental: se sortea quién ve el tutorial y quién no.',
+  } },
+};
+
+// ---- «¿Buena pregunta?» (Programación, compendio 2.5)
+export const PREGUNTA_OP = [['B', 'Está bien', '#3F7A4F'], ['D', 'Pregunta dos cosas', '#2E6FA8'], ['I', 'Induce la respuesta', '#C0503F'], ['E', 'Opciones que se enciman', '#E07B39'], ['V', 'Vaga o difícil de entender', '#8E5BA8']];
+export const BUENA_PREGUNTA = [
+  { e: '⚡', q: '«La aplicación responde rápido a lo que hago.» Totalmente de acuerdo… totalmente en desacuerdo.', c: 'B', niv: 1, x: 'Una sola idea, clara, sin empujar la respuesta: está bien.' },
+  { e: '🎨', q: '«¿Le gustaron el diseño y la velocidad de la aplicación?»', c: 'D', niv: 1, x: 'Pregunta por el diseño y por la velocidad a la vez: hay que separarla.' },
+  { e: '🙄', q: '«¿No cree que la aplicación es muy fácil de usar?»', c: 'I', niv: 1, x: 'Empuja a contestar que sí.' },
+  { e: '⏰', q: '¿Cuántas horas al día usas el celular? De una a dos · De dos a tres · De tres a cuatro', c: 'E', niv: 1, x: 'Quien usa dos horas exactas cabe en dos opciones.' },
+  { e: '🌫️', q: '«¿Qué tal la aplicación?»', c: 'V', niv: 1, x: 'No dice qué se quiere saber: cada quien entiende otra cosa.' },
+  { e: '📱', q: '¿Qué sistema operativo tiene tu celular? Android · iOS · Otro · No sé', c: 'B', niv: 1, x: 'Opciones claras, que no se enciman y cubren todos los casos.' },
+  { e: '🏆', q: '«¿Está de acuerdo en que nuestra increíble aplicación es la mejor del mercado?»', c: 'I', niv: 2, x: '«Increíble» empuja la respuesta, y el usuario no puede comparar todo el mercado.' },
+  { e: '🔐', q: '«La aplicación es segura y fácil de configurar.»', c: 'D', niv: 2, x: 'Seguridad y facilidad son dos cosas: alguien puede estar de acuerdo con una y no con la otra.' },
+  { e: '🤓', q: '«¿Qué tan satisfecho está con la latencia del backend?», para usuarios sin conocimientos técnicos.', c: 'V', niv: 2, x: 'No usa el lenguaje de quien contesta. Mejor: «La aplicación responde rápido».' },
+  { e: '💰', q: '¿Cuánto gastas al mes en aplicaciones? Nada · Hasta cien pesos · De cien a doscientos · Más de doscientos', c: 'E', niv: 2, x: 'Cien pesos cabe en dos opciones. Mejor: «De ciento uno a doscientos».' },
+  { e: '🗓️', q: '¿Con qué frecuencia usas un asistente de inteligencia artificial para programar? Nunca · Una vez por semana · Dos o tres veces · Más de tres', c: 'B', niv: 2, x: 'Una sola cosa, opciones claras y sin encimarse.' },
+  { e: '✍️', q: '«¿Qué mejorarías de esta aplicación?» (pregunta abierta)', c: 'B', niv: 2, x: 'Una pregunta abierta bien escrita: clara y sin inducir.' },
+];
+
+// ---- «¿En qué parte va?» (Programación, compendio 2.3)
+export const PARTE_OP = [['P', 'Planteamiento', '#2E6FA8'], ['T', 'Marco teórico', '#3F7A4F'], ['M', 'Método', '#8E5BA8'], ['C', 'Cronograma y presupuesto', '#E07B39']];
+export const EN_QUE_PARTE = [
+  { e: '🎯', q: '«Determinar en qué paso del proceso de compra abandonan los clientes.»', c: 'P', niv: 1, x: 'Es el objetivo general: va en el planteamiento.' },
+  { e: '📚', q: '«Varios estudios coinciden en que el registro obligatorio es una causa del abandono (García, 2021; López, 2022).»', c: 'T', niv: 1, x: 'Antecedentes con citas: marco teórico.' },
+  { e: '🧪', q: '«Se aplicará un cuestionario en línea de dieciséis afirmaciones tipo Likert a ciento sesenta y nueve estudiantes.»', c: 'M', niv: 1, x: 'Instrumento y muestra: método.' },
+  { e: '📅', q: '«Semana dos: exportar los registros de la tienda.»', c: 'C', niv: 1, x: 'Actividades ordenadas en el tiempo: cronograma.' },
+  { e: '💵', q: '«Transporte a las reuniones con el dueño: cuatro viajes, ciento veinte pesos.»', c: 'C', niv: 1, x: 'Lo que cuesta el estudio: presupuesto.' },
+  { e: '🤝', q: '«El dueño de la tienda dio permiso y la analítica ya está instalada.»', c: 'P', niv: 1, x: 'Es la viabilidad, parte del planteamiento.' },
+  { e: '🧭', q: '«Se eligió un diseño no experimental transversal, con alcance descriptivo.»', c: 'M', niv: 2, x: 'El diseño se describe en el método.' },
+  { e: '📖', q: '«Se entiende por satisfacción el grado en que un sistema cumple lo que el usuario esperaba (Pérez, 2022).»', c: 'T', niv: 2, x: 'Una definición con cita, de la literatura: marco teórico.' },
+  { e: '❓', q: '«¿Qué porcentaje de los clientes abandona el carrito en cada paso?»', c: 'P', niv: 2, x: 'Es una pregunta de investigación: planteamiento.' },
+  { e: '🧹', q: '«Los datos se capturarán en una hoja de cálculo y se describirán con porcentajes y medias.»', c: 'M', niv: 2, x: 'El plan de análisis es parte del método.' },
+];
+
+CUADROS['cuestionario'] = {
+  id: 'act-cuestionario', ind: 'tarea-cuestionario', clave: 'cuestionario',
+  titulo: 'De la variable al cuestionario', kicker: 'Programa ITES 2.5 · Etapa ocho: la recolección de los datos', archivo: 'Cuestionario',
+  ayuda: 'En equipo. Elijan la variable dependiente de tres integrantes, tal como está en su tabla de variables. Para cada una escriban sus dimensiones, sus indicadores, tres afirmaciones tipo Likert, una pregunta cerrada y una abierta, y cómo lo aplicarían (compendio, apartado 2.5). Cada afirmación debe medir una sola cosa y no inducir la respuesta.',
+  columnas: [['uno', 'Variable uno', '#2E6FA8'], ['dos', 'Variable dos', '#3F7A4F'], ['tres', 'Variable tres', '#8E5BA8']],
+  filas: [
+    ['variable', 'La variable', 'Cópienla de su tabla de variables, con su definición operacional.'],
+    ['dimensiones', 'Sus dimensiones', 'Las partes que la forman: dos o tres.'],
+    ['indicadores', 'Sus indicadores', 'La señal concreta de cada dimensión, algo que se pueda preguntar o contar.'],
+    ['likert', 'Tres afirmaciones tipo Likert', 'Una idea por afirmación, en el lenguaje de quien contesta, para responder de totalmente de acuerdo a totalmente en desacuerdo.'],
+    ['cerrada', 'Una pregunta cerrada con sus opciones', 'Que las opciones no se encimen y cubran todos los casos.'],
+    ['abierta', 'Una pregunta abierta', 'Para que respondan con sus palabras.'],
+    ['aplicar', 'Cómo lo aplicarían', '¿En papel o en línea? ¿A quiénes y cuántos? ¿Con qué permiso?'],
+  ],
+  respuestas: {
+    variable: ['La variable con su definición operacional.', 'La variable con su definición operacional.', 'La variable con su definición operacional.'],
+    dimensiones: ['Dos o tres dimensiones de la variable.', 'Dos o tres dimensiones de la variable.', 'Dos o tres dimensiones de la variable.'],
+    indicadores: ['Un indicador concreto por dimensión.', 'Un indicador concreto por dimensión.', 'Un indicador concreto por dimensión.'],
+    likert: ['Tres afirmaciones simples, que no induzcan.', 'Tres afirmaciones simples, que no induzcan.', 'Tres afirmaciones simples, que no induzcan.'],
+    cerrada: ['Opciones completas que no se enciman.', 'Opciones completas que no se enciman.', 'Opciones completas que no se enciman.'],
+    abierta: ['Pregunta clara para responder con palabras propias.', 'Pregunta clara para responder con palabras propias.', 'Pregunta clara para responder con palabras propias.'],
+    aplicar: ['Forma, participantes y permiso.', 'Forma, participantes y permiso.', 'Forma, participantes y permiso.'],
+  },
+  ejemplo: { caso: '📶 La conexión a internet en las escuelas (ustedes escriban sobre sus propias variables)', celdas: {
+    variable_uno: 'Satisfacción de los maestros con la red escolar: promedio de afirmaciones del uno al cinco.',
+    variable_dos: 'Uso de datos móviles para tareas: megas por semana que reporta el alumno.',
+    variable_tres: 'Facilidad para conectarse: número de intentos y opinión del alumno.',
+    dimensiones_uno: 'Rapidez, estabilidad y cobertura.',
+    dimensiones_dos: 'Cantidad de datos y tipo de tarea.',
+    dimensiones_tres: 'Pasos para conectarse y ayuda necesaria.',
+    indicadores_uno: 'Rapidez: abrir una página sin esperar. Estabilidad: no perder la conexión en clase. Cobertura: tener señal en el salón.',
+    indicadores_dos: 'Megas que marca el celular. Tareas en que se usan: videos, documentos, plataformas.',
+    indicadores_tres: 'Intentos hasta conectarse. Si tuvo que pedir ayuda.',
+    likert_uno: '«La red abre las páginas sin que tenga que esperar.» «La conexión no se cae durante mi clase.» «En mi salón hay señal.»',
+    likert_dos: '«Los datos de mi celular me alcanzan para hacer las tareas.» «Gasto más datos en videos que en tareas.» «Prefiero hacer la tarea en la escuela para no gastar datos.»',
+    likert_tres: '«Me conecto a la red de la escuela al primer intento.» «Las instrucciones para conectarme son claras.» «Puedo conectarme sin pedir ayuda.»',
+    cerrada_uno: '¿En qué planta está tu salón? Planta baja · Planta alta',
+    cerrada_dos: '¿Cuántos megas usas a la semana para tareas? Menos de quinientos · De quinientos a mil · Más de mil · No sé',
+    cerrada_tres: '¿Cuántos intentos necesitaste para conectarte? Uno · Dos o tres · Más de tres · No pude conectarme',
+    abierta_uno: '¿Qué cambiarías de la red de la escuela?',
+    abierta_dos: '¿En qué tareas gastas más datos y por qué?',
+    abierta_tres: '¿Qué te ayudaría a conectarte más fácil?',
+    aplicar_uno: 'En línea, a los veinticuatro maestros, con permiso de la dirección.',
+    aplicar_dos: 'En línea, a tres grupos sorteados, con permiso del orientador.',
+    aplicar_tres: 'En papel, en la sala de cómputo, a los alumnos de primero.',
   } },
 };

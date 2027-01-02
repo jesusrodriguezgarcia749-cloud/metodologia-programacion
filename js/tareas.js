@@ -9,12 +9,12 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/fireba
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
 import { getFirestore, doc, getDoc, getDocFromServer, setDoc, updateDoc, onSnapshot, FieldPath, collection, getDocs, query, orderBy, serverTimestamp, increment } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
-import { TEMAS_TAREAS, TAREAS_DIG, califica, catalogoId, CUADROS, sugerirCuadro, MIN_PALABRAS_CELDA, QUE_PARADIGMA, PARADIGMAS_OP, QUE_ORIENTA, FUENTES_NEM, DE_DONDE_NEM, ARENA, COEV, COEV_NIV, TR_VER, TR_MIN_ARG, trLente, trPuntos, PRUEBA_ID, PRUEBA_NOMBRE, varianteDe, respuestasDe, AUTORES_T4, QUIEN_AVANZA, OBSTACULOS, QUE_OBSTACULO, NEURO_OP, NEUROMITOS, ES_INV_OP, ES_INVESTIGAR, ENFOQUE_OP, QUE_ENFOQUE, RUTA_OP, EN_QUE_RUTA, ETAPA_OP, QUE_ETAPA, FUENTE_IDEA_OP, DE_DONDE_IDEA, BUENA_IDEA_OP, BUENA_IDEA, DELIM_OP, AMPLIO_DELIMITADO, FALTA_OP, QUE_FALTA, ALCANCE_OP, QUE_ALCANCE, FUENTE_OP, FUENTE_CONFIABLE, VARIABLE_OP, QUE_VARIABLE, DISENO_OP, QUE_DISENO, MUESTRA_OP, QUE_MUESTRA } from "./tareas-datos.js?v=2027010206";
+import { TEMAS_TAREAS, TAREAS_DIG, califica, catalogoId, CUADROS, sugerirCuadro, MIN_PALABRAS_CELDA, QUE_PARADIGMA, PARADIGMAS_OP, QUE_ORIENTA, FUENTES_NEM, DE_DONDE_NEM, ARENA, COEV, COEV_NIV, TR_VER, TR_MIN_ARG, trLente, trPuntos, PRUEBA_ID, PRUEBA_NOMBRE, varianteDe, respuestasDe, AUTORES_T4, QUIEN_AVANZA, OBSTACULOS, QUE_OBSTACULO, NEURO_OP, NEUROMITOS, ES_INV_OP, ES_INVESTIGAR, ENFOQUE_OP, QUE_ENFOQUE, RUTA_OP, EN_QUE_RUTA, ETAPA_OP, QUE_ETAPA, FUENTE_IDEA_OP, DE_DONDE_IDEA, BUENA_IDEA_OP, BUENA_IDEA, DELIM_OP, AMPLIO_DELIMITADO, FALTA_OP, QUE_FALTA, ALCANCE_OP, QUE_ALCANCE, FUENTE_OP, FUENTE_CONFIABLE, VARIABLE_OP, QUE_VARIABLE, DISENO_OP, QUE_DISENO, MUESTRA_OP, QUE_MUESTRA, PREGUNTA_OP, BUENA_PREGUNTA, PARTE_OP, EN_QUE_PARTE } from "./tareas-datos.js?v=2027010207";
 import { cierreDe, prorrogaDe, estaAbierta } from "./cierre-tareas.js?v=2026120701";
 import { docCuadro } from "./cuadro-word.js?v=2026110601";
 import { clasificar, ordenar, memorama, armar, mision } from "./juegos-nuevos.js?v=2027010102";
 import { JUEGOS_NUEVOS } from "./juegos-datos.js?v=2027010201";
-import { RUTAS, sugerirRuta, MIN_SALIDA, MIN_BITACORA, bitacoraCompleta, bitacoraAvance } from "./ruta-datos.js?v=2027010206";
+import { RUTAS, sugerirRuta, MIN_SALIDA, MIN_BITACORA, bitacoraCompleta, bitacoraAvance } from "./ruta-datos.js?v=2027010207";
 import { brillar, descubrir, miCielo, estadoAutor, misionPorFecha, autoresEn, recordarAlumno, olvidarAlumno, cieloLocal, encendidas, rango, TOTAL_ESTRELLAS, BRILLA, NOVA, TIPOS_PARA_ENCENDER, NOMBRE_TIPO, CLAVES_AUTOR } from "./cielo.js";
 import { formacionDe, formaciones, formacionDeTarea, abiertas as inscAbiertas, equipoDe, tareasDeFormacion, enEquipo } from "./equipos.js";
 
@@ -266,7 +266,7 @@ function ruta() {
   else if (a.tipo === 'ruta') actRuta($('#cl-cuerpo'), a);
   else if (a.tipo === 'coev') actCoev($('#cl-cuerpo'));
   else if (JUEGOS_NUEVOS[a.id]) juegoNuevo($('#cl-cuerpo'), a.id);
-  else ({ 'que-paradigma': actQueParadigma, 'quien-lo-dijo': actQuienLoDijo, 'quien-avanza': actQuienAvanza, 'que-obstaculo': actQueObstaculo, neuromito: actNeuromito, 'es-investigar': actEsInvestigar, 'que-enfoque': actQueEnfoque, 'en-que-ruta': actEnQueRuta, 'que-etapa': actQueEtapa, 'de-donde-idea': actDeDondeIdea, 'buena-idea': actBuenaIdea, 'amplio-delimitado': actAmplioDelimitado, 'que-falta': actQueFalta, 'que-alcance': actQueAlcance, 'fuente-confiable': actFuenteConfiable, 'que-variable': actQueVariable, 'que-diseno': actQueDiseno, 'que-muestra': actQueMuestra, 'que-orienta': actQueOrienta, 'de-donde-nem': actDeDondeNem })[a.id]($('#cl-cuerpo'));
+  else ({ 'que-paradigma': actQueParadigma, 'quien-lo-dijo': actQuienLoDijo, 'quien-avanza': actQuienAvanza, 'que-obstaculo': actQueObstaculo, neuromito: actNeuromito, 'es-investigar': actEsInvestigar, 'que-enfoque': actQueEnfoque, 'en-que-ruta': actEnQueRuta, 'que-etapa': actQueEtapa, 'de-donde-idea': actDeDondeIdea, 'buena-idea': actBuenaIdea, 'amplio-delimitado': actAmplioDelimitado, 'que-falta': actQueFalta, 'que-alcance': actQueAlcance, 'fuente-confiable': actFuenteConfiable, 'que-variable': actQueVariable, 'que-diseno': actQueDiseno, 'que-muestra': actQueMuestra, 'buena-pregunta': actBuenaPregunta, 'en-que-parte': actEnQueParte, 'que-orienta': actQueOrienta, 'de-donde-nem': actDeDondeNem })[a.id]($('#cl-cuerpo'));
   window.scrollTo({ top: 0 });
 }
 // El QR de un equipo abre tareas.html#unir-CODIGO (vía unir.html): entra, se une y va a su tarea.
@@ -726,7 +726,7 @@ async function rutaVista(cont, a, R) {
   function juego(c, e) {
     c.innerHTML = `<div class="rt-listo" id="rt-listo" ${S.hechas[e.id] ? '' : 'hidden'}>${listoHTML(e.id)}</div><div id="rt-juego"></div>`;
     enlazarIr(c);
-    const J = { 'que-obstaculo': actQueObstaculo, 'es-investigar': actEsInvestigar, 'que-enfoque': actQueEnfoque, 'en-que-ruta': actEnQueRuta, 'que-etapa': actQueEtapa, 'de-donde-idea': actDeDondeIdea, 'buena-idea': actBuenaIdea, 'amplio-delimitado': actAmplioDelimitado, 'que-falta': actQueFalta, 'que-alcance': actQueAlcance, 'fuente-confiable': actFuenteConfiable, 'que-variable': actQueVariable, 'que-diseno': actQueDiseno, 'que-muestra': actQueMuestra };
+    const J = { 'que-obstaculo': actQueObstaculo, 'es-investigar': actEsInvestigar, 'que-enfoque': actQueEnfoque, 'en-que-ruta': actEnQueRuta, 'que-etapa': actQueEtapa, 'de-donde-idea': actDeDondeIdea, 'buena-idea': actBuenaIdea, 'amplio-delimitado': actAmplioDelimitado, 'que-falta': actQueFalta, 'que-alcance': actQueAlcance, 'fuente-confiable': actFuenteConfiable, 'que-variable': actQueVariable, 'que-diseno': actQueDiseno, 'que-muestra': actQueMuestra, 'buena-pregunta': actBuenaPregunta, 'en-que-parte': actEnQueParte };
     (J[e.juego] || actQueObstaculo)($('#rt-juego', c), { alTerminar: async (bien, total) => { await marcar(e.id, { juego: { bien, total } }); const l = $('#rt-listo', c); if (l) { l.hidden = false; } } });
   }
   // ---- mini-lección: tarjetas con pregunta de comprobación
@@ -1387,6 +1387,19 @@ function actQueMuestra(cont, extra = {}) {
     intro: '¿Cómo se eligió a los participantes? Si todos tenían <b>la misma posibilidad</b> de salir, es <b>probabilística</b>; si se eligieron a propósito o a quien estaba a la mano, <b>no probabilística</b>.',
     niveles: nivelesDe('Los casos más claros.', 'Todo mezclado: racimos, cadena, casos diversos.'),
     boton: 'Estudiar las muestras', introEst: 'Las muestras del juego y su tipo (compendio, 2.4).', uno: 'muestra', varios: 'muestras' });
+}
+
+function actBuenaPregunta(cont, extra = {}) {
+  juegoOpciones(cont, { ...extra, clave: 'buena-pregunta', OP: PREGUNTA_OP, items: BUENA_PREGUNTA,
+    intro: 'Una pregunta de cuestionario: ¿<b>está bien</b>, <b>pregunta dos cosas</b>, <b>induce la respuesta</b>, sus <b>opciones se enciman</b> o es <b>vaga</b>?',
+    niveles: nivelesDe('Un error claro en cada pregunta.', 'Todo mezclado, con preguntas que casi están bien.'),
+    boton: 'Estudiar las preguntas', introEst: 'Las preguntas del juego y lo que tienen (compendio, 2.5).', uno: 'pregunta', varios: 'preguntas' });
+}
+function actEnQueParte(cont, extra = {}) {
+  juegoOpciones(cont, { ...extra, clave: 'en-que-parte', OP: PARTE_OP, items: EN_QUE_PARTE,
+    intro: 'Un fragmento de una propuesta de investigación: ¿en qué <b>parte</b> va?',
+    niveles: nivelesDe('Los fragmentos más claros.', 'Todo mezclado: diseño, definiciones y plan de análisis.'),
+    boton: 'Estudiar las partes', introEst: 'Los fragmentos del juego y su parte de la propuesta (compendio, 2.3).', uno: 'fragmento', varios: 'fragmentos' });
 }
 
 // ============================================ juegos nuevos (clasificar, ordenar, memorama, armar, misión)

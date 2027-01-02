@@ -193,7 +193,7 @@
     "Taller: tu cuestionario en la plataforma."
    ],
    "independiente": [
-    "Leer el compendio, apartados dos punto cuatro y dos punto cinco.",
+    "Clase autogestiva 5 (cuenta para Tareas): la propuesta completa, apartado dos punto tres, y la prueba piloto. Cierra el martes 9 de febrero a las 23:59.",
     "Completar las etapas siete y ocho de «Mi protocolo»."
    ],
    "proyecto": [
@@ -319,6 +319,13 @@
    "titulo": "Cierra la clase autogestiva 4",
    "fechaTexto": "Martes 2 de febrero",
    "detalle": "A las 23:59. La muestra y las medidas básicas. Cuenta para Tareas."
+  },
+  {
+   "tipo": "entrega",
+   "fecha": "2027-02-09",
+   "titulo": "Cierra la clase autogestiva 5",
+   "fechaTexto": "Martes 9 de febrero",
+   "detalle": "A las 23:59. La propuesta completa, el cronograma, el presupuesto y la prueba piloto. Cuenta para Tareas."
   },
   {
    "tipo": "examen",
