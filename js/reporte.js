@@ -7,7 +7,7 @@ import { calcularParcial, calcularCuatrimestreRedondeado, NOMBRES_PARCIAL, NOMBR
 export const ESCUELA = {
   nombre: 'Instituto Tecnológico y de Estudios Superiores René Descartes',
   carrera: 'Ingeniería en Programación y Webmaster',
-  asignatura: 'Métodos de la investigación · Clave 0837 · Octavo cuatrimestre',
+  asignatura: 'Metodología de la investigación · Clave 0837 · Octavo cuatrimestre',
   docente: 'Jesús Rodríguez García',
   logo: 'https://jesusrodriguezgarcia749-cloud.github.io/assets/escudo.png',
 };

@@ -1,7 +1,7 @@
 // sw.js — permite instalar el Aula Virtual como app y leerla sin conexión.
 // Estrategia "primero la red": siempre se pide la versión en línea; solo si
 // no hay internet se usa la copia guardada. Firebase y Google nunca se cachean.
-const CACHE = 'mp-v51';
+const CACHE = 'mp-v52';
 const BASICOS = ['reporte-dia.html', 'js/reporte-dia.js', 'js/bitacora-dia.js', 'css/reporte-dia.css', 'js/perfil.js', 'js/perfil-seccion.js', 'css/perfil.css', 'protocolo.html', 'protocolo-docente.html', 'css/protocolo.css', 'js/protocolo.js', 'js/protocolo-motor.js', 'js/protocolo-datos.js', 'js/protocolo-docente.js', './', 'index.html', 'compendio.html', 'tema.html', 'calendario.html', 'proyecto.html', 'rubricas.html',
   'biblioteca.html', 'data/laboratorio.json', 'data/taller.json', 'actividades.html', 'tareas.html', 'css/tareas.css', 'js/tareas.js', 'js/tareas-datos.js', 'js/ruta-datos.js', 'js/aviso-autogestiva.js', 'js/juegos-nuevos.js', 'js/juegos-datos.js', 'js/equipos.js', 'js/cielo.js', 'js/cielo-lab.js', 'js/docx-ites.js', 'js/apa-word.js', 'js/taller-word.js', 'js/cuadro-word.js', 'assets/portada-ites.png', 'js/vendor/qrcode.js', 'css/styles.css', 'css/index.css', 'css/extra.css', 'css/compendio.css',
   'css/tema.css', 'js/app.js', 'js/curso.js', 'js/compendio.js', 'js/tema.js', 'js/lector.js', 'data/curso.json', 'assets/icon-192.png'];
