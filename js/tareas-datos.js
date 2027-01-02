@@ -17,6 +17,12 @@ export const TEMAS_TAREAS = [
     { id: 'planteamiento', tipo: 'cuadro', icono: '🎯', nombre: 'Del tema al planteamiento', modo: 'En equipo · en vivo', desc: 'Tres temas delimitados y su planteamiento: objetivo general, objetivos específicos, preguntas, justificación y viabilidad.' },
     { id: 'que-falta', tipo: 'practica', icono: '🧩', nombre: '¿Qué le falta a este tema?', modo: 'Juego de cierre', desc: 'Temas casi delimitados: ¿les falta el qué, el con quiénes, el dónde, el cuándo, o ya están completos?' },
   ] },
+  { tema: '1.3.2', titulo: 'Parcial 1 · La literatura, el formato APA y el alcance', fecha: '2027-01-20', fechaTexto: 'Mié 20 de enero', acts: [
+    { id: 'autogestiva-3', tipo: 'ruta', icono: '🏠', nombre: 'Clase autogestiva 3: para qué sirven los números y tus hipótesis', modo: 'Autogestiva · del 20 al 26 de enero', cierre: '2027-01-26T23:59', desc: 'Tu clase de la semana, en casa: lectura del compendio, lecciones, red conceptual, el juego de las variables, el borrador de tu hipótesis y tu marco teórico. Cuenta para Tareas.' },
+    { id: 'fuente-confiable', tipo: 'practica', icono: '🔍', nombre: '¿Fuente confiable?', modo: 'Juego de 5 minutos', desc: 'Artículos, blogs, foros y videos: ¿es una fuente académica, solo una pista o no sirve? Calentamiento de la clase.' },
+    { id: 'fuentes-apa', tipo: 'cuadro', individual: true, icono: '📚', nombre: 'Mis fuentes en APA', modo: 'Individual · en vivo', desc: 'Tres fuentes académicas de tu tema: la búsqueda, la referencia en APA, la cita dentro del texto, el hallazgo y para qué te sirve.' },
+    { id: 'que-alcance', tipo: 'practica', icono: '🎯', nombre: '¿Qué alcance es?', modo: 'Juego de cierre', desc: 'Objetivos de software: ¿exploratorio, descriptivo, correlacional o explicativo?' },
+  ] },
 ];
 
 export const TAREAS_DIG = Object.fromEntries(TEMAS_TAREAS.flatMap(t => t.acts.map(a => [a.id, { ...a, tema: t.tema, titulo: t.titulo, fecha: t.fecha, fechaTexto: t.fechaTexto, ...(t.cierre && a.tipo === 'cuadro' ? { cierre: t.cierre } : {}) }])));
@@ -1417,4 +1423,80 @@ export const QUE_ALCANCE = [
   { e: '📈', q: 'Comparar si los usuarios de celular y de computadora califican distinto la facilidad de uso.', c: 'C', niv: 2, x: 'Compara dos grupos para ver si la calificación se asocia con el dispositivo, sin intervenir: correlacional.' },
   { e: '🕳️', q: 'Explorar qué ideas tienen los estudiantes sobre programar con inteligencia artificial, porque no hay datos en el ITES.', c: 'E', niv: 2, x: 'Sin datos previos, el primer paso es explorar: exploratorio.' },
   { e: '🔬', q: 'Determinar el efecto de mostrar el precio del envío desde el inicio en las compras terminadas.', c: 'X', niv: 2, x: '«Determinar el efecto» busca una causa: explicativo.' },
+];
+
+// ---- «¿Fuente confiable?» (Programación, compendio 1.3.2)
+export const FUENTE_OP = [['A', 'Fuente académica', '#3F7A4F'], ['P', 'Solo una pista', '#E07B39'], ['N', 'No sirve', '#C0503F']];
+export const FUENTE_CONFIABLE = [
+  { e: '📰', q: 'Un artículo de la Revista Iberoamericana de Educación, encontrado en Redalyc, con método y referencias.', c: 'A', niv: 1, x: 'Revista académica con revisión de expertos: sirve para el marco teórico.' },
+  { e: '💬', q: 'Un comentario en un foro de programadores que dice «nadie usa ya ese lenguaje».', c: 'N', niv: 1, x: 'Es una opinión sin datos ni autor identificable: no sirve como fuente.' },
+  { e: '🎓', q: 'Una tesis de maestría de una universidad pública, publicada en su repositorio.', c: 'A', niv: 1, x: 'Las tesis pasan por un comité y citan sus fuentes: es una fuente académica.' },
+  { e: '📱', q: 'Un video corto de redes sociales que explica «la estadística de los programadores».', c: 'N', niv: 1, x: 'No dice de dónde salen los datos ni quién los midió.' },
+  { e: '📝', q: 'Una entrada de blog de una empresa de software que menciona un estudio, pero no lo enlaza.', c: 'P', niv: 1, x: 'Te da una pista: busca el estudio original y cita ese, no el blog.' },
+  { e: '📚', q: 'Un libro de metodología de la investigación de una editorial universitaria.', c: 'A', niv: 1, x: 'Los libros especializados de editoriales académicas son fuentes confiables.' },
+  { e: '🌐', q: 'Un artículo de una enciclopedia en línea que cualquiera puede editar.', c: 'P', niv: 1, x: 'Sirve para ubicarte y para encontrar las referencias que cita al final, pero no se cita.' },
+  { e: '📊', q: 'El informe de una encuesta nacional del INEGI sobre el uso de tecnologías en los hogares.', c: 'A', niv: 2, x: 'Los datos oficiales de un organismo público, con su método publicado, son confiables.' },
+  { e: '🗞️', q: 'Una nota de un periódico que resume un estudio sobre inteligencia artificial en las escuelas.', c: 'P', niv: 2, x: 'La nota te dice que el estudio existe; búscalo y cita el estudio original.' },
+  { e: '🤖', q: 'Un párrafo que te escribió un asistente de inteligencia artificial, con un autor y un año que no encuentras.', c: 'N', niv: 2, x: 'Los asistentes pueden inventar referencias. Si no la encuentras, no existe para tu protocolo.' },
+  { e: '🔬', q: 'Un artículo de SciELO sobre el abandono escolar, de 1998, para un tema de aplicaciones actuales.', c: 'P', niv: 2, x: 'Es académico, pero muy antiguo para un tema de tecnología: úsalo solo si no hay nada reciente.' },
+  { e: '🛒', q: 'La página de ventas de un programa que asegura que «aumenta la productividad en un ochenta por ciento».', c: 'N', niv: 2, x: 'Es publicidad: quiere venderte algo y no muestra cómo midió.' },
+  { e: '📄', q: 'Un artículo de Dialnet con autores, resumen, método y resultados sobre el comercio electrónico en México.', c: 'A', niv: 2, x: 'Cumple con todo lo de un artículo académico.' },
+  { e: '🧑‍💻', q: 'La documentación oficial de un lenguaje de programación, para explicar cómo funciona una función.', c: 'P', niv: 2, x: 'Es confiable para lo técnico, pero no es un estudio: úsala para explicar la herramienta, no como antecedente.' },
+];
+
+CUADROS['fuentes-apa'] = {
+  id: 'act-fuentes-apa', ind: 'tarea-fuentes-apa', clave: 'fuentesApa',
+  titulo: 'Mis fuentes para el marco teórico', kicker: 'Programa ITES 1.3 · Etapa tres: la literatura', archivo: 'Fuentes-APA',
+  ayuda: 'Individual. Busca en Redalyc, SciELO o Dialnet tres fuentes académicas sobre tu tema delimitado. De cada una escribe la búsqueda que usaste, la referencia en formato APA, cómo la citarías dentro del texto, su hallazgo principal y para qué te sirve. Después pasa las tres, y dos más, a «Mi protocolo» (compendio, apartado 1.3.2, y el Curso APA de la plataforma).',
+  columnas: [['uno', 'Fuente uno', '#2E6FA8'], ['dos', 'Fuente dos', '#3F7A4F'], ['tres', 'Fuente tres', '#8E5BA8']],
+  filas: [
+    ['busqueda', 'Dónde y cómo la encontraste', 'La base (Redalyc, SciELO o Dialnet) y la búsqueda que escribiste, con comillas y AND.'],
+    ['referencia', 'Referencia en formato APA', 'Autor, año, título, revista en cursiva, volumen, número, páginas y DOI o enlace.'],
+    ['cita', 'Cita dentro del texto', 'Cómo la citarías en un párrafo: entre paréntesis o con el autor en la oración.'],
+    ['hallazgo', 'Hallazgo principal', 'Lo más importante que encontró el estudio, con tus palabras.'],
+    ['sirve', 'Para qué me sirve', '¿Justifica tu problema, te da una definición, un método o un hueco que tu estudio llena?'],
+  ],
+  respuestas: {
+    busqueda: ['Base académica y búsqueda con palabras clave.', 'Base académica y búsqueda con palabras clave.', 'Base académica y búsqueda con palabras clave.'],
+    referencia: ['Referencia completa en APA séptima edición.', 'Referencia completa en APA séptima edición.', 'Referencia completa en APA séptima edición.'],
+    cita: ['Apellido y año, entre paréntesis o en la oración.', 'Apellido y año, entre paréntesis o en la oración.', 'Apellido y año, entre paréntesis o en la oración.'],
+    hallazgo: ['El resultado central del estudio, parafraseado.', 'El resultado central del estudio, parafraseado.', 'El resultado central del estudio, parafraseado.'],
+    sirve: ['Cómo se conecta con tu planteamiento.', 'Cómo se conecta con tu planteamiento.', 'Cómo se conecta con tu planteamiento.'],
+  },
+  ejemplo: { caso: '📶 La conexión a internet en las escuelas (tú escribe sobre tu propio tema; estas referencias son de ejemplo)', celdas: {
+    busqueda_uno: 'Redalyc: "conectividad escolar" AND internet, filtrado de 2019 a 2026.',
+    busqueda_dos: 'SciELO: "brecha digital" AND secundaria AND México.',
+    busqueda_tres: 'Dialnet: "uso de datos móviles" AND estudiantes.',
+    referencia_uno: 'Pérez, L. (2022). Conectividad en escuelas públicas del sureste. Revista de Educación y Tecnología, 14(2), 30-45. https://doi.org/…',
+    referencia_dos: 'Gómez, R. y Cruz, A. (2021). Brecha digital y tareas escolares. Perfiles Educativos, 43(171), 12-28.',
+    referencia_tres: 'Méndez, S., Ruiz, T. y Vega, P. (2023). Datos móviles y aprendizaje en casa. Apertura, 15(1), 60-77.',
+    cita_uno: '(Pérez, 2022) o «Pérez (2022) encontró que…»',
+    cita_dos: '(Gómez y Cruz, 2021)',
+    cita_tres: '(Méndez et al., 2023)',
+    hallazgo_uno: 'La mitad de las escuelas de la muestra no tiene una conexión estable durante la jornada.',
+    hallazgo_dos: 'Los alumnos sin internet en casa entregan menos tareas digitales.',
+    hallazgo_tres: 'Los estudiantes gastan la mayor parte de sus datos en videos, no en tareas.',
+    sirve_uno: 'Justifica que el problema existe en la región.',
+    sirve_dos: 'Me da una definición de brecha digital para mi marco teórico.',
+    sirve_tres: 'Me muestra un hueco: no estudiaron secundarias urbanas de Campeche.',
+  } },
+};
+
+// ---- «¿Qué variable es?» (Programación, compendio 2.3.1). La parte marcada va entre « ».
+export const VARIABLE_OP = [['I', 'Independiente', '#2E6FA8'], ['D', 'Dependiente', '#3F7A4F'], ['N', 'No es una variable', '#8E5BA8']];
+export const QUE_VARIABLE = [
+  { e: '📝', q: 'El nuevo formulario aumenta los registros. ¿Qué es «el tipo de formulario»?', c: 'I', niv: 1, x: 'Es lo que se cambia y se supone que causa el efecto: independiente.' },
+  { e: '📈', q: 'El nuevo formulario aumenta los registros. ¿Qué es «el número de registros»?', c: 'D', niv: 1, x: 'Es lo que se mide para ver si cambió: dependiente.' },
+  { e: '🔔', q: 'Activar las notificaciones aumenta las veces que se abre la aplicación. ¿Qué es «activar las notificaciones»?', c: 'I', niv: 1, x: 'Es lo que se supone que influye: independiente.' },
+  { e: '📱', q: 'Activar las notificaciones aumenta las veces que se abre la aplicación. ¿Qué es «las veces que se abre la aplicación»?', c: 'D', niv: 1, x: 'Recibe el efecto: dependiente.' },
+  { e: '⏱️', q: 'A mayor tiempo de carga, mayor abandono de la página. ¿Qué es «el porcentaje de abandono»?', c: 'D', niv: 1, x: 'Se supone que cambia según el tiempo de carga: dependiente.' },
+  { e: '🐢', q: 'A mayor tiempo de carga, mayor abandono de la página. ¿Qué es «el tiempo de carga»?', c: 'I', niv: 1, x: 'Es la que se supone que influye en el abandono: independiente.' },
+  { e: '🏫', q: 'En un estudio sobre contraseñas, ¿qué es «el ITES René Descartes», donde se hace el estudio?', c: 'N', niv: 1, x: 'Es el lugar del estudio; no cambia entre los participantes, así que no es una variable.' },
+  { e: '🧑‍🏫', q: 'Un taller de revisión de código reduce los errores en las prácticas. ¿Qué es «haber tomado el taller»?', c: 'I', niv: 2, x: 'Se compara a quienes lo tomaron y a quienes no: independiente.' },
+  { e: '🐞', q: 'Un taller de revisión de código reduce los errores en las prácticas. ¿Qué es «el número de errores»?', c: 'D', niv: 2, x: 'Se mide para ver si el taller tuvo efecto: dependiente.' },
+  { e: '🗓️', q: 'En un estudio de febrero de 2027 sobre el uso de la plataforma, ¿qué es «febrero de 2027»?', c: 'N', niv: 2, x: 'Es el periodo del estudio, igual para todos: no es una variable.' },
+  { e: '💬', q: 'Los mensajes de error claros reducen el tiempo para llenar el formulario. ¿Qué es «el tiempo para llenar el formulario»?', c: 'D', niv: 2, x: 'Es lo que se espera que cambie: dependiente.' },
+  { e: '🖥️', q: 'Los usuarios de celular abandonan más el carrito que los de computadora. ¿Qué es «el tipo de dispositivo»?', c: 'I', niv: 2, x: 'Define los grupos que se comparan: independiente.' },
+  { e: '🛒', q: 'Los usuarios de celular abandonan más el carrito que los de computadora. ¿Qué es «el abandono del carrito»?', c: 'D', niv: 2, x: 'Es lo que se mide en cada grupo: dependiente.' },
+  { e: '📋', q: 'En una encuesta a estudiantes de octavo de Programación, ¿qué es «ser estudiante de octavo de Programación», si todos lo son?', c: 'N', niv: 2, x: 'Todos los participantes lo comparten; no cambia, así que no es una variable del estudio.' },
 ];

@@ -111,7 +111,7 @@
     "Taller: cinco fuentes en APA para tu protocolo."
    ],
    "independiente": [
-    "Leer el compendio, apartados uno punto tres punto dos y uno punto tres punto tres.",
+    "Clase autogestiva 3 (cuenta para Tareas): para qué sirve la metodología cuantitativa y las hipótesis, apartados dos punto uno y dos punto tres punto uno. Cierra el martes 26 a las 23:59.",
     "Completar las etapas tres y cuatro de «Mi protocolo».",
     "Terminar las actividades de aprendizaje seis a ocho."
    ],
@@ -305,6 +305,13 @@
    "titulo": "Cierra la clase autogestiva 2",
    "fechaTexto": "Martes 19 de enero",
    "detalle": "A las 23:59. La literatura, el alcance y el repaso para el Parcial 1. Cuenta para Tareas."
+  },
+  {
+   "tipo": "entrega",
+   "fecha": "2027-01-26",
+   "titulo": "Cierra la clase autogestiva 3",
+   "fechaTexto": "Martes 26 de enero",
+   "detalle": "A las 23:59. Para qué sirven los números, las hipótesis y las variables. Cuenta para Tareas."
   },
   {
    "tipo": "examen",

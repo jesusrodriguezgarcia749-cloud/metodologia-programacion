@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lo que ya se sabe y hasta dónde llegar · Métodos de la investigación</title>
+</head>
+<body>
+<!-- =====================================================================
+     Sesión 3 · Miércoles 20 de enero, 7:00 a 10:00 · Parcial 1, la literatura, el formato APA y el alcance
+     ===================================================================== -->
+<script>
+const PRESENTACION = {
+  materia: "Métodos de la investigación",
+
+  diapositivas: [
+    { tipo: "portadaDia",
+      tema: "Programa ITES 1.3 · Etapas tres y cuatro",
+      dia: "Miércoles 20 de enero · Sesión 3 de 7",
+      titulo: "Lo que ya se sabe",
+      subtitulo: "Parcial 1, la literatura, APA y el alcance",
+      duracion: "3 horas",
+      imagen: "img/metodo/07-literatura.jpg",
+      mascota: { accion: "saludar", texto: ["¡Buenos días! Hoy es día de <b>Parcial 1</b>.", "Respiren hondo… ¡ustedes ya <b>compilaron</b> todo esto!"] },
+      minutos: "0-1" },
+
+    { tipo: "plataforma",
+      etiqueta: "Examen · cuenta para la calificación", tipoAct: "Examen Parcial 1 · en la plataforma",
+      titulo: "Examen Parcial 1",
+      enlace: "../examen.html", textoEnlace: "Aula Virtual → Examen",
+      cronometro: 60,
+      pasos: [
+        "Entra a **Examen** con tu nombre y tu PIN.",
+        "Son **treinta preguntas** y tienes **sesenta minutos**.",
+        "Cada quien tiene **preguntas distintas**, en distinto orden.",
+        "Lee con calma: al terminar verás tu calificación y la explicación de cada respuesta."
+      ],
+      pasoAPaso: true,
+      evaluacion: "Examen Parcial 1 (cuarenta por ciento del parcial)",
+      notas: "Antes de proyectar esta diapositiva, abre el examen en el Panel → Exámenes. Pide que guarden sus celulares después de entrar, salvo el que usan para el examen. Cuando todos terminen, cierra el examen en el panel.",
+      minutos: "1-58" },
+
+    { tipo: "pausa",
+      titulo: "¡Pausa activa!",
+      duracion: "3 minutos",
+      texto: "De pie. Estira los brazos hacia arriba, entrelaza los dedos y empuja hacia el techo diez segundos. Después, sacude las manos como si estuvieras secándolas. Termina con tres respiraciones largas: inhala en cuatro tiempos y exhala en seis.",
+      mascota: { accion: "celebrar", texto: ["¡Terminaron el parcial!", "Ahora a <b>reiniciar el sistema</b>: estírense."] },
+      minutos: "58-61" },
+
+    { tipo: "plataforma",
+      etiqueta: "Calentamiento", tipoAct: "Juego · sin calificación",
+      titulo: "¿Fuente confiable?",
+      enlace: "../tareas.html#fuente-confiable", textoEnlace: "Tareas → ¿Fuente confiable?",
+      pasos: [
+        "Entra a **Tareas → ¿Fuente confiable?**",
+        "Nivel **Básico**, con **Modo reto**.",
+        "¿Es una **fuente académica**, **solo una pista** o **no sirve**?"
+      ],
+      pasoAPaso: true,
+      evaluacion: "Formativo",
+      notas: "Cinco minutos. Mientras juegan, revisa en el Panel → Tareas cuántos entregaron la autogestiva dos y lee dos o tres búsquedas de la actividad escrita, sin decir de quién son.",
+      minutos: "61-66" },
+
+    { tipo: "objetivos",
+      intro: "En tu autogestiva dos hiciste tu primera búsqueda. Hoy la hacemos bien y la ponemos en formato APA.",
+      puntos: [
+        "Distinguir una **fuente académica** de una **pista** y de algo que **no sirve**.",
+        "Buscar en **Redalyc, SciELO y Dialnet** con palabras clave.",
+        "Citar y hacer referencias en **formato APA**.",
+        "Decidir el **alcance** de tu estudio.",
+        "Registrar **tres fuentes en APA** para tu protocolo."
+      ],
+      pasoAPaso: true,
+      minutos: "66-67" },
+
+    { tipo: "repaso",
+      titulo: "¿Qué estudiaste en tu autogestiva dos?",
+      preguntas: [
+        { pregunta: "¿Para qué sirve revisar la literatura?", respuesta: "Para saber **qué ya se investigó**, **cómo se midió** y **qué falta por saber**." },
+        { pregunta: "¿Qué hacen las comillas y AND en una búsqueda?", respuesta: "Las **comillas** buscan la frase exacta; **AND** exige que aparezcan los dos conceptos." },
+        { pregunta: "¿Cuáles son los cuatro alcances?", respuesta: "**Exploratorio, descriptivo, correlacional y explicativo.**" }
+      ],
+      minutos: "67-70" },
+
+    { tipo: "pregunta",
+      pregunta: "En su búsqueda de la semana, ¿qué les costó más: encontrar artículos, saber si servían o entenderlos?",
+      respuesta: "Lo más común es **encontrar demasiado o nada**. Casi siempre se arregla con mejores **palabras clave**. Hoy lo practicamos.",
+      evaluacion: "Participación",
+      notas: "Lee dos o tres búsquedas de la actividad escrita de la autogestiva, sin decir quién las escribió, y pregunta cómo las mejorarían.",
+      minutos: "70-73" },
+
+    { tipo: "viajeMapa",
+      titulo: "Hoy: etapas tres y cuatro",
+      etapa: 3,
+      texto: "La **etapa tres**, la revisión de la literatura, y la **etapa cuatro**, el alcance. Con ellas cerramos el momento de **pensar**.",
+      minutos: "73-74" },
+
+    { tipo: "observa",
+      titulo: "Antes de programar, se lee la documentación",
+      etiqueta: "Etapa tres",
+      imagen: "img/metodo/07-literatura.jpg",
+      puntos: [
+        "La **revisión de la literatura** es buscar, leer y organizar lo que otros investigaron sobre tu tema.",
+        "Evita que **repitas** un estudio que ya existe.",
+        "Te enseña **cómo se ha medido** el tema: qué preguntas y qué instrumentos usaron.",
+        "Te muestra **el hueco**: lo que todavía no se sabe y que tu estudio puede aportar."
+      ],
+      pasoAPaso: true,
+      mascota: { accion: "cruzar", texto: ["Nadie escribe una librería sin revisar si <b>ya existe una</b>…", "…con la investigación pasa igual."] },
+      minutos: "74-76" },
+
+    { tipo: "tabla",
+      titulo: "Tres tipos de lo que encuentras",
+      columnas: ["Tipo", "Ejemplos", "Qué haces"],
+      filas: [
+        ["**Fuente académica**", "Artículos de revistas revisadas, tesis, libros especializados, datos oficiales", "La lees, haces su ficha y **la citas**"],
+        ["**Solo una pista**", "Notas de periódico, blogs, enciclopedias en línea", "Buscas **la fuente original** y citas esa"],
+        ["**No sirve**", "Foros, videos cortos, publicidad, referencias que no existen", "**La descartas**"]
+      ],
+      pasoAPaso: true,
+      notas: "Compendio, apartado uno punto tres punto dos. Es lo mismo que practicaron en el juego del calentamiento.",
+      minutos: "76-79" },
+
+    { tipo: "pregunta",
+      pregunta: "Un asistente de inteligencia artificial te da una cita: «García y López (2020) encontraron que…». La buscas y no aparece. ¿Qué haces?",
+      respuesta: "**No la usas.** Los asistentes pueden **inventar referencias** que suenan reales. Si no encuentras el artículo, para tu protocolo **no existe**.",
+      evaluacion: "Participación",
+      mascota: { accion: "asomar", texto: ["Ojo: una referencia que no existe es un <b>bug</b>…", "…y de los que <b>reprueban protocolos</b>."] },
+      minutos: "79-81" },
+
+    { tipo: "tabla",
+      titulo: "Dónde buscar",
+      columnas: ["Base", "Qué tiene", "Para qué te sirve"],
+      filas: [
+        ["**Redalyc**", "Revistas científicas de América Latina, acceso abierto", "Artículos en español, de la región"],
+        ["**SciELO**", "Revistas revisadas de Iberoamérica", "Estudios de México y de otros países"],
+        ["**Dialnet**", "Artículos y tesis en español", "Buscar por tema y por autor"],
+        ["**Google Académico**", "Busca en muchas bases a la vez", "Ver quién ha citado un artículo"]
+      ],
+      pasoAPaso: true,
+      notas: "Las cuatro están en la Biblioteca de la plataforma. Si tienes proyector e internet, haz una búsqueda en vivo en Redalyc en la siguiente diapositiva.",
+      minutos: "81-84" },
+
+    { tipo: "tema",
+      titulo: "Buscar como quien consulta una base de datos",
+      etiqueta: "Palabras clave",
+      puntos: [
+        "Las bases no entienden frases largas: usa **dos o tres conceptos** de tu tema.",
+        "Prueba **sinónimos** y la versión en **inglés**.",
+        "**Comillas:** frase exacta. **AND:** los dos conceptos. **OR:** cualquiera.",
+        "**Filtra** por años recientes y lee primero el **resumen**."
+      ],
+      pasoAPaso: true,
+      minutos: "84-86" },
+
+    { tipo: "tablaPasos",
+      titulo: "Una búsqueda, paso por paso",
+      revelar: "fila",
+      columnas: ["Paso", "Con el tema de las contraseñas de los estudiantes"],
+      filas: [
+        ["**Conceptos**", "Contraseñas; seguridad informática; estudiantes universitarios"],
+        ["**Sinónimos**", "Claves de acceso; ciberseguridad; universitarios"],
+        ["**Búsqueda**", "\"seguridad informática\" AND contraseñas AND universitarios"],
+        ["**Filtro**", "Artículos de 2019 a 2026, en español o inglés"],
+        ["**Primer vistazo**", "Leer título y resumen: ¿habla de mi tema y de mi población?"]
+      ],
+      pie: "Antes de cada clic: **¿qué escribirías tú?**",
+      notas: "Si hay internet, repite la búsqueda en vivo en Redalyc y comenta cuántos resultados salen con y sin comillas.",
+      minutos: "86-90" },
+
+    { tipo: "pregunta",
+      pregunta: "Entre todos: armemos la búsqueda para «el uso de asistentes de inteligencia artificial para programar en estudiantes universitarios».",
+      respuesta: "Por ejemplo: **\"inteligencia artificial\" AND programación AND estudiantes**, y en inglés **\"AI coding assistant\" AND students**. Después se filtra por años recientes.",
+      evaluacion: "Participación",
+      minutos: "90-93" },
+
+    { tipo: "tabla",
+      titulo: "La ficha de lectura",
+      columnas: ["Campo", "Qué anotas"],
+      filas: [
+        ["**Referencia**", "Los datos completos, ya en formato APA"],
+        ["**Objetivo**", "Qué quiso averiguar el estudio"],
+        ["**Método**", "Enfoque, muestra e instrumento"],
+        ["**Hallazgo principal**", "Lo más importante que encontró, con tus palabras"],
+        ["**Cita útil**", "Una frase textual, con su página"],
+        ["**Para qué me sirve**", "Cómo la usarás en tu protocolo"]
+      ],
+      pasoAPaso: true,
+      notas: "Es como documentar una función: se escribe una vez y ahorra volver a leer todo el artículo.",
+      minutos: "93-96" },
+
+    { tipo: "tabla",
+      titulo: "Del montón de fichas al marco teórico",
+      columnas: ["Así no", "Así sí"],
+      filas: [
+        ["García dice esto. López dice esto otro. Pérez dice otra cosa.", "Varios estudios coinciden en que el registro obligatorio es una causa del abandono (García, 2021; López, 2022)."],
+        ["Un resumen por artículo, en orden de fecha", "**Organizado por ideas**, juntando a los autores que coinciden"],
+        ["Termina con el último artículo", "Termina con **lo que falta saber**: el hueco de tu estudio"]
+      ],
+      pasoAPaso: true,
+      mascota: { accion: "asomar", texto: ["El marco teórico no es una <b>lista</b>…", "…es un <b>texto</b> que explica tu tema."] },
+      minutos: "96-99" },
+
+    { tipo: "encuesta",
+      id: "p3-busqueda",
+      pregunta: "¿Cuántas fuentes tienes ya?",
+      opciones: ["Ninguna", "Una o dos", "Tres o cuatro", "Cinco o más"],
+      notas: "Si muchos dicen ninguna, dedica más tiempo del taller a la búsqueda y menos al juego de cierre.",
+      minutos: "99-101" },
+
+    { tipo: "tema",
+      titulo: "El formato APA: dar crédito a quien lo descubrió",
+      etiqueta: "Complemento: citas y referencias",
+      puntos: [
+        "Cada vez que usas una **idea de otra persona**, la citas, aunque la escribas con tus palabras.",
+        "Usar ideas ajenas sin citar es **plagio**, aunque no copies las palabras exactas.",
+        "APA tiene dos partes: la **cita dentro del texto** y la **referencia** en la lista final.",
+        "Cada cita lleva su referencia, y cada referencia se cita al menos una vez."
+      ],
+      pasoAPaso: true,
+      mascota: { accion: "cruzar", texto: ["Citar es como dar <b>crédito en el código</b>…", "…al autor de la librería que usaste."] },
+      minutos: "101-103" },
+
+    { tipo: "tabla",
+      titulo: "La cita dentro del texto",
+      columnas: ["Autores", "Entre paréntesis", "Con el autor en la oración"],
+      filas: [
+        ["**Uno**", "(García, 2021)", "García (2021) encontró que…"],
+        ["**Dos**", "(García y López, 2022)", "García y López (2022) señalan que…"],
+        ["**Tres o más**", "(Méndez et al., 2023)", "Méndez et al. (2023) muestran que…"],
+        ["**Cita textual**", "(García, 2021, p. 34)", "Según García (2021), «…» (p. 34)."]
+      ],
+      pasoAPaso: true,
+      notas: "APA séptima edición. «Et al.» significa «y otros»; se usa desde tres autores.",
+      minutos: "103-106" },
+
+    { tipo: "tablaPasos",
+      titulo: "Las partes de una referencia de artículo",
+      revelar: "fila",
+      columnas: ["Parte", "Ejemplo"],
+      filas: [
+        ["**Autores**", "Pérez, L. y Cruz, A."],
+        ["**Año**", "(2022)."],
+        ["**Título del artículo**", "Conectividad en escuelas públicas del sureste."],
+        ["**Revista y volumen, en cursiva**", "*Revista de Educación y Tecnología*, *14*"],
+        ["**Número y páginas**", "(2), 30-45."],
+        ["**DOI o enlace**", "https://doi.org/…"]
+      ],
+      pie: "Junto: Pérez, L. y Cruz, A. (2022). Conectividad en escuelas públicas del sureste. *Revista de Educación y Tecnología*, *14*(2), 30-45.",
+      notas: "La referencia de ejemplo es inventada, para practicar. Recuerda que en la lista final las referencias van en orden alfabético, con sangría francesa.",
+      minutos: "106-110" },
+
+    { tipo: "pregunta",
+      pregunta: "¿Qué tiene mal esta cita? «Según un estudio (Juan García, página web, 2021), el registro causa abandono.»",
+      respuesta: "En APA va **solo el apellido y el año**: **(García, 2021)**. No se pone el nombre ni el tipo de fuente. Y si es una página web, hay que revisar si es **confiable**.",
+      evaluacion: "Participación",
+      minutos: "110-112" },
+
+    { tipo: "pregunta",
+      pregunta: "Un artículo tiene cuatro autores: Méndez, Ruiz, Vega y Soto, de 2023. ¿Cómo lo citas entre paréntesis?",
+      respuesta: "**(Méndez et al., 2023).** Desde tres autores se escribe el primer apellido y «et al.».",
+      evaluacion: "Participación",
+      minutos: "112-114" },
+
+    { tipo: "plataforma",
+      etiqueta: "Herramienta de la plataforma", tipoAct: "Curso APA",
+      titulo: "El Curso APA de la plataforma",
+      enlace: "../curso-apa.html", textoEnlace: "Aula Virtual → Curso APA",
+      pasos: [
+        "En **Curso APA** hay lecciones cortas con ejemplos y práctica.",
+        "En **Mi protocolo**, el paso de referencias **arma la referencia APA** con los datos que escribes.",
+        "Revisa siempre el resultado: **la herramienta no sabe si la fuente es confiable**, eso lo decides tú."
+      ],
+      pasoAPaso: true,
+      notas: "Muestra el Curso APA unos dos minutos. No hace falta terminarlo en clase.",
+      minutos: "114-117" },
+
+    { tipo: "pausa",
+      titulo: "¡Pausa activa!",
+      duracion: "2 minutos",
+      texto: "Sentados. Lleva la oreja derecha hacia el hombro derecho, despacio, y sostén cinco segundos; luego el otro lado. Dibuja en el aire, con la nariz, un ocho grande, tres veces. Termina abriendo y cerrando los ojos con fuerza cinco veces.",
+      mascota: { accion: "celebrar", texto: ["¡Pausa!", "Mis ojos de robot también se <b>cansan de leer referencias</b>."] },
+      minutos: "117-119" },
+
+    { tipo: "viajeMapa",
+      titulo: "Ahora: etapa cuatro",
+      etapa: 4,
+      texto: "Con lo que encontraste en la literatura, decides **hasta dónde llega tu estudio**: su **alcance**.",
+      minutos: "119-120" },
+
+    { tipo: "tabla",
+      titulo: "Los cuatro alcances",
+      columnas: ["Alcance", "Qué hace", "Sus verbos"],
+      filas: [
+        ["**Exploratorio**", "Abre camino en un tema poco estudiado", "Explorar, indagar, identificar"],
+        ["**Descriptivo**", "Dice cómo es algo, con cifras", "Describir, determinar, cuantificar"],
+        ["**Correlacional**", "Busca si dos variables van juntas", "Relacionar, asociar, comparar"],
+        ["**Explicativo**", "Busca causas, comparando grupos", "Evaluar el efecto, explicar"]
+      ],
+      pasoAPaso: true,
+      notas: "Compendio, apartado uno punto tres punto tres. La literatura decide mucho: si casi no hay estudios, el alcance suele ser exploratorio.",
+      minutos: "120-123" },
+
+    { tipo: "tablaPasos",
+      titulo: "Un mismo tema, cuatro alcances",
+      revelar: "fila",
+      columnas: ["Alcance", "La inteligencia artificial para programar"],
+      filas: [
+        ["**Exploratorio**", "Explorar qué ideas tienen los estudiantes del ITES sobre programar con inteligencia artificial"],
+        ["**Descriptivo**", "Cuantificar qué porcentaje la usa y para qué tareas"],
+        ["**Correlacional**", "Relacionar el tiempo de uso con la calificación en las prácticas"],
+        ["**Explicativo**", "Evaluar el efecto de un taller sobre revisar el código sugerido en los errores"]
+      ],
+      pie: "Antes de cada clic: **¿cómo lo escribirías tú?**",
+      mascota: { accion: "asomar", texto: ["El mismo tema…", "…pero cada alcance <b>llega más lejos</b>."] },
+      minutos: "123-127" },
+
+    { tipo: "pregunta",
+      pregunta: "«Comparar si los usuarios de celular y de computadora califican distinto la facilidad de uso.» ¿Qué alcance tiene?",
+      respuesta: "**Correlacional:** compara grupos para ver si la calificación se asocia con el dispositivo, **sin intervenir**. Si cambiara algo y midiera el efecto, sería explicativo.",
+      evaluacion: "Participación",
+      minutos: "127-129" },
+
+    { tipo: "tema",
+      titulo: "Correlación no es causa",
+      puntos: [
+        "Que dos cosas **vayan juntas** no prueba que una cause la otra.",
+        "Puede ser **al revés**, o puede haber una **tercera variable** que mueve a las dos.",
+        "Un estudio correlacional concluye que las variables **se relacionan**.",
+        "Solo uno **explicativo**, con grupos comparados, puede hablar de **causa**."
+      ],
+      pasoAPaso: true,
+      minutos: "129-131" },
+
+    { tipo: "pregunta",
+      pregunta: "Los programadores con teclado mecánico cometen menos errores. ¿El teclado causa menos errores?",
+      respuesta: "**No se puede afirmar.** Puede haber una **tercera variable**: los más **experimentados** son los que compran teclados mecánicos, y la experiencia explica los dos datos.",
+      evaluacion: "Participación",
+      mascota: { accion: "asomar", texto: ["¿El teclado te hace mejor programador?", "Mmm… yo apostaría por la <b>experiencia</b>."] },
+      minutos: "131-133" },
+
+    { tipo: "tema",
+      titulo: "El alcance decide si hay hipótesis",
+      puntos: [
+        "**Exploratorio:** no lleva hipótesis; se sabe muy poco para pronosticar.",
+        "**Descriptivo:** solo si pronostica una cifra: «más de la mitad lo usa a diario».",
+        "**Correlacional y explicativo:** sí llevan hipótesis, porque la ponen a prueba.",
+        "En tu protocolo declaras el **alcance más alto** al que llega tu estudio."
+      ],
+      pasoAPaso: true,
+      notas: "Las hipótesis las trabajamos a fondo la próxima semana, en la etapa cinco.",
+      minutos: "133-135" },
+
+    { tipo: "repaso",
+      titulo: "Repaso relámpago",
+      preguntas: [
+        { pregunta: "¿Qué haces con una nota de periódico que resume un estudio?", respuesta: "La usas como **pista**: buscas el **estudio original** y citas ese." },
+        { pregunta: "¿Cómo se cita un artículo de tres autores o más?", respuesta: "Con el primer apellido y **et al.**: **(Méndez et al., 2023)**." },
+        { pregunta: "¿Qué alcance no lleva hipótesis?", respuesta: "El **exploratorio**." }
+      ],
+      minutos: "135-138" },
+
+    { tipo: "plataforma",
+      etiqueta: "Tarea individual · cuenta para Tareas", tipoAct: "Cuadro individual · en vivo",
+      titulo: "Mis fuentes en APA",
+      enlace: "../tareas.html#fuentes-apa", textoEnlace: "Tareas → Mis fuentes en APA",
+      cronometro: 25,
+      pasos: [
+        "Entra a **Tareas → Mis fuentes en APA**. Es **individual**.",
+        "Busca **tres fuentes académicas** de tu tema en Redalyc, SciELO o Dialnet.",
+        "De cada una: la **búsqueda**, la **referencia APA**, la **cita en el texto**, el **hallazgo** y **para qué te sirve**.",
+        "Presiona **Guardar** y revisa que diga que llegó. Se cierra hoy a las once cincuenta y nueve de la noche."
+      ],
+      pasoAPaso: true,
+      evaluacion: "Tarea individual (cuenta para Tareas)",
+      mascota: { accion: "saludar", texto: ["¡A buscar!", "Tres fuentes reales… y no olviden <b>Guardar</b>."] },
+      notas: "Tiempo flexible. Pasa por los lugares: los errores más comunes son citar blogs, poner el nombre completo del autor en la cita y olvidar el año.",
+      minutos: "138-163" },
+
+    { tipo: "plataforma",
+      etiqueta: "Individual · en clase", tipoAct: "Mi protocolo",
+      titulo: "Etapas tres y cuatro en «Mi protocolo»",
+      enlace: "../protocolo.html", textoEnlace: "Mi protocolo → Marco teórico y alcance",
+      cronometro: 10,
+      pasos: [
+        "Entra a **Mi protocolo** con tu nombre y PIN.",
+        "En el paso de **referencias**, captura tus tres fuentes: la plataforma **arma la referencia APA**.",
+        "Confirma tu **alcance** y revisa que el verbo de tu objetivo le corresponda.",
+        "Lo que falte, lo terminas en tu **autogestiva tres**."
+      ],
+      pasoAPaso: true,
+      notas: "Diez minutos. Si el cuadro se llevó más tiempo, deja este paso para casa.",
+      minutos: "163-170" },
+
+    { tipo: "plataforma",
+      etiqueta: "Juego de cierre", tipoAct: "Práctica · sin calificación",
+      titulo: "Cierre: ¿Qué alcance es?",
+      enlace: "../tareas.html#que-alcance", textoEnlace: "Tareas → ¿Qué alcance es?",
+      pasos: [
+        "Entra a **Tareas → ¿Qué alcance es?**",
+        "Nivel **Experto**.",
+        "Fíjate en el **verbo** y en si el estudio busca **causas**."
+      ],
+      pasoAPaso: true,
+      evaluacion: "Formativo",
+      notas: "Tiempo flexible: si el taller se alargó, este juego puede quedar para casa.",
+      minutos: "170-174" },
+
+    { tipo: "tema",
+      titulo: "Tu semana en casa",
+      etiqueta: "Autogestiva tres · del 20 al 26 de enero",
+      puntos: [
+        "Hoy al salir se abre tu **autogestiva tres**: para qué sirve la metodología cuantitativa y las **hipótesis**.",
+        "Pasa tus fuentes a **«Mi protocolo»** y escribe tu **marco teórico**.",
+        "Se cierra el **martes 26** a las once cincuenta y nueve de la noche."
+      ],
+      pasoAPaso: true,
+      minutos: "174-175" },
+
+    { tipo: "palabrasHoy",
+      titulo: "Palabras de hoy",
+      pasoAPaso: false,
+      notas: "Repásenlas en voz alta. Están en el Glosario del Aula Virtual.",
+      terminos: ["Revisión de la literatura", "Marco teórico", "Fuente confiable", "Palabras clave", "Redalyc", "Formato APA", "Cita", "Referencia", "Plagio", "Alcance", "Correlación"],
+      minutos: "175-177" },
+
+    { tipo: "viajeMapa",
+      titulo: "El miércoles 27: etapas cinco y seis",
+      etapa: 5,
+      texto: "Empezamos el momento de **planear**: las **hipótesis**, las **variables** y el **diseño**, con las **pruebas A y B** como ejemplo.",
+      minutos: "177-178" },
+
+    { tipo: "cierre",
+      evidencia: "Examen Parcial 1 y cuadro «Mis fuentes en APA» guardado.",
+      materiales: "Aula Virtual (celular o computadora).",
+      proxima: "**Miércoles 27:** hipótesis, variables y diseño. Antes, tu autogestiva tres.",
+      mascota: { accion: "celebrar", texto: ["¡Parcial uno <b>superado</b>!", "Ya saben buscar y citar como investigadores. <b>¡Nos vemos el miércoles!</b>"] },
+      minutos: "178-180" }
+  ]
+};
+</script>
+<script src="motor.js?v=2027010107"></script>
+</body>
+</html>

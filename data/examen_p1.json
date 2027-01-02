@@ -1,9 +1,903 @@
 {
-  "parcial": "p1",
-  "titulo": "Examen Parcial 1",
-  "config": {
-    "preguntasPorExamen": 30,
-    "minutos": 60
+ "parcial": "p1",
+ "titulo": "Examen Parcial 1",
+ "config": {
+  "preguntasPorExamen": 30,
+  "minutos": 60,
+  "seleccion": "por_subtema"
+ },
+ "reactivos": [
+  {
+   "id": "p1-001",
+   "subtema": "1.0",
+   "tipo": "caso",
+   "pregunta": "Un equipo lanza una función nueva porque «a todos les va a gustar», sin preguntar a ningún usuario. ¿Qué le faltó?",
+   "opciones": [
+    "Investigar antes de decidir, con datos de los usuarios",
+    "Programar la función con un lenguaje más moderno",
+    "Pedir la opinión del líder del equipo antes de lanzarla",
+    "Lanzarla primero en la versión para computadora"
+   ],
+   "correcta": 0,
+   "explicacion": "Sin datos, la decisión se basa en suposiciones. Investigar sirve para decidir con evidencia."
   },
-  "reactivos": []
+  {
+   "id": "p1-002",
+   "subtema": "1.0",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Para qué le sirve investigar a un programador?",
+   "opciones": [
+    "Para escribir código más rápido sin hacer pruebas",
+    "Para no tener que hablar con los usuarios del sistema nunca más",
+    "Para evitar leer la documentación de las herramientas",
+    "Para tomar decisiones de diseño y de producto con evidencia"
+   ],
+   "correcta": 3,
+   "explicacion": "La investigación da datos para decidir qué construir, qué corregir y cómo medirlo."
+  },
+  {
+   "id": "p1-003",
+   "subtema": "1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "Según Hernández Sampieri, la investigación es un conjunto de procesos…",
+   "opciones": [
+    "Sistemáticos, críticos y empíricos",
+    "Rápidos, económicos y sencillos",
+    "Originales, extensos y siempre cuantitativos",
+    "Personales, intuitivos y basados en opiniones"
+   ],
+   "correcta": 0,
+   "explicacion": "Es sistemática porque sigue un orden, crítica porque se revisa y empírica porque se basa en datos."
+  },
+  {
+   "id": "p1-004",
+   "subtema": "1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué caracteriza al enfoque cuantitativo?",
+   "opciones": [
+    "Mide con números y prueba hipótesis con estadística",
+    "Busca comprender experiencias a partir de entrevistas",
+    "Interpreta significados en grupos pequeños de personas",
+    "Cambia sus preguntas conforme avanza en el campo"
+   ],
+   "correcta": 0,
+   "explicacion": "El cuantitativo mide, cuenta y usa la estadística para probar hipótesis."
+  },
+  {
+   "id": "p1-005",
+   "subtema": "1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué caracteriza al enfoque cualitativo?",
+   "opciones": [
+    "Mide variables con cuestionarios de respuesta cerrada",
+    "Generaliza sus resultados a toda la población con fórmulas estadísticas",
+    "Busca comprender significados y experiencias a profundidad",
+    "Prueba hipótesis con pruebas estadísticas formales"
+   ],
+   "correcta": 2,
+   "explicacion": "El cualitativo trabaja con palabras, observaciones y experiencias, con pocas personas a fondo."
+  },
+  {
+   "id": "p1-006",
+   "subtema": "1.1",
+   "tipo": "caso",
+   "pregunta": "«¿Qué porcentaje de los usuarios abandona el registro en el tercer paso?» ¿Qué enfoque conviene?",
+   "opciones": [
+    "Cualitativo",
+    "Cuantitativo",
+    "Ninguno, porque no es una pregunta de investigación"
+   ],
+   "correcta": 1,
+   "explicacion": "Pide un porcentaje: se mide con números."
+  },
+  {
+   "id": "p1-007",
+   "subtema": "1.1",
+   "tipo": "caso",
+   "pregunta": "«¿Cómo viven los programadores novatos su primera revisión de código?» ¿Qué enfoque conviene?",
+   "opciones": [
+    "Cuantitativo",
+    "Ninguno, porque no se puede investigar",
+    "Cualitativo"
+   ],
+   "correcta": 2,
+   "explicacion": "Pide experiencias, que se comprenden escuchando a pocas personas a fondo."
+  },
+  {
+   "id": "p1-008",
+   "subtema": "1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "En el enfoque cualitativo, la muestra suele ser…",
+   "opciones": [
+    "Grande y elegida al azar para poder generalizar a toda la población",
+    "Pequeña, elegida a propósito por lo que puede aportar",
+    "Siempre de cien personas o más, por regla",
+    "Toda la población, sin excepción de nadie"
+   ],
+   "correcta": 1,
+   "explicacion": "Se eligen pocos participantes que conocen bien el fenómeno; no se busca generalizar."
+  },
+  {
+   "id": "p1-009",
+   "subtema": "1.1",
+   "tipo": "verdadero_falso",
+   "pregunta": "En el enfoque cualitativo, la pregunta de investigación puede ajustarse mientras avanza el estudio.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "El proceso cualitativo es circular: se regresa y se afina conforme se conoce el campo."
+  },
+  {
+   "id": "p1-010",
+   "subtema": "1.1",
+   "tipo": "verdadero_falso",
+   "pregunta": "El enfoque cuantitativo es mejor que el cualitativo para cualquier tema de software.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 1,
+   "explicacion": "Ninguno es mejor: la pregunta decide qué enfoque conviene."
+  },
+  {
+   "id": "p1-011",
+   "subtema": "1.1",
+   "tipo": "caso",
+   "pregunta": "Un estudio registra los clics de dos mil usuarios y calcula el tiempo promedio en cada pantalla. ¿Qué tipo de datos usa?",
+   "opciones": [
+    "Datos narrativos y de opinión, propios del enfoque cualitativo",
+    "Datos mixtos, porque usa una computadora",
+    "Datos de opinión, porque son de usuarios",
+    "Datos numéricos, propios del enfoque cuantitativo"
+   ],
+   "correcta": 3,
+   "explicacion": "Clics y tiempos son números que se analizan con estadística."
+  },
+  {
+   "id": "p1-012",
+   "subtema": "1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cómo se analiza la información en el enfoque cualitativo?",
+   "opciones": [
+    "Calculando medias, porcentajes y correlaciones",
+    "Codificando y agrupando los datos en categorías y temas",
+    "Aplicando una prueba estadística a la hipótesis de trabajo del estudio",
+    "Contando cuántas veces aparece cada número"
+   ],
+   "correcta": 1,
+   "explicacion": "En lo cualitativo se codifican fragmentos de entrevistas y se agrupan en categorías."
+  },
+  {
+   "id": "p1-013",
+   "subtema": "1.1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuándo conviene un enfoque mixto?",
+   "opciones": [
+    "Cuando el investigador todavía no sabe qué enfoque le gusta más de los dos",
+    "Cuando hay poco tiempo y se quiere terminar más rápido",
+    "Cuando una sola ruta no alcanza para responder la pregunta completa",
+    "Cuando la muestra es pequeña y no se puede encuestar"
+   ],
+   "correcta": 2,
+   "explicacion": "Lo mixto combina números y significados porque la pregunta necesita los dos."
+  },
+  {
+   "id": "p1-014",
+   "subtema": "1.1.1",
+   "tipo": "caso",
+   "pregunta": "Primero se revisan los registros de dos mil usuarios; después se entrevista a diez para entender los números. ¿Qué diseño es?",
+   "opciones": [
+    "Mixto exploratorio secuencial",
+    "Mixto explicativo secuencial",
+    "Mixto convergente",
+    "Cualitativo con muestra grande"
+   ],
+   "correcta": 1,
+   "explicacion": "Primero los números y luego las palabras para explicarlos."
+  },
+  {
+   "id": "p1-015",
+   "subtema": "1.1.1",
+   "tipo": "caso",
+   "pregunta": "Primero se entrevista a ocho usuarios para descubrir qué les molesta; con eso se arma una encuesta para trescientos. ¿Qué diseño es?",
+   "opciones": [
+    "Mixto explicativo secuencial",
+    "Mixto convergente",
+    "Mixto exploratorio secuencial",
+    "Cuantitativo puro"
+   ],
+   "correcta": 2,
+   "explicacion": "Primero se explora con palabras y luego se mide con números lo que se encontró."
+  },
+  {
+   "id": "p1-016",
+   "subtema": "1.1.1",
+   "tipo": "caso",
+   "pregunta": "Al mismo tiempo se aplica una encuesta y se hacen entrevistas, y al final se comparan los resultados. ¿Qué diseño es?",
+   "opciones": [
+    "Mixto exploratorio secuencial",
+    "Mixto explicativo secuencial",
+    "Mixto convergente",
+    "Cualitativo de dos etapas"
+   ],
+   "correcta": 2,
+   "explicacion": "Las dos partes van en paralelo y se juntan al final."
+  },
+  {
+   "id": "p1-017",
+   "subtema": "1.1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es una metainferencia en un estudio mixto?",
+   "opciones": [
+    "La conclusión que integra lo cuantitativo y lo cualitativo",
+    "La hipótesis que se escribe antes de empezar la parte cuantitativa del estudio",
+    "El primer resultado que sale de la encuesta",
+    "La pregunta que se hace en la primera entrevista"
+   ],
+   "correcta": 0,
+   "explicacion": "Es la conclusión que solo se obtiene al juntar las dos partes."
+  },
+  {
+   "id": "p1-018",
+   "subtema": "1.1.1",
+   "tipo": "verdadero_falso",
+   "pregunta": "Un estudio mixto es simplemente hacer dos investigaciones separadas que nunca se comparan.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 1,
+   "explicacion": "Lo que lo hace mixto es la integración de los dos tipos de datos."
+  },
+  {
+   "id": "p1-019",
+   "subtema": "1.1.1",
+   "tipo": "caso",
+   "pregunta": "Una empresa ve en su analítica que las ventas bajaron y quiere saber por qué. ¿Qué combinación tiene sentido?",
+   "opciones": [
+    "Solo entrevistar al gerente, porque él es quien mejor conoce todo el negocio",
+    "Solo repetir la medición de ventas cada semana",
+    "Revisar los números y luego entrevistar a clientes para entender la causa",
+    "Cambiar el diseño del sitio sin revisar nada más"
+   ],
+   "correcta": 2,
+   "explicacion": "Los números dicen qué pasó; las entrevistas ayudan a entender por qué."
+  },
+  {
+   "id": "p1-020",
+   "subtema": "1.1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "En un diseño mixto, ¿qué decide el orden de las dos partes?",
+   "opciones": [
+    "Cuál de las dos partes es más fácil de hacer",
+    "El número de personas que tenga el grupo",
+    "Lo que la pregunta necesita saber primero",
+    "La herramienta de encuesta que tengas a la mano"
+   ],
+   "correcta": 2,
+   "explicacion": "Si primero necesitas explorar, empiezas con lo cualitativo; si necesitas explicar números, al revés."
+  },
+  {
+   "id": "p1-021",
+   "subtema": "1.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Por qué se dice que el proceso cuantitativo es secuencial?",
+   "opciones": [
+    "Porque cada etapa usa lo que dejó la anterior y no se brinca ninguna",
+    "Porque se puede empezar por cualquier etapa que el investigador prefiera elegir",
+    "Porque todas las etapas se hacen el mismo día",
+    "Porque solo tiene tres etapas que se repiten"
+   ],
+   "correcta": 0,
+   "explicacion": "Cada etapa depende de la anterior, aunque se puede regresar a ajustar."
+  },
+  {
+   "id": "p1-022",
+   "subtema": "1.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuáles son los tres momentos del proceso cuantitativo?",
+   "opciones": [
+    "Leer, copiar y entregar",
+    "Encuestar, publicar y corregir",
+    "Pensar, planear y hacer",
+    "Preguntar, opinar y decidir"
+   ],
+   "correcta": 2,
+   "explicacion": "Pensar (etapas uno a cuatro), planear (cinco a siete) y hacer (ocho a diez)."
+  },
+  {
+   "id": "p1-023",
+   "subtema": "1.2",
+   "tipo": "caso",
+   "pregunta": "¿En qué etapa se decide a quiénes y a cuántos vas a estudiar?",
+   "opciones": [
+    "Etapa dos, el planteamiento",
+    "Etapa cuatro, el alcance",
+    "Etapa siete, la muestra",
+    "Etapa nueve, el análisis"
+   ],
+   "correcta": 2,
+   "explicacion": "Definir a quiénes y a cuántos es la selección de la muestra."
+  },
+  {
+   "id": "p1-024",
+   "subtema": "1.2",
+   "tipo": "caso",
+   "pregunta": "Un estudiante diseña su cuestionario antes de tener su planteamiento. ¿Qué problema tiene?",
+   "opciones": [
+    "Ninguno, el orden de las etapas no importa",
+    "Que el cuestionario quedará demasiado corto para los participantes",
+    "Que tendrá que usar el enfoque cualitativo",
+    "No sabe todavía qué debe medir el cuestionario"
+   ],
+   "correcta": 3,
+   "explicacion": "El instrumento mide lo que dicen los objetivos y preguntas; sin ellos, no hay qué medir."
+  },
+  {
+   "id": "p1-025",
+   "subtema": "1.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué etapa viene justo después del planteamiento del problema?",
+   "opciones": [
+    "La recolección de los datos con el instrumento",
+    "La revisión de la literatura y el marco teórico",
+    "La selección de la muestra",
+    "El reporte de resultados"
+   ],
+   "correcta": 1,
+   "explicacion": "Etapa uno la idea, dos el planteamiento, tres la literatura."
+  },
+  {
+   "id": "p1-026",
+   "subtema": "1.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿En qué etapa se formulan las hipótesis y se definen las variables?",
+   "opciones": [
+    "Etapa uno",
+    "Etapa cinco",
+    "Etapa ocho",
+    "Etapa diez"
+   ],
+   "correcta": 1,
+   "explicacion": "Hipótesis y variables son la etapa cinco, al inicio del momento de planear."
+  },
+  {
+   "id": "p1-027",
+   "subtema": "1.2",
+   "tipo": "verdadero_falso",
+   "pregunta": "En el proceso cuantitativo se puede regresar a una etapa anterior para ajustarla.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Es secuencial, pero se puede volver atrás a corregir, por ejemplo el planteamiento."
+  },
+  {
+   "id": "p1-028",
+   "subtema": "1.2",
+   "tipo": "caso",
+   "pregunta": "El proceso de investigación se parece a un proyecto de software. ¿Con qué se corresponde el momento de «pensar»?",
+   "opciones": [
+    "Con la implementación del código en el servidor",
+    "Con las pruebas en producción",
+    "Con el análisis de requerimientos",
+    "Con el mantenimiento del sistema"
+   ],
+   "correcta": 2,
+   "explicacion": "Pensar es definir qué se quiere saber, como el análisis define qué debe hacer el sistema."
+  },
+  {
+   "id": "p1-029",
+   "subtema": "1.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuáles son las cuatro preguntas del embudo para delimitar un tema?",
+   "opciones": [
+    "Quién, cuánto, por qué y para qué",
+    "Cómo, cuánto, con qué y para quién",
+    "Qué exactamente, con quiénes, dónde y cuándo",
+    "Qué, por qué, cuánto cuesta, quién paga y para cuándo"
+   ],
+   "correcta": 2,
+   "explicacion": "Con esas cuatro preguntas el tema se cierra hasta poder investigarse."
+  },
+  {
+   "id": "p1-030",
+   "subtema": "1.3",
+   "tipo": "caso",
+   "pregunta": "¿Qué le falta a este tema? «El abandono del carrito de los clientes de una tienda en línea de Campeche.»",
+   "opciones": [
+    "El con quiénes",
+    "El cuándo",
+    "El qué",
+    "El dónde"
+   ],
+   "correcta": 1,
+   "explicacion": "Dice qué, con quiénes y dónde, pero no el periodo."
+  },
+  {
+   "id": "p1-031",
+   "subtema": "1.3",
+   "tipo": "caso",
+   "pregunta": "¿Qué le falta a este tema? «El uso de contraseñas débiles durante febrero de 2027.»",
+   "opciones": [
+    "Solo el cuándo",
+    "Solo el qué",
+    "Nada, ya está completo y se puede investigar",
+    "El con quiénes y el dónde"
+   ],
+   "correcta": 3,
+   "explicacion": "Tiene el qué y el cuándo, pero no dice de quiénes ni en qué lugar."
+  },
+  {
+   "id": "p1-032",
+   "subtema": "1.3",
+   "tipo": "caso",
+   "pregunta": "Una idea es muy interesante, pero no podrás conseguir los datos. ¿Qué criterio no cumple?",
+   "opciones": [
+    "Que sea novedosa para la comunidad",
+    "Que te motive durante el curso",
+    "Que sirva para algo",
+    "Que sea posible de estudiar"
+   ],
+   "correcta": 3,
+   "explicacion": "Sin acceso a los datos, el estudio no es viable."
+  },
+  {
+   "id": "p1-033",
+   "subtema": "1.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuál es un tema demasiado amplio para siete semanas?",
+   "opciones": [
+    "Los hábitos de contraseñas de los alumnos de octavo del ITES en febrero",
+    "El tiempo de carga de la página de una papelería en marzo",
+    "Los errores de captura en la plataforma escolar durante enero",
+    "La ciberseguridad en México"
+   ],
+   "correcta": 3,
+   "explicacion": "Un país entero y todo un campo de estudio no caben en un curso."
+  },
+  {
+   "id": "p1-034",
+   "subtema": "1.3",
+   "tipo": "verdadero_falso",
+   "pregunta": "Una idea puede ser novedosa aunque su tema ya se haya estudiado, si cambia el lugar o la población.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Estudiar algo conocido en otro lugar o con otra población sí aporta."
+  },
+  {
+   "id": "p1-035",
+   "subtema": "1.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿De dónde pueden salir las ideas de investigación?",
+   "opciones": [
+    "Solo de los artículos científicos más citados",
+    "De la experiencia, lecturas, conversaciones, observaciones y teorías",
+    "Solo de lo que sugiere el maestro de la materia al inicio del curso, nada más",
+    "Solo de los temas que están de moda en redes"
+   ],
+   "correcta": 1,
+   "explicacion": "Las ideas salen de muchas fuentes; lo importante es precisarlas."
+  },
+  {
+   "id": "p1-036",
+   "subtema": "1.3",
+   "tipo": "caso",
+   "pregunta": "«La contraseña de mi amigo Pedro el martes pasado.» ¿Qué problema tiene este tema?",
+   "opciones": [
+    "Es demasiado amplio para un curso",
+    "Le falta decir el cuándo",
+    "Está bien delimitado, tiene las cuatro partes y está listo para investigar",
+    "Es demasiado estrecho y no le sirve a nadie más"
+   ],
+   "correcta": 3,
+   "explicacion": "Un tema justo es pequeño para estudiarse, pero interesante para otros."
+  },
+  {
+   "id": "p1-037",
+   "subtema": "1.3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuáles son los cinco elementos del planteamiento del problema?",
+   "opciones": [
+    "Título, índice, introducción, desarrollo, conclusión y anexos del documento final",
+    "Hipótesis, variables, diseño, muestra y análisis",
+    "Objetivos, preguntas, justificación, viabilidad y deficiencias en el conocimiento",
+    "Tema, autores, fechas, páginas y referencias"
+   ],
+   "correcta": 2,
+   "explicacion": "Son los cinco elementos del paso dos de «Mi protocolo»."
+  },
+  {
+   "id": "p1-038",
+   "subtema": "1.3.1",
+   "tipo": "caso",
+   "pregunta": "¿Cuál objetivo está bien escrito?",
+   "opciones": [
+    "Conocer qué piensan todos los clientes de la tienda en línea de la papelería del centro",
+    "Saber si a los clientes les gusta comprar en internet en Campeche",
+    "Determinar en qué paso de la compra abandonan los clientes de la tienda en marzo",
+    "Entender mejor la tecnología que usan las tiendas en línea"
+   ],
+   "correcta": 2,
+   "explicacion": "Usa un verbo que se comprueba y los datos del tema."
+  },
+  {
+   "id": "p1-039",
+   "subtema": "1.3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Por qué «conocer» no sirve como verbo de un objetivo?",
+   "opciones": [
+    "Porque no se puede comprobar cuándo ya se logró",
+    "Porque es un verbo demasiado largo y difícil de escribir bien",
+    "Porque solo se usa en el enfoque cuantitativo",
+    "Porque no está en infinitivo"
+   ],
+   "correcta": 0,
+   "explicacion": "Un objetivo debe poder comprobarse: al final dices «sí, lo hice» o «no»."
+  },
+  {
+   "id": "p1-040",
+   "subtema": "1.3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué relación hay entre el objetivo general y los objetivos específicos?",
+   "opciones": [
+    "Los específicos repiten el general con otras palabras",
+    "Los específicos son los pasos para llegar al general",
+    "El general se escribe después de terminar el estudio",
+    "No tienen relación, cada uno es un estudio aparte"
+   ],
+   "correcta": 1,
+   "explicacion": "El general dice a dónde llegar; los específicos, cómo llegar."
+  },
+  {
+   "id": "p1-041",
+   "subtema": "1.3.1",
+   "tipo": "caso",
+   "pregunta": "¿Cuál es la mejor pregunta de investigación?",
+   "opciones": [
+    "¿Qué porcentaje de las sesiones usa la búsqueda y en qué dispositivos?",
+    "¿Los usuarios usan la búsqueda?",
+    "¿Les gusta la aplicación a los usuarios?",
+    "¿La búsqueda de la aplicación es buena o es mala para todos los usuarios?"
+   ],
+   "correcta": 0,
+   "explicacion": "No se responde con sí o no y dice qué se va a medir."
+  },
+  {
+   "id": "p1-042",
+   "subtema": "1.3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuántas preguntas de investigación conviene escribir?",
+   "opciones": [
+    "Una sola para todo el estudio, siempre",
+    "Tantas como se te ocurran, sin límite",
+    "Una por cada objetivo específico",
+    "Diez, que es el número que pide la norma"
+   ],
+   "correcta": 2,
+   "explicacion": "Cada objetivo específico se responde con su pregunta."
+  },
+  {
+   "id": "p1-043",
+   "subtema": "1.3.1",
+   "tipo": "caso",
+   "pregunta": "«Los resultados permitirán al dueño decidir qué parte del sistema corregir primero.» ¿Qué criterio de justificación es?",
+   "opciones": [
+    "Valor teórico",
+    "Utilidad metodológica del estudio",
+    "Relevancia social",
+    "Implicaciones prácticas"
+   ],
+   "correcta": 3,
+   "explicacion": "Ayuda a resolver un problema real y a tomar una decisión."
+  },
+  {
+   "id": "p1-044",
+   "subtema": "1.3.1",
+   "tipo": "caso",
+   "pregunta": "«Casi no hay datos de comercios del sureste de México sobre este tema.» ¿Qué criterio de justificación es?",
+   "opciones": [
+    "Implicaciones prácticas",
+    "Conveniencia",
+    "Valor teórico",
+    "Utilidad metodológica"
+   ],
+   "correcta": 2,
+   "explicacion": "Llena un hueco en el conocimiento."
+  },
+  {
+   "id": "p1-045",
+   "subtema": "1.3.1",
+   "tipo": "caso",
+   "pregunta": "Un estudiante escribe: «Elegí este tema porque me gustan los videojuegos». ¿Es una justificación?",
+   "opciones": [
+    "No, porque no dice para qué le sirve el estudio a otras personas",
+    "Sí, porque la motivación personal es lo más importante de todo el protocolo",
+    "Sí, porque explica el origen de la idea",
+    "No, porque los videojuegos no se pueden investigar"
+   ],
+   "correcta": 0,
+   "explicacion": "Gustarte el tema ayuda a elegirlo, pero la justificación explica su utilidad para otros."
+  },
+  {
+   "id": "p1-046",
+   "subtema": "1.3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué revisa la viabilidad de un estudio?",
+   "opciones": [
+    "Si el tema es el más interesante del grupo",
+    "Si el estudio ya se hizo en otro país",
+    "Si hay tiempo, dinero, acceso a los datos y permisos",
+    "Si el maestro está de acuerdo con la hipótesis que propone el estudiante"
+   ],
+   "correcta": 2,
+   "explicacion": "Un estudio viable se puede hacer con los recursos que tienes."
+  },
+  {
+   "id": "p1-047",
+   "subtema": "1.3.1",
+   "tipo": "verdadero_falso",
+   "pregunta": "Para estudiar los datos de un sistema de una empresa, basta con tener acceso técnico; no hace falta pedir permiso.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 1,
+   "explicacion": "Se necesita permiso y cuidar que no haya datos personales expuestos."
+  },
+  {
+   "id": "p1-048",
+   "subtema": "1.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Para qué sirve la revisión de la literatura?",
+   "opciones": [
+    "Para copiar la introducción de un artículo parecido y ahorrar mucho tiempo",
+    "Para llenar páginas del protocolo con citas",
+    "Para demostrar que el tema es muy fácil",
+    "Para saber qué ya se investigó, cómo se midió y qué falta por saber"
+   ],
+   "correcta": 3,
+   "explicacion": "Evita repetir estudios, enseña métodos y muestra el hueco."
+  },
+  {
+   "id": "p1-049",
+   "subtema": "1.3.2",
+   "tipo": "caso",
+   "pregunta": "¿Dónde buscarías fuentes confiables para tu marco teórico?",
+   "opciones": [
+    "Foros y grupos de redes sociales",
+    "Los primeros resultados de cualquier buscador",
+    "Videos cortos de tecnología",
+    "Redalyc, SciELO y Dialnet"
+   ],
+   "correcta": 3,
+   "explicacion": "Son bases con revistas académicas revisadas por expertos."
+  },
+  {
+   "id": "p1-050",
+   "subtema": "1.3.2",
+   "tipo": "caso",
+   "pregunta": "Encontraste en un blog de tecnología justo el dato que necesitas. ¿Qué haces?",
+   "opciones": [
+    "Lo tomo como pista y busco un artículo académico que lo respalde",
+    "Lo cito en mi marco teórico tal como aparece en el blog, con su enlace",
+    "Lo descarto y cambio de tema para no complicarme",
+    "Lo copio sin citar, porque un blog no tiene autor"
+   ],
+   "correcta": 0,
+   "explicacion": "Un blog no pasa por revisión de expertos; sirve como pista."
+  },
+  {
+   "id": "p1-051",
+   "subtema": "1.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "En una base de datos académica, ¿qué hace escribir \"comercio electrónico\" AND abandono?",
+   "opciones": [
+    "Busca cualquiera de las dos palabras por separado, aunque falte la otra",
+    "Busca la frase exacta y exige que aparezcan los dos conceptos",
+    "Ordena los resultados del más reciente al más antiguo",
+    "Excluye los artículos que hablen de abandono"
+   ],
+   "correcta": 1,
+   "explicacion": "Las comillas buscan la frase completa y AND une los conceptos."
+  },
+  {
+   "id": "p1-052",
+   "subtema": "1.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué campo de la ficha de lectura dice cómo usarás la fuente en tu protocolo?",
+   "opciones": [
+    "El hallazgo principal",
+    "La referencia en formato APA",
+    "Para qué me sirve",
+    "El método del estudio"
+   ],
+   "correcta": 2,
+   "explicacion": "Ese campo conecta la fuente con tu estudio."
+  },
+  {
+   "id": "p1-053",
+   "subtema": "1.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cómo se escribe bien un marco teórico?",
+   "opciones": [
+    "Organizado por ideas, juntando a los autores que coinciden",
+    "Poniendo un resumen de cada artículo, uno detrás del otro, en orden de fecha",
+    "Copiando las conclusiones de los artículos más citados",
+    "Con una sola fuente, para no confundir al lector"
+   ],
+   "correcta": 0,
+   "explicacion": "Se organiza por ideas y se escribe con palabras propias, citando a cada autor."
+  },
+  {
+   "id": "p1-054",
+   "subtema": "1.3.2",
+   "tipo": "caso",
+   "pregunta": "¿Cuál cita dentro del texto está en formato APA?",
+   "opciones": [
+    "(García, 2021)",
+    "(García Juan, página web, 2021)",
+    "[García - 21]",
+    "(Artículo de García del 2021)"
+   ],
+   "correcta": 0,
+   "explicacion": "En APA, la cita parentética lleva el apellido y el año."
+  },
+  {
+   "id": "p1-055",
+   "subtema": "1.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "En una referencia APA de un artículo de revista, ¿qué va en cursiva?",
+   "opciones": [
+    "El título completo del artículo y su subtítulo",
+    "El nombre del autor",
+    "El año de publicación",
+    "El nombre de la revista y su volumen"
+   ],
+   "correcta": 3,
+   "explicacion": "En APA séptima edición, la revista y el volumen van en cursiva."
+  },
+  {
+   "id": "p1-056",
+   "subtema": "1.3.2",
+   "tipo": "verdadero_falso",
+   "pregunta": "Si escribes una idea de un autor con tus propias palabras, ya no necesitas citarlo.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 1,
+   "explicacion": "Parafrasear también requiere cita: la idea sigue siendo del autor."
+  },
+  {
+   "id": "p1-057",
+   "subtema": "1.3.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuáles son los cuatro alcances de una investigación?",
+   "opciones": [
+    "Exploratorio, descriptivo, correlacional y explicativo",
+    "Corto, mediano, largo y permanente",
+    "Local, estatal, nacional, internacional y mundial",
+    "Teórico, práctico, técnico y social"
+   ],
+   "correcta": 0,
+   "explicacion": "Dicen hasta dónde quiere llegar el estudio."
+  },
+  {
+   "id": "p1-058",
+   "subtema": "1.3.3",
+   "tipo": "caso",
+   "pregunta": "«Relacionar el tiempo de carga de la página con el porcentaje de abandono.» ¿Qué alcance tiene?",
+   "opciones": [
+    "Descriptivo",
+    "Exploratorio",
+    "Explicativo",
+    "Correlacional"
+   ],
+   "correcta": 3,
+   "explicacion": "Mide dos variables y busca si van juntas."
+  },
+  {
+   "id": "p1-059",
+   "subtema": "1.3.3",
+   "tipo": "caso",
+   "pregunta": "«Evaluar el efecto de una capacitación en los errores de captura.» ¿Qué alcance tiene?",
+   "opciones": [
+    "Descriptivo",
+    "Explicativo",
+    "Exploratorio",
+    "Correlacional"
+   ],
+   "correcta": 1,
+   "explicacion": "Busca si la capacitación causa un cambio."
+  },
+  {
+   "id": "p1-060",
+   "subtema": "1.3.3",
+   "tipo": "caso",
+   "pregunta": "«Indagar cómo perciben los adultos mayores las aplicaciones de banca, tema casi sin estudiar en la región.» ¿Qué alcance tiene?",
+   "opciones": [
+    "Descriptivo",
+    "Exploratorio",
+    "Correlacional",
+    "Explicativo"
+   ],
+   "correcta": 1,
+   "explicacion": "Tema poco estudiado y verbo indagar: se abre camino."
+  },
+  {
+   "id": "p1-061",
+   "subtema": "1.3.3",
+   "tipo": "caso",
+   "pregunta": "«Determinar qué porcentaje de los estudiantes usa un asistente de inteligencia artificial para programar.» ¿Qué alcance tiene?",
+   "opciones": [
+    "Descriptivo",
+    "Exploratorio",
+    "Correlacional",
+    "Explicativo"
+   ],
+   "correcta": 0,
+   "explicacion": "Cuantifica cómo es algo, sin relacionar variables."
+  },
+  {
+   "id": "p1-062",
+   "subtema": "1.3.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué tipo de estudio no lleva hipótesis?",
+   "opciones": [
+    "El exploratorio",
+    "El correlacional",
+    "El explicativo",
+    "Todos llevan hipótesis siempre"
+   ],
+   "correcta": 0,
+   "explicacion": "Se sabe tan poco del tema que no hay base para pronosticar."
+  },
+  {
+   "id": "p1-063",
+   "subtema": "1.3.3",
+   "tipo": "caso",
+   "pregunta": "Un estudio encuentra que quienes usan más el asistente de inteligencia artificial tienen calificaciones más bajas. ¿Qué puede concluir?",
+   "opciones": [
+    "Que usar el asistente hace que los estudiantes aprendan menos",
+    "Que los estudiantes con calificaciones bajas no deberían programar",
+    "Que las dos cosas se relacionan, pero no que una cause la otra",
+    "Que el asistente debe prohibirse en todas las escuelas"
+   ],
+   "correcta": 2,
+   "explicacion": "Correlación no es causa: haría falta un estudio explicativo."
+  },
+  {
+   "id": "p1-064",
+   "subtema": "1.3.3",
+   "tipo": "caso",
+   "pregunta": "Los programadores con teclado mecánico cometen menos errores. ¿Qué explicación alternativa hay?",
+   "opciones": [
+    "Que los más experimentados son los que compran teclados mecánicos",
+    "Que el teclado mecánico corrige los errores de escritura automáticamente",
+    "Que los errores no se pueden medir en la programación",
+    "Que los teclados normales tienen las teclas en otro orden"
+   ],
+   "correcta": 0,
+   "explicacion": "Una tercera variable, la experiencia, podría explicar las dos cosas."
+  },
+  {
+   "id": "p1-065",
+   "subtema": "1.3.3",
+   "tipo": "verdadero_falso",
+   "pregunta": "En el protocolo se declara el alcance más alto al que llega el estudio.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Un estudio correlacional también describe, pero se declara correlacional."
+  }
+ ]
 }
