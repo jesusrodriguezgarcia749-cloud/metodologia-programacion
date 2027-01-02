@@ -232,13 +232,27 @@ function generarPIN() { return String(Math.floor(1000 + Math.random() * 9000)); 
 on('form-alumno', 'submit', agregarAlumno);
 on('btn-carga-masiva', 'click', cargaMasiva);
 
+// Limpia un renglón copiado de una lista (foto con «Copiar texto», Excel o PDF): quita el número de lista,
+// la matrícula y las columnas de más, y pasa a mayúsculas y minúsculas los nombres escritos todo en mayúsculas.
+const MINUS = new Set(['de', 'del', 'la', 'las', 'los', 'y', 'e', 'van', 'von', 'da', 'di']);
+function limpiarRenglonLista(r) {
+  if (/^\W*(n[oú]m?\.?|nombre|alumno|apellidos?|matr[ií]cula|lista)\b/i.test(String(r || '').trim()) && /nombre|alumno|apellido/i.test(r)) return '';
+  let t = String(r || '').split(/\t|\s\|\s?|\|/).map(x => x.trim()).filter(x => /[a-záéíóúñü]{2}/i.test(x)).sort((x, y) => y.length - x.length)[0] || '';
+  t = t.replace(/^[\s\d.\-–)°º#|:]+/, '').replace(/\b[A-Z]{0,4}\d[\dA-Z-]{3,}\b/g, '').replace(/[|_*•]+/g, ' ');
+  t = t.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ' .-]/g, ' ').replace(/\s+/g, ' ').trim();
+  t = t.split(' ').filter(w => w.replace(/[.'-]/g, '').length > 1 || /^[yeYE]$/.test(w)).join(' ');
+  if (t.split(' ').length < 2) return '';
+  if (t === t.toUpperCase()) t = t.toLowerCase().split(' ').map((w, i) => i && MINUS.has(w) ? w : w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  return t;
+}
+
 // Carga masiva: un nombre completo por renglón. Omite renglones vacíos y
 // nombres que ya existen en el grupo (mismo nombre, sin importar acentos).
 async function cargaMasiva() {
   if (!grupoActivo) { alert('Primero elige o crea un grupo.'); return; }
   const area = document.getElementById('carga-masiva-texto');
   const res = document.getElementById('carga-masiva-resultado');
-  const nombres = area.value.split(/\r?\n/).map(x => x.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  const nombres = [...new Set(area.value.split(/\r?\n/).map(limpiarRenglonLista).filter(Boolean))];
   if (nombres.length === 0) { alert('Pega al menos un nombre.'); return; }
   const btn = document.getElementById('btn-carga-masiva');
   btn.disabled = true; btn.textContent = 'Agregando…';
