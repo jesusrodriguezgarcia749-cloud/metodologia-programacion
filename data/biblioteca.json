@@ -1,3 +1,208 @@
 {
-  "fuentes": []
+ "fuentes": [
+  {
+   "autor": "Hernández Sampieri, R., Fernández, C. y Baptista, P.",
+   "titulo": "Metodología de la investigación · Capítulo 1 · Definiciones de los enfoques cuantitativo, cualitativo y mixto",
+   "anio": "2014",
+   "tipo": "Libro base del curso",
+   "tema": "1.1",
+   "descripcion": "Qué es investigar y en qué se distinguen las rutas cuantitativa y cualitativa. Consúltalo en páginas 2 a 21.",
+   "apa": "Hernández Sampieri, R., Fernández, C. y Baptista, P. (2014). *Metodología de la investigación* (6.ª ed.). McGraw-Hill."
+  },
+  {
+   "autor": "Hernández Sampieri, R., Fernández, C. y Baptista, P.",
+   "titulo": "Metodología de la investigación · Capítulo 1 · Las diez etapas del proceso cuantitativo",
+   "anio": "2014",
+   "tipo": "Libro base del curso",
+   "tema": "1.2",
+   "descripcion": "El proceso cuantitativo paso a paso, que sigue «Mi protocolo». Consúltalo en páginas 4 a 7 y figura 1.1.",
+   "apa": "Hernández Sampieri, R., Fernández, C. y Baptista, P. (2014). *Metodología de la investigación* (6.ª ed.). McGraw-Hill."
+  },
+  {
+   "autor": "Hernández Sampieri, R., Fernández, C. y Baptista, P.",
+   "titulo": "Metodología de la investigación · Capítulo 2 · La idea de investigación",
+   "anio": "2014",
+   "tipo": "Libro base del curso",
+   "tema": "1.3",
+   "descripcion": "De dónde salen las ideas y cómo se precisan hasta tener un tema delimitado. Consúltalo en páginas 22 a 31.",
+   "apa": "Hernández Sampieri, R., Fernández, C. y Baptista, P. (2014). *Metodología de la investigación* (6.ª ed.). McGraw-Hill."
+  },
+  {
+   "autor": "Hernández Sampieri, R., Fernández, C. y Baptista, P.",
+   "titulo": "Metodología de la investigación · Capítulo 3 · Planteamiento cuantitativo del problema",
+   "anio": "2014",
+   "tipo": "Libro base del curso",
+   "tema": "1.3.1",
+   "descripcion": "Objetivos, preguntas, justificación, viabilidad y deficiencias en el conocimiento. Consúltalo en páginas 34 a 52.",
+   "apa": "Hernández Sampieri, R., Fernández, C. y Baptista, P. (2014). *Metodología de la investigación* (6.ª ed.). McGraw-Hill."
+  },
+  {
+   "autor": "Hernández Sampieri, R., Fernández, C. y Baptista, P.",
+   "titulo": "Metodología de la investigación · Capítulo 4 · Desarrollo de la perspectiva teórica",
+   "anio": "2014",
+   "tipo": "Libro base del curso",
+   "tema": "1.3.2",
+   "descripcion": "Cómo revisar la literatura y construir el marco teórico. Consúltalo en páginas 58 a 83.",
+   "apa": "Hernández Sampieri, R., Fernández, C. y Baptista, P. (2014). *Metodología de la investigación* (6.ª ed.). McGraw-Hill."
+  },
+  {
+   "autor": "Hernández Sampieri, R., Fernández, C. y Baptista, P.",
+   "titulo": "Metodología de la investigación · Capítulo 5 · Definición del alcance de la investigación",
+   "anio": "2014",
+   "tipo": "Libro base del curso",
+   "tema": "1.3.3",
+   "descripcion": "Los alcances exploratorio, descriptivo, correlacional y explicativo. Consúltalo en páginas 88 a 99.",
+   "apa": "Hernández Sampieri, R., Fernández, C. y Baptista, P. (2014). *Metodología de la investigación* (6.ª ed.). McGraw-Hill."
+  },
+  {
+   "autor": "Hernández Sampieri, R., Fernández, C. y Baptista, P.",
+   "titulo": "Metodología de la investigación · Capítulo 6 · Formulación de hipótesis",
+   "anio": "2014",
+   "tipo": "Libro base del curso",
+   "tema": "2.3.1",
+   "descripcion": "Tipos de hipótesis, variables y sus definiciones conceptual y operacional. Consúltalo en páginas 102 a 122.",
+   "apa": "Hernández Sampieri, R., Fernández, C. y Baptista, P. (2014). *Metodología de la investigación* (6.ª ed.). McGraw-Hill."
+  },
+  {
+   "autor": "Hernández Sampieri, R., Fernández, C. y Baptista, P.",
+   "titulo": "Metodología de la investigación · Capítulo 7 · Concepción o elección del diseño de investigación",
+   "anio": "2014",
+   "tipo": "Libro base del curso",
+   "tema": "2.3.2",
+   "descripcion": "Diseños experimentales y no experimentales. Consúltalo en páginas 126 a 165.",
+   "apa": "Hernández Sampieri, R., Fernández, C. y Baptista, P. (2014). *Metodología de la investigación* (6.ª ed.). McGraw-Hill."
+  },
+  {
+   "autor": "Hernández Sampieri, R., Fernández, C. y Baptista, P.",
+   "titulo": "Metodología de la investigación · Capítulo 8 · Selección de la muestra",
+   "anio": "2014",
+   "tipo": "Libro base del curso",
+   "tema": "2.4",
+   "descripcion": "Población, muestras probabilísticas y no probabilísticas y su tamaño. Consúltalo en páginas 170 a 190.",
+   "apa": "Hernández Sampieri, R., Fernández, C. y Baptista, P. (2014). *Metodología de la investigación* (6.ª ed.). McGraw-Hill."
+  },
+  {
+   "autor": "Hernández Sampieri, R., Fernández, C. y Baptista, P.",
+   "titulo": "Metodología de la investigación · Capítulo 9 · Recolección de datos cuantitativos",
+   "anio": "2014",
+   "tipo": "Libro base del curso",
+   "tema": "2.5",
+   "descripcion": "Medir, confiabilidad y validez, el cuestionario, la escala de Likert y la prueba piloto. Consúltalo en páginas 196 a 250.",
+   "apa": "Hernández Sampieri, R., Fernández, C. y Baptista, P. (2014). *Metodología de la investigación* (6.ª ed.). McGraw-Hill."
+  },
+  {
+   "autor": "Hernández Sampieri, R., Fernández, C. y Baptista, P.",
+   "titulo": "Metodología de la investigación · Capítulo 10 · Análisis de los datos cuantitativos",
+   "anio": "2014",
+   "tipo": "Libro base del curso",
+   "tema": "3.1",
+   "descripcion": "Codificar, preparar la matriz de datos y tabular. Consúltalo en páginas 270 a 285.",
+   "apa": "Hernández Sampieri, R., Fernández, C. y Baptista, P. (2014). *Metodología de la investigación* (6.ª ed.). McGraw-Hill."
+  },
+  {
+   "autor": "Hernández Sampieri, R., Fernández, C. y Baptista, P.",
+   "titulo": "Metodología de la investigación · Capítulo 10 · Estadística descriptiva e inferencial",
+   "anio": "2014",
+   "tipo": "Libro base del curso",
+   "tema": "3.2",
+   "descripcion": "Medidas, gráficas, correlación y pruebas de hipótesis. Consúltalo en páginas 282 a 320.",
+   "apa": "Hernández Sampieri, R., Fernández, C. y Baptista, P. (2014). *Metodología de la investigación* (6.ª ed.). McGraw-Hill."
+  },
+  {
+   "autor": "Hernández Sampieri, R., Fernández, C. y Baptista, P.",
+   "titulo": "Metodología de la investigación · Capítulo 11 · El proyecto o la propuesta y el reporte",
+   "anio": "2014",
+   "tipo": "Libro base del curso",
+   "tema": "2.3",
+   "descripcion": "Las partes de una propuesta de investigación y del reporte de resultados. Consúltalo en páginas 334 a 360.",
+   "apa": "Hernández Sampieri, R., Fernández, C. y Baptista, P. (2014). *Metodología de la investigación* (6.ª ed.). McGraw-Hill."
+  },
+  {
+   "autor": "Hernández Sampieri, R., Fernández, C. y Baptista, P.",
+   "titulo": "Metodología de la investigación · Capítulo 12 · El inicio del proceso cualitativo",
+   "anio": "2014",
+   "tipo": "Libro base del curso",
+   "tema": "1.4",
+   "descripcion": "Planteamiento cualitativo, inmersión inicial y notas de campo. Consúltalo en páginas 356 a 376.",
+   "apa": "Hernández Sampieri, R., Fernández, C. y Baptista, P. (2014). *Metodología de la investigación* (6.ª ed.). McGraw-Hill."
+  },
+  {
+   "autor": "Hernández Sampieri, R., Fernández, C. y Baptista, P.",
+   "titulo": "Metodología de la investigación · Capítulo 14 · Análisis de los datos cualitativos",
+   "anio": "2014",
+   "tipo": "Libro base del curso",
+   "tema": "3.2.1",
+   "descripcion": "Codificar fragmentos, categorías, temas, saturación y rigor. Consúltalo en páginas 418 a 459.",
+   "apa": "Hernández Sampieri, R., Fernández, C. y Baptista, P. (2014). *Metodología de la investigación* (6.ª ed.). McGraw-Hill."
+  },
+  {
+   "autor": "Hernández Sampieri, R., Fernández, C. y Baptista, P.",
+   "titulo": "Metodología de la investigación · Capítulo 17 · Los métodos mixtos",
+   "anio": "2014",
+   "tipo": "Libro base del curso",
+   "tema": "1.1.1",
+   "descripcion": "Cuándo usar el enfoque mixto y sus diseños. Consúltalo en páginas 532 a 588.",
+   "apa": "Hernández Sampieri, R., Fernández, C. y Baptista, P. (2014). *Metodología de la investigación* (6.ª ed.). McGraw-Hill."
+  },
+  {
+   "autor": "American Psychological Association",
+   "titulo": "Publication manual of the American Psychological Association (7.ª ed.)",
+   "anio": "2020",
+   "tipo": "Manual de estilo",
+   "tema": "1.3.2",
+   "descripcion": "El manual oficial del estilo APA, séptima edición, que se usa en todo el curso para citar y hacer referencias. Lo básico está en el Curso APA de la plataforma.",
+   "apa": "American Psychological Association. (2020). *Publication manual of the American Psychological Association* (7.ª ed.). https://doi.org/10.1037/0000165-000",
+   "url": "https://apastyle.apa.org/"
+  },
+  {
+   "autor": "Universidad Autónoma del Estado de México",
+   "titulo": "Redalyc · Red de Revistas Científicas de América Latina y el Caribe, España y Portugal",
+   "anio": "En línea",
+   "tipo": "Base de datos académica",
+   "tema": "1.3.2",
+   "descripcion": "Revistas científicas de acceso abierto, muchas en español. Busca con palabras clave, comillas y AND, y filtra por años recientes.",
+   "apa": "",
+   "url": "https://www.redalyc.org/"
+  },
+  {
+   "autor": "SciELO",
+   "titulo": "SciELO México · Scientific Electronic Library Online",
+   "anio": "En línea",
+   "tipo": "Base de datos académica",
+   "tema": "1.3.2",
+   "descripcion": "Revistas académicas revisadas por expertos, de México e Iberoamérica. Útil para encontrar estudios de la región.",
+   "apa": "",
+   "url": "https://www.scielo.org.mx/"
+  },
+  {
+   "autor": "Universidad de La Rioja",
+   "titulo": "Dialnet",
+   "anio": "En línea",
+   "tipo": "Base de datos académica",
+   "tema": "1.3.2",
+   "descripcion": "Artículos, tesis y libros en español. Permite buscar por tema y por autor.",
+   "apa": "",
+   "url": "https://dialnet.unirioja.es/"
+  },
+  {
+   "autor": "Google",
+   "titulo": "Google Académico",
+   "anio": "En línea",
+   "tipo": "Buscador académico",
+   "tema": "1.3.2",
+   "descripcion": "Busca en muchas bases a la vez y muestra quién ha citado cada artículo. Revisa siempre que la fuente sea académica antes de usarla.",
+   "apa": "",
+   "url": "https://scholar.google.com/"
+  },
+  {
+   "autor": "Instituto Nacional de Estadística y Geografía (INEGI)",
+   "titulo": "Encuesta Nacional sobre Disponibilidad y Uso de Tecnologías de la Información en los Hogares (ENDUTIH)",
+   "anio": "En línea",
+   "tipo": "Datos oficiales",
+   "tema": "1.3.2",
+   "descripcion": "Datos oficiales sobre el uso de internet, celulares y computadoras en México. Sirve para justificar un problema con cifras confiables.",
+   "apa": "",
+   "url": "https://www.inegi.org.mx/programas/dutih/"
+  }
+ ]
 }

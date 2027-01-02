@@ -1,4 +1,5 @@
-// curso-apa-datos.js — Contenido del Curso de APA 7 (el mismo archivo en Epistemología y en Origen de las Cocinas).
+// curso-apa-datos.js — Contenido del Curso de APA 7. Los ejemplos inventados son de tecnología (Programación);
+// las obras reales (Bunge, Popper, Kuhn…) son clásicos de la metodología de la investigación.
 // Cada lección: secciones para leer (texto, regla con ejemplos, bien/mal) y ejercicios que se califican solos.
 // Tipos de ejercicio:
 //   opcion   { q, o: [...], c: índice correcto, x: explicación }
@@ -62,7 +63,7 @@ export const LECCIONES = [
         ['Uno', '(Bunge, 1960)', 'Bunge (1960)'],
         ['Dos (siempre los dos)', '(Carr y Kemmis, 1988)', 'Carr y Kemmis (1988)'],
         ['Tres o más (desde la primera vez)', '(Hernández Sampieri et al., 2014)', 'Hernández Sampieri et al. (2014)'],
-        ['Institución', '(Secretaría de Educación Pública [SEP], 2022); después (SEP, 2022)', 'La Secretaría de Educación Pública (SEP, 2022)'] ] },
+        ['Institución', '(Instituto Nacional de Estadística y Geografía [INEGI], 2024); después (INEGI, 2024)', 'El Instituto Nacional de Estadística y Geografía (INEGI, 2024)'] ] },
       { t: 'regla', h: 'Casos especiales', items: [
         '**Obra traducida o reeditada**: primero el año original y luego el de la edición que leíste: (Popper, 1934/2008). Solo en el texto.',
         '**Sin fecha**: (UNESCO, s. f.).',
@@ -73,14 +74,14 @@ export const LECCIONES = [
     ],
     ejercicios: [
       { tipo: 'opcion', q: '¿Cuál cita entre paréntesis está bien escrita?', o: ['(Bunge, 1960)', '(Bunge 1960)', '(Mario Bunge, 1960)', '(Bunge, M., 1960)'], c: 0, x: 'Apellido, **coma** y año. Sin nombre ni iniciales.' },
-      { tipo: 'opcion', q: 'Una obra de Ana Pérez, Luis Cauich y Rosa Uc (2021). ¿Cómo se cita la primera vez?', o: ['(Pérez et al., 2021)', '(Pérez, Cauich y Uc, 2021)', '(Pérez y otros, 2021)', '(Pérez, 2021)'], c: 0, x: 'Con **tres o más autores** se usa el primero y **et al.** desde la primera cita.' },
+      { tipo: 'opcion', q: 'Un artículo sobre pruebas de software de Ana Pérez, Luis Cauich y Rosa Uc (2021). ¿Cómo se cita la primera vez?', o: ['(Pérez et al., 2021)', '(Pérez, Cauich y Uc, 2021)', '(Pérez y otros, 2021)', '(Pérez, 2021)'], c: 0, x: 'Con **tres o más autores** se usa el primero y **et al.** desde la primera cita.' },
       { tipo: 'opcion', q: 'Una obra de dos autores, Carr y Kemmis (1988). ¿Cómo va en español?', o: ['(Carr y Kemmis, 1988)', '(Carr & Kemmis, 1988)', '(Carr et al., 1988)', '(Carr, Kemmis, 1988)'], c: 0, x: 'Dos autores van **siempre los dos**, unidos con **«y»** en un texto en español.' },
       { tipo: 'vf', q: 'La forma (Popper, 1934/2008) indica que la obra se publicó en 1934 y que leíste la edición de 2008.', v: true, x: 'Primero el año original y después el de tu edición.' },
       { tipo: 'error', q: 'Toca la parte que está mal en esta oración.', partes: ['Según', 'Thomas S. Kuhn', '(1962/2013),', 'la ciencia normal', 'trabaja dentro de un paradigma.'], mal: 1, x: 'En la cita narrativa va **solo el apellido**: Kuhn (1962/2013).' },
       { tipo: 'opcion', q: 'Citas dos obras en el mismo paréntesis. ¿Cuál es correcta?', o: ['(Bunge, 1960; Kuhn, 1962/2013)', '(Kuhn, 1962/2013; Bunge, 1960)', '(Bunge, 1960, Kuhn, 1962/2013)', '(Bunge y Kuhn, 1960, 2013)'], c: 0, x: 'En **orden alfabético** y separadas por **punto y coma**.' },
       { tipo: 'opcion', q: 'Una página de la UNESCO que no tiene fecha:', o: ['(UNESCO, s. f.)', '(UNESCO, sin fecha)', '(UNESCO)', '(UNESCO, 2024)'], c: 0, x: '**s. f.** = sin fecha. No inventes el año.' },
       { tipo: 'error', q: 'Toca la parte que está mal.', partes: ['La investigación-acción', 'busca transformar la práctica', '(Carr & Kemmis,', '1988).'], mal: 2, x: 'En español se escribe **«y»**: (Carr y Kemmis, 1988).' },
-      { tipo: 'opcion', q: 'Citas por primera vez un documento de la Secretaría de Educación Pública de 2022 y lo vas a citar varias veces. ¿Cómo empiezas?', o: ['(Secretaría de Educación Pública [SEP], 2022)', '(SEP, 2022)', '(Secretaría, 2022)', '(SEP [Secretaría de Educación Pública], 2022)'], c: 0, x: 'La primera vez, el nombre completo con la sigla entre **corchetes**; después, solo **(SEP, 2022)**.' },
+      { tipo: 'opcion', q: 'Citas por primera vez una encuesta del Instituto Nacional de Estadística y Geografía de 2024 y la vas a citar varias veces. ¿Cómo empiezas?', o: ['(Instituto Nacional de Estadística y Geografía [INEGI], 2024)', '(INEGI, 2024)', '(Instituto, 2024)', '(INEGI [Instituto Nacional de Estadística y Geografía], 2024)'], c: 0, x: 'La primera vez, el nombre completo con la sigla entre **corchetes**; después, solo **(INEGI, 2024)**.' },
       { tipo: 'vf', q: '«Et al.» se escribe en cursivas y sin punto.', v: false, x: 'Es abreviatura: **et al.** con punto y sin cursivas.' },
       { tipo: 'opcion', q: 'Citas dos libros de Morin publicados en 1999. ¿Cómo los distingues?', o: ['(Morin, 1999a) y (Morin, 1999b)', '(Morin, 1999) y (Morin, 1999)', '(Morin 1, 1999) y (Morin 2, 1999)', 'No se pueden citar los dos'], c: 0, x: 'Se agregan **letras** al año, y las mismas letras van en la lista de referencias.' },
     ] },
@@ -131,11 +132,11 @@ export const LECCIONES = [
       { t: 'formatos', h: 'Los formatos más usados', items: [
         ['Libro', 'Apellido, A. A. (año). *Título del libro en cursivas* (2.ª ed.). Editorial.', 'Bunge, M. (1960). *La ciencia, su método y su filosofía*. Siglo Veinte.'],
         ['Libro traducido o reeditado', 'Apellido, A. (año de tu edición). *Título* (N. Traductor, Trad.). Editorial. (Obra original publicada en año).', 'Popper, K. R. (2008). *La lógica de la investigación científica* (V. Sánchez de Zavala, Trad.). Tecnos. (Obra original publicada en 1934).'],
-        ['Capítulo de un libro con editores', 'Apellido, A. (año). Título del capítulo. En B. Apellido (Ed.), *Título del libro* (pp. 10-25). Editorial.', 'Cauich, L. (2020). La lectura en secundaria. En R. Uc (Ed.), *Leer en la escuela* (pp. 45-60). Editorial Ejemplo.'],
-        ['Artículo de revista', 'Apellido, A., y Apellido, B. (año). Título del artículo. *Nombre de la Revista*, *volumen*(número), páginas. https://doi.org/xxxx', 'Pérez, A., y Uc, R. (2021). Lectura en voz alta y comprensión. *Revista Ejemplo de Educación*, *12*(3), 45-60. https://doi.org/10.0000/ree.2021.123'],
-        ['Documento de una institución', 'Institución. (año). *Título del documento*. URL', 'Secretaría de Educación Pública. (2022). *Plan de estudio para la educación preescolar, primaria y secundaria 2022*. https://…'],
+        ['Capítulo de un libro con editores', 'Apellido, A. (año). Título del capítulo. En B. Apellido (Ed.), *Título del libro* (pp. 10-25). Editorial.', 'Cauich, L. (2020). La usabilidad en aplicaciones escolares. En R. Uc (Ed.), *Diseñar software educativo* (pp. 45-60). Editorial Ejemplo.'],
+        ['Artículo de revista', 'Apellido, A., y Apellido, B. (año). Título del artículo. *Nombre de la Revista*, *volumen*(número), páginas. https://doi.org/xxxx', 'Pérez, A., y Uc, R. (2021). Tiempo de carga y abandono en tiendas en línea. *Revista Ejemplo de Computación*, *12*(3), 45-60. https://doi.org/10.0000/rec.2021.123'],
+        ['Documento de una institución', 'Institución. (año). *Título del documento*. URL', 'Instituto Nacional de Estadística y Geografía. (2024). *Encuesta Nacional sobre Disponibilidad y Uso de Tecnologías de la Información en los Hogares (ENDUTIH) 2023*. https://…'],
         ['Página web', 'Autor u organización. (año, día de mes). *Título de la página*. Nombre del sitio. URL', 'UNESCO. (s. f.). *Título de la página*. https://…'],
-        ['Tesis', 'Apellido, A. (año). *Título de la tesis* [Tesis de licenciatura, Institución]. Repositorio. URL', 'Ramírez, J. (2019). *La tutoría en tercero de secundaria* [Tesis de licenciatura, Universidad Ejemplo]. Repositorio institucional. https://…'],
+        ['Tesis', 'Apellido, A. (año). *Título de la tesis* [Tesis de licenciatura, Institución]. Repositorio. URL', 'Ramírez, J. (2019). *Seguridad de las contraseñas en estudiantes universitarios* [Tesis de licenciatura, Universidad Ejemplo]. Repositorio institucional. https://…'],
         ['Video', 'Canal. (año, día de mes). *Título del video* [Video]. YouTube. URL', 'Canal Ejemplo. (2023, 5 de mayo). *Cómo citar en APA* [Video]. YouTube. https://…'],
         ['Inteligencia artificial', 'Empresa. (año). *Nombre de la herramienta* (versión) [Modelo de lenguaje extenso]. URL', 'OpenAI. (2024). *ChatGPT* (versión GPT-4o) [Modelo de lenguaje extenso]. https://chatgpt.com'] ] },
       { t: 'regla', h: 'Detalles que se pierden', items: [
@@ -148,13 +149,13 @@ export const LECCIONES = [
     ejercicios: [
       { tipo: 'ordenar', q: 'Ordena las partes de esta referencia de libro.', partes: ['Bunge, M.', '(1960).', '*La ciencia, su método y su filosofía*.', 'Siglo Veinte.'], x: '**Quién, cuándo, qué, dónde.**' },
       { tipo: 'ordenar', q: 'Ordena esta referencia de un libro traducido.', partes: ['Popper, K. R.', '(2008).', '*La lógica de la investigación científica*', '(V. Sánchez de Zavala, Trad.).', 'Tecnos.', '(Obra original publicada en 1934).'], x: 'El año original va **al final**, no junto al otro año.' },
-      { tipo: 'error', q: 'Toca la parte que está mal en esta referencia de artículo.', partes: ['Pérez, A., y Uc, R.', '(2021).', 'Lectura en voz alta y comprensión.', '*Revista Ejemplo de Educación*,', '*12*(3), 45-60.', 'https://doi.org/10.0000/ree.2021.123.'], mal: 5, x: 'El **DOI no lleva punto final**.' },
+      { tipo: 'error', q: 'Toca la parte que está mal en esta referencia de artículo.', partes: ['Pérez, A., y Uc, R.', '(2021).', 'Tiempo de carga y abandono en tiendas en línea.', '*Revista Ejemplo de Computación*,', '*12*(3), 45-60.', 'https://doi.org/10.0000/rec.2021.123.'], mal: 5, x: 'El **DOI no lleva punto final**.' },
       { tipo: 'error', q: 'Toca la parte que está mal.', partes: ['Kuhn, T. S.', '(1962/2013).', '*La estructura de las revoluciones científicas*', '(4.ª ed.).', 'Fondo de Cultura Económica.'], mal: 1, x: 'En la lista va **un solo año**, el de tu edición: (2013). Al final: (Obra original publicada en 1962).' },
       { tipo: 'opcion', q: 'En la referencia de un artículo de revista, ¿qué va en cursivas?', o: ['El nombre de la revista y el volumen', 'El título del artículo', 'Solo el número', 'Nada'], c: 0, x: '*Nombre de la Revista*, *volumen*(número).' },
       { tipo: 'vf', q: 'En APA 7 ya no se escribe la ciudad de la editorial.', v: true, x: 'Antes: «México: Siglo XXI». Ahora: «Siglo XXI».' },
       { tipo: 'error', q: 'Toca la parte que está mal.', partes: ['Freire, P.', '(2005).', '*Pedagogía del oprimido*', '(2.ª ed.).', 'México: Siglo XXI.', '(Obra original publicada en 1970).'], mal: 4, x: 'En APA 7 **no va la ciudad**: solo «Siglo XXI.»' },
       { tipo: 'opcion', q: '¿Cómo va el autor?', o: ['Kuhn, T. S.', 'Thomas S. Kuhn', 'Kuhn, Thomas S.', 'KUHN, T.'], c: 0, x: '**Apellido, iniciales** con punto y espacio.' },
-      { tipo: 'ordenar', q: 'Ordena esta referencia de un capítulo en un libro con editor.', partes: ['Cauich, L.', '(2020).', 'La lectura en secundaria.', 'En R. Uc (Ed.),', '*Leer en la escuela*', '(pp. 45-60).', 'Editorial Ejemplo.'], x: 'El capítulo sin cursivas; el libro con cursivas y las páginas del capítulo.' },
+      { tipo: 'ordenar', q: 'Ordena esta referencia de un capítulo en un libro con editor.', partes: ['Cauich, L.', '(2020).', 'La usabilidad en aplicaciones escolares.', 'En R. Uc (Ed.),', '*Diseñar software educativo*', '(pp. 45-60).', 'Editorial Ejemplo.'], x: 'El capítulo sin cursivas; el libro con cursivas y las páginas del capítulo.' },
       { tipo: 'opcion', q: 'Usaste ChatGPT y lo declaras. ¿Cuál referencia sigue el formato de APA?', o: ['OpenAI. (2024). *ChatGPT* (versión GPT-4o) [Modelo de lenguaje extenso]. https://chatgpt.com', 'ChatGPT. (2024). Respuesta a mi pregunta. Internet.', 'Inteligencia artificial (2024). chatgpt.com', 'No se puede poner en referencias'], c: 0, x: 'El autor es la **empresa** que la desarrolló, con la versión y la descripción entre corchetes.' },
       { tipo: 'vf', q: 'En APA 7 se escribe «Recuperado de» antes de la URL.', v: false, x: 'Ya no: basta la **URL**.' },
     ] },

@@ -385,5 +385,138 @@
    }
   ]
  },
- "rubricas": []
+ "rubricas": [
+  {
+   "id": "protocolo",
+   "nombre": "Protocolo de investigación (entrega final, 17 de febrero)",
+   "criterios": [
+    [
+     "Tema y planteamiento",
+     "Tema delimitado con qué, con quiénes, dónde y cuándo; objetivos con verbos que se comprueban; una pregunta por objetivo específico; justificación con dos o tres criterios y viabilidad real.",
+     "Tiene todos los elementos, pero algún objetivo usa un verbo débil o alguna pregunta se responde con sí o no.",
+     "Falta algún elemento del planteamiento o el tema sigue siendo amplio."
+    ],
+    [
+     "Marco teórico",
+     "Al menos cinco fuentes académicas, organizadas por ideas, con palabras propias y terminando en lo que falta saber.",
+     "Usa fuentes académicas, pero escribe autor por autor o le falta señalar el hueco.",
+     "Menos de tres fuentes, fuentes no académicas o texto copiado."
+    ],
+    [
+     "Alcance e hipótesis",
+     "El alcance corresponde al verbo del objetivo; la hipótesis y su nula son medibles, o explica por qué el estudio no lleva.",
+     "El alcance es correcto, pero la hipótesis es poco precisa o falta la nula.",
+     "El alcance no corresponde al objetivo o la hipótesis no se puede medir."
+    ],
+    [
+     "Variables y diseño",
+     "Variables bien identificadas, con definición conceptual citada y operacional; el diseño cuadra con la hipótesis.",
+     "Variables correctas, pero alguna definición es vaga o el diseño se justifica poco.",
+     "Variables confundidas o un diseño que no puede poner a prueba la hipótesis."
+    ],
+    [
+     "Muestra",
+     "Define unidad de análisis y población; el tamaño y el tipo de muestra son adecuados y explica cómo elegirá.",
+     "Define la muestra, pero el tamaño o la forma de elegir no quedan claros.",
+     "No define la población o la muestra no corresponde al problema."
+    ],
+    [
+     "Instrumento y prueba piloto",
+     "Cada pregunta sale de una variable; sin preguntas dobles ni inducidas; incluye los cambios de la prueba piloto.",
+     "El instrumento es adecuado, pero tiene alguna pregunta con errores o no muestra los cambios del piloto.",
+     "El instrumento no mide las variables o no se probó."
+    ],
+    [
+     "Formato APA y redacción",
+     "Todo en futuro, con citas y referencias en APA séptima edición sin errores y buena ortografía.",
+     "Pocos errores de APA, de tiempo verbal o de ortografía.",
+     "Muchos errores de formato y redacción, o citas sin referencia."
+    ]
+   ]
+  },
+  {
+   "id": "cuadros",
+   "nombre": "Tareas en equipo y cuadros individuales de clase",
+   "criterios": [
+    [
+     "Completo",
+     "Todas las filas y columnas llenas, y guardado a tiempo con el botón Guardar.",
+     "Falta una o dos celdas, o se guardó tarde.",
+     "Faltan varias celdas o no se guardó."
+    ],
+    [
+     "Uso de los conceptos",
+     "Aplica con precisión lo del compendio y las diapositivas del día.",
+     "Usa los conceptos, con algunas imprecisiones.",
+     "No usa los conceptos o los confunde."
+    ],
+    [
+     "Con sus propios temas",
+     "Cada columna trabaja el tema o la variable real de un integrante.",
+     "Algunas celdas son genéricas o se parecen demasiado al ejemplo guía.",
+     "Copia el ejemplo guía o escribe sobre un tema que no es suyo."
+    ],
+    [
+     "Redacción",
+     "Frases claras, con buena ortografía y con palabras propias.",
+     "Se entiende, con algunos errores.",
+     "Difícil de entender o texto copiado."
+    ]
+   ]
+  },
+  {
+   "id": "autogestiva",
+   "nombre": "Clases autogestivas (una cada semana)",
+   "criterios": [
+    [
+     "Estaciones terminadas",
+     "Termina todas las estaciones antes del cierre del martes a las once cincuenta y nueve de la noche.",
+     "Le faltan una o dos estaciones.",
+     "Le faltan tres o más estaciones."
+    ],
+    [
+     "Lectura y lecciones",
+     "Lee los apartados completos y acierta la mayoría de las preguntas al primer intento.",
+     "Termina la lectura y las lecciones, pero con muchos intentos.",
+     "No termina la lectura o las lecciones."
+    ],
+    [
+     "Actividad escrita y red conceptual",
+     "Responde con su propio tema, con detalle y sin copiar los ejemplos guía.",
+     "Responde, pero de forma breve o general.",
+     "Respuestas vacías, copiadas o que no tienen que ver con su tema."
+    ],
+    [
+     "Boleto de salida",
+     "Las tres respuestas son reflexivas y tienen al menos quince palabras cada una.",
+     "Responde las tres, pero alguna es muy breve.",
+     "Falta alguna respuesta o no reflexiona."
+    ]
+   ]
+  },
+  {
+   "id": "protocolo-avance",
+   "nombre": "Avance semanal en «Mi protocolo»",
+   "criterios": [
+    [
+     "Pasos de la semana",
+     "Completa los pasos que pide la clase y la autogestiva de la semana.",
+     "Completa la mayoría de los pasos.",
+     "No avanza en la semana."
+    ],
+    [
+     "Coherencia",
+     "Lo nuevo corresponde con lo anterior: el diseño con la hipótesis, la muestra con el problema.",
+     "Hay alguna incoherencia menor entre pasos.",
+     "Los pasos no tienen relación entre sí."
+    ],
+    [
+     "Correcciones",
+     "Atiende los comentarios del maestro y de la plataforma.",
+     "Atiende algunos comentarios.",
+     "Ignora los comentarios."
+    ]
+   ]
+  }
+ ]
 }

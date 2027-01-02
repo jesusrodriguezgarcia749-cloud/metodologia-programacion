@@ -31,6 +31,7 @@ function tarjetaFuente(f) {
       <p class="biblio-autor">${escaparHTML(f.autor)}</p>
       <p class="biblio-desc">${escaparHTML(f.descripcion)}</p>
       ${f.apa ? `<div class="biblio-apa"><span class="biblio-apa-tag">Referencia APA 7</span><p>${apaHTML(f.apa)}</p><button type="button" class="biblio-copiar" data-apa="${escaparHTML(f.apa.replace(/\*/g, '')).replace(/"/g, '&quot;')}">Copiar referencia</button></div>` : ''}
+      ${f.url ? `<a class="biblio-link" href="${escaparHTML(f.url)}" target="_blank" rel="noopener">Abrir la fuente ↗</a>` : ''}
       <a class="biblio-link" href="tema.html?id=${encodeURIComponent(f.tema)}">Ver en el compendio (Tema ${escaparHTML(temaDe(f.tema))}) →</a>
     </article>`;
 }
@@ -54,7 +55,7 @@ function render() {
 
 function renderFiltros() {
   const cont = document.getElementById('biblio-filtros');
-  const temas = ['todos', ...Array.from({ length: 1 }, (_, i) => String(i + 1))];
+  const temas = ['todos', ...Array.from({ length: 3 }, (_, i) => String(i + 1))];
   const etiquetas = { todos: 'Todas' };
   temas.slice(1).forEach(t => { etiquetas[t] = `Tema ${t}`; });
 
