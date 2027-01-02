@@ -152,7 +152,7 @@ function filaRubro(nombre, pts, tope, extra) {
 // Texto de apoyo del rubro Tareas: cuántas entregó de cuántas hay en el
 // parcial, y el promedio ya calculado sobre ese total.
 function textoTareas(r) {
-  if (!r.esperadas) return 'sin tareas registradas';
+  if (!r.esperadas) return 'todavía no hay tareas que cuenten: mientras tanto se muestra completo';
   const prom = r.promedio === null ? 0 : r.promedio;
   return `${r.entregadas} de ${r.esperadas} entregadas · prom. ${prom.toFixed(1)}/10`;
 }
