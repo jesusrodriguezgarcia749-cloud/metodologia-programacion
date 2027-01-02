@@ -1,0 +1,293 @@
+{
+ "bloque": "Etapa tres: la literatura, el marco teórico y el formato APA",
+ "reactivos": [
+  {
+   "id": "pm6-001",
+   "subtema": "1.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Para qué sirve la revisión de la literatura?",
+   "opciones": [
+    "Para copiar la introducción de un artículo parecido",
+    "Para llenar páginas con citas",
+    "Para saber qué ya se investigó, cómo se midió y qué falta por saber",
+    "Para demostrar que el tema es fácil"
+   ],
+   "correcta": 2,
+   "explicacion": "Evita repetir, enseña métodos y muestra el hueco."
+  },
+  {
+   "id": "pm6-002",
+   "subtema": "1.3.2",
+   "tipo": "caso",
+   "pregunta": "¿Dónde buscarías fuentes confiables para tu marco teórico?",
+   "opciones": [
+    "Redalyc, SciELO y Dialnet",
+    "Foros y grupos de redes sociales",
+    "Los primeros resultados de cualquier buscador",
+    "Videos cortos de tecnología"
+   ],
+   "correcta": 0,
+   "explicacion": "Bases con revistas académicas revisadas por expertos."
+  },
+  {
+   "id": "pm6-003",
+   "subtema": "1.3.2",
+   "tipo": "caso",
+   "pregunta": "Encontraste en un blog de tecnología justo el dato que necesitas. ¿Qué haces?",
+   "opciones": [
+    "Lo tomo como pista y busco un artículo académico que lo respalde",
+    "Lo cito tal como aparece en el blog",
+    "Lo descarto y cambio de tema",
+    "Lo copio sin citar"
+   ],
+   "correcta": 0,
+   "explicacion": "Un blog no pasa por revisión de expertos; sirve como pista."
+  },
+  {
+   "id": "pm6-004",
+   "subtema": "1.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué hace escribir \"comercio electrónico\" AND abandono en una base académica?",
+   "opciones": [
+    "Busca cualquiera de las dos palabras",
+    "Ordena los resultados por fecha",
+    "Excluye los artículos sobre abandono",
+    "Busca la frase exacta y exige que aparezcan los dos conceptos"
+   ],
+   "correcta": 3,
+   "explicacion": "Comillas: frase exacta; AND: los dos conceptos."
+  },
+  {
+   "id": "pm6-005",
+   "subtema": "1.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué campo de la ficha de lectura dice cómo usarás la fuente?",
+   "opciones": [
+    "El hallazgo principal",
+    "La referencia APA",
+    "Para qué me sirve",
+    "El método del estudio"
+   ],
+   "correcta": 2,
+   "explicacion": "Conecta la fuente con tu estudio."
+  },
+  {
+   "id": "pm6-006",
+   "subtema": "1.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cómo se escribe bien un marco teórico?",
+   "opciones": [
+    "Un resumen de cada artículo, uno tras otro",
+    "Copiando las conclusiones más citadas",
+    "Con una sola fuente",
+    "Organizado por ideas, juntando a los autores que coinciden"
+   ],
+   "correcta": 3,
+   "explicacion": "Por ideas, con palabras propias y citando."
+  },
+  {
+   "id": "pm6-007",
+   "subtema": "1.3.2",
+   "tipo": "caso",
+   "pregunta": "¿Cuál cita dentro del texto está en formato APA?",
+   "opciones": [
+    "(García, 2021)",
+    "(García Juan, página web, 2021)",
+    "[García - 21]",
+    "(Artículo de García del 2021)"
+   ],
+   "correcta": 0,
+   "explicacion": "Apellido y año."
+  },
+  {
+   "id": "pm6-008",
+   "subtema": "1.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "En una referencia APA de un artículo, ¿qué va en cursiva?",
+   "opciones": [
+    "El título del artículo",
+    "El nombre de la revista y su volumen",
+    "El nombre del autor",
+    "El año"
+   ],
+   "correcta": 1,
+   "explicacion": "En APA séptima edición."
+  },
+  {
+   "id": "pm6-009",
+   "subtema": "1.3.2",
+   "tipo": "verdadero_falso",
+   "pregunta": "Si escribes una idea de un autor con tus propias palabras, ya no necesitas citarlo.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 1,
+   "explicacion": "Parafrasear también requiere cita."
+  },
+  {
+   "id": "pm6-010",
+   "subtema": "1.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es el marco teórico?",
+   "opciones": [
+    "Las definiciones, estudios previos e ideas que dan sentido a tu estudio",
+    "La lista de referencias al final",
+    "El resumen del protocolo",
+    "Los resultados del estudio"
+   ],
+   "correcta": 0,
+   "explicacion": "Se construye con la literatura."
+  },
+  {
+   "id": "pm6-011",
+   "subtema": "1.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cómo se buscan fuentes en una base académica?",
+   "opciones": [
+    "Escribiendo la pregunta completa",
+    "Con una sola letra",
+    "Sin palabras, solo por fecha",
+    "Con dos o tres palabras clave, no con frases largas"
+   ],
+   "correcta": 3,
+   "explicacion": "Palabras clave del tema."
+  },
+  {
+   "id": "pm6-012",
+   "subtema": "1.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es una fuente primaria?",
+   "opciones": [
+    "Un resumen de varios estudios",
+    "Una enciclopedia",
+    "La que presenta los datos o resultados originales de un estudio",
+    "Un blog que comenta un artículo"
+   ],
+   "correcta": 2,
+   "explicacion": "El artículo del estudio original."
+  },
+  {
+   "id": "pm6-013",
+   "subtema": "1.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cómo se cita un artículo de dos autores entre paréntesis?",
+   "opciones": [
+    "(García et al., 2022)",
+    "(García y López, 2022)",
+    "(García, López, 2022, p.)",
+    "[García y López]"
+   ],
+   "correcta": 1,
+   "explicacion": "Con dos autores se escriben los dos."
+  },
+  {
+   "id": "pm6-014",
+   "subtema": "1.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué lleva una cita textual en APA además del autor y el año?",
+   "opciones": [
+    "El título completo",
+    "La editorial",
+    "El DOI",
+    "El número de página"
+   ],
+   "correcta": 3,
+   "explicacion": "(García, 2021, p. 34)."
+  },
+  {
+   "id": "pm6-015",
+   "subtema": "1.3.2",
+   "tipo": "verdadero_falso",
+   "pregunta": "Los asistentes de inteligencia artificial pueden inventar referencias que no existen.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Si no la encuentras, no la uses."
+  },
+  {
+   "id": "pm6-016",
+   "subtema": "1.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cómo se ordenan las referencias al final?",
+   "opciones": [
+    "Por fecha, de la más nueva a la más vieja",
+    "En el orden en que se citaron",
+    "En orden alfabético por el apellido del primer autor",
+    "Por tamaño"
+   ],
+   "correcta": 2,
+   "explicacion": "Alfabético, con sangría francesa."
+  },
+  {
+   "id": "pm6-017",
+   "subtema": "1.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué conviene hacer al final del marco teórico?",
+   "opciones": [
+    "Repetir todo lo anterior",
+    "Señalar lo que falta saber: el hueco de tu estudio",
+    "Poner la hipótesis nula",
+    "Escribir las conclusiones"
+   ],
+   "correcta": 1,
+   "explicacion": "Así se conecta con tu aporte."
+  },
+  {
+   "id": "pm6-018",
+   "subtema": "1.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es el DOI de un artículo?",
+   "opciones": [
+    "El nombre de la revista",
+    "El número de páginas",
+    "Un identificador único y permanente del artículo",
+    "El país del autor"
+   ],
+   "correcta": 2,
+   "explicacion": "Permite encontrar el artículo siempre."
+  },
+  {
+   "id": "pm6-019",
+   "subtema": "1.3.2",
+   "tipo": "verdadero_falso",
+   "pregunta": "Una enciclopedia que cualquiera puede editar sirve para ubicarte, pero no se cita en el marco teórico.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Se usan sus referencias como pistas."
+  },
+  {
+   "id": "pm6-020",
+   "subtema": "1.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué conviene leer primero de un artículo para decidir si te sirve?",
+   "opciones": [
+    "Las referencias",
+    "Los agradecimientos",
+    "Los anexos",
+    "El resumen"
+   ],
+   "correcta": 3,
+   "explicacion": "El resumen dice de qué trata."
+  },
+  {
+   "id": "pm6-021",
+   "subtema": "1.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es una ficha de lectura?",
+   "opciones": [
+    "La lista de referencias final",
+    "El índice del protocolo",
+    "Una encuesta",
+    "El registro de los datos clave de cada fuente: referencia, objetivo, método, hallazgo y uso"
+   ],
+   "correcta": 3,
+   "explicacion": "Se hace una por fuente útil."
+  }
+ ]
+}

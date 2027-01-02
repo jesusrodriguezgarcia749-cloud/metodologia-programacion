@@ -346,6 +346,16 @@
       <button id="btn-guardar-examenes-abiertos" class="btn btn-primary btn-block">Guardar</button>
       <p id="abiertos-msg" class="save-msg" hidden></p>
     </div>
+    <div class="bloques-activos-card">
+      <h3 class="section-title" style="margin-top:0;">Banco de preguntas</h3>
+      <p class="field-hint">Descarga en Word todas las preguntas, con la respuesta correcta marcada y su explicación. Cada pregunta de Actividades aparece junto a su gemela del examen.</p>
+      <div class="banco-botones" style="display:flex;flex-wrap:wrap;gap:.5rem;">
+        <button type="button" class="btn btn-primary" data-banco="todo">⬇ Descargar banco completo (Word)</button>
+        <button type="button" class="btn" data-banco="p1">Solo Parcial 1</button>
+        <button type="button" class="btn" data-banco="final">Solo Examen Final</button>
+      </div>
+      <p id="banco-msg" class="save-msg" hidden></p>
+    </div>
     <label for="enlinea-parcial" class="field-label">Ver intentos de</label>
     <select id="enlinea-parcial">
       <option value="diag">Examen Diagnóstico</option>
@@ -460,6 +470,6 @@
 <script src="js/vendor/qrcode.js"></script>
 <script src="js/app.js?v=2026120102"></script>
 <div id="jv-proy" class="qr-proyeccion jv-proy" hidden role="dialog" aria-label="Ranking del juego"></div>
-<script type="module" src="js/admin.js?v=2027010208"></script>
+<script type="module" src="js/admin.js?v=2027010209"></script>
 </body>
 </html>

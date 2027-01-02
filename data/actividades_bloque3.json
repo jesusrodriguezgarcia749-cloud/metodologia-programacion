@@ -1,0 +1,279 @@
+{
+ "bloque": "La investigación social cuantitativa y sus diez etapas",
+ "reactivos": [
+  {
+   "id": "pm3-001",
+   "subtema": "1.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Por qué se dice que el proceso cuantitativo es secuencial?",
+   "opciones": [
+    "Porque se puede empezar por cualquier etapa",
+    "Porque cada etapa usa lo que dejó la anterior y no se brinca ninguna",
+    "Porque todas las etapas se hacen el mismo día",
+    "Porque solo tiene tres etapas que se repiten"
+   ],
+   "correcta": 1,
+   "explicacion": "Cada etapa depende de la anterior, aunque se puede regresar a ajustar."
+  },
+  {
+   "id": "pm3-002",
+   "subtema": "1.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuáles son los tres momentos del proceso cuantitativo?",
+   "opciones": [
+    "Leer, copiar y entregar",
+    "Encuestar, publicar y corregir",
+    "Preguntar, opinar y decidir",
+    "Pensar, planear y hacer"
+   ],
+   "correcta": 3,
+   "explicacion": "Pensar: etapas uno a cuatro; planear: cinco a siete; hacer: ocho a diez."
+  },
+  {
+   "id": "pm3-003",
+   "subtema": "1.2",
+   "tipo": "caso",
+   "pregunta": "¿En qué etapa se decide a quiénes y a cuántos vas a estudiar?",
+   "opciones": [
+    "Etapa dos, el planteamiento",
+    "Etapa cuatro, el alcance",
+    "Etapa nueve, el análisis",
+    "Etapa siete, la muestra"
+   ],
+   "correcta": 3,
+   "explicacion": "Definir a quiénes y a cuántos es la muestra."
+  },
+  {
+   "id": "pm3-004",
+   "subtema": "1.2",
+   "tipo": "caso",
+   "pregunta": "Un estudiante diseña su cuestionario antes de tener su planteamiento. ¿Qué problema tiene?",
+   "opciones": [
+    "Ninguno, el orden no importa",
+    "Que el cuestionario quedará corto",
+    "Que tendrá que usar el enfoque cualitativo",
+    "No sabe todavía qué debe medir el cuestionario"
+   ],
+   "correcta": 3,
+   "explicacion": "El instrumento mide lo que dicen los objetivos y las variables."
+  },
+  {
+   "id": "pm3-005",
+   "subtema": "1.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué etapa viene justo después del planteamiento del problema?",
+   "opciones": [
+    "La recolección de los datos",
+    "La selección de la muestra",
+    "El reporte de resultados",
+    "La revisión de la literatura y el marco teórico"
+   ],
+   "correcta": 3,
+   "explicacion": "Idea, planteamiento, literatura."
+  },
+  {
+   "id": "pm3-006",
+   "subtema": "1.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿En qué etapa se formulan las hipótesis y se definen las variables?",
+   "opciones": [
+    "Etapa uno",
+    "Etapa ocho",
+    "Etapa diez",
+    "Etapa cinco"
+   ],
+   "correcta": 3,
+   "explicacion": "Es el inicio del momento de planear."
+  },
+  {
+   "id": "pm3-007",
+   "subtema": "1.2",
+   "tipo": "verdadero_falso",
+   "pregunta": "En el proceso cuantitativo se puede regresar a una etapa anterior para ajustarla.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Es secuencial, pero se puede volver a corregir."
+  },
+  {
+   "id": "pm3-008",
+   "subtema": "1.2",
+   "tipo": "caso",
+   "pregunta": "¿Con qué se corresponde el momento de «pensar» en un proyecto de software?",
+   "opciones": [
+    "Con la implementación del código",
+    "Con el análisis de requerimientos",
+    "Con las pruebas en producción",
+    "Con el mantenimiento del sistema"
+   ],
+   "correcta": 1,
+   "explicacion": "Pensar es definir qué se quiere saber, como el análisis define qué hará el sistema."
+  },
+  {
+   "id": "pm3-009",
+   "subtema": "1.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué etapa es la primera del proceso?",
+   "opciones": [
+    "El planteamiento",
+    "La hipótesis",
+    "La muestra",
+    "La idea"
+   ],
+   "correcta": 3,
+   "explicacion": "Todo empieza con una idea, aunque sea vaga."
+  },
+  {
+   "id": "pm3-010",
+   "subtema": "1.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuál es la última etapa del proceso cuantitativo?",
+   "opciones": [
+    "El reporte de resultados",
+    "El análisis de los datos",
+    "La recolección",
+    "La prueba piloto"
+   ],
+   "correcta": 0,
+   "explicacion": "Se reporta lo encontrado."
+  },
+  {
+   "id": "pm3-011",
+   "subtema": "1.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿En qué etapa se eligen entre un experimento y un estudio no experimental?",
+   "opciones": [
+    "Etapa seis, el diseño",
+    "Etapa cuatro, el alcance",
+    "Etapa siete, la muestra",
+    "Etapa dos, el planteamiento"
+   ],
+   "correcta": 0,
+   "explicacion": "El diseño decide si se interviene o solo se observa."
+  },
+  {
+   "id": "pm3-012",
+   "subtema": "1.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué etapas forman el momento de «pensar»?",
+   "opciones": [
+    "Hipótesis, diseño y muestra",
+    "Recolección, análisis y reporte",
+    "Idea, planteamiento, literatura y alcance",
+    "Idea, hipótesis, diseño y reporte"
+   ],
+   "correcta": 2,
+   "explicacion": "Pensar son las etapas uno a cuatro."
+  },
+  {
+   "id": "pm3-013",
+   "subtema": "1.2",
+   "tipo": "verdadero_falso",
+   "pregunta": "La recolección de los datos es la etapa ocho.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Después del diseño y la muestra."
+  },
+  {
+   "id": "pm3-014",
+   "subtema": "1.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué se necesita para pasar de la etapa dos a la tres?",
+   "opciones": [
+    "Tener los datos recogidos",
+    "Tener claros los objetivos y las preguntas",
+    "Tener la muestra calculada",
+    "Tener el reporte escrito"
+   ],
+   "correcta": 1,
+   "explicacion": "La literatura se busca sobre lo que planteaste."
+  },
+  {
+   "id": "pm3-015",
+   "subtema": "1.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es la investigación social cuantitativa?",
+   "opciones": [
+    "La que solo estudia redes sociales",
+    "La que hace entrevistas a grupos",
+    "La que solo usa experimentos de laboratorio",
+    "La que estudia fenómenos sociales midiendo con números"
+   ],
+   "correcta": 3,
+   "explicacion": "Estudia personas y sus relaciones con números."
+  },
+  {
+   "id": "pm3-016",
+   "subtema": "1.2",
+   "tipo": "caso",
+   "pregunta": "Un estudiante ya tiene su hipótesis y quiere elegir su muestra. ¿Qué etapa se saltó?",
+   "opciones": [
+    "La seis, el diseño",
+    "La cuatro, el alcance",
+    "La ocho, la recolección",
+    "Ninguna"
+   ],
+   "correcta": 0,
+   "explicacion": "Entre hipótesis y muestra está el diseño."
+  },
+  {
+   "id": "pm3-017",
+   "subtema": "1.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué pasa si te saltas la etapa tres?",
+   "opciones": [
+    "No podrás calcular la muestra",
+    "No sabrás qué se ha investigado ni qué falta saber",
+    "No podrás hacer gráficas",
+    "Nada, es opcional"
+   ],
+   "correcta": 1,
+   "explicacion": "La literatura muestra antecedentes y el hueco."
+  },
+  {
+   "id": "pm3-018",
+   "subtema": "1.2",
+   "tipo": "verdadero_falso",
+   "pregunta": "El libro base del curso es de Hernández Sampieri, Fernández y Baptista.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Metodología de la investigación, sexta edición."
+  },
+  {
+   "id": "pm3-019",
+   "subtema": "1.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿En qué etapa se prueba el instrumento con una prueba piloto?",
+   "opciones": [
+    "En la diez, al escribir el reporte",
+    "En la uno, al elegir la idea",
+    "En la ocho, antes de recoger los datos de la muestra",
+    "En la cinco, al escribir la hipótesis"
+   ],
+   "correcta": 2,
+   "explicacion": "La piloto es parte de la recolección."
+  },
+  {
+   "id": "pm3-020",
+   "subtema": "1.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué entrega tendrás al terminar este curso?",
+   "opciones": [
+    "El reporte final con resultados",
+    "El protocolo con las etapas uno a ocho completas",
+    "Solo la idea y el tema",
+    "Un artículo publicado"
+   ],
+   "correcta": 1,
+   "explicacion": "El curso llega hasta el instrumento probado."
+  }
+ ]
+}

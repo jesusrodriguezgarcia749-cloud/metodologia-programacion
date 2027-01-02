@@ -1,0 +1,235 @@
+{
+ "bloque": "Etapa nueve: codificar y tabular los datos",
+ "reactivos": [
+  {
+   "id": "pm15-001",
+   "subtema": "3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es codificar?",
+   "opciones": [
+    "Asignar un número o código a cada respuesta posible",
+    "Escribir un programa",
+    "Borrar respuestas",
+    "Inventar datos"
+   ],
+   "correcta": 0,
+   "explicacion": "Para que todas queden iguales."
+  },
+  {
+   "id": "pm15-002",
+   "subtema": "3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es el libro de códigos?",
+   "opciones": [
+    "El código fuente de la app",
+    "El documento que dice qué número corresponde a cada respuesta",
+    "La lista de participantes",
+    "Las referencias"
+   ],
+   "correcta": 1,
+   "explicacion": "Se hace antes de capturar."
+  },
+  {
+   "id": "pm15-003",
+   "subtema": "3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué código se reserva para «no contestó»?",
+   "opciones": [
+    "El cero",
+    "El nueve o el noventa y nueve",
+    "El uno",
+    "Ninguno"
+   ],
+   "correcta": 1,
+   "explicacion": "Nunca se confunde con una respuesta real."
+  },
+  {
+   "id": "pm15-004",
+   "subtema": "3.1",
+   "tipo": "verdadero_falso",
+   "pregunta": "La edad no se codifica: se captura tal cual.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Ya es un número."
+  },
+  {
+   "id": "pm15-005",
+   "subtema": "3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cómo se codifican las preguntas abiertas?",
+   "opciones": [
+    "Se borran",
+    "Se copian completas en la matriz",
+    "Se agrupan las respuestas en categorías y cada categoría recibe un código",
+    "Se cuentan las letras"
+   ],
+   "correcta": 2,
+   "explicacion": "Primero se leen todas."
+  },
+  {
+   "id": "pm15-006",
+   "subtema": "3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es la matriz de datos?",
+   "opciones": [
+    "La lista de referencias",
+    "El cuestionario en blanco",
+    "Una tabla donde cada fila es una persona y cada columna una pregunta",
+    "La gráfica final"
+   ],
+   "correcta": 2,
+   "explicacion": "Como una tabla de base de datos."
+  },
+  {
+   "id": "pm15-007",
+   "subtema": "3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es limpiar los datos?",
+   "opciones": [
+    "Cambiar respuestas que no gustan",
+    "Corregir errores de captura regresando al cuestionario original",
+    "Borrar a quien no contestó",
+    "Inventar datos faltantes"
+   ],
+   "correcta": 1,
+   "explicacion": "Nunca se cambia lo que la persona contestó."
+  },
+  {
+   "id": "pm15-008",
+   "subtema": "3.1",
+   "tipo": "verdadero_falso",
+   "pregunta": "Limpiar los datos es hacer trampa.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 1,
+   "explicacion": "Es corregir errores de captura."
+  },
+  {
+   "id": "pm15-009",
+   "subtema": "3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es tabular?",
+   "opciones": [
+    "Escribir el reporte",
+    "Elegir la muestra",
+    "Diseñar el cuestionario",
+    "Contar cuántas veces aparece cada código y presentarlo en una tabla"
+   ],
+   "correcta": 3,
+   "explicacion": "Tabla de frecuencias."
+  },
+  {
+   "id": "pm15-010",
+   "subtema": "3.1",
+   "tipo": "caso",
+   "pregunta": "Nueve de diez contestaron y cuatro eligieron «facilidad». ¿Qué porcentaje es?",
+   "opciones": [
+    "Cuarenta y cuatro punto cuatro por ciento",
+    "Cuarenta por ciento",
+    "Cuatro por ciento",
+    "Nueve por ciento"
+   ],
+   "correcta": 0,
+   "explicacion": "Sobre los que contestaron."
+  },
+  {
+   "id": "pm15-011",
+   "subtema": "3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es una tabla cruzada?",
+   "opciones": [
+    "Una tabla con una sola variable",
+    "Una tabla que combina dos variables para ver si se relacionan",
+    "Una tabla de referencias",
+    "Una tabla tachada"
+   ],
+   "correcta": 1,
+   "explicacion": "Como agrupar por dos campos."
+  },
+  {
+   "id": "pm15-012",
+   "subtema": "3.1",
+   "tipo": "verdadero_falso",
+   "pregunta": "Los porcentajes se calculan sobre los que contestaron la pregunta.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "No sobre el total con los que no contestaron."
+  },
+  {
+   "id": "pm15-013",
+   "subtema": "3.1",
+   "tipo": "caso",
+   "pregunta": "Escribe el libro de códigos de «¿Desde qué dispositivo usa la app? Android, iPhone, computadora, tableta».",
+   "opciones": [
+    "Uno Android, dos iPhone, tres computadora, cuatro tableta, nueve no contestó",
+    "Cero Android, uno iPhone, dos computadora, tres tableta",
+    "Android, iPhone, computadora y tableta, sin números",
+    "Uno para todos los dispositivos y cero para no contestó"
+   ],
+   "correcta": 0,
+   "explicacion": "Cada opción un número y el nueve reservado."
+  },
+  {
+   "id": "pm15-014",
+   "subtema": "3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué hacen las herramientas de analítica con los eventos de una app?",
+   "opciones": [
+    "Los registran con códigos y los tabulan",
+    "Los borran",
+    "Los imprimen",
+    "Los traducen"
+   ],
+   "correcta": 0,
+   "explicacion": "Codificar y tabular en automático."
+  },
+  {
+   "id": "pm15-015",
+   "subtema": "3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuál es el primer paso al tener los instrumentos aplicados?",
+   "opciones": [
+    "Hacer gráficas",
+    "Escribir conclusiones",
+    "Revisar que estén completos y legibles",
+    "Calcular la correlación"
+   ],
+   "correcta": 2,
+   "explicacion": "Antes de codificar."
+  },
+  {
+   "id": "pm15-016",
+   "subtema": "3.1",
+   "tipo": "verdadero_falso",
+   "pregunta": "Las categorías de una pregunta abierta no deben encimarse.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "«Es lenta» y «se traba» son lo mismo."
+  },
+  {
+   "id": "pm15-017",
+   "subtema": "3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿En qué se parece la tabla cruzada a una consulta de base de datos?",
+   "opciones": [
+    "A borrar registros",
+    "A agrupar por dos campos",
+    "A crear una tabla vacía",
+    "A cambiar contraseñas"
+   ],
+   "correcta": 1,
+   "explicacion": "GROUP BY con dos campos."
+  }
+ ]
+}

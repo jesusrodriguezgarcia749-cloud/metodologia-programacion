@@ -1,0 +1,291 @@
+{
+ "bloque": "El enfoque mixto: cuando una sola ruta no basta",
+ "reactivos": [
+  {
+   "id": "pm2-001",
+   "subtema": "1.1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuándo conviene un enfoque mixto?",
+   "opciones": [
+    "Cuando una sola ruta no alcanza para responder la pregunta completa",
+    "Cuando el investigador no sabe qué enfoque elegir",
+    "Cuando hay poco tiempo y se quiere terminar rápido",
+    "Cuando la muestra es pequeña y no se puede encuestar"
+   ],
+   "correcta": 0,
+   "explicacion": "Lo mixto combina números y significados porque la pregunta necesita los dos."
+  },
+  {
+   "id": "pm2-002",
+   "subtema": "1.1.1",
+   "tipo": "caso",
+   "pregunta": "Primero se revisan los registros de dos mil usuarios; después se entrevista a diez para entender los números. ¿Qué diseño es?",
+   "opciones": [
+    "Mixto exploratorio secuencial",
+    "Mixto explicativo secuencial",
+    "Mixto convergente",
+    "Cualitativo con muestra grande"
+   ],
+   "correcta": 1,
+   "explicacion": "Primero los números y luego las palabras para explicarlos."
+  },
+  {
+   "id": "pm2-003",
+   "subtema": "1.1.1",
+   "tipo": "caso",
+   "pregunta": "Primero se entrevista a ocho usuarios para descubrir qué les molesta; con eso se arma una encuesta para trescientos. ¿Qué diseño es?",
+   "opciones": [
+    "Mixto explicativo secuencial",
+    "Mixto exploratorio secuencial",
+    "Mixto convergente",
+    "Cuantitativo puro"
+   ],
+   "correcta": 1,
+   "explicacion": "Primero se explora con palabras y luego se mide lo encontrado."
+  },
+  {
+   "id": "pm2-004",
+   "subtema": "1.1.1",
+   "tipo": "caso",
+   "pregunta": "Al mismo tiempo se aplica una encuesta y se hacen entrevistas, y al final se comparan los resultados. ¿Qué diseño es?",
+   "opciones": [
+    "Mixto convergente",
+    "Mixto exploratorio secuencial",
+    "Mixto explicativo secuencial",
+    "Cualitativo de dos etapas"
+   ],
+   "correcta": 0,
+   "explicacion": "Las dos partes van en paralelo y se juntan al final."
+  },
+  {
+   "id": "pm2-005",
+   "subtema": "1.1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es una metainferencia en un estudio mixto?",
+   "opciones": [
+    "La conclusión que integra lo cuantitativo y lo cualitativo",
+    "La hipótesis que se escribe antes de la parte cuantitativa",
+    "El primer resultado que sale de la encuesta",
+    "La pregunta de la primera entrevista"
+   ],
+   "correcta": 0,
+   "explicacion": "Es la conclusión que solo se obtiene al juntar las dos partes."
+  },
+  {
+   "id": "pm2-006",
+   "subtema": "1.1.1",
+   "tipo": "verdadero_falso",
+   "pregunta": "Un estudio mixto es hacer dos investigaciones separadas que nunca se comparan.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 1,
+   "explicacion": "Lo que lo hace mixto es la integración de los dos tipos de datos."
+  },
+  {
+   "id": "pm2-007",
+   "subtema": "1.1.1",
+   "tipo": "caso",
+   "pregunta": "Las ventas bajaron y una empresa quiere saber por qué. ¿Qué combinación tiene sentido?",
+   "opciones": [
+    "Solo entrevistar al gerente, que conoce el negocio",
+    "Solo repetir la medición de ventas cada semana",
+    "Revisar los números y luego entrevistar a clientes para entender la causa",
+    "Cambiar el sitio sin revisar nada"
+   ],
+   "correcta": 2,
+   "explicacion": "Los números dicen qué pasó; las entrevistas, por qué."
+  },
+  {
+   "id": "pm2-008",
+   "subtema": "1.1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué decide el orden de las dos partes en un diseño mixto?",
+   "opciones": [
+    "Cuál parte es más fácil de hacer",
+    "Lo que la pregunta necesita saber primero",
+    "El número de personas del grupo",
+    "La herramienta de encuesta disponible"
+   ],
+   "correcta": 1,
+   "explicacion": "Si hay que explorar, va primero lo cualitativo; si hay que explicar números, al revés."
+  },
+  {
+   "id": "pm2-009",
+   "subtema": "1.1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuántas muestras suele tener un estudio mixto?",
+   "opciones": [
+    "Una sola, siempre la misma para todo",
+    "Dos: una para la parte cuantitativa y otra para la cualitativa",
+    "Ninguna, porque usa a toda la población",
+    "Tres, una por cada tipo de análisis"
+   ],
+   "correcta": 1,
+   "explicacion": "Cada parte lleva su muestra, y se explica cómo se relacionan."
+  },
+  {
+   "id": "pm2-010",
+   "subtema": "1.1.1",
+   "tipo": "verdadero_falso",
+   "pregunta": "En un estudio mixto, cada parte debe cumplir el rigor de su propio enfoque.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "La parte cuantitativa necesita buena muestra y medición; la cualitativa, su propio rigor."
+  },
+  {
+   "id": "pm2-011",
+   "subtema": "1.1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué ventaja tiene el enfoque mixto?",
+   "opciones": [
+    "Ofrece una visión más completa del fenómeno",
+    "Es más rápido que un estudio de un solo enfoque",
+    "Necesita menos participantes",
+    "No requiere planteamiento del problema"
+   ],
+   "correcta": 0,
+   "explicacion": "Combina cuánto y por qué."
+  },
+  {
+   "id": "pm2-012",
+   "subtema": "1.1.1",
+   "tipo": "caso",
+   "pregunta": "Una encuesta dice que el ochenta por ciento está satisfecho, pero en las entrevistas muchos se quejan. En un diseño convergente, ¿qué se hace con esa diferencia?",
+   "opciones": [
+    "Analizarla: la contradicción es un hallazgo que hay que explicar",
+    "Quedarse con la encuesta, porque tiene más participantes",
+    "Quedarse con las entrevistas, porque son más profundas",
+    "Repetir todo hasta que los resultados coincidan"
+   ],
+   "correcta": 0,
+   "explicacion": "Cuando las partes no coinciden, explicar por qué es parte de la integración."
+  },
+  {
+   "id": "pm2-013",
+   "subtema": "1.1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es la triangulación en un estudio mixto?",
+   "opciones": [
+    "Usar tres encuestas distintas con la misma muestra",
+    "Entrevistar a tres personas nada más",
+    "Medir la misma variable en tres momentos",
+    "Comparar resultados de distintas fuentes o métodos sobre lo mismo"
+   ],
+   "correcta": 3,
+   "explicacion": "Contrastar resultados de distintos métodos da más confianza."
+  },
+  {
+   "id": "pm2-014",
+   "subtema": "1.1.1",
+   "tipo": "caso",
+   "pregunta": "Un estudio quiere saber cuántos estudiantes usan un asistente de inteligencia artificial y cómo viven su uso. ¿Qué enfoque conviene?",
+   "opciones": [
+    "Cuantitativo, porque lo importante es cuántos",
+    "Mixto, porque necesita medir cuántos y comprender cómo lo viven",
+    "Cualitativo, porque lo importante es la experiencia",
+    "Ninguno, es un tema demasiado amplio"
+   ],
+   "correcta": 1,
+   "explicacion": "La pregunta tiene una parte que se mide y otra que se comprende."
+  },
+  {
+   "id": "pm2-015",
+   "subtema": "1.1.1",
+   "tipo": "verdadero_falso",
+   "pregunta": "En un diseño mixto, la parte cualitativa puede servir para construir el instrumento de la parte cuantitativa.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Es el diseño exploratorio secuencial."
+  },
+  {
+   "id": "pm2-016",
+   "subtema": "1.1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué significa que un diseño mixto sea «secuencial»?",
+   "opciones": [
+    "Que las dos partes se hacen al mismo tiempo",
+    "Que sigue las diez etapas sin saltarse ninguna",
+    "Que una parte se hace después de la otra",
+    "Que solo usa datos numéricos"
+   ],
+   "correcta": 2,
+   "explicacion": "Secuencial: una fase tras otra; concurrente o convergente: al mismo tiempo."
+  },
+  {
+   "id": "pm2-017",
+   "subtema": "1.1.1",
+   "tipo": "caso",
+   "pregunta": "Una estudiante entrevistó a cinco usuarios y descubrió tres quejas. Ahora quiere saber cuántos usuarios comparten esas quejas. ¿Qué sigue?",
+   "opciones": [
+    "Un cuestionario a una muestra grande con preguntas sobre esas tres quejas",
+    "Cinco entrevistas más para confirmar las quejas",
+    "Un experimento con grupo de control",
+    "Publicar las quejas como resultados finales"
+   ],
+   "correcta": 0,
+   "explicacion": "De explorar se pasa a medir: exploratorio secuencial."
+  },
+  {
+   "id": "pm2-018",
+   "subtema": "1.1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué parte del protocolo cambia más en un estudio mixto?",
+   "opciones": [
+    "El método, porque describe las dos fases y cómo se integran",
+    "El título, que debe decir «mixto»",
+    "Las referencias, que deben ser el doble",
+    "La justificación, que se escribe dos veces"
+   ],
+   "correcta": 0,
+   "explicacion": "El método explica ambas fases, sus muestras, instrumentos e integración."
+  },
+  {
+   "id": "pm2-019",
+   "subtema": "1.1.1",
+   "tipo": "verdadero_falso",
+   "pregunta": "El enfoque mixto siempre es mejor que un solo enfoque.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 1,
+   "explicacion": "Conviene solo cuando la pregunta lo necesita."
+  },
+  {
+   "id": "pm2-020",
+   "subtema": "1.1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué diseño mixto usarías para explicar un resultado numérico inesperado?",
+   "opciones": [
+    "Exploratorio secuencial",
+    "Explicativo secuencial",
+    "Convergente",
+    "Ninguno, basta con repetir la medición"
+   ],
+   "correcta": 1,
+   "explicacion": "Primero está el número; después, las entrevistas lo explican."
+  },
+  {
+   "id": "pm2-021",
+   "subtema": "1.1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué enfoque combina números y palabras?",
+   "opciones": [
+    "El cuantitativo",
+    "El cualitativo",
+    "El mixto",
+    "El experimental"
+   ],
+   "correcta": 2,
+   "explicacion": "Lo mixto combina ambos tipos de datos."
+  }
+ ]
+}

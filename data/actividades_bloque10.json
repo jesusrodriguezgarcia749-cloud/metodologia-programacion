@@ -1,0 +1,277 @@
+{
+ "bloque": "Etapa cinco: hipótesis y variables",
+ "reactivos": [
+  {
+   "id": "pm10-001",
+   "subtema": "2.3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es una hipótesis?",
+   "opciones": [
+    "Una pregunta de sí o no",
+    "Una explicación tentativa, escrita como afirmación",
+    "Una adivinanza al azar",
+    "Una conclusión demostrada"
+   ],
+   "correcta": 1,
+   "explicacion": "Los datos la apoyan o no."
+  },
+  {
+   "id": "pm10-002",
+   "subtema": "2.3.1",
+   "tipo": "caso",
+   "pregunta": "¿Cuál está escrita como hipótesis?",
+   "opciones": [
+    "¿Los mensajes de error claros reducen el tiempo?",
+    "Vamos a ver qué pasa con los mensajes",
+    "Los mensajes de error son interesantes",
+    "Los mensajes de error claros reducen el tiempo para llenar el formulario"
+   ],
+   "correcta": 3,
+   "explicacion": "Es una afirmación que se puede probar."
+  },
+  {
+   "id": "pm10-003",
+   "subtema": "2.3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es una variable?",
+   "opciones": [
+    "Una propiedad que puede cambiar y se puede medir u observar",
+    "Un número que nunca cambia",
+    "El nombre del estudio",
+    "La conclusión"
+   ],
+   "correcta": 0,
+   "explicacion": "Tiempo de carga, satisfacción, errores."
+  },
+  {
+   "id": "pm10-004",
+   "subtema": "2.3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es la variable independiente?",
+   "opciones": [
+    "La que recibe el efecto",
+    "La que se supone que causa o influye",
+    "La que no cambia",
+    "La que se mide al final"
+   ],
+   "correcta": 1,
+   "explicacion": "Como la entrada de una función."
+  },
+  {
+   "id": "pm10-005",
+   "subtema": "2.3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es la variable dependiente?",
+   "opciones": [
+    "La que causa",
+    "La que recibe el efecto",
+    "La que se controla",
+    "La que no se mide"
+   ],
+   "correcta": 1,
+   "explicacion": "Como la salida de una función."
+  },
+  {
+   "id": "pm10-006",
+   "subtema": "2.3.1",
+   "tipo": "verdadero_falso",
+   "pregunta": "Un estudio exploratorio no lleva hipótesis.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Se sabe muy poco para pronosticar."
+  },
+  {
+   "id": "pm10-007",
+   "subtema": "2.3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué hace la hipótesis nula?",
+   "opciones": [
+    "Repite la hipótesis",
+    "Dice que el estudio no sirve",
+    "Es otra explicación posible",
+    "Niega la relación o la diferencia que propones"
+   ],
+   "correcta": 3,
+   "explicacion": "No hay relación ni diferencia."
+  },
+  {
+   "id": "pm10-008",
+   "subtema": "2.3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es la hipótesis alternativa?",
+   "opciones": [
+    "La que niega la relación",
+    "La escrita en números",
+    "Otra explicación posible, distinta a las anteriores",
+    "La que confirma todo"
+   ],
+   "correcta": 2,
+   "explicacion": "Otra posible respuesta."
+  },
+  {
+   "id": "pm10-009",
+   "subtema": "2.3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué dice la definición conceptual de una variable?",
+   "opciones": [
+    "Cómo se va a medir",
+    "Cuánto cuesta",
+    "Quién la inventó",
+    "Qué es, según la literatura"
+   ],
+   "correcta": 3,
+   "explicacion": "Su significado."
+  },
+  {
+   "id": "pm10-010",
+   "subtema": "2.3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué dice la definición operacional?",
+   "opciones": [
+    "Qué significa en el diccionario",
+    "Cómo la vas a medir en tu estudio",
+    "Por qué la elegiste",
+    "Quién la estudió"
+   ],
+   "correcta": 1,
+   "explicacion": "Es el puente al cuestionario."
+  },
+  {
+   "id": "pm10-011",
+   "subtema": "2.3.1",
+   "tipo": "verdadero_falso",
+   "pregunta": "Los datos demuestran una hipótesis para siempre.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 1,
+   "explicacion": "La apoyan o no en ese estudio."
+  },
+  {
+   "id": "pm10-012",
+   "subtema": "2.3.1",
+   "tipo": "caso",
+   "pregunta": "«Python es mejor que Java para aprender.» ¿Qué problema tiene esta hipótesis?",
+   "opciones": [
+    "Nombra dos lenguajes",
+    "Es demasiado corta",
+    "Debería ser pregunta",
+    "«Mejor» no dice qué se medirá ni en quiénes"
+   ],
+   "correcta": 3,
+   "explicacion": "Hay que hacerla medible."
+  },
+  {
+   "id": "pm10-013",
+   "subtema": "2.3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es una variable de control?",
+   "opciones": [
+    "La que causa el efecto",
+    "La que recibe el efecto",
+    "La que no se registra",
+    "Una que se registra para revisar si influye, aunque no esté en la hipótesis"
+   ],
+   "correcta": 3,
+   "explicacion": "Por ejemplo, la experiencia con computadoras."
+  },
+  {
+   "id": "pm10-014",
+   "subtema": "2.3.1",
+   "tipo": "caso",
+   "pregunta": "Si tu estudio es cualitativo, ¿cuándo surgen las hipótesis?",
+   "opciones": [
+    "Durante el estudio, y se afinan con los datos",
+    "Al inicio, antes de todo",
+    "Nunca hay",
+    "Después de publicar"
+   ],
+   "correcta": 0,
+   "explicacion": "Son un resultado."
+  },
+  {
+   "id": "pm10-015",
+   "subtema": "2.3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuál es el primer paso para llegar a la hipótesis?",
+   "opciones": [
+    "Calcular la muestra",
+    "Responder tu pregunta como si ya lo supieras",
+    "Diseñar el cuestionario",
+    "Escribir el reporte"
+   ],
+   "correcta": 1,
+   "explicacion": "Esa afirmación es el borrador."
+  },
+  {
+   "id": "pm10-016",
+   "subtema": "2.3.1",
+   "tipo": "verdadero_falso",
+   "pregunta": "Escribir la hipótesis como pregunta es un error común.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Debe ser una afirmación."
+  },
+  {
+   "id": "pm10-017",
+   "subtema": "2.3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué hipótesis corresponde a un estudio descriptivo?",
+   "opciones": [
+    "El taller reduce los errores",
+    "A mayor tiempo, mayor abandono",
+    "Más de la mitad de los estudiantes usa un asistente cada semana",
+    "No hay relación entre edad y uso"
+   ],
+   "correcta": 2,
+   "explicacion": "Pronostica un dato."
+  },
+  {
+   "id": "pm10-018",
+   "subtema": "2.3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué tipo de hipótesis se escribe en símbolos para probarla con estadística?",
+   "opciones": [
+    "La nula",
+    "La alternativa",
+    "La de investigación",
+    "La estadística"
+   ],
+   "correcta": 3,
+   "explicacion": "Es la misma idea en números."
+  },
+  {
+   "id": "pm10-019",
+   "subtema": "2.3.1",
+   "tipo": "caso",
+   "pregunta": "En «los usuarios de celular abandonan más que los de computadora», ¿cuál es la independiente?",
+   "opciones": [
+    "El tipo de dispositivo",
+    "El abandono",
+    "La tienda",
+    "El precio"
+   ],
+   "correcta": 0,
+   "explicacion": "Define los grupos."
+  },
+  {
+   "id": "pm10-020",
+   "subtema": "2.3.1",
+   "tipo": "verdadero_falso",
+   "pregunta": "La definición operacional es el puente hacia la etapa ocho.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "De ella salen las preguntas."
+  }
+ ]
+}

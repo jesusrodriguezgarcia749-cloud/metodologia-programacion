@@ -23,16 +23,22 @@ const tarde = (p, n) => { const c = CIERRE_ACTIVIDADES[p], ms = fechaTema[n]; re
 // ------------------------------------------------------------ configuración
 const SESSION_KEY = 'mp_sesion_alumno';
 const TEMAS_INFO = [
-  { n: 1, nombre: 'Introducción a la epistemología', archivo: 'data/actividades_bloque1.json' },
-  { n: 2, nombre: 'Naturaleza del conocimiento', archivo: 'data/actividades_bloque2.json' },
-  { n: 3, nombre: 'La racionalidad científica clásica', archivo: 'data/actividades_bloque3.json' },
-  { n: 4, nombre: 'Concepción contemporánea de la ciencia', archivo: 'data/actividades_bloque4.json' },
-  { n: 5, nombre: 'Nuevo paradigma epistemológico de la ciencia', archivo: 'data/actividades_bloque5.json' },
-  { n: 6, nombre: 'Conocimiento científico y conocimiento ordinario', archivo: 'data/actividades_bloque6.json' },
-  { n: 7, nombre: 'El proceso de enseñanza-aprendizaje a la luz de la neurociencia', archivo: 'data/actividades_bloque7.json' },
-  { n: 8, nombre: 'Nuevo paradigma en orientación', archivo: 'data/actividades_bloque8.json' },
-  { n: 9, nombre: 'Nuevos enfoques paradigmáticos', archivo: 'data/actividades_bloque9.json' },
-  { n: 10, nombre: 'Integración: la pedagogía como ciencia en la NEM', archivo: 'data/actividades_bloque10.json' },
+  { n: 1, nombre: "¿Para qué investiga un programador? Los enfoques cuantitativo y cualitativo", archivo: 'data/actividades_bloque1.json' },
+  { n: 2, nombre: "El enfoque mixto: cuando una sola ruta no basta", archivo: 'data/actividades_bloque2.json' },
+  { n: 3, nombre: "La investigación social cuantitativa y sus diez etapas", archivo: 'data/actividades_bloque3.json' },
+  { n: 4, nombre: "Etapa uno: la idea y el tema delimitado", archivo: 'data/actividades_bloque4.json' },
+  { n: 5, nombre: "Etapa dos: el planteamiento del problema", archivo: 'data/actividades_bloque5.json' },
+  { n: 6, nombre: "Etapa tres: la literatura, el marco teórico y el formato APA", archivo: 'data/actividades_bloque6.json' },
+  { n: 7, nombre: "Etapa cuatro: el alcance de la investigación", archivo: 'data/actividades_bloque7.json' },
+  { n: 8, nombre: "Y si tu estudio es cualitativo: planteamiento e inmersión en el campo", archivo: 'data/actividades_bloque8.json' },
+  { n: 9, nombre: "Para qué sirve la metodología cuantitativa y cómo se encadenan las etapas", archivo: 'data/actividades_bloque9.json' },
+  { n: 10, nombre: "Etapa cinco: hipótesis y variables", archivo: 'data/actividades_bloque10.json' },
+  { n: 11, nombre: "Etapa seis: el diseño de la investigación", archivo: 'data/actividades_bloque11.json' },
+  { n: 12, nombre: "Etapa siete: la muestra y los conceptos básicos de estadística", archivo: 'data/actividades_bloque12.json' },
+  { n: 13, nombre: "Etapa ocho: cuestionarios y entrevistas para cuantificar datos", archivo: 'data/actividades_bloque13.json' },
+  { n: 14, nombre: "Cómo se arma una propuesta de investigación", archivo: 'data/actividades_bloque14.json' },
+  { n: 15, nombre: "Etapa nueve: codificar y tabular los datos", archivo: 'data/actividades_bloque15.json' },
+  { n: 16, nombre: "Etapa nueve: el análisis de la información", archivo: 'data/actividades_bloque16.json' }
 ];
 // ---------------------------------------------------------------------------
 
@@ -408,16 +414,22 @@ async function prepararExamen() {
   } catch (e) { console.warn('Sin datos del próximo examen', e); }
 }
 function diasPara(fecha) { const [y, m, d] = fecha.split('-').map(Number); return Math.round((new Date(y, m - 1, d) - new Date(new Date().toDateString())) / 864e5); }
+// En esta materia un tema de Actividades es un apartado del compendio (1.2, 2.3.1…), no un tema completo:
+// se compara por los subtemas que tiene cada tema de Actividades.
+const temaCompendio = n => { const sts = SUBTEMAS_TEMA[n] || []; return sts.length ? Math.min(...sts.map(st => Number(st.split('.')[0]))) : n; };
 function estadoExamenTema(n) {
   if (!EXAMEN) return { entra: false, html: '' };
-  const lista = EXAMEN.temas.get(n);
-  if (lista) {
+  const mios = SUBTEMAS_TEMA[n] || [];
+  const lista = mios.filter(st => EXAMEN.subtemas.has(st)).sort((a, b) => a.localeCompare(b, 'es', { numeric: true }));
+  if (lista.length) {
     const rango = lista.length > 1 ? `${lista[0]} a ${lista[lista.length - 1]}` : lista[0];
     // ¿Entra todo el tema o solo una parte? Se compara con los subtemas que hay en Actividades.
-    const parcial = n in SUBTEMAS_TEMA && SUBTEMAS_TEMA[n].some(st => !EXAMEN.subtemas.has(st));
+    const parcial = mios.some(st => !EXAMEN.subtemas.has(st));
     return { entra: true, parcial, rango, html: `<span class="act-badge act-badge-examen">📝 Entra en tu examen del ${esc(fechaCorta(EXAMEN.fecha))}${parcial ? ` · solo ${esc(rango)}` : ''}</span>` };
   }
+  if (!EXAMEN.temas.size) return { entra: false, html: '' };
   const max = Math.max(...EXAMEN.temas.keys()), min = Math.min(...EXAMEN.temas.keys());
+  n = temaCompendio(n);
   if (n < min) return { entra: false, html: `<span class="act-badge act-badge-gris">Ya se evaluó · repaso para el Examen Final</span>` };
   if (n > max) return { entra: false, html: `<span class="act-badge act-badge-gris">Todavía no lo vemos · entra en el Examen Final</span>` };
   return { entra: false, html: '' };
@@ -484,8 +496,8 @@ async function iniciarSimulacro() {
   box.hidden = false; box.innerHTML = '<p class="empty-inline">Armando tu simulacro…</p>';
   let banco = [];
   try {
-    for (const t of EXAMEN.temas.keys()) {
-      const info = TEMAS_INFO.find(x => x.n === t); if (!info) continue;
+    for (const info of TEMAS_INFO) {
+      if (!(SUBTEMAS_TEMA[info.n] || []).some(st => EXAMEN.subtemas.has(st))) continue;
       banco.push(...(await (await fetch(info.archivo, { cache: 'no-store' })).json()).reactivos.filter(r => EXAMEN.subtemas.has(r.subtema)));
     }
   } catch { box.innerHTML = '<p class="subtema-retry-msg">No se pudo cargar el simulacro. Revisa tu conexión e intenta de nuevo.</p>'; return; }

@@ -1,0 +1,279 @@
+{
+ "bloque": "Etapa seis: el diseño de la investigación",
+ "reactivos": [
+  {
+   "id": "pm11-001",
+   "subtema": "2.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es el diseño de investigación?",
+   "opciones": [
+    "El plan o estrategia para obtener la información y responder el planteamiento",
+    "El diseño gráfico de la portada",
+    "La lista de variables",
+    "El cuestionario"
+   ],
+   "correcta": 0,
+   "explicacion": "El cómo se obtiene la información."
+  },
+  {
+   "id": "pm11-002",
+   "subtema": "2.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué hace un diseño experimental?",
+   "opciones": [
+    "Observa sin cambiar nada",
+    "Solo entrevista",
+    "Solo revisa literatura",
+    "Cambia algo a propósito y mide el efecto"
+   ],
+   "correcta": 3,
+   "explicacion": "Manipula la independiente."
+  },
+  {
+   "id": "pm11-003",
+   "subtema": "2.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué hace un diseño no experimental?",
+   "opciones": [
+    "Cambia algo a propósito",
+    "Usa grupos al azar",
+    "Manipula variables",
+    "Observa lo que ya pasa, sin cambiar nada"
+   ],
+   "correcta": 3,
+   "explicacion": "Solo observa y mide."
+  },
+  {
+   "id": "pm11-004",
+   "subtema": "2.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué distingue a un experimento puro?",
+   "opciones": [
+    "Los grupos se forman al azar",
+    "Los grupos ya estaban formados",
+    "Hay un solo grupo",
+    "No hay grupos"
+   ],
+   "correcta": 0,
+   "explicacion": "Es el de más control."
+  },
+  {
+   "id": "pm11-005",
+   "subtema": "2.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es un cuasiexperimento?",
+   "opciones": [
+    "No hay manipulación",
+    "Los grupos son al azar",
+    "Se mide una sola vez sin cambiar nada",
+    "Hay manipulación, pero los grupos ya estaban formados"
+   ],
+   "correcta": 3,
+   "explicacion": "Por ejemplo, dos grupos escolares."
+  },
+  {
+   "id": "pm11-006",
+   "subtema": "2.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es un preexperimento?",
+   "opciones": [
+    "Dos grupos al azar",
+    "Un solo grupo, con poco control, como medir antes y después",
+    "Observar sin cambiar",
+    "Una encuesta transversal"
+   ],
+   "correcta": 1,
+   "explicacion": "Es el de menos control."
+  },
+  {
+   "id": "pm11-007",
+   "subtema": "2.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es un diseño transversal?",
+   "opciones": [
+    "Se mide varias veces",
+    "Se mide una sola vez, en un momento dado",
+    "Se cambia algo",
+    "Se sortea a los grupos"
+   ],
+   "correcta": 1,
+   "explicacion": "Como una foto."
+  },
+  {
+   "id": "pm11-008",
+   "subtema": "2.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es un diseño longitudinal?",
+   "opciones": [
+    "Se mide una sola vez",
+    "Se mide varias veces a lo largo del tiempo",
+    "Se mide a una sola persona",
+    "No se mide"
+   ],
+   "correcta": 1,
+   "explicacion": "Sigue cambios."
+  },
+  {
+   "id": "pm11-009",
+   "subtema": "2.3.2",
+   "tipo": "caso",
+   "pregunta": "A la mitad de los visitantes, elegida al azar, se le muestra el botón naranja y a la otra el gris. ¿Qué diseño es?",
+   "opciones": [
+    "Cuasiexperimento",
+    "No experimental transversal",
+    "Longitudinal",
+    "Experimento puro"
+   ],
+   "correcta": 3,
+   "explicacion": "Una prueba A y B."
+  },
+  {
+   "id": "pm11-010",
+   "subtema": "2.3.2",
+   "tipo": "verdadero_falso",
+   "pregunta": "Una encuesta es un experimento.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 1,
+   "explicacion": "Una encuesta observa; no manipula."
+  },
+  {
+   "id": "pm11-011",
+   "subtema": "2.3.2",
+   "tipo": "caso",
+   "pregunta": "Hipótesis: «El modo oscuro hace que los usuarios pasen más tiempo en la app». Diseño: una encuesta. ¿Qué problema hay?",
+   "opciones": [
+    "Ninguno",
+    "La hipótesis habla de causa y el diseño no experimental no puede probarla",
+    "La encuesta es muy larga",
+    "Falta una cita"
+   ],
+   "correcta": 1,
+   "explicacion": "Necesita un experimento."
+  },
+  {
+   "id": "pm11-012",
+   "subtema": "2.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Por qué se forman los grupos al azar en un experimento?",
+   "opciones": [
+    "Para terminar más rápido",
+    "Para que sean más grandes",
+    "Para que la única diferencia entre los grupos sea el cambio",
+    "Porque así lo pide APA"
+   ],
+   "correcta": 2,
+   "explicacion": "El azar controla otras explicaciones."
+  },
+  {
+   "id": "pm11-013",
+   "subtema": "2.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuáles son las dos preguntas para elegir tu diseño?",
+   "opciones": [
+    "¿Cuántas referencias tienes? ¿Cuántas páginas?",
+    "¿Vas a cambiar algo a propósito? Y si no, ¿medirás una vez o varias?",
+    "¿Qué color usarás? ¿Qué letra?",
+    "¿Quién es tu maestro? ¿Qué día entregas?"
+   ],
+   "correcta": 1,
+   "explicacion": "Manipulación y número de mediciones."
+  },
+  {
+   "id": "pm11-014",
+   "subtema": "2.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuál es un diseño cualitativo?",
+   "opciones": [
+    "El experimento puro",
+    "El transversal",
+    "La prueba A y B",
+    "La teoría fundamentada"
+   ],
+   "correcta": 3,
+   "explicacion": "Construye una explicación desde los datos."
+  },
+  {
+   "id": "pm11-015",
+   "subtema": "2.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué describe un diseño etnográfico?",
+   "opciones": [
+    "Un experimento al azar",
+    "Una encuesta",
+    "Un solo dato",
+    "La cultura de un grupo"
+   ],
+   "correcta": 3,
+   "explicacion": "Cómo vive y trabaja un grupo."
+  },
+  {
+   "id": "pm11-016",
+   "subtema": "2.3.2",
+   "tipo": "verdadero_falso",
+   "pregunta": "Proponer un experimento sin grupo de comparación y concluir causa es un error común.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Sin comparación no hay control."
+  },
+  {
+   "id": "pm11-017",
+   "subtema": "2.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué mixto recoge las dos partes al mismo tiempo?",
+   "opciones": [
+    "Explicativo secuencial",
+    "Triangulación concurrente o convergente",
+    "Exploratorio secuencial",
+    "Transversal"
+   ],
+   "correcta": 1,
+   "explicacion": "Se comparan al final."
+  },
+  {
+   "id": "pm11-018",
+   "subtema": "2.3.2",
+   "tipo": "caso",
+   "pregunta": "Se registran los usuarios activos cada mes durante un año. ¿Qué diseño es?",
+   "opciones": [
+    "No experimental longitudinal",
+    "Experimento puro",
+    "Transversal",
+    "Cuasiexperimento"
+   ],
+   "correcta": 0,
+   "explicacion": "Varias mediciones sin manipular."
+  },
+  {
+   "id": "pm11-019",
+   "subtema": "2.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué parte del protocolo justifica el diseño?",
+   "opciones": [
+    "El alcance y la hipótesis",
+    "La portada",
+    "Las referencias",
+    "El índice"
+   ],
+   "correcta": 0,
+   "explicacion": "El diseño debe cuadrar con ellos."
+  },
+  {
+   "id": "pm11-020",
+   "subtema": "2.3.2",
+   "tipo": "verdadero_falso",
+   "pregunta": "Un cuasiexperimento tiene manipulación de la variable independiente.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Lo que no tiene es asignación al azar."
+  }
+ ]
+}

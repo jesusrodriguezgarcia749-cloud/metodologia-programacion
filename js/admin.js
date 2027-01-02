@@ -3222,3 +3222,15 @@ on('btn-apa-cat', 'click', async () => {
     if (s.value !== v) { s.value = v; s.dispatchEvent(new Event('change')); }
   });
 })();
+
+// ---- Banco de preguntas en Word (Examen en línea)
+document.querySelectorAll('[data-banco]').forEach(b => b.addEventListener('click', async () => {
+  const msg = document.getElementById('banco-msg'), txt = b.textContent;
+  b.disabled = true; b.textContent = 'Armando el Word…'; msg.hidden = true;
+  try {
+    const { descargarBanco } = await import('./banco-word.js?v=2027010201');
+    const r = await descargarBanco(b.dataset.banco);
+    msg.textContent = `Listo: ${r.actividades} preguntas de ${r.temas} temas, cada una con su gemela del examen.`; msg.hidden = false;
+  } catch (e) { console.error(e); msg.textContent = 'No se pudo armar el Word. Revisa tu conexión e intenta de nuevo.'; msg.hidden = false; }
+  finally { b.disabled = false; b.textContent = txt; }
+}));

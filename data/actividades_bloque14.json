@@ -1,0 +1,223 @@
+{
+ "bloque": "Cómo se arma una propuesta de investigación",
+ "reactivos": [
+  {
+   "id": "pm14-001",
+   "subtema": "2.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es una propuesta de investigación?",
+   "opciones": [
+    "El reporte con los resultados",
+    "El documento que describe lo que harás antes de hacerlo",
+    "Un artículo publicado",
+    "La lista de referencias"
+   ],
+   "correcta": 1,
+   "explicacion": "También se llama protocolo."
+  },
+  {
+   "id": "pm14-002",
+   "subtema": "2.3",
+   "tipo": "verdadero_falso",
+   "pregunta": "La propuesta se escribe en futuro: «se aplicará», «se medirá».",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "El reporte, en pasado."
+  },
+  {
+   "id": "pm14-003",
+   "subtema": "2.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué parte no lleva una propuesta?",
+   "opciones": [
+    "Las conclusiones",
+    "El cronograma",
+    "El marco teórico",
+    "El planteamiento"
+   ],
+   "correcta": 0,
+   "explicacion": "Van en el reporte."
+  },
+  {
+   "id": "pm14-004",
+   "subtema": "2.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es el cronograma?",
+   "opciones": [
+    "La lista de gastos",
+    "La lista de referencias",
+    "Una tabla con las actividades y las semanas en que se harán",
+    "El índice"
+   ],
+   "correcta": 2,
+   "explicacion": "Actividades en filas, semanas en columnas."
+  },
+  {
+   "id": "pm14-005",
+   "subtema": "2.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es el presupuesto?",
+   "opciones": [
+    "La calificación esperada",
+    "La lista de lo que necesitas y cuánto cuesta",
+    "El número de participantes",
+    "El título"
+   ],
+   "correcta": 1,
+   "explicacion": "Debe ser realista."
+  },
+  {
+   "id": "pm14-006",
+   "subtema": "2.3",
+   "tipo": "verdadero_falso",
+   "pregunta": "Lo que es gratis se anota en el presupuesto como cero pesos.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Se anota igual."
+  },
+  {
+   "id": "pm14-007",
+   "subtema": "2.3",
+   "tipo": "caso",
+   "pregunta": "Un compañero quiere hacer pruebas con cincuenta usuarios en dos semanas, solo y sin presupuesto. ¿Qué parte le ayuda a ver que no es viable?",
+   "opciones": [
+    "El cronograma y el presupuesto",
+    "El título",
+    "Las referencias",
+    "La portada"
+   ],
+   "correcta": 0,
+   "explicacion": "Muestran el tiempo y los recursos."
+  },
+  {
+   "id": "pm14-008",
+   "subtema": "2.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué error común es dejar el cronograma para el final?",
+   "opciones": [
+    "Descubrir que no alcanza el tiempo cuando ya es tarde",
+    "Que el estudio salga mejor",
+    "Que no pase nada",
+    "Que la hipótesis cambie"
+   ],
+   "correcta": 0,
+   "explicacion": "Se planea al principio."
+  },
+  {
+   "id": "pm14-009",
+   "subtema": "2.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿A qué se parece la propuesta en un proyecto de software?",
+   "opciones": [
+    "Al manual de usuario",
+    "Al reporte de errores",
+    "Al código fuente",
+    "Al documento de diseño que se aprueba antes de programar"
+   ],
+   "correcta": 3,
+   "explicacion": "Se aprueba qué se construirá."
+  },
+  {
+   "id": "pm14-010",
+   "subtema": "2.3",
+   "tipo": "caso",
+   "pregunta": "¿En qué parte va «Se eligió un diseño no experimental transversal»?",
+   "opciones": [
+    "En el planteamiento",
+    "En el marco teórico",
+    "En el método",
+    "En el cronograma"
+   ],
+   "correcta": 2,
+   "explicacion": "El diseño es parte del método."
+  },
+  {
+   "id": "pm14-011",
+   "subtema": "2.3",
+   "tipo": "caso",
+   "pregunta": "¿En qué parte va «Semana dos: exportar los registros de la tienda»?",
+   "opciones": [
+    "En el marco teórico",
+    "En el método",
+    "En el cronograma",
+    "En el planteamiento"
+   ],
+   "correcta": 2,
+   "explicacion": "Actividades en el tiempo."
+  },
+  {
+   "id": "pm14-012",
+   "subtema": "2.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué partes ya sigue «Mi protocolo»?",
+   "opciones": [
+    "Solo el título",
+    "Solo las referencias",
+    "Las de la propuesta, menos el análisis y las conclusiones",
+    "Ninguna"
+   ],
+   "correcta": 2,
+   "explicacion": "Llega hasta el instrumento."
+  },
+  {
+   "id": "pm14-013",
+   "subtema": "2.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué cambia en una propuesta cualitativa?",
+   "opciones": [
+    "El método describe el ambiente, la inmersión y las herramientas, y puede ajustarse",
+    "No lleva planteamiento",
+    "No lleva cronograma",
+    "Se escribe en pasado"
+   ],
+   "correcta": 0,
+   "explicacion": "Reconoce que el plan puede cambiar."
+  },
+  {
+   "id": "pm14-014",
+   "subtema": "2.3",
+   "tipo": "verdadero_falso",
+   "pregunta": "El presupuesto tiene que ser grande para que la propuesta se apruebe.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 1,
+   "explicacion": "Tiene que ser realista."
+  },
+  {
+   "id": "pm14-015",
+   "subtema": "2.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿En qué parte de un artículo reaparece el planteamiento de la propuesta?",
+   "opciones": [
+    "En los resultados",
+    "En las referencias",
+    "En la introducción",
+    "En los anexos"
+   ],
+   "correcta": 2,
+   "explicacion": "Con la justificación."
+  },
+  {
+   "id": "pm14-016",
+   "subtema": "2.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué parte de la propuesta corresponde a la etapa dos?",
+   "opciones": [
+    "El marco teórico",
+    "El método",
+    "El cronograma",
+    "El planteamiento del problema"
+   ],
+   "correcta": 3,
+   "explicacion": "Objetivos, preguntas, justificación y viabilidad."
+  }
+ ]
+}

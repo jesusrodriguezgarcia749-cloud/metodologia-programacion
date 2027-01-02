@@ -1,0 +1,277 @@
+{
+ "bloque": "Para qué sirve la metodología cuantitativa y cómo se encadenan las etapas",
+ "reactivos": [
+  {
+   "id": "pm9-001",
+   "subtema": "2.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué permite hacer la metodología cuantitativa?",
+   "opciones": [
+    "Comprender a fondo experiencias de pocas personas",
+    "Evitar preguntar a los usuarios",
+    "Escribir código más rápido",
+    "Decidir, comparar y predecir con datos precisos"
+   ],
+   "correcta": 3,
+   "explicacion": "Produce datos precisos."
+  },
+  {
+   "id": "pm9-002",
+   "subtema": "2.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué se necesita para que un resultado cuantitativo se pueda generalizar?",
+   "opciones": [
+    "Una muestra representativa",
+    "Muchas gráficas",
+    "Un título largo",
+    "Preguntas abiertas"
+   ],
+   "correcta": 0,
+   "explicacion": "Si la muestra representa a la población."
+  },
+  {
+   "id": "pm9-003",
+   "subtema": "2.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es una prueba A y B?",
+   "opciones": [
+    "Una encuesta de dos preguntas",
+    "Un examen con dos versiones",
+    "Un experimento que compara dos versiones con usuarios repartidos al azar",
+    "Una entrevista a dos usuarios"
+   ],
+   "correcta": 2,
+   "explicacion": "Es un experimento clásico en software."
+  },
+  {
+   "id": "pm9-004",
+   "subtema": "2.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuál es un límite de la metodología cuantitativa?",
+   "opciones": [
+    "No permite comparar",
+    "Dice cuánto, pero no siempre por qué",
+    "No se puede repetir",
+    "No da datos precisos"
+   ],
+   "correcta": 1,
+   "explicacion": "El porqué suele pedir lo cualitativo."
+  },
+  {
+   "id": "pm9-005",
+   "subtema": "2.1",
+   "tipo": "verdadero_falso",
+   "pregunta": "«A los usuarios les gusta la nueva pantalla» es un dato cuantitativo.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 1,
+   "explicacion": "Es una opinión; el dato diría cuántos, cómo se midió y a quiénes."
+  },
+  {
+   "id": "pm9-006",
+   "subtema": "2.1",
+   "tipo": "caso",
+   "pregunta": "«El noventa por ciento recomienda la app», pero preguntaron a diez empleados. ¿Qué pasa?",
+   "opciones": [
+    "El dato es confiable porque es alto",
+    "El número no vale: muestra pequeña y que no representa a los usuarios",
+    "Hay que preguntar a nueve empleados",
+    "Es un estudio cualitativo"
+   ],
+   "correcta": 1,
+   "explicacion": "Importa a quiénes y a cuántos."
+  },
+  {
+   "id": "pm9-007",
+   "subtema": "2.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué puede medir un estudio para decidir qué función programar primero?",
+   "opciones": [
+    "El color favorito del equipo",
+    "El lenguaje del programador",
+    "La opinión del gerente",
+    "Cuántos usuarios la piden y cuánto usan funciones parecidas"
+   ],
+   "correcta": 3,
+   "explicacion": "Decisión de producto con datos."
+  },
+  {
+   "id": "pm9-008",
+   "subtema": "2.1",
+   "tipo": "verdadero_falso",
+   "pregunta": "Las empresas de tecnología investigan todo el tiempo con pruebas, encuestas y registros de uso.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Es parte del trabajo diario."
+  },
+  {
+   "id": "pm9-009",
+   "subtema": "2.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué diferencia hay entre una opinión y un dato?",
+   "opciones": [
+    "La opinión es más confiable",
+    "No hay diferencia",
+    "El dato dice cuánto, de cuántos y cómo se midió",
+    "El dato siempre es un nombre"
+   ],
+   "correcta": 2,
+   "explicacion": "Precisión y método."
+  },
+  {
+   "id": "pm9-010",
+   "subtema": "2.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿En qué parte del protocolo se escribe qué decisión podría tomar alguien con tus resultados?",
+   "opciones": [
+    "En la justificación, como implicaciones prácticas",
+    "En las referencias",
+    "En el título",
+    "En la hipótesis nula"
+   ],
+   "correcta": 0,
+   "explicacion": "Conecta el estudio con la realidad."
+  },
+  {
+   "id": "pm9-011",
+   "subtema": "2.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué etapas se trabajan después del primer examen parcial?",
+   "opciones": [
+    "Idea, planteamiento y literatura",
+    "Solo el reporte final",
+    "La idea otra vez",
+    "Hipótesis y variables, diseño, muestra e instrumento"
+   ],
+   "correcta": 3,
+   "explicacion": "Son las etapas cinco a ocho."
+  },
+  {
+   "id": "pm9-012",
+   "subtema": "2.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿De dónde sale la hipótesis?",
+   "opciones": [
+    "Del planteamiento y del marco teórico",
+    "De la muestra",
+    "Del reporte",
+    "De la prueba piloto"
+   ],
+   "correcta": 0,
+   "explicacion": "Cada etapa se apoya en la anterior."
+  },
+  {
+   "id": "pm9-013",
+   "subtema": "2.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿De qué depende el instrumento?",
+   "opciones": [
+    "Del título",
+    "De las referencias",
+    "De las variables",
+    "De la portada"
+   ],
+   "correcta": 2,
+   "explicacion": "Cada variable se convierte en preguntas."
+  },
+  {
+   "id": "pm9-014",
+   "subtema": "2.2",
+   "tipo": "verdadero_falso",
+   "pregunta": "Cambiar el tema en el segundo parcial obliga a rehacer todas las etapas.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Todo depende del planteamiento."
+  },
+  {
+   "id": "pm9-015",
+   "subtema": "2.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿A qué se parece la cadena de las etapas del segundo parcial?",
+   "opciones": [
+    "A una lista de tareas en cualquier orden",
+    "A un examen de opción múltiple",
+    "A un programa donde cada función recibe lo que devuelve la anterior",
+    "A un juego de azar"
+   ],
+   "correcta": 2,
+   "explicacion": "Cada decisión alimenta la siguiente."
+  },
+  {
+   "id": "pm9-016",
+   "subtema": "2.2",
+   "tipo": "caso",
+   "pregunta": "Si tu estudio es exploratorio, ¿qué cambia en la etapa cinco?",
+   "opciones": [
+    "Lleva tres hipótesis",
+    "No tiene variables ni nada",
+    "Se salta todo el protocolo",
+    "No lleva hipótesis, pero se definen las variables o aspectos a observar"
+   ],
+   "correcta": 3,
+   "explicacion": "Se explica por qué no hay hipótesis."
+  },
+  {
+   "id": "pm9-017",
+   "subtema": "2.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿En qué etapa practicarás codificar y tabular los datos de tu prueba piloto?",
+   "opciones": [
+    "En la dos",
+    "En la cinco",
+    "En la nueve, la última semana",
+    "Nunca"
+   ],
+   "correcta": 2,
+   "explicacion": "Con los datos de la piloto."
+  },
+  {
+   "id": "pm9-018",
+   "subtema": "2.2",
+   "tipo": "caso",
+   "pregunta": "Pregunta: ¿se relaciona el tiempo de carga con el abandono? ¿Cuál sería la hipótesis?",
+   "opciones": [
+    "A mayor tiempo de carga, mayor porcentaje de abandono",
+    "¿El tiempo de carga influye?",
+    "El tiempo de carga es interesante",
+    "No hay hipótesis"
+   ],
+   "correcta": 0,
+   "explicacion": "Es la etapa cinco del ejemplo."
+  },
+  {
+   "id": "pm9-019",
+   "subtema": "2.1",
+   "tipo": "verdadero_falso",
+   "pregunta": "Los resultados cuantitativos se pueden generalizar siempre, sin importar cómo se eligió la muestra.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 1,
+   "explicacion": "Solo si la muestra es representativa."
+  },
+  {
+   "id": "pm9-020",
+   "subtema": "2.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿De qué depende la muestra?",
+   "opciones": [
+    "De a quiénes se refiere el problema",
+    "Del título",
+    "De la gráfica",
+    "Del presupuesto nada más"
+   ],
+   "correcta": 0,
+   "explicacion": "Se define con el planteamiento."
+  }
+ ]
+}

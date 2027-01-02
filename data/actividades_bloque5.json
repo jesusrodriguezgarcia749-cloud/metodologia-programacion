@@ -1,0 +1,321 @@
+{
+ "bloque": "Etapa dos: el planteamiento del problema",
+ "reactivos": [
+  {
+   "id": "pm5-001",
+   "subtema": "1.3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuáles son los cinco elementos del planteamiento del problema?",
+   "opciones": [
+    "Título, índice, introducción, desarrollo y conclusión",
+    "Objetivos, preguntas, justificación, viabilidad y deficiencias en el conocimiento",
+    "Hipótesis, variables, diseño, muestra y análisis",
+    "Tema, autores, fechas, páginas y referencias"
+   ],
+   "correcta": 1,
+   "explicacion": "Son los del paso dos de «Mi protocolo»."
+  },
+  {
+   "id": "pm5-002",
+   "subtema": "1.3.1",
+   "tipo": "caso",
+   "pregunta": "¿Cuál objetivo está bien escrito?",
+   "opciones": [
+    "Conocer qué piensan los clientes de la tienda en línea de la papelería",
+    "Determinar en qué paso de la compra abandonan los clientes de la tienda en marzo",
+    "Saber si a los clientes les gusta comprar en internet en Campeche",
+    "Entender mejor la tecnología de las tiendas en línea"
+   ],
+   "correcta": 1,
+   "explicacion": "Verbo que se comprueba y datos del tema."
+  },
+  {
+   "id": "pm5-003",
+   "subtema": "1.3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Por qué «conocer» no sirve como verbo de un objetivo?",
+   "opciones": [
+    "Porque no se puede comprobar cuándo ya se logró",
+    "Porque es un verbo muy largo",
+    "Porque solo se usa en lo cuantitativo",
+    "Porque no está en infinitivo"
+   ],
+   "correcta": 0,
+   "explicacion": "Un objetivo se comprueba: «sí, lo hice» o «no»."
+  },
+  {
+   "id": "pm5-004",
+   "subtema": "1.3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué relación hay entre el objetivo general y los específicos?",
+   "opciones": [
+    "Los específicos repiten el general",
+    "Los específicos son los pasos para llegar al general",
+    "El general se escribe al final del estudio",
+    "No tienen relación"
+   ],
+   "correcta": 1,
+   "explicacion": "El general dice a dónde llegar; los específicos, cómo."
+  },
+  {
+   "id": "pm5-005",
+   "subtema": "1.3.1",
+   "tipo": "caso",
+   "pregunta": "¿Cuál es la mejor pregunta de investigación?",
+   "opciones": [
+    "¿Los usuarios usan la búsqueda?",
+    "¿Qué porcentaje de las sesiones usa la búsqueda y en qué dispositivos?",
+    "¿Les gusta la aplicación a los usuarios?",
+    "¿La búsqueda es buena o mala?"
+   ],
+   "correcta": 1,
+   "explicacion": "No se responde con sí o no y dice qué se medirá."
+  },
+  {
+   "id": "pm5-006",
+   "subtema": "1.3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuántas preguntas de investigación conviene escribir?",
+   "opciones": [
+    "Una sola, siempre",
+    "Una por cada objetivo específico",
+    "Tantas como se te ocurran",
+    "Diez, como pide la norma"
+   ],
+   "correcta": 1,
+   "explicacion": "Cada objetivo específico se responde con su pregunta."
+  },
+  {
+   "id": "pm5-007",
+   "subtema": "1.3.1",
+   "tipo": "caso",
+   "pregunta": "«Los resultados permitirán al dueño decidir qué parte del sistema corregir primero.» ¿Qué criterio de justificación es?",
+   "opciones": [
+    "Implicaciones prácticas",
+    "Valor teórico",
+    "Utilidad metodológica",
+    "Relevancia social"
+   ],
+   "correcta": 0,
+   "explicacion": "Ayuda a resolver un problema real."
+  },
+  {
+   "id": "pm5-008",
+   "subtema": "1.3.1",
+   "tipo": "caso",
+   "pregunta": "«Casi no hay datos de comercios del sureste de México sobre este tema.» ¿Qué criterio de justificación es?",
+   "opciones": [
+    "Implicaciones prácticas",
+    "Conveniencia",
+    "Valor teórico",
+    "Utilidad metodológica"
+   ],
+   "correcta": 2,
+   "explicacion": "Llena un hueco en el conocimiento."
+  },
+  {
+   "id": "pm5-009",
+   "subtema": "1.3.1",
+   "tipo": "caso",
+   "pregunta": "«Elegí este tema porque me gustan los videojuegos.» ¿Es una justificación?",
+   "opciones": [
+    "No, porque no dice para qué le sirve el estudio a otros",
+    "Sí, la motivación es lo más importante",
+    "Sí, explica el origen de la idea",
+    "No, porque los videojuegos no se investigan"
+   ],
+   "correcta": 0,
+   "explicacion": "Gustarte ayuda a elegir, pero no justifica."
+  },
+  {
+   "id": "pm5-010",
+   "subtema": "1.3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué revisa la viabilidad?",
+   "opciones": [
+    "Si el tema es el más interesante",
+    "Si hay tiempo, dinero, acceso a los datos y permisos",
+    "Si ya se hizo en otro país",
+    "Si el maestro está de acuerdo con la hipótesis"
+   ],
+   "correcta": 1,
+   "explicacion": "Un estudio viable se puede hacer con los recursos que tienes."
+  },
+  {
+   "id": "pm5-011",
+   "subtema": "1.3.1",
+   "tipo": "verdadero_falso",
+   "pregunta": "Para estudiar los datos de un sistema de una empresa basta con tener acceso técnico; no hace falta permiso.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 1,
+   "explicacion": "Se necesita permiso y cuidar que no haya datos personales."
+  },
+  {
+   "id": "pm5-012",
+   "subtema": "1.3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué son las deficiencias en el conocimiento?",
+   "opciones": [
+    "Los errores de ortografía del protocolo",
+    "Lo que el investigador no sabe del tema",
+    "Las preguntas que no se pudieron contestar",
+    "Lo que los estudios anteriores no cubren y que tu estudio puede aportar"
+   ],
+   "correcta": 3,
+   "explicacion": "Es el hueco de la literatura."
+  },
+  {
+   "id": "pm5-013",
+   "subtema": "1.3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "Plantear el problema es…",
+   "opciones": [
+    "Escribir las conclusiones del estudio",
+    "Buscar las referencias del tema",
+    "Aplicar el cuestionario a la muestra",
+    "Afinar y estructurar más formalmente la idea de investigación"
+   ],
+   "correcta": 3,
+   "explicacion": "Es el corazón del protocolo."
+  },
+  {
+   "id": "pm5-014",
+   "subtema": "1.3.1",
+   "tipo": "verdadero_falso",
+   "pregunta": "Los objetivos empiezan con un verbo en infinitivo.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Determinar, identificar, describir, relacionar."
+  },
+  {
+   "id": "pm5-015",
+   "subtema": "1.3.1",
+   "tipo": "caso",
+   "pregunta": "Corrige: «Conocer la opinión de los usuarios sobre la aplicación».",
+   "opciones": [
+    "Conocer mejor la opinión de todos los usuarios de la aplicación",
+    "Saber qué piensan los usuarios de la aplicación en general",
+    "Entender a los usuarios de la aplicación y sus opiniones",
+    "Determinar el nivel de satisfacción de los estudiantes del ITES con la plataforma escolar durante marzo"
+   ],
+   "correcta": 3,
+   "explicacion": "Cambia el verbo y agrega los datos del tema."
+  },
+  {
+   "id": "pm5-016",
+   "subtema": "1.3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué no debe poder hacer una pregunta de investigación?",
+   "opciones": [
+    "Responderse con un simple sí o no",
+    "Medirse con datos",
+    "Relacionarse con un objetivo",
+    "Escribirse con claridad"
+   ],
+   "correcta": 0,
+   "explicacion": "Una pregunta de sí o no no ayuda a medir."
+  },
+  {
+   "id": "pm5-017",
+   "subtema": "1.3.1",
+   "tipo": "caso",
+   "pregunta": "El dueño da permiso y la analítica ya está instalada. ¿Qué elemento del planteamiento es?",
+   "opciones": [
+    "La viabilidad",
+    "La justificación",
+    "El objetivo",
+    "La pregunta"
+   ],
+   "correcta": 0,
+   "explicacion": "Dice que el estudio se puede hacer."
+  },
+  {
+   "id": "pm5-018",
+   "subtema": "1.3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuántos criterios de justificación hay que cumplir?",
+   "opciones": [
+    "Los cinco, siempre",
+    "Solo uno",
+    "No todos: dos o tres bien argumentados bastan",
+    "Ninguno"
+   ],
+   "correcta": 2,
+   "explicacion": "Lo importante es argumentarlos bien."
+  },
+  {
+   "id": "pm5-019",
+   "subtema": "1.3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué verbo sirve para un objetivo descriptivo?",
+   "opciones": [
+    "Conocer",
+    "Entender",
+    "Determinar",
+    "Saber"
+   ],
+   "correcta": 2,
+   "explicacion": "Se puede comprobar."
+  },
+  {
+   "id": "pm5-020",
+   "subtema": "1.3.1",
+   "tipo": "verdadero_falso",
+   "pregunta": "Los objetivos deben repetir los datos del tema: qué, con quiénes, dónde y cuándo.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Así quedan precisos."
+  },
+  {
+   "id": "pm5-021",
+   "subtema": "1.3.1",
+   "tipo": "caso",
+   "pregunta": "¿Cuál es el objetivo específico de «Determinar en qué paso abandonan los clientes»?",
+   "opciones": [
+    "Conocer a los clientes",
+    "Diseñar una nueva tienda",
+    "Cuantificar el abandono en cada paso de la compra",
+    "Escribir el reporte"
+   ],
+   "correcta": 2,
+   "explicacion": "Es un paso para llegar al general."
+  },
+  {
+   "id": "pm5-022",
+   "subtema": "1.3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué pasa si los objetivos están mal escritos?",
+   "opciones": [
+    "Nada, se corrigen al final",
+    "Solo se pierde ortografía",
+    "Se cambia de enfoque",
+    "Todo lo demás sale mal: el método, la muestra y el instrumento"
+   ],
+   "correcta": 3,
+   "explicacion": "El planteamiento guía todo."
+  },
+  {
+   "id": "pm5-023",
+   "subtema": "1.3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué criterio de justificación pregunta «¿para qué sirve?»?",
+   "opciones": [
+    "Valor teórico",
+    "Relevancia social",
+    "Utilidad metodológica",
+    "Conveniencia"
+   ],
+   "correcta": 3,
+   "explicacion": "Conveniencia: para qué sirve el estudio."
+  }
+ ]
+}

@@ -1,4 +1,305 @@
 {
-  "bloque": 1,
-  "reactivos": []
+ "bloque": "¿Para qué investiga un programador? Los enfoques cuantitativo y cualitativo",
+ "reactivos": [
+  {
+   "id": "pm1-001",
+   "subtema": "1.0",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué significa «decidir con datos» en un equipo de desarrollo?",
+   "opciones": [
+    "Convertir la corazonada en una pregunta y responderla con información recogida de la realidad",
+    "Tomar la decisión que proponga el programador con más experiencia del equipo",
+    "Elegir la opción que más votos reciba en una junta del equipo",
+    "Revisar qué hizo la competencia y copiar su solución"
+   ],
+   "correcta": 0,
+   "explicacion": "Investigar es sustituir la corazonada por evidencia: una pregunta clara, datos de la realidad y un análisis cuidadoso."
+  },
+  {
+   "id": "pm1-002",
+   "subtema": "1.0",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿En cuál de estas actividades de un programador hay investigación?",
+   "opciones": [
+    "En la instalación de un nuevo editor de código en la computadora",
+    "En el cambio de la contraseña del servidor cada tres meses",
+    "En la compra de una licencia para una herramienta de diseño",
+    "En una prueba de usabilidad para ver si los usuarios se registran sin ayuda"
+   ],
+   "correcta": 3,
+   "explicacion": "Una prueba de usabilidad parte de una pregunta, recoge datos y llega a una conclusión."
+  },
+  {
+   "id": "pm1-003",
+   "subtema": "1.0",
+   "tipo": "verdadero_falso",
+   "pregunta": "Investigar sirve solo a los científicos que trabajan en laboratorios, no a los programadores.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 1,
+   "explicacion": "La investigación está en los requerimientos, las pruebas de usabilidad y las pruebas A y B."
+  },
+  {
+   "id": "pm1-004",
+   "subtema": "1.0",
+   "tipo": "opcion_multiple",
+   "pregunta": "Según el curso, ¿qué vas a construir durante el cuatrimestre?",
+   "opciones": [
+    "Una aplicación completa con su base de datos",
+    "Un protocolo de investigación sobre un tema de tecnología",
+    "Un artículo científico listo para publicarse",
+    "Un reporte con los resultados de una encuesta aplicada"
+   ],
+   "correcta": 1,
+   "explicacion": "El protocolo es el plan completo de un estudio, etapa por etapa."
+  },
+  {
+   "id": "pm1-005",
+   "subtema": "1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "Según Hernández Sampieri, la investigación es un conjunto de procesos…",
+   "opciones": [
+    "Sistemáticos, críticos y empíricos",
+    "Rápidos, económicos y sencillos",
+    "Originales, extensos y cuantitativos",
+    "Personales, intuitivos y creativos"
+   ],
+   "correcta": 0,
+   "explicacion": "Sistemática porque sigue un orden; crítica porque se revisa; empírica porque se basa en datos."
+  },
+  {
+   "id": "pm1-006",
+   "subtema": "1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué caracteriza al enfoque cuantitativo?",
+   "opciones": [
+    "Comprende experiencias a partir de entrevistas a fondo",
+    "Mide con números y prueba hipótesis con estadística",
+    "Interpreta significados en grupos pequeños de personas",
+    "Ajusta sus preguntas conforme avanza en el campo"
+   ],
+   "correcta": 1,
+   "explicacion": "El cuantitativo mide, cuenta y usa la estadística."
+  },
+  {
+   "id": "pm1-007",
+   "subtema": "1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué caracteriza al enfoque cualitativo?",
+   "opciones": [
+    "Busca comprender significados y experiencias a profundidad",
+    "Mide variables con cuestionarios de respuesta cerrada",
+    "Generaliza sus resultados a toda la población",
+    "Prueba hipótesis con pruebas estadísticas"
+   ],
+   "correcta": 0,
+   "explicacion": "Trabaja con palabras y observaciones, con pocas personas a fondo."
+  },
+  {
+   "id": "pm1-008",
+   "subtema": "1.1",
+   "tipo": "caso",
+   "pregunta": "«¿Qué porcentaje de los usuarios abandona el registro en el tercer paso?» ¿Qué enfoque conviene?",
+   "opciones": [
+    "Cualitativo",
+    "Mixto, porque habla de usuarios",
+    "Ninguno, no es una pregunta de investigación",
+    "Cuantitativo"
+   ],
+   "correcta": 3,
+   "explicacion": "Pide un porcentaje: se mide con números."
+  },
+  {
+   "id": "pm1-009",
+   "subtema": "1.1",
+   "tipo": "caso",
+   "pregunta": "«¿Cómo viven los programadores novatos su primera revisión de código?» ¿Qué enfoque conviene?",
+   "opciones": [
+    "Cualitativo",
+    "Cuantitativo",
+    "Mixto, porque son programadores",
+    "Ninguno, no se puede investigar"
+   ],
+   "correcta": 0,
+   "explicacion": "Pide experiencias, que se comprenden escuchando a pocas personas a fondo."
+  },
+  {
+   "id": "pm1-010",
+   "subtema": "1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "En el enfoque cualitativo, la muestra suele ser…",
+   "opciones": [
+    "Pequeña y elegida a propósito por lo que puede aportar",
+    "Grande y elegida al azar para generalizar",
+    "Siempre de cien personas o más",
+    "Toda la población, sin excepción"
+   ],
+   "correcta": 0,
+   "explicacion": "Se eligen pocos participantes que conocen bien el fenómeno."
+  },
+  {
+   "id": "pm1-011",
+   "subtema": "1.1",
+   "tipo": "verdadero_falso",
+   "pregunta": "En el enfoque cualitativo, la pregunta de investigación puede ajustarse mientras avanza el estudio.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "El proceso cualitativo es circular: se regresa y se afina."
+  },
+  {
+   "id": "pm1-012",
+   "subtema": "1.1",
+   "tipo": "verdadero_falso",
+   "pregunta": "El enfoque cuantitativo es mejor que el cualitativo para cualquier tema de software.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 1,
+   "explicacion": "Ninguno es mejor: la pregunta decide qué enfoque conviene."
+  },
+  {
+   "id": "pm1-013",
+   "subtema": "1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cómo se analiza la información en el enfoque cualitativo?",
+   "opciones": [
+    "Calculando medias, porcentajes y correlaciones",
+    "Aplicando una prueba estadística a la hipótesis",
+    "Codificando y agrupando los datos en categorías y temas",
+    "Contando cuántas veces aparece cada número"
+   ],
+   "correcta": 2,
+   "explicacion": "Se codifican fragmentos y se agrupan en categorías."
+  },
+  {
+   "id": "pm1-014",
+   "subtema": "1.1",
+   "tipo": "caso",
+   "pregunta": "Un estudio registra los clics de dos mil usuarios y calcula el tiempo promedio en cada pantalla. ¿Qué tipo de datos usa?",
+   "opciones": [
+    "Datos numéricos, del enfoque cuantitativo",
+    "Datos narrativos, del enfoque cualitativo",
+    "Datos mixtos, porque usa una computadora",
+    "Datos de opinión, porque son de usuarios"
+   ],
+   "correcta": 0,
+   "explicacion": "Clics y tiempos son números que se analizan con estadística."
+  },
+  {
+   "id": "pm1-015",
+   "subtema": "1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué busca un estudio cuantitativo con sus resultados?",
+   "opciones": [
+    "Comprender a fondo el caso de cada participante",
+    "Generalizarlos a una población, si la muestra es representativa",
+    "Describir la cultura de un grupo pequeño",
+    "Construir una teoría a partir de entrevistas"
+   ],
+   "correcta": 1,
+   "explicacion": "Lo cuantitativo busca generalizar; lo cualitativo, comprender."
+  },
+  {
+   "id": "pm1-016",
+   "subtema": "1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué papel tiene la teoría en el enfoque cuantitativo?",
+   "opciones": [
+    "Se construye al final a partir de los datos",
+    "No se usa, porque solo importan los números",
+    "Se revisa al inicio para derivar hipótesis que luego se prueban",
+    "Se consulta solo para escribir las conclusiones"
+   ],
+   "correcta": 2,
+   "explicacion": "En lo cuantitativo, la literatura guía el estudio desde el principio."
+  },
+  {
+   "id": "pm1-017",
+   "subtema": "1.1",
+   "tipo": "caso",
+   "pregunta": "«¿Qué relación hay entre la edad del usuario y el número de errores al usar la app?» ¿Qué enfoque conviene?",
+   "opciones": [
+    "Cualitativo, porque trata de los errores de las personas",
+    "Cualitativo, porque la edad es una característica personal",
+    "Ninguno, porque la edad no se puede medir",
+    "Cuantitativo, porque relaciona dos variables que se miden"
+   ],
+   "correcta": 3,
+   "explicacion": "Relacionar variables medibles es propio de lo cuantitativo."
+  },
+  {
+   "id": "pm1-018",
+   "subtema": "1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué instrumento es típico del enfoque cuantitativo?",
+   "opciones": [
+    "Una entrevista abierta de una hora",
+    "Las notas de campo de una observación",
+    "Un grupo de enfoque con preguntas abiertas",
+    "Un cuestionario con respuestas cerradas"
+   ],
+   "correcta": 3,
+   "explicacion": "Las respuestas cerradas se pueden contar y analizar con estadística."
+  },
+  {
+   "id": "pm1-019",
+   "subtema": "1.1",
+   "tipo": "verdadero_falso",
+   "pregunta": "En el enfoque cualitativo, el investigador es el principal instrumento de recolección de datos.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Su observación, su escucha y sus notas recogen los datos."
+  },
+  {
+   "id": "pm1-020",
+   "subtema": "1.1",
+   "tipo": "caso",
+   "pregunta": "Una empresa quiere saber cuántos de sus usuarios usan el modo oscuro. ¿Qué haría un estudio cuantitativo?",
+   "opciones": [
+    "Entrevistar a cinco usuarios sobre lo que sienten con el modo oscuro",
+    "Observar a un usuario durante un día completo",
+    "Revisar los registros de uso y calcular el porcentaje que lo activa",
+    "Pedir la opinión del diseñador que lo creó"
+   ],
+   "correcta": 2,
+   "explicacion": "Cuántos usuarios se responde contando."
+  },
+  {
+   "id": "pm1-021",
+   "subtema": "1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuál es una desventaja del enfoque cuantitativo?",
+   "opciones": [
+    "No permite comparar grupos",
+    "No se puede repetir",
+    "No produce datos precisos",
+    "Dice cuánto, pero no siempre explica por qué"
+   ],
+   "correcta": 3,
+   "explicacion": "Los números dicen cuánto y con qué frecuencia; el porqué suele necesitar lo cualitativo."
+  },
+  {
+   "id": "pm1-022",
+   "subtema": "1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuál es una desventaja del enfoque cualitativo?",
+   "opciones": [
+    "Sus resultados no se pueden generalizar a toda la población",
+    "No permite comprender las experiencias",
+    "No usa ningún método",
+    "No puede estudiar temas de tecnología"
+   ],
+   "correcta": 0,
+   "explicacion": "Comprende a fondo pocos casos; por eso no generaliza."
+  }
+ ]
 }

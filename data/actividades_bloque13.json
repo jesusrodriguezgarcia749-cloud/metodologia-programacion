@@ -1,0 +1,281 @@
+{
+ "bloque": "Etapa ocho: cuestionarios y entrevistas para cuantificar datos",
+ "reactivos": [
+  {
+   "id": "pm13-001",
+   "subtema": "2.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es medir?",
+   "opciones": [
+    "Opinar sobre algo",
+    "Adivinar un resultado",
+    "Copiar datos de otro estudio",
+    "Asignar números o categorías a las características, siguiendo reglas"
+   ],
+   "correcta": 3,
+   "explicacion": "Según Hernández Sampieri."
+  },
+  {
+   "id": "pm13-002",
+   "subtema": "2.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es un instrumento de medición?",
+   "opciones": [
+    "La herramienta con la que mides: cuestionario, escala, guía o formato",
+    "El programa donde escribes el protocolo",
+    "La computadora",
+    "La lista de referencias"
+   ],
+   "correcta": 0,
+   "explicacion": "Recoge los datos."
+  },
+  {
+   "id": "pm13-003",
+   "subtema": "2.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es la confiabilidad de un instrumento?",
+   "opciones": [
+    "Que dé resultados parecidos si se aplica otra vez en condiciones iguales",
+    "Que mida lo que dice medir",
+    "Que sea bonito",
+    "Que sea corto"
+   ],
+   "correcta": 0,
+   "explicacion": "Consistencia."
+  },
+  {
+   "id": "pm13-004",
+   "subtema": "2.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es la validez de un instrumento?",
+   "opciones": [
+    "Que dé siempre lo mismo",
+    "Que no dependa de quien lo aplica",
+    "Que tenga muchas preguntas",
+    "Que mida realmente lo que quiere medir"
+   ],
+   "correcta": 3,
+   "explicacion": "Mide lo correcto."
+  },
+  {
+   "id": "pm13-005",
+   "subtema": "2.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es la objetividad de un instrumento?",
+   "opciones": [
+    "Que no dependa de quien lo aplica o lo califica",
+    "Que mida lo que dice medir",
+    "Que sea confiable",
+    "Que sea en línea"
+   ],
+   "correcta": 0,
+   "explicacion": "Instrucciones iguales para todos."
+  },
+  {
+   "id": "pm13-006",
+   "subtema": "2.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿En qué orden se baja de la variable a la pregunta?",
+   "opciones": [
+    "Preguntas, variable, indicadores",
+    "Variable, dimensiones, indicadores y preguntas",
+    "Indicadores, preguntas, variable",
+    "Dimensiones, variable, preguntas"
+   ],
+   "correcta": 1,
+   "explicacion": "Como bajar por un árbol."
+  },
+  {
+   "id": "pm13-007",
+   "subtema": "2.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es una pregunta cerrada?",
+   "opciones": [
+    "La que se responde con palabras propias",
+    "La que no tiene respuesta",
+    "La que tiene opciones de respuesta ya definidas",
+    "La que se hace en privado"
+   ],
+   "correcta": 2,
+   "explicacion": "Fácil de contestar y analizar."
+  },
+  {
+   "id": "pm13-008",
+   "subtema": "2.5",
+   "tipo": "caso",
+   "pregunta": "«¿Le gustaron el diseño y la velocidad?» ¿Qué falla?",
+   "opciones": [
+    "Tiene opciones que se enciman",
+    "Es muy técnica",
+    "Está bien",
+    "Pregunta dos cosas a la vez"
+   ],
+   "correcta": 3,
+   "explicacion": "Hay que separarla."
+  },
+  {
+   "id": "pm13-009",
+   "subtema": "2.5",
+   "tipo": "caso",
+   "pregunta": "«¿No cree que la app es muy fácil de usar?» ¿Qué falla?",
+   "opciones": [
+    "Pregunta dos cosas",
+    "Es vaga",
+    "Induce la respuesta",
+    "Está bien"
+   ],
+   "correcta": 2,
+   "explicacion": "Empuja a decir que sí."
+  },
+  {
+   "id": "pm13-010",
+   "subtema": "2.5",
+   "tipo": "caso",
+   "pregunta": "Opciones: «de una a dos horas» y «de dos a tres horas». ¿Qué falla?",
+   "opciones": [
+    "Pregunta dos cosas",
+    "Induce",
+    "Las opciones se enciman",
+    "Está bien"
+   ],
+   "correcta": 2,
+   "explicacion": "Quien usa dos horas cabe en las dos."
+  },
+  {
+   "id": "pm13-011",
+   "subtema": "2.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es la escala de Likert?",
+   "opciones": [
+    "Una lista de preguntas abiertas",
+    "Afirmaciones con opciones de acuerdo, normalmente cinco",
+    "Un tipo de gráfica",
+    "Una muestra al azar"
+   ],
+   "correcta": 1,
+   "explicacion": "Mide actitudes y opiniones."
+  },
+  {
+   "id": "pm13-012",
+   "subtema": "2.5",
+   "tipo": "verdadero_falso",
+   "pregunta": "En la escala de Likert, «totalmente de acuerdo» suele valer cinco.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Y «totalmente en desacuerdo», uno."
+  },
+  {
+   "id": "pm13-013",
+   "subtema": "2.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Con cuántas personas se hace una prueba piloto?",
+   "opciones": [
+    "Con unas diez o quince parecidas a la muestra",
+    "Con toda la muestra",
+    "Con el maestro nada más",
+    "Con cien personas"
+   ],
+   "correcta": 0,
+   "explicacion": "Bastan para ver qué falla."
+  },
+  {
+   "id": "pm13-014",
+   "subtema": "2.5",
+   "tipo": "caso",
+   "pregunta": "Tres de seis no entendieron «¿Qué tan intuitiva es la interfaz?». ¿Qué hace el estudiante?",
+   "opciones": [
+    "Aplicarla así a toda la muestra",
+    "Quitar todas las preguntas",
+    "Explicarla en persona a cada uno",
+    "Cambiar la pregunta por palabras más sencillas y volver a probar"
+   ],
+   "correcta": 3,
+   "explicacion": "Para eso sirve la piloto."
+  },
+  {
+   "id": "pm13-015",
+   "subtema": "2.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué forma de recoger datos registra lo que hacen los usuarios con un formato?",
+   "opciones": [
+    "La entrevista abierta",
+    "El grupo de enfoque",
+    "La observación cuantitativa",
+    "La revisión de literatura"
+   ],
+   "correcta": 2,
+   "explicacion": "Por ejemplo, cuántos errores comete."
+  },
+  {
+   "id": "pm13-016",
+   "subtema": "2.5",
+   "tipo": "verdadero_falso",
+   "pregunta": "Los registros de uso de una app necesitan permiso y no deben incluir datos personales.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Es un requisito ético."
+  },
+  {
+   "id": "pm13-017",
+   "subtema": "2.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuándo sirve la entrevista estructurada?",
+   "opciones": [
+    "Para explorar sin preguntas fijas",
+    "Para observar sin hablar",
+    "Para revisar registros",
+    "Cuando las personas no pueden contestar solas un cuestionario"
+   ],
+   "correcta": 3,
+   "explicacion": "Se leen las mismas preguntas cerradas a todos."
+  },
+  {
+   "id": "pm13-018",
+   "subtema": "2.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué instrumento es propio de la ruta cualitativa?",
+   "opciones": [
+    "El cuestionario cerrado",
+    "La escala de Likert",
+    "La prueba A y B",
+    "La entrevista semiestructurada"
+   ],
+   "correcta": 3,
+   "explicacion": "Con guía de temas flexible."
+  },
+  {
+   "id": "pm13-019",
+   "subtema": "2.5",
+   "tipo": "caso",
+   "pregunta": "¿Qué afirmación tipo Likert está bien escrita?",
+   "opciones": [
+    "Encuentro mis calificaciones sin pedir ayuda",
+    "La increíble plataforma es fácil y rápida",
+    "¿No cree que la plataforma es buena?",
+    "La latencia del backend es óptima"
+   ],
+   "correcta": 0,
+   "explicacion": "Una sola idea, clara, sin inducir."
+  },
+  {
+   "id": "pm13-020",
+   "subtema": "2.5",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué error común es hacer preguntas que no corresponden a ninguna variable?",
+   "opciones": [
+    "Uno que mejora el análisis",
+    "Uno que exige la norma",
+    "Uno que alarga el cuestionario sin ayudar a responder el problema",
+    "Uno que no importa"
+   ],
+   "correcta": 2,
+   "explicacion": "Cada pregunta debe medir algo del estudio."
+  }
+ ]
+}

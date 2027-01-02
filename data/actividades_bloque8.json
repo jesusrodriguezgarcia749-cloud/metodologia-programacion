@@ -1,0 +1,289 @@
+{
+ "bloque": "Y si tu estudio es cualitativo: planteamiento e inmersión en el campo",
+ "reactivos": [
+  {
+   "id": "pm8-001",
+   "subtema": "1.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cómo es un planteamiento cualitativo?",
+   "opciones": [
+    "Abierto, expansivo y flexible",
+    "Cerrado y fijo desde el inicio",
+    "Igual que el cuantitativo, con variables",
+    "Sin objetivos ni preguntas"
+   ],
+   "correcta": 0,
+   "explicacion": "Parte de un fenómeno por comprender."
+  },
+  {
+   "id": "pm8-002",
+   "subtema": "1.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué verbo es propio de un objetivo cualitativo?",
+   "opciones": [
+    "Cuantificar",
+    "Medir",
+    "Comprender",
+    "Correlacionar"
+   ],
+   "correcta": 2,
+   "explicacion": "Comprender, explorar, describir a profundidad."
+  },
+  {
+   "id": "pm8-003",
+   "subtema": "1.4",
+   "tipo": "verdadero_falso",
+   "pregunta": "En la ruta cualitativa, el planteamiento puede cambiar durante el estudio.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Se ajusta con lo que se descubre."
+  },
+  {
+   "id": "pm8-004",
+   "subtema": "1.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es la inmersión inicial?",
+   "opciones": [
+    "Aplicar el cuestionario final",
+    "Calcular la muestra",
+    "Entrar al ambiente, observar y platicar antes de decidir todo",
+    "Escribir el reporte"
+   ],
+   "correcta": 2,
+   "explicacion": "Sirve para confirmar el lugar y ganar confianza."
+  },
+  {
+   "id": "pm8-005",
+   "subtema": "1.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué significa que «el investigador es el instrumento»?",
+   "opciones": [
+    "Su observación, escucha y notas recogen los datos",
+    "Que el investigador contesta el cuestionario",
+    "Que no hace falta investigar",
+    "Que usa una computadora"
+   ],
+   "correcta": 0,
+   "explicacion": "Es propio de la ruta cualitativa."
+  },
+  {
+   "id": "pm8-006",
+   "subtema": "1.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué son las notas de campo?",
+   "opciones": [
+    "Las calificaciones de los alumnos",
+    "El cuestionario cerrado",
+    "Lo que el investigador registra de cada visita: lo que ve, oye y piensa",
+    "Las referencias APA"
+   ],
+   "correcta": 2,
+   "explicacion": "Son el instrumento principal."
+  },
+  {
+   "id": "pm8-007",
+   "subtema": "1.4",
+   "tipo": "verdadero_falso",
+   "pregunta": "En las notas de campo conviene separar lo que viste de lo que interpretas.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Hechos y opiniones separados."
+  },
+  {
+   "id": "pm8-008",
+   "subtema": "1.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es un portero en la ruta cualitativa?",
+   "opciones": [
+    "Alguien conocido que te presenta y te abre la puerta al campo",
+    "El vigilante del edificio",
+    "El maestro que califica",
+    "El autor del libro"
+   ],
+   "correcta": 0,
+   "explicacion": "Facilita la entrada."
+  },
+  {
+   "id": "pm8-009",
+   "subtema": "1.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué conviene hacer antes de preguntar en el campo?",
+   "opciones": [
+    "Aplicar un examen",
+    "Observar cómo trabajan, qué dicen y qué se repite",
+    "Dar una conferencia",
+    "Tomar fotos sin permiso"
+   ],
+   "correcta": 1,
+   "explicacion": "Observar primero."
+  },
+  {
+   "id": "pm8-010",
+   "subtema": "1.4",
+   "tipo": "verdadero_falso",
+   "pregunta": "Llegar al campo con un cuestionario cerrado es hacer un estudio cualitativo.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 1,
+   "explicacion": "Eso es cuantitativo."
+  },
+  {
+   "id": "pm8-011",
+   "subtema": "1.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué tipo de pregunta es propia de lo cualitativo?",
+   "opciones": [
+    "¿Cuánto? ¿Qué porcentaje?",
+    "¿Qué relación hay entre dos variables?",
+    "¿Cómo viven? ¿Qué significa? ¿Por qué lo hacen?",
+    "¿Cuál es la media?"
+   ],
+   "correcta": 2,
+   "explicacion": "Busca significados."
+  },
+  {
+   "id": "pm8-012",
+   "subtema": "1.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuándo se escriben las notas de campo?",
+   "opciones": [
+    "Lo más pronto posible después de cada visita",
+    "Al final del estudio",
+    "Un mes después",
+    "Nunca, basta la memoria"
+   ],
+   "correcta": 0,
+   "explicacion": "La memoria se borra rápido."
+  },
+  {
+   "id": "pm8-013",
+   "subtema": "1.4",
+   "tipo": "verdadero_falso",
+   "pregunta": "Entrar al campo sin permiso es un error.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Siempre se pide permiso y se explica el estudio."
+  },
+  {
+   "id": "pm8-014",
+   "subtema": "1.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es el ambiente en un estudio cualitativo?",
+   "opciones": [
+    "La temperatura del salón",
+    "El programa de computadora",
+    "El lugar donde ocurre el fenómeno",
+    "La lista de participantes"
+   ],
+   "correcta": 2,
+   "explicacion": "Una oficina, un centro de cómputo, un comercio."
+  },
+  {
+   "id": "pm8-015",
+   "subtema": "1.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "En un planteamiento mixto, ¿qué se explica además de las dos partes?",
+   "opciones": [
+    "Cuánto cuesta cada parte",
+    "Qué parte es más fácil",
+    "Quién revisará el estudio",
+    "Cómo se van a integrar"
+   ],
+   "correcta": 3,
+   "explicacion": "La integración se planea desde el inicio."
+  },
+  {
+   "id": "pm8-016",
+   "subtema": "1.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué parte de la nota de campo lleva fecha, hora, lugar y personas presentes?",
+   "opciones": [
+    "Lo que observé",
+    "Lo que interpreto",
+    "Los datos de la visita",
+    "Las preguntas pendientes"
+   ],
+   "correcta": 2,
+   "explicacion": "Es el encabezado de la nota."
+  },
+  {
+   "id": "pm8-017",
+   "subtema": "1.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué no se debe hacer en la inmersión?",
+   "opciones": [
+    "Observar",
+    "Escuchar",
+    "Tomar notas",
+    "Juzgar a las personas"
+   ],
+   "correcta": 3,
+   "explicacion": "Observar y escuchar sin juzgar."
+  },
+  {
+   "id": "pm8-018",
+   "subtema": "1.4",
+   "tipo": "verdadero_falso",
+   "pregunta": "La inmersión sirve para ganar la confianza de las personas.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Y confirmar que el lugar es adecuado."
+  },
+  {
+   "id": "pm8-019",
+   "subtema": "1.4",
+   "tipo": "caso",
+   "pregunta": "«Comprender cómo viven los adultos mayores el uso de la banca en línea.» ¿Qué ruta es?",
+   "opciones": [
+    "Cualitativa",
+    "Cuantitativa",
+    "Mixta",
+    "Experimental"
+   ],
+   "correcta": 0,
+   "explicacion": "Comprender experiencias."
+  },
+  {
+   "id": "pm8-020",
+   "subtema": "1.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué caracteriza una buena nota de campo?",
+   "opciones": [
+    "Es corta y dice «todo bien»",
+    "Usa muchos adjetivos",
+    "Se escribe un mes después",
+    "Describe hechos con detalle, sin opiniones mezcladas"
+   ],
+   "correcta": 3,
+   "explicacion": "Detalle y separación."
+  },
+  {
+   "id": "pm8-021",
+   "subtema": "1.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué se describe en el protocolo cualitativo además del planteamiento?",
+   "opciones": [
+    "El ambiente y cómo será la inmersión",
+    "El tamaño calculado de la muestra",
+    "La prueba estadística",
+    "La hipótesis nula"
+   ],
+   "correcta": 0,
+   "explicacion": "Es lo que pide «Mi protocolo»."
+  }
+ ]
+}

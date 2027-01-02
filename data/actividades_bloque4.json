@@ -1,0 +1,277 @@
+{
+ "bloque": "Etapa uno: la idea y el tema delimitado",
+ "reactivos": [
+  {
+   "id": "pm4-001",
+   "subtema": "1.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuáles son las cuatro preguntas del embudo para delimitar un tema?",
+   "opciones": [
+    "Quién, cuánto, por qué y para qué",
+    "Qué exactamente, con quiénes, dónde y cuándo",
+    "Cómo, cuánto, con qué y para quién",
+    "Qué, por qué, cuánto cuesta y quién paga"
+   ],
+   "correcta": 1,
+   "explicacion": "Con esas cuatro preguntas el tema se cierra."
+  },
+  {
+   "id": "pm4-002",
+   "subtema": "1.3",
+   "tipo": "caso",
+   "pregunta": "¿Qué le falta a este tema? «El abandono del carrito de los clientes de una tienda en línea de Campeche.»",
+   "opciones": [
+    "El cuándo",
+    "El con quiénes",
+    "El qué",
+    "El dónde"
+   ],
+   "correcta": 0,
+   "explicacion": "Tiene qué, con quiénes y dónde; falta el periodo."
+  },
+  {
+   "id": "pm4-003",
+   "subtema": "1.3",
+   "tipo": "caso",
+   "pregunta": "¿Qué le falta a este tema? «El uso de contraseñas débiles durante febrero de 2027.»",
+   "opciones": [
+    "El con quiénes y el dónde",
+    "Solo el cuándo",
+    "Solo el qué",
+    "Nada, ya está completo"
+   ],
+   "correcta": 0,
+   "explicacion": "Tiene qué y cuándo."
+  },
+  {
+   "id": "pm4-004",
+   "subtema": "1.3",
+   "tipo": "caso",
+   "pregunta": "Una idea es interesante, pero no podrás conseguir los datos. ¿Qué criterio no cumple?",
+   "opciones": [
+    "Que sea novedosa",
+    "Que te motive",
+    "Que sea posible de estudiar",
+    "Que sirva para algo"
+   ],
+   "correcta": 2,
+   "explicacion": "Sin datos, no es viable."
+  },
+  {
+   "id": "pm4-005",
+   "subtema": "1.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuál es un tema demasiado amplio para siete semanas?",
+   "opciones": [
+    "La ciberseguridad en México",
+    "Los hábitos de contraseñas de los alumnos de octavo del ITES en febrero",
+    "El tiempo de carga de la página de una papelería en marzo",
+    "Los errores de captura en la plataforma escolar en enero"
+   ],
+   "correcta": 0,
+   "explicacion": "Un país y un campo entero no caben en un curso."
+  },
+  {
+   "id": "pm4-006",
+   "subtema": "1.3",
+   "tipo": "verdadero_falso",
+   "pregunta": "Una idea puede ser novedosa aunque su tema ya se haya estudiado, si cambia el lugar o la población.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Estudiar algo conocido en otro contexto aporta."
+  },
+  {
+   "id": "pm4-007",
+   "subtema": "1.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿De dónde pueden salir las ideas de investigación?",
+   "opciones": [
+    "De la experiencia, lecturas, conversaciones, observaciones y teorías",
+    "Solo de los artículos más citados",
+    "Solo de lo que sugiere el maestro",
+    "Solo de los temas de moda en redes"
+   ],
+   "correcta": 0,
+   "explicacion": "Las ideas salen de muchas fuentes."
+  },
+  {
+   "id": "pm4-008",
+   "subtema": "1.3",
+   "tipo": "caso",
+   "pregunta": "«La contraseña de mi amigo Pedro el martes pasado.» ¿Qué problema tiene este tema?",
+   "opciones": [
+    "Es demasiado amplio",
+    "Es demasiado estrecho y no le sirve a nadie más",
+    "Le falta el cuándo",
+    "Está bien delimitado"
+   ],
+   "correcta": 1,
+   "explicacion": "Un tema justo es pequeño, pero interesante para otros."
+  },
+  {
+   "id": "pm4-009",
+   "subtema": "1.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué criterios debe cumplir una buena idea?",
+   "opciones": [
+    "Que sea fácil, rápida, barata y corta",
+    "Que te motive, sea novedosa, sirva para algo y sea posible de estudiar",
+    "Que tenga muchas referencias y sea famosa",
+    "Que sea del agrado del maestro"
+   ],
+   "correcta": 1,
+   "explicacion": "Son los cuatro criterios de la etapa uno."
+  },
+  {
+   "id": "pm4-010",
+   "subtema": "1.3",
+   "tipo": "verdadero_falso",
+   "pregunta": "Las ideas de investigación suelen llegar vagas, y eso es normal.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "El trabajo es precisarlas."
+  },
+  {
+   "id": "pm4-011",
+   "subtema": "1.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "Delimitar un tema es…",
+   "opciones": [
+    "Precisar qué se estudiará, con quiénes, dónde y cuándo",
+    "Escribir la hipótesis del estudio",
+    "Elegir el enfoque cualitativo",
+    "Buscar las referencias en APA"
+   ],
+   "correcta": 0,
+   "explicacion": "Delimitar es cerrar el tema con el embudo."
+  },
+  {
+   "id": "pm4-012",
+   "subtema": "1.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuál es la prueba final de un tema bien delimitado?",
+   "opciones": [
+    "Que tenga más de veinte palabras",
+    "Que aparezca en Google",
+    "Que tenga una hipótesis",
+    "Saber a dónde ir, con quién hablar y qué registrar si empezaras mañana"
+   ],
+   "correcta": 3,
+   "explicacion": "Si sabes qué hacer mañana, está delimitado."
+  },
+  {
+   "id": "pm4-013",
+   "subtema": "1.3",
+   "tipo": "caso",
+   "pregunta": "¿Cuál es el tema delimitado correcto de «la inteligencia artificial»?",
+   "opciones": [
+    "La inteligencia artificial en la educación",
+    "La inteligencia artificial en México",
+    "Las ventajas de la inteligencia artificial",
+    "El uso de asistentes de inteligencia artificial para programar en estudiantes de octavo del ITES durante febrero de 2027"
+   ],
+   "correcta": 3,
+   "explicacion": "Tiene qué, con quiénes, dónde y cuándo."
+  },
+  {
+   "id": "pm4-014",
+   "subtema": "1.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué conviene hacer con tres ideas antes de elegir una?",
+   "opciones": [
+    "Revisar cuál cumple mejor los criterios y es viable",
+    "Elegir la más difícil",
+    "Elegir la más corta",
+    "Juntar las tres en un solo tema"
+   ],
+   "correcta": 0,
+   "explicacion": "Se comparan con los criterios."
+  },
+  {
+   "id": "pm4-015",
+   "subtema": "1.3",
+   "tipo": "verdadero_falso",
+   "pregunta": "Antes de emocionarte con una idea conviene averiguar qué ya se sabe de ella.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Así evitas repetir lo que existe."
+  },
+  {
+   "id": "pm4-016",
+   "subtema": "1.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué parte del embudo responde «en el ITES René Descartes»?",
+   "opciones": [
+    "El qué",
+    "El con quiénes",
+    "El dónde",
+    "El cuándo"
+   ],
+   "correcta": 2,
+   "explicacion": "Es el lugar."
+  },
+  {
+   "id": "pm4-017",
+   "subtema": "1.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es un tema justo?",
+   "opciones": [
+    "Grande para abarcar todo",
+    "Pequeño para estudiarse, pero interesante para otros",
+    "Corto para terminar rápido",
+    "Famoso para tener muchas citas"
+   ],
+   "correcta": 1,
+   "explicacion": "Ni tan amplio ni tan estrecho."
+  },
+  {
+   "id": "pm4-018",
+   "subtema": "1.3",
+   "tipo": "caso",
+   "pregunta": "Tema: «Las redes sociales.» ¿Qué conviene hacer primero?",
+   "opciones": [
+    "Escribir la hipótesis",
+    "Preguntarse qué aspecto exactamente se quiere estudiar",
+    "Calcular la muestra",
+    "Diseñar el cuestionario"
+   ],
+   "correcta": 1,
+   "explicacion": "El primer paso del embudo es el qué."
+  },
+  {
+   "id": "pm4-019",
+   "subtema": "1.3",
+   "tipo": "verdadero_falso",
+   "pregunta": "Delimitar el tema hace casi automática la definición de la población.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Con quiénes, dónde y cuándo ya describen la población."
+  },
+  {
+   "id": "pm4-020",
+   "subtema": "1.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué se necesita para saber si una idea es viable?",
+   "opciones": [
+    "Revisar si es el tema más popular",
+    "Revisar si tiene muchas palabras",
+    "Revisar si le gusta a tus compañeros",
+    "Revisar tiempo, acceso a las personas o datos y permisos"
+   ],
+   "correcta": 3,
+   "explicacion": "La viabilidad depende de los recursos."
+  }
+ ]
+}

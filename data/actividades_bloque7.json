@@ -1,0 +1,291 @@
+{
+ "bloque": "Etapa cuatro: el alcance de la investigación",
+ "reactivos": [
+  {
+   "id": "pm7-001",
+   "subtema": "1.3.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuáles son los cuatro alcances de una investigación?",
+   "opciones": [
+    "Exploratorio, descriptivo, correlacional y explicativo",
+    "Corto, mediano, largo y permanente",
+    "Local, estatal, nacional e internacional",
+    "Teórico, práctico, técnico y social"
+   ],
+   "correcta": 0,
+   "explicacion": "Dicen hasta dónde quiere llegar el estudio."
+  },
+  {
+   "id": "pm7-002",
+   "subtema": "1.3.3",
+   "tipo": "caso",
+   "pregunta": "«Relacionar el tiempo de carga con el porcentaje de abandono.» ¿Qué alcance tiene?",
+   "opciones": [
+    "Descriptivo",
+    "Correlacional",
+    "Exploratorio",
+    "Explicativo"
+   ],
+   "correcta": 1,
+   "explicacion": "Busca si dos variables van juntas."
+  },
+  {
+   "id": "pm7-003",
+   "subtema": "1.3.3",
+   "tipo": "caso",
+   "pregunta": "«Evaluar el efecto de una capacitación en los errores de captura.» ¿Qué alcance tiene?",
+   "opciones": [
+    "Explicativo",
+    "Descriptivo",
+    "Exploratorio",
+    "Correlacional"
+   ],
+   "correcta": 0,
+   "explicacion": "Busca si la capacitación causa un cambio."
+  },
+  {
+   "id": "pm7-004",
+   "subtema": "1.3.3",
+   "tipo": "caso",
+   "pregunta": "«Indagar cómo perciben los adultos mayores las apps de banca, tema casi sin estudiar.» ¿Qué alcance tiene?",
+   "opciones": [
+    "Descriptivo",
+    "Exploratorio",
+    "Correlacional",
+    "Explicativo"
+   ],
+   "correcta": 1,
+   "explicacion": "Tema poco estudiado: abre camino."
+  },
+  {
+   "id": "pm7-005",
+   "subtema": "1.3.3",
+   "tipo": "caso",
+   "pregunta": "«Determinar qué porcentaje de estudiantes usa un asistente de inteligencia artificial.» ¿Qué alcance tiene?",
+   "opciones": [
+    "Exploratorio",
+    "Correlacional",
+    "Descriptivo",
+    "Explicativo"
+   ],
+   "correcta": 2,
+   "explicacion": "Cuantifica cómo es algo."
+  },
+  {
+   "id": "pm7-006",
+   "subtema": "1.3.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué estudio no lleva hipótesis?",
+   "opciones": [
+    "El correlacional",
+    "El explicativo",
+    "El exploratorio",
+    "Todos llevan"
+   ],
+   "correcta": 2,
+   "explicacion": "Se sabe tan poco que no hay qué pronosticar."
+  },
+  {
+   "id": "pm7-007",
+   "subtema": "1.3.3",
+   "tipo": "caso",
+   "pregunta": "Quienes usan más el asistente tienen calificaciones más bajas. ¿Qué se puede concluir?",
+   "opciones": [
+    "Que el asistente hace que aprendan menos",
+    "Que se relacionan, pero no que una cause la otra",
+    "Que no deberían programar",
+    "Que hay que prohibir el asistente"
+   ],
+   "correcta": 1,
+   "explicacion": "Correlación no es causa."
+  },
+  {
+   "id": "pm7-008",
+   "subtema": "1.3.3",
+   "tipo": "caso",
+   "pregunta": "Los programadores con teclado mecánico cometen menos errores. ¿Qué explicación alternativa hay?",
+   "opciones": [
+    "Que el teclado corrige errores automáticamente",
+    "Que los más experimentados son los que compran teclados mecánicos",
+    "Que los errores no se pueden medir",
+    "Que los teclados normales tienen otro orden"
+   ],
+   "correcta": 1,
+   "explicacion": "Una tercera variable, la experiencia."
+  },
+  {
+   "id": "pm7-009",
+   "subtema": "1.3.3",
+   "tipo": "verdadero_falso",
+   "pregunta": "En el protocolo se declara el alcance más alto al que llega el estudio.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Un correlacional también describe, pero se declara correlacional."
+  },
+  {
+   "id": "pm7-010",
+   "subtema": "1.3.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cómo se reconoce el alcance de un objetivo?",
+   "opciones": [
+    "Por su longitud",
+    "Por el número de autores citados",
+    "Por la fecha",
+    "Por su verbo"
+   ],
+   "correcta": 3,
+   "explicacion": "Explorar, describir, relacionar, explicar."
+  },
+  {
+   "id": "pm7-011",
+   "subtema": "1.3.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué alcance suele tener un estudio sobre un tema casi sin investigar?",
+   "opciones": [
+    "Explicativo",
+    "Exploratorio",
+    "Correlacional",
+    "Descriptivo con hipótesis"
+   ],
+   "correcta": 1,
+   "explicacion": "Primero se abre camino."
+  },
+  {
+   "id": "pm7-012",
+   "subtema": "1.3.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué alcance necesita grupos de comparación para hablar de causa?",
+   "opciones": [
+    "Descriptivo",
+    "Exploratorio",
+    "Correlacional",
+    "Explicativo"
+   ],
+   "correcta": 3,
+   "explicacion": "Para decir que algo causa otra cosa."
+  },
+  {
+   "id": "pm7-013",
+   "subtema": "1.3.3",
+   "tipo": "verdadero_falso",
+   "pregunta": "Un estudio correlacional puede concluir que una variable causa la otra.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 1,
+   "explicacion": "Solo puede decir que se relacionan."
+  },
+  {
+   "id": "pm7-014",
+   "subtema": "1.3.3",
+   "tipo": "caso",
+   "pregunta": "«Describir las características de las páginas web de los restaurantes del centro.» ¿Qué alcance tiene?",
+   "opciones": [
+    "Explicativo",
+    "Correlacional",
+    "Descriptivo",
+    "Exploratorio"
+   ],
+   "correcta": 2,
+   "explicacion": "Dice cómo son."
+  },
+  {
+   "id": "pm7-015",
+   "subtema": "1.3.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué cambia el alcance en el estudio?",
+   "opciones": [
+    "Solo el título",
+    "Solo la portada",
+    "Nada",
+    "La pregunta, el instrumento y el análisis"
+   ],
+   "correcta": 3,
+   "explicacion": "Todo el estudio depende de él."
+  },
+  {
+   "id": "pm7-016",
+   "subtema": "1.3.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué alcance pregunta «cómo es algo, con cifras»?",
+   "opciones": [
+    "Exploratorio",
+    "Correlacional",
+    "Descriptivo",
+    "Explicativo"
+   ],
+   "correcta": 2,
+   "explicacion": "Describe."
+  },
+  {
+   "id": "pm7-017",
+   "subtema": "1.3.3",
+   "tipo": "verdadero_falso",
+   "pregunta": "Un mismo tema puede estudiarse con cualquiera de los cuatro alcances.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Cambia hasta dónde llega el estudio."
+  },
+  {
+   "id": "pm7-018",
+   "subtema": "1.3.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué alcance tiene «Comparar si los usuarios de celular califican distinto que los de computadora»?",
+   "opciones": [
+    "Correlacional",
+    "Explicativo",
+    "Descriptivo",
+    "Exploratorio"
+   ],
+   "correcta": 0,
+   "explicacion": "Compara grupos sin intervenir."
+  },
+  {
+   "id": "pm7-019",
+   "subtema": "1.3.3",
+   "tipo": "verdadero_falso",
+   "pregunta": "Un estudio cualitativo suele tener alcance exploratorio o descriptivo.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Busca comprender, no medir relaciones."
+  },
+  {
+   "id": "pm7-020",
+   "subtema": "1.3.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué alcance usa verbos como «relacionar» y «asociar»?",
+   "opciones": [
+    "Descriptivo",
+    "Exploratorio",
+    "Explicativo",
+    "Correlacional"
+   ],
+   "correcta": 3,
+   "explicacion": "Dos variables juntas."
+  },
+  {
+   "id": "pm7-021",
+   "subtema": "1.3.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué puede pasar con la relación entre dos variables?",
+   "opciones": [
+    "Que exista una tercera variable que mueve a las dos",
+    "Que siempre una cause la otra",
+    "Que no se pueda medir nunca",
+    "Que sea siempre negativa"
+   ],
+   "correcta": 0,
+   "explicacion": "Por eso correlación no es causa."
+  }
+ ]
+}

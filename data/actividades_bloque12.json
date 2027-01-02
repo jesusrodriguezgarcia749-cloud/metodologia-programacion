@@ -1,0 +1,295 @@
+{
+ "bloque": "Etapa siete: la muestra y los conceptos básicos de estadística",
+ "reactivos": [
+  {
+   "id": "pm12-001",
+   "subtema": "2.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es la población de un estudio?",
+   "opciones": [
+    "Los que contestaron el cuestionario",
+    "Los habitantes de la ciudad",
+    "Todos los casos que cumplen las características del estudio",
+    "Los amigos del investigador"
+   ],
+   "correcta": 2,
+   "explicacion": "La muestra es un subgrupo de ella."
+  },
+  {
+   "id": "pm12-002",
+   "subtema": "2.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es la unidad de análisis?",
+   "opciones": [
+    "El título del estudio",
+    "El número de páginas",
+    "Quiénes o qué se va a medir",
+    "La hipótesis"
+   ],
+   "correcta": 2,
+   "explicacion": "Usuarios, sesiones, aplicaciones."
+  },
+  {
+   "id": "pm12-003",
+   "subtema": "2.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es una muestra probabilística?",
+   "opciones": [
+    "La que eligen los amigos",
+    "Aquella en la que todos tienen la misma posibilidad de ser elegidos",
+    "La que contesta quien quiere",
+    "La que elige el maestro"
+   ],
+   "correcta": 1,
+   "explicacion": "Permite generalizar."
+  },
+  {
+   "id": "pm12-004",
+   "subtema": "2.4",
+   "tipo": "caso",
+   "pregunta": "Se publica el cuestionario en redes y contesta quien quiere. ¿Qué muestra es?",
+   "opciones": [
+    "No probabilística",
+    "Probabilística simple",
+    "Probabilística estratificada",
+    "Por racimos"
+   ],
+   "correcta": 0,
+   "explicacion": "No todos tenían la misma posibilidad."
+  },
+  {
+   "id": "pm12-005",
+   "subtema": "2.4",
+   "tipo": "caso",
+   "pregunta": "Se divide a la población por licenciatura y se sortea el mismo porcentaje en cada una. ¿Qué muestra es?",
+   "opciones": [
+    "Aleatoria simple",
+    "Probabilística estratificada",
+    "Por racimos",
+    "No probabilística"
+   ],
+   "correcta": 1,
+   "explicacion": "Sorteo dentro de cada estrato."
+  },
+  {
+   "id": "pm12-006",
+   "subtema": "2.4",
+   "tipo": "caso",
+   "pregunta": "Población de trescientos, con noventa y cinco por ciento de confianza y cinco de error. ¿Cuántos necesitas?",
+   "opciones": [
+    "Trescientos",
+    "Ciento sesenta y nueve",
+    "Treinta",
+    "Cincuenta"
+   ],
+   "correcta": 1,
+   "explicacion": "Valor de la tabla."
+  },
+  {
+   "id": "pm12-007",
+   "subtema": "2.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué importa más en una muestra?",
+   "opciones": [
+    "Cómo se eligen los casos",
+    "Que sea lo más grande posible",
+    "Que contesten los que tengan tiempo",
+    "Que sean amigos"
+   ],
+   "correcta": 0,
+   "explicacion": "Grande pero mal elegida no sirve."
+  },
+  {
+   "id": "pm12-008",
+   "subtema": "2.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es un parámetro?",
+   "opciones": [
+    "Un valor de la muestra",
+    "Un error de captura",
+    "Un valor de la población",
+    "Una pregunta"
+   ],
+   "correcta": 2,
+   "explicacion": "Como el promedio de todos."
+  },
+  {
+   "id": "pm12-009",
+   "subtema": "2.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es un estadístico?",
+   "opciones": [
+    "Un valor de la población",
+    "Un programa",
+    "El mismo valor calculado en la muestra",
+    "Una gráfica"
+   ],
+   "correcta": 2,
+   "explicacion": "Se calcula con la muestra."
+  },
+  {
+   "id": "pm12-010",
+   "subtema": "2.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cómo se calcula la media?",
+   "opciones": [
+    "Se toma el valor de en medio",
+    "Se toma el más repetido",
+    "Se suman todos los valores y se divide entre cuántos son",
+    "Se resta el mayor menos el menor"
+   ],
+   "correcta": 2,
+   "explicacion": "Es el promedio."
+  },
+  {
+   "id": "pm12-011",
+   "subtema": "2.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es la mediana?",
+   "opciones": [
+    "El promedio",
+    "El más repetido",
+    "El valor que queda en medio al ordenar los datos",
+    "El mayor"
+   ],
+   "correcta": 2,
+   "explicacion": "No le afectan los extremos."
+  },
+  {
+   "id": "pm12-012",
+   "subtema": "2.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es la moda?",
+   "opciones": [
+    "El promedio",
+    "El del centro",
+    "El valor que más se repite",
+    "El menor"
+   ],
+   "correcta": 2,
+   "explicacion": "Aparece más veces."
+  },
+  {
+   "id": "pm12-013",
+   "subtema": "2.4",
+   "tipo": "caso",
+   "pregunta": "De doscientos usuarios, cincuenta usan la búsqueda. ¿Qué porcentaje es?",
+   "opciones": [
+    "Veinticinco por ciento",
+    "Cincuenta por ciento",
+    "Cuatro por ciento",
+    "Veinte por ciento"
+   ],
+   "correcta": 0,
+   "explicacion": "Cincuenta entre doscientos por cien."
+  },
+  {
+   "id": "pm12-014",
+   "subtema": "2.4",
+   "tipo": "verdadero_falso",
+   "pregunta": "Encuestar solo a amigos y querer generalizar a toda la escuela es un error.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "No representan a la población."
+  },
+  {
+   "id": "pm12-015",
+   "subtema": "2.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es el nivel de confianza?",
+   "opciones": [
+    "Qué tan seguro estás de que el valor real está dentro de tu margen",
+    "El número de personas",
+    "La edad de los participantes",
+    "El tiempo del estudio"
+   ],
+   "correcta": 0,
+   "explicacion": "Normalmente noventa y cinco por ciento."
+  },
+  {
+   "id": "pm12-016",
+   "subtema": "2.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cómo es la muestra en un estudio cualitativo?",
+   "opciones": [
+    "Grande y al azar",
+    "Calculada con la tabla",
+    "Pequeña y elegida a propósito",
+    "Siempre de cien"
+   ],
+   "correcta": 2,
+   "explicacion": "Busca comprender."
+  },
+  {
+   "id": "pm12-017",
+   "subtema": "2.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es la saturación en lo cualitativo?",
+   "opciones": [
+    "Cuando hay cien entrevistas",
+    "Cuando las entrevistas nuevas ya no aportan nada nuevo",
+    "Cuando se llena la memoria",
+    "Cuando se termina el tiempo"
+   ],
+   "correcta": 1,
+   "explicacion": "Se deja de entrevistar."
+  },
+  {
+   "id": "pm12-018",
+   "subtema": "2.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuál es el primer paso para elegir la muestra?",
+   "opciones": [
+    "Calcular la media",
+    "Hacer gráficas",
+    "Escribir el reporte",
+    "Definir la unidad de análisis"
+   ],
+   "correcta": 3,
+   "explicacion": "Quiénes o qué se medirá."
+  },
+  {
+   "id": "pm12-019",
+   "subtema": "2.4",
+   "tipo": "caso",
+   "pregunta": "Cada entrevistado recomienda a otro usuario. ¿Qué muestra es?",
+   "opciones": [
+    "Probabilística",
+    "No probabilística en cadena",
+    "Estratificada",
+    "Por racimos"
+   ],
+   "correcta": 1,
+   "explicacion": "Un participante lleva a otro."
+  },
+  {
+   "id": "pm12-020",
+   "subtema": "2.4",
+   "tipo": "verdadero_falso",
+   "pregunta": "Con una muestra pequeña pero bien elegida al azar se puede generalizar.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Si el tamaño es el adecuado."
+  },
+  {
+   "id": "pm12-021",
+   "subtema": "2.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué medidas sirven para preguntas con opciones, como el sistema operativo?",
+   "opciones": [
+    "La frecuencia y el porcentaje",
+    "La media y la mediana",
+    "Solo la media",
+    "El rango"
+   ],
+   "correcta": 0,
+   "explicacion": "Se cuenta cada opción."
+  }
+ ]
+}

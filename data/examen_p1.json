@@ -4,824 +4,2092 @@
  "config": {
   "preguntasPorExamen": 30,
   "minutos": 60,
-  "seleccion": "por_subtema"
+  "seleccion": "por_subtema",
+  "maxPorTipo": {
+   "verdadero_falso": 5
+  }
  },
  "reactivos": [
   {
-   "id": "p1-001",
    "subtema": "1.0",
    "tipo": "caso",
-   "pregunta": "Un equipo lanza una función nueva porque «a todos les va a gustar», sin preguntar a ningún usuario. ¿Qué le faltó?",
+   "pregunta": "Tu socio dice que la app de pedidos no se usa «por el diseño»; el programador, que «porque tarda en cargar». ¿Cuál es el primer paso para salir de la duda?",
    "opciones": [
-    "Investigar antes de decidir, con datos de los usuarios",
-    "Programar la función con un lenguaje más moderno",
-    "Pedir la opinión del líder del equipo antes de lanzarla",
-    "Lanzarla primero en la versión para computadora"
+    "Rediseñar la interfaz y optimizar la carga al mismo tiempo para cubrir ambas causas",
+    "Preguntar a los clientes más fieles qué les gusta de la app y repetirlo",
+    "Convertir las opiniones en una pregunta que se pueda responder con datos de los usuarios",
+    "Comparar las descargas con las de otra app parecida del mercado"
    ],
-   "correcta": 0,
-   "explicacion": "Sin datos, la decisión se basa en suposiciones. Investigar sirve para decidir con evidencia."
+   "correcta": 2,
+   "explicacion": "Antes de actuar, la corazonada se vuelve pregunta; cambiarlo todo a la vez impide saber qué funcionó.",
+   "gemela": "pm1-001",
+   "id": "p1-001"
   },
   {
-   "id": "p1-002",
    "subtema": "1.0",
    "tipo": "opcion_multiple",
-   "pregunta": "¿Para qué le sirve investigar a un programador?",
+   "pregunta": "¿Qué tienen en común un levantamiento de requerimientos, una prueba de usabilidad y una prueba A y B?",
    "opciones": [
-    "Para escribir código más rápido sin hacer pruebas",
-    "Para no tener que hablar con los usuarios del sistema nunca más",
-    "Para evitar leer la documentación de las herramientas",
-    "Para tomar decisiones de diseño y de producto con evidencia"
+    "Usan siempre una muestra elegida al azar y estadística para probar una hipótesis",
+    "Se hacen solo después de lanzar el producto, con los registros de uso del sistema completo",
+    "Parten de una pregunta, recogen datos de forma ordenada y terminan en una conclusión revisable",
+    "Requieren un experimento con grupo de control para considerarse válidas"
+   ],
+   "correcta": 2,
+   "explicacion": "Las tres comparten los rasgos básicos de la investigación; no todas son experimentos ni usan estadística.",
+   "gemela": "pm1-002",
+   "id": "p1-002"
+  },
+  {
+   "subtema": "1.0",
+   "tipo": "caso",
+   "pregunta": "Un equipo iba a quitar la búsqueda de su app porque «nadie la usa». Los registros mostraron que casi no se usa en computadora, pero es la función más usada en celular. ¿Qué muestra el caso?",
+   "opciones": [
+    "Que la corazonada era correcta, porque en computadora casi nadie la usa",
+    "Que los registros de uso no sirven, porque se contradicen entre sí",
+    "Que conviene quitar la búsqueda solo en la versión para computadora",
+    "Que la investigación descubrió algo que la corazonada no veía"
    ],
    "correcta": 3,
-   "explicacion": "La investigación da datos para decidir qué construir, qué corregir y cómo medirlo."
+   "explicacion": "El dato cambió la decisión: la corazonada habría eliminado la función más usada en celular.",
+   "gemela": "pm1-003",
+   "id": "p1-003"
   },
   {
-   "id": "p1-003",
-   "subtema": "1.1",
+   "subtema": "1.0",
    "tipo": "opcion_multiple",
-   "pregunta": "Según Hernández Sampieri, la investigación es un conjunto de procesos…",
+   "pregunta": "¿Qué diferencia hay entre el protocolo que construyes en el curso y el reporte de una investigación?",
    "opciones": [
-    "Sistemáticos, críticos y empíricos",
-    "Rápidos, económicos y sencillos",
-    "Originales, extensos y siempre cuantitativos",
-    "Personales, intuitivos y basados en opiniones"
-   ],
-   "correcta": 0,
-   "explicacion": "Es sistemática porque sigue un orden, crítica porque se revisa y empírica porque se basa en datos."
-  },
-  {
-   "id": "p1-004",
-   "subtema": "1.1",
-   "tipo": "opcion_multiple",
-   "pregunta": "¿Qué caracteriza al enfoque cuantitativo?",
-   "opciones": [
-    "Mide con números y prueba hipótesis con estadística",
-    "Busca comprender experiencias a partir de entrevistas",
-    "Interpreta significados en grupos pequeños de personas",
-    "Cambia sus preguntas conforme avanza en el campo"
-   ],
-   "correcta": 0,
-   "explicacion": "El cuantitativo mide, cuenta y usa la estadística para probar hipótesis."
-  },
-  {
-   "id": "p1-005",
-   "subtema": "1.1",
-   "tipo": "opcion_multiple",
-   "pregunta": "¿Qué caracteriza al enfoque cualitativo?",
-   "opciones": [
-    "Mide variables con cuestionarios de respuesta cerrada",
-    "Generaliza sus resultados a toda la población con fórmulas estadísticas",
-    "Busca comprender significados y experiencias a profundidad",
-    "Prueba hipótesis con pruebas estadísticas formales"
-   ],
-   "correcta": 2,
-   "explicacion": "El cualitativo trabaja con palabras, observaciones y experiencias, con pocas personas a fondo."
-  },
-  {
-   "id": "p1-006",
-   "subtema": "1.1",
-   "tipo": "caso",
-   "pregunta": "«¿Qué porcentaje de los usuarios abandona el registro en el tercer paso?» ¿Qué enfoque conviene?",
-   "opciones": [
-    "Cualitativo",
-    "Cuantitativo",
-    "Ninguno, porque no es una pregunta de investigación"
+    "El protocolo lleva los resultados preliminares; el reporte, los resultados finales y definitivos",
+    "El protocolo es el plan del estudio antes de hacerlo; el reporte presenta lo que se encontró",
+    "El protocolo es cualitativo y el reporte es siempre cuantitativo",
+    "No hay diferencia: son dos nombres del mismo documento"
    ],
    "correcta": 1,
-   "explicacion": "Pide un porcentaje: se mide con números."
+   "explicacion": "El protocolo se escribe antes de recoger datos; el reporte, después.",
+   "gemela": "pm1-004",
+   "id": "p1-004"
   },
   {
-   "id": "p1-007",
-   "subtema": "1.1",
-   "tipo": "caso",
-   "pregunta": "«¿Cómo viven los programadores novatos su primera revisión de código?» ¿Qué enfoque conviene?",
-   "opciones": [
-    "Cuantitativo",
-    "Ninguno, porque no se puede investigar",
-    "Cualitativo"
-   ],
-   "correcta": 2,
-   "explicacion": "Pide experiencias, que se comprenden escuchando a pocas personas a fondo."
-  },
-  {
-   "id": "p1-008",
    "subtema": "1.1",
    "tipo": "opcion_multiple",
-   "pregunta": "En el enfoque cualitativo, la muestra suele ser…",
+   "pregunta": "¿Qué rasgo de la investigación se cumple cuando cada conclusión se apoya en datos recogidos de la realidad?",
    "opciones": [
-    "Grande y elegida al azar para poder generalizar a toda la población",
-    "Pequeña, elegida a propósito por lo que puede aportar",
-    "Siempre de cien personas o más, por regla",
-    "Toda la población, sin excepción de nadie"
-   ],
-   "correcta": 1,
-   "explicacion": "Se eligen pocos participantes que conocen bien el fenómeno; no se busca generalizar."
-  },
-  {
-   "id": "p1-009",
-   "subtema": "1.1",
-   "tipo": "verdadero_falso",
-   "pregunta": "En el enfoque cualitativo, la pregunta de investigación puede ajustarse mientras avanza el estudio.",
-   "opciones": [
-    "Verdadero",
-    "Falso"
+    "Empírica",
+    "Sistemática",
+    "Crítica",
+    "Deductiva"
    ],
    "correcta": 0,
-   "explicacion": "El proceso cualitativo es circular: se regresa y se afina conforme se conoce el campo."
+   "explicacion": "Empírico significa basado en la experiencia y en datos observables.",
+   "gemela": "pm1-005",
+   "id": "p1-005"
   },
   {
-   "id": "p1-010",
    "subtema": "1.1",
-   "tipo": "verdadero_falso",
-   "pregunta": "El enfoque cuantitativo es mejor que el cualitativo para cualquier tema de software.",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué describe mejor la lógica del enfoque cuantitativo?",
    "opciones": [
-    "Verdadero",
-    "Falso"
+    "Inductiva: parte de los datos del campo y construye la teoría al final",
+    "Deductiva: parte de una teoría, deriva hipótesis y las pone a prueba con datos",
+    "Circular: regresa al campo tantas veces como haga falta para ajustar la pregunta",
+    "Interpretativa: busca el significado que los participantes dan a su experiencia"
    ],
    "correcta": 1,
-   "explicacion": "Ninguno es mejor: la pregunta decide qué enfoque conviene."
+   "explicacion": "Lo cuantitativo va de lo general a lo particular; lo inductivo y circular es propio de lo cualitativo.",
+   "gemela": "pm1-006",
+   "id": "p1-006"
   },
   {
-   "id": "p1-011",
    "subtema": "1.1",
-   "tipo": "caso",
-   "pregunta": "Un estudio registra los clics de dos mil usuarios y calcula el tiempo promedio en cada pantalla. ¿Qué tipo de datos usa?",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué busca un estudio cualitativo sobre el uso de una plataforma escolar?",
    "opciones": [
-    "Datos narrativos y de opinión, propios del enfoque cualitativo",
-    "Datos mixtos, porque usa una computadora",
-    "Datos de opinión, porque son de usuarios",
-    "Datos numéricos, propios del enfoque cuantitativo"
+    "Determinar qué porcentaje de los usuarios está satisfecho con la plataforma",
+    "Comparar el tiempo de uso entre alumnos de distintos semestres",
+    "Medir la relación entre la edad y la frecuencia de uso",
+    "Comprender cómo viven los usuarios la plataforma y qué significa para ellos"
    ],
    "correcta": 3,
-   "explicacion": "Clics y tiempos son números que se analizan con estadística."
+   "explicacion": "Porcentajes, comparaciones y relaciones entre variables son propios de lo cuantitativo.",
+   "gemela": "pm1-007",
+   "id": "p1-007"
   },
   {
-   "id": "p1-012",
    "subtema": "1.1",
-   "tipo": "opcion_multiple",
-   "pregunta": "¿Cómo se analiza la información en el enfoque cualitativo?",
+   "tipo": "caso",
+   "pregunta": "«¿Cuántos minutos tardan los usuarios nuevos en encontrar la opción de pago?» ¿Qué enfoque responde mejor?",
    "opciones": [
-    "Calculando medias, porcentajes y correlaciones",
-    "Codificando y agrupando los datos en categorías y temas",
-    "Aplicando una prueba estadística a la hipótesis de trabajo del estudio",
-    "Contando cuántas veces aparece cada número"
-   ],
-   "correcta": 1,
-   "explicacion": "En lo cualitativo se codifican fragmentos de entrevistas y se agrupan en categorías."
-  },
-  {
-   "id": "p1-013",
-   "subtema": "1.1.1",
-   "tipo": "opcion_multiple",
-   "pregunta": "¿Cuándo conviene un enfoque mixto?",
-   "opciones": [
-    "Cuando el investigador todavía no sabe qué enfoque le gusta más de los dos",
-    "Cuando hay poco tiempo y se quiere terminar más rápido",
-    "Cuando una sola ruta no alcanza para responder la pregunta completa",
-    "Cuando la muestra es pequeña y no se puede encuestar"
+    "Cualitativo, porque trata de la experiencia de los usuarios nuevos",
+    "Mixto, porque necesita a la vez entrevistas y cronometrar",
+    "Cuantitativo, porque pide una medida que se puede registrar y comparar",
+    "Cualitativo, porque la muestra de usuarios nuevos es pequeña"
    ],
    "correcta": 2,
-   "explicacion": "Lo mixto combina números y significados porque la pregunta necesita los dos."
+   "explicacion": "Pedir minutos es pedir una medición; que hable de usuarios no la vuelve cualitativa.",
+   "gemela": "pm1-008",
+   "id": "p1-008"
   },
   {
-   "id": "p1-014",
-   "subtema": "1.1.1",
+   "subtema": "1.1",
    "tipo": "caso",
-   "pregunta": "Primero se revisan los registros de dos mil usuarios; después se entrevista a diez para entender los números. ¿Qué diseño es?",
+   "pregunta": "«¿Qué significa para los dueños de tiendas de abarrotes cobrar con una app?» ¿Qué enfoque responde mejor?",
    "opciones": [
-    "Mixto exploratorio secuencial",
-    "Mixto explicativo secuencial",
-    "Mixto convergente",
-    "Cualitativo con muestra grande"
-   ],
-   "correcta": 1,
-   "explicacion": "Primero los números y luego las palabras para explicarlos."
-  },
-  {
-   "id": "p1-015",
-   "subtema": "1.1.1",
-   "tipo": "caso",
-   "pregunta": "Primero se entrevista a ocho usuarios para descubrir qué les molesta; con eso se arma una encuesta para trescientos. ¿Qué diseño es?",
-   "opciones": [
-    "Mixto explicativo secuencial",
-    "Mixto convergente",
-    "Mixto exploratorio secuencial",
-    "Cuantitativo puro"
-   ],
-   "correcta": 2,
-   "explicacion": "Primero se explora con palabras y luego se mide con números lo que se encontró."
-  },
-  {
-   "id": "p1-016",
-   "subtema": "1.1.1",
-   "tipo": "caso",
-   "pregunta": "Al mismo tiempo se aplica una encuesta y se hacen entrevistas, y al final se comparan los resultados. ¿Qué diseño es?",
-   "opciones": [
-    "Mixto exploratorio secuencial",
-    "Mixto explicativo secuencial",
-    "Mixto convergente",
-    "Cualitativo de dos etapas"
-   ],
-   "correcta": 2,
-   "explicacion": "Las dos partes van en paralelo y se juntan al final."
-  },
-  {
-   "id": "p1-017",
-   "subtema": "1.1.1",
-   "tipo": "opcion_multiple",
-   "pregunta": "¿Qué es una metainferencia en un estudio mixto?",
-   "opciones": [
-    "La conclusión que integra lo cuantitativo y lo cualitativo",
-    "La hipótesis que se escribe antes de empezar la parte cuantitativa del estudio",
-    "El primer resultado que sale de la encuesta",
-    "La pregunta que se hace en la primera entrevista"
+    "Cualitativo, porque busca el significado que le dan los dueños",
+    "Cuantitativo, porque se puede contar cuántos dueños usan la app",
+    "Cuantitativo, porque la app registra cada cobro con números",
+    "Mixto, porque la app es tecnología y los dueños son personas"
    ],
    "correcta": 0,
-   "explicacion": "Es la conclusión que solo se obtiene al juntar las dos partes."
+   "explicacion": "La pregunta pide significado, no cantidad; contar cuántos la usan respondería otra pregunta.",
+   "gemela": "pm1-009",
+   "id": "p1-009"
   },
   {
-   "id": "p1-018",
-   "subtema": "1.1.1",
+   "subtema": "1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Por qué un estudio cualitativo con ocho participantes no es un error de diseño?",
+   "opciones": [
+    "Porque ocho es el mínimo que exige la estadística para cualquier estudio",
+    "Porque con ocho personas el margen de error ya es del cinco por ciento",
+    "Porque los resultados de ocho personas se pueden generalizar si son al azar",
+    "Porque no busca generalizar, sino comprender a fondo a quienes viven el fenómeno"
+   ],
+   "correcta": 3,
+   "explicacion": "La muestra cualitativa se elige a propósito y su tamaño se decide por saturación, no por generalización.",
+   "gemela": "pm1-010",
+   "id": "p1-010"
+  },
+  {
+   "subtema": "1.1",
    "tipo": "verdadero_falso",
-   "pregunta": "Un estudio mixto es simplemente hacer dos investigaciones separadas que nunca se comparan.",
+   "pregunta": "En el enfoque cuantitativo, la pregunta de investigación se puede cambiar después de recoger los datos si los resultados no convencen.",
    "opciones": [
     "Verdadero",
     "Falso"
    ],
    "correcta": 1,
-   "explicacion": "Lo que lo hace mixto es la integración de los dos tipos de datos."
+   "explicacion": "En lo cuantitativo el planteamiento se fija antes de recoger datos; cambiarlo después sería acomodar la pregunta a los resultados.",
+   "gemela": "pm1-011",
+   "id": "p1-011"
   },
   {
-   "id": "p1-019",
-   "subtema": "1.1.1",
-   "tipo": "caso",
-   "pregunta": "Una empresa ve en su analítica que las ventas bajaron y quiere saber por qué. ¿Qué combinación tiene sentido?",
-   "opciones": [
-    "Solo entrevistar al gerente, porque él es quien mejor conoce todo el negocio",
-    "Solo repetir la medición de ventas cada semana",
-    "Revisar los números y luego entrevistar a clientes para entender la causa",
-    "Cambiar el diseño del sitio sin revisar nada más"
-   ],
-   "correcta": 2,
-   "explicacion": "Los números dicen qué pasó; las entrevistas ayudan a entender por qué."
-  },
-  {
-   "id": "p1-020",
-   "subtema": "1.1.1",
+   "subtema": "1.1",
    "tipo": "opcion_multiple",
-   "pregunta": "En un diseño mixto, ¿qué decide el orden de las dos partes?",
+   "pregunta": "Un compañero dice: «El enfoque cuantitativo es más científico que el cualitativo». ¿Qué le responderías?",
    "opciones": [
-    "Cuál de las dos partes es más fácil de hacer",
-    "El número de personas que tenga el grupo",
-    "Lo que la pregunta necesita saber primero",
-    "La herramienta de encuesta que tengas a la mano"
-   ],
-   "correcta": 2,
-   "explicacion": "Si primero necesitas explorar, empiezas con lo cualitativo; si necesitas explicar números, al revés."
-  },
-  {
-   "id": "p1-021",
-   "subtema": "1.2",
-   "tipo": "opcion_multiple",
-   "pregunta": "¿Por qué se dice que el proceso cuantitativo es secuencial?",
-   "opciones": [
-    "Porque cada etapa usa lo que dejó la anterior y no se brinca ninguna",
-    "Porque se puede empezar por cualquier etapa que el investigador prefiera elegir",
-    "Porque todas las etapas se hacen el mismo día",
-    "Porque solo tiene tres etapas que se repiten"
-   ],
-   "correcta": 0,
-   "explicacion": "Cada etapa depende de la anterior, aunque se puede regresar a ajustar."
-  },
-  {
-   "id": "p1-022",
-   "subtema": "1.2",
-   "tipo": "opcion_multiple",
-   "pregunta": "¿Cuáles son los tres momentos del proceso cuantitativo?",
-   "opciones": [
-    "Leer, copiar y entregar",
-    "Encuestar, publicar y corregir",
-    "Pensar, planear y hacer",
-    "Preguntar, opinar y decidir"
-   ],
-   "correcta": 2,
-   "explicacion": "Pensar (etapas uno a cuatro), planear (cinco a siete) y hacer (ocho a diez)."
-  },
-  {
-   "id": "p1-023",
-   "subtema": "1.2",
-   "tipo": "caso",
-   "pregunta": "¿En qué etapa se decide a quiénes y a cuántos vas a estudiar?",
-   "opciones": [
-    "Etapa dos, el planteamiento",
-    "Etapa cuatro, el alcance",
-    "Etapa siete, la muestra",
-    "Etapa nueve, el análisis"
-   ],
-   "correcta": 2,
-   "explicacion": "Definir a quiénes y a cuántos es la selección de la muestra."
-  },
-  {
-   "id": "p1-024",
-   "subtema": "1.2",
-   "tipo": "caso",
-   "pregunta": "Un estudiante diseña su cuestionario antes de tener su planteamiento. ¿Qué problema tiene?",
-   "opciones": [
-    "Ninguno, el orden de las etapas no importa",
-    "Que el cuestionario quedará demasiado corto para los participantes",
-    "Que tendrá que usar el enfoque cualitativo",
-    "No sabe todavía qué debe medir el cuestionario"
+    "Que tiene razón, porque solo los números se pueden comprobar",
+    "Que tiene razón, porque el cualitativo no sigue ningún método",
+    "Que es al revés: el cualitativo es más profundo y, por eso, más científico que el otro",
+    "Que los dos son científicos; la pregunta de investigación decide cuál conviene"
    ],
    "correcta": 3,
-   "explicacion": "El instrumento mide lo que dicen los objetivos y preguntas; sin ellos, no hay qué medir."
+   "explicacion": "Ambos son sistemáticos, críticos y empíricos; responden a preguntas distintas.",
+   "gemela": "pm1-012",
+   "id": "p1-012"
   },
   {
-   "id": "p1-025",
+   "subtema": "1.1",
+   "tipo": "caso",
+   "pregunta": "Una investigadora leyó veinte entrevistas, marcó fragmentos con etiquetas como «miedo a equivocarse» y después agrupó las etiquetas. ¿Qué hizo?",
+   "opciones": [
+    "Un análisis cuantitativo, porque trabajó con veinte entrevistas",
+    "Una tabulación, porque ordenó las respuestas en una tabla de frecuencias",
+    "Una prueba piloto, porque revisó si las preguntas se entendían",
+    "Un análisis cualitativo: codificó fragmentos y los agrupó en categorías"
+   ],
+   "correcta": 3,
+   "explicacion": "Etiquetar fragmentos y agruparlos es codificar; veinte entrevistas no vuelven cuantitativo el análisis.",
+   "gemela": "pm1-013",
+   "id": "p1-013"
+  },
+  {
+   "subtema": "1.1",
+   "tipo": "caso",
+   "pregunta": "Un equipo observa a cinco usuarios mientras usan la app y anota lo que dicen en voz alta. ¿Qué tipo de datos obtiene?",
+   "opciones": [
+    "Datos cuantitativos, porque se puede contar cuántos usuarios participaron",
+    "Datos cuantitativos, porque la app registra automáticamente lo que hacen",
+    "Datos cualitativos: palabras y observaciones de lo que hacen y dicen",
+    "Datos mixtos, porque son usuarios de una aplicación digital"
+   ],
+   "correcta": 2,
+   "explicacion": "Lo que dicen y hacen, anotado en palabras, es dato cualitativo.",
+   "gemela": "pm1-014",
+   "id": "p1-014"
+  },
+  {
+   "subtema": "1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué condición necesita un estudio cuantitativo para generalizar sus resultados a toda la población?",
+   "opciones": [
+    "Un número de participantes mayor que cien, sin importar cómo se eligieron",
+    "Una muestra representativa, elegida de forma adecuada",
+    "Preguntas abiertas que dejen opinar libremente a los participantes",
+    "Una hipótesis que coincida con lo que dice la literatura"
+   ],
+   "correcta": 1,
+   "explicacion": "Más personas no bastan: la muestra debe representar a la población.",
+   "gemela": "pm1-015",
+   "id": "p1-015"
+  },
+  {
+   "subtema": "1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿En qué enfoque la teoría suele construirse al final, a partir de los datos del campo?",
+   "opciones": [
+    "En el cualitativo, con una lógica inductiva",
+    "En el cuantitativo, con una lógica deductiva",
+    "En el cuantitativo, cuando la hipótesis no se apoya",
+    "En ninguno: la teoría siempre se revisa al inicio"
+   ],
+   "correcta": 0,
+   "explicacion": "La teoría fundamentada, por ejemplo, construye la explicación desde los datos.",
+   "gemela": "pm1-016",
+   "id": "p1-016"
+  },
+  {
+   "subtema": "1.1",
+   "tipo": "caso",
+   "pregunta": "«¿Por qué los usuarios mayores sienten desconfianza al pagar con la app?» ¿Qué enfoque conviene más?",
+   "opciones": [
+    "Cuantitativo, porque la edad de los usuarios es un dato numérico",
+    "Cuantitativo, porque se puede contar cuántos pagos hace cada usuario",
+    "Cuantitativo, porque la desconfianza se puede medir con una escala",
+    "Cualitativo, porque busca comprender razones y sentimientos"
+   ],
+   "correcta": 3,
+   "explicacion": "El «por qué» de una experiencia se comprende escuchando; contar pagos respondería otra pregunta.",
+   "gemela": "pm1-017",
+   "id": "p1-017"
+  },
+  {
+   "subtema": "1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuál de estos instrumentos da datos que se pueden analizar directamente con estadística?",
+   "opciones": [
+    "Una guía de entrevista semiestructurada sobre la experiencia de compra",
+    "Un registro automático de los segundos que tarda cada página en cargar",
+    "Las notas de campo de tres visitas a una oficina de desarrollo",
+    "La transcripción de un grupo de enfoque con seis usuarios"
+   ],
+   "correcta": 1,
+   "explicacion": "Los tiempos registrados son números; los demás dan palabras que primero se codifican.",
+   "gemela": "pm1-018",
+   "id": "p1-018"
+  },
+  {
+   "subtema": "1.1",
+   "tipo": "verdadero_falso",
+   "pregunta": "En el enfoque cuantitativo, la interpretación personal del investigador es el principal instrumento para recoger los datos.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 1,
+   "explicacion": "En lo cuantitativo se usan instrumentos estandarizados para que los resultados no dependan de quien mide.",
+   "gemela": "pm1-019",
+   "id": "p1-019"
+  },
+  {
+   "subtema": "1.1",
+   "tipo": "caso",
+   "pregunta": "Una empresa quiere entender por qué algunos usuarios desactivan el modo oscuro. ¿Qué haría un estudio cualitativo?",
+   "opciones": [
+    "Calcular el porcentaje de usuarios que lo desactivó el último mes",
+    "Comparar el tiempo de uso con y sin modo oscuro en dos grupos de usuarios elegidos al azar",
+    "Entrevistar a fondo a usuarios que lo desactivaron para comprender sus razones",
+    "Encuestar a mil usuarios con una escala del uno al cinco"
+   ],
+   "correcta": 2,
+   "explicacion": "Las razones se comprenden escuchando; porcentajes y comparaciones son cuantitativos.",
+   "gemela": "pm1-020",
+   "id": "p1-020"
+  },
+  {
+   "subtema": "1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "Un estudio encontró que el sesenta por ciento abandona el registro en el tercer paso. ¿Qué no puede decir todavía?",
+   "opciones": [
+    "Cuántos usuarios abandonan en el tercer paso",
+    "En qué paso abandonan más usuarios",
+    "Por qué abandonan en ese paso",
+    "Qué proporción termina el registro completo"
+   ],
+   "correcta": 2,
+   "explicacion": "El porcentaje dice cuántos y dónde; las razones requieren preguntar o, por ejemplo, entrevistar.",
+   "gemela": "pm1-021",
+   "id": "p1-021"
+  },
+  {
+   "subtema": "1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "Un estudio cualitativo entrevistó a diez programadores de una empresa. ¿Qué conclusión NO sería adecuada?",
+   "opciones": [
+    "Que todos los programadores de México piensan lo mismo que esos diez",
+    "Que en esa empresa aprender las reglas del equipo es difícil para los nuevos",
+    "Que la revisión de código es una fuente importante de aprendizaje para ellos",
+    "Que conviene estudiar el tema con más empresas en el futuro"
+   ],
+   "correcta": 0,
+   "explicacion": "Diez entrevistas elegidas a propósito no representan a todos los programadores del país.",
+   "gemela": "pm1-022",
+   "id": "p1-022"
+  },
+  {
+   "subtema": "1.1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuál es la razón correcta para elegir un diseño mixto?",
+   "opciones": [
+    "Que así el estudio parece más completo ante el comité evaluador",
+    "Que combinar dos enfoques siempre da resultados más confiables",
+    "Que la pregunta necesita a la vez medir cuánto y comprender por qué",
+    "Que permite usar una muestra más pequeña en la parte cuantitativa"
+   ],
+   "correcta": 2,
+   "explicacion": "Lo mixto se justifica por la pregunta, no por apariencia ni porque sea mejor en sí.",
+   "gemela": "pm2-001",
+   "id": "p1-023"
+  },
+  {
+   "subtema": "1.1.1",
+   "tipo": "caso",
+   "pregunta": "Una tienda ve en su analítica que el abandono subió; después entrevista a doce clientes que abandonaron para entender qué pasó. ¿Qué diseño usó?",
+   "opciones": [
+    "Exploratorio secuencial: las entrevistas exploran el tema antes de medir",
+    "Convergente: los números y las entrevistas se recogen al mismo tiempo",
+    "Cuantitativo: las entrevistas son solo un complemento del análisis final",
+    "Explicativo secuencial: primero los números y después las entrevistas"
+   ],
+   "correcta": 3,
+   "explicacion": "El orden delata el diseño: primero números, luego palabras para explicarlos.",
+   "gemela": "pm2-002",
+   "id": "p1-024"
+  },
+  {
+   "subtema": "1.1.1",
+   "tipo": "caso",
+   "pregunta": "Un equipo no sabe qué funciones quieren los comercios de una colonia. Entrevista a seis dueños y con sus respuestas arma un cuestionario para ciento cincuenta. ¿Qué diseño es?",
+   "opciones": [
+    "Exploratorio secuencial: lo cualitativo construye el instrumento cuantitativo",
+    "Explicativo secuencial: lo cuantitativo explica lo que dijeron los dueños",
+    "Convergente: las entrevistas y el cuestionario se comparan al final",
+    "Cualitativo: el cuestionario solo confirma lo de las entrevistas"
+   ],
+   "correcta": 0,
+   "explicacion": "Cuando no se sabe qué medir, primero se explora y luego se mide.",
+   "gemela": "pm2-003",
+   "id": "p1-025"
+  },
+  {
+   "subtema": "1.1.1",
+   "tipo": "caso",
+   "pregunta": "Durante la misma semana se aplica un cuestionario a cien estudiantes y se entrevista a seis; después se revisa si ambos resultados coinciden. ¿Qué diseño es?",
+   "opciones": [
+    "Explicativo secuencial, porque las entrevistas explican el cuestionario",
+    "Exploratorio secuencial, porque las entrevistas son más profundas",
+    "Cuantitativo con preguntas abiertas en el cuestionario",
+    "Convergente, también llamado de triangulación concurrente"
+   ],
+   "correcta": 3,
+   "explicacion": "Se recogen a la vez y se contrastan al final.",
+   "gemela": "pm2-004",
+   "id": "p1-026"
+  },
+  {
+   "subtema": "1.1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué distingue a una metainferencia de las conclusiones de cada parte del estudio?",
+   "opciones": [
+    "Resume por separado los resultados de la encuesta y de las entrevistas",
+    "Es la conclusión de la parte cuantitativa, que tiene más peso",
+    "Es la hipótesis que se confirma en la parte cualitativa",
+    "Surge de integrar ambas partes y dice algo que ninguna diría por sí sola"
+   ],
+   "correcta": 3,
+   "explicacion": "Integrar, no solo poner lado a lado, es lo que hace mixto a un estudio.",
+   "gemela": "pm2-005",
+   "id": "p1-027"
+  },
+  {
+   "subtema": "1.1.1",
+   "tipo": "caso",
+   "pregunta": "Un estudiante hace una encuesta y unas entrevistas, pero presenta cada parte en un capítulo distinto, sin relacionarlas. ¿Qué le falta para que sea mixto?",
+   "opciones": [
+    "Aumentar el número de entrevistas hasta igualar al de encuestas",
+    "Aplicar primero las entrevistas y después la encuesta",
+    "Integrar los resultados de las dos partes en una conclusión común",
+    "Usar el mismo instrumento en las dos partes del estudio"
+   ],
+   "correcta": 2,
+   "explicacion": "Sin integración son dos estudios pegados, no un estudio mixto.",
+   "gemela": "pm2-006",
+   "id": "p1-028"
+  },
+  {
+   "subtema": "1.1.1",
+   "tipo": "caso",
+   "pregunta": "La analítica muestra que los usuarios de celular pasan la mitad del tiempo que los de computadora. ¿Qué segunda fase tendría sentido en un diseño explicativo secuencial?",
+   "opciones": [
+    "Repetir la medición con una muestra de usuarios de celular más grande",
+    "Aplicar una encuesta cerrada a los usuarios de computadora para comparar",
+    "Calcular la mediana del tiempo de uso para los dos grupos de usuarios",
+    "Entrevistar a algunos usuarios de celular para entender por qué se van antes"
+   ],
+   "correcta": 3,
+   "explicacion": "En el explicativo, la fase cualitativa explica lo que mostraron los números.",
+   "gemela": "pm2-007",
+   "id": "p1-029"
+  },
+  {
+   "subtema": "1.1.1",
+   "tipo": "caso",
+   "pregunta": "Un estudiante quiere medir la satisfacción con una app, pero no sabe qué aspectos les importan a los usuarios. ¿Con qué conviene empezar?",
+   "opciones": [
+    "Con un cuestionario largo que incluya todos los aspectos posibles de la aplicación",
+    "Con un experimento que compare dos versiones de la app",
+    "Con la revisión de los registros de uso del último año",
+    "Con entrevistas, para descubrir los aspectos que luego medirá con un cuestionario"
+   ],
+   "correcta": 3,
+   "explicacion": "Si no se sabe qué medir, primero se explora: diseño exploratorio secuencial.",
+   "gemela": "pm2-008",
+   "id": "p1-030"
+  },
+  {
+   "subtema": "1.1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "En un diseño explicativo secuencial, ¿de dónde conviene elegir a los entrevistados?",
+   "opciones": [
+    "De entre quienes participaron en la parte cuantitativa, según sus resultados",
+    "De una población distinta, para no repetir a las mismas personas",
+    "Al azar, de toda la población, sin revisar los resultados de la encuesta",
+    "De los expertos en el tema que no usan el sistema que se estudia"
+   ],
+   "correcta": 0,
+   "explicacion": "Entrevistar a quienes dieron ciertos resultados permite explicar esos números.",
+   "gemela": "pm2-009",
+   "id": "p1-031"
+  },
+  {
+   "subtema": "1.1.1",
+   "tipo": "verdadero_falso",
+   "pregunta": "En un estudio mixto, la parte cualitativa puede hacerse con menos cuidado porque la cuantitativa es la que tiene validez.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 1,
+   "explicacion": "Ambas partes deben cumplir su propio rigor; la integración depende de las dos.",
+   "gemela": "pm2-010",
+   "id": "p1-032"
+  },
+  {
+   "subtema": "1.1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuál es una desventaja real del enfoque mixto para un estudiante?",
+   "opciones": [
+    "Sus resultados nunca pueden publicarse en revistas",
+    "No permite usar cuestionarios ni escalas",
+    "Obliga a trabajar con toda la población",
+    "Requiere más tiempo y dominar los dos enfoques"
+   ],
+   "correcta": 3,
+   "explicacion": "Dos fases, dos muestras y dos análisis piden más tiempo y conocimientos.",
+   "gemela": "pm2-011",
+   "id": "p1-033"
+  },
+  {
+   "subtema": "1.1.1",
+   "tipo": "caso",
+   "pregunta": "En un estudio convergente, la encuesta muestra satisfacción alta y las entrevistas revelan quejas sobre la velocidad. ¿Qué metainferencia es razonable?",
+   "opciones": [
+    "Los usuarios valoran la app, pero la velocidad es un problema que la encuesta no captó",
+    "La encuesta estaba mal hecha y sus resultados deben descartarse del estudio",
+    "Las entrevistas no son confiables porque contradicen lo que opina la mayoría",
+    "Los usuarios mintieron en la encuesta y solo dijeron la verdad en las entrevistas a fondo"
+   ],
+   "correcta": 0,
+   "explicacion": "La integración busca una explicación que dé sentido a ambos resultados, sin descartar ninguno.",
+   "gemela": "pm2-012",
+   "id": "p1-034"
+  },
+  {
+   "subtema": "1.1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Para qué sirve triangular resultados en una investigación?",
+   "opciones": [
+    "Para reducir el número de participantes que se necesitan en cada parte",
+    "Para tener más confianza en una conclusión apoyada por métodos distintos",
+    "Para evitar tener que escribir una hipótesis en la parte cuantitativa",
+    "Para poder generalizar los resultados de la parte cualitativa a todos"
+   ],
+   "correcta": 1,
+   "explicacion": "Si métodos distintos coinciden, la conclusión se fortalece.",
+   "gemela": "pm2-013",
+   "id": "p1-035"
+  },
+  {
+   "subtema": "1.1.1",
+   "tipo": "caso",
+   "pregunta": "¿Cuál de estas preguntas justifica mejor un enfoque mixto?",
+   "opciones": [
+    "¿Qué porcentaje de los maestros usa la plataforma cada semana del cuatrimestre?",
+    "¿Cómo viven los maestros el uso de la plataforma en sus clases de cada día?",
+    "¿Se relaciona la edad del maestro con su frecuencia de uso de la plataforma?",
+    "¿Qué porcentaje de los maestros usa la plataforma y qué dificultades viven al usarla?"
+   ],
+   "correcta": 3,
+   "explicacion": "Solo la primera pide a la vez una medida y una comprensión de la experiencia.",
+   "gemela": "pm2-014",
+   "id": "p1-036"
+  },
+  {
+   "subtema": "1.1.1",
+   "tipo": "verdadero_falso",
+   "pregunta": "En el diseño explicativo secuencial, las entrevistas se usan para construir el cuestionario que se aplicará después.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 1,
+   "explicacion": "Eso describe al exploratorio secuencial; en el explicativo, las entrevistas vienen después para explicar los números.",
+   "gemela": "pm2-015",
+   "id": "p1-037"
+  },
+  {
+   "subtema": "1.1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué tienen en común los diseños explicativo secuencial y exploratorio secuencial?",
+   "opciones": [
+    "En ambos la fase cuantitativa siempre va primero y la cualitativa al final",
+    "En ambos las dos fases se hacen al mismo tiempo y se comparan al final",
+    "En ambos la fase cualitativa solo confirma lo que dijeron los números",
+    "En ambos una fase va después de la otra y usa lo que dejó la primera"
+   ],
+   "correcta": 3,
+   "explicacion": "Se distinguen por el orden, pero los dos encadenan las fases.",
+   "gemela": "pm2-016",
+   "id": "p1-038"
+  },
+  {
+   "subtema": "1.1.1",
+   "tipo": "caso",
+   "pregunta": "Tras entrevistar a cinco usuarios, una estudiante concluye que «la mayoría de los usuarios se queja del menú». ¿Qué problema tiene la conclusión?",
+   "opciones": [
+    "Ninguno, porque las entrevistas son más profundas que cualquier encuesta",
+    "Que debió entrevistar a los usuarios en grupo y no uno por uno",
+    "Cinco entrevistas no permiten hablar de «la mayoría»; para eso hay que medir",
+    "Que las quejas sobre el menú no se pueden estudiar de forma cualitativa"
+   ],
+   "correcta": 2,
+   "explicacion": "«La mayoría» es una afirmación cuantitativa que exige una medición representativa.",
+   "gemela": "pm2-017",
+   "id": "p1-039"
+  },
+  {
+   "subtema": "1.1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "En el planteamiento de un estudio mixto, ¿qué debe explicarse además de las partes cuantitativa y cualitativa?",
+   "opciones": [
+    "Por qué se eligió el enfoque mixto y no el cuantitativo, como una disculpa",
+    "Cuál de las dos partes es más importante para el estudio",
+    "Qué parte se puede omitir si no alcanza el tiempo",
+    "Cómo se van a integrar los resultados de las dos partes"
+   ],
+   "correcta": 3,
+   "explicacion": "La integración es lo que debe quedar planeada desde el planteamiento.",
+   "gemela": "pm2-018",
+   "id": "p1-040"
+  },
+  {
+   "subtema": "1.1.1",
+   "tipo": "verdadero_falso",
+   "pregunta": "Elegir un diseño mixto sin que la pregunta lo necesite puede hacer el estudio más largo sin mejorarlo.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "El enfoque se elige por la pregunta; lo mixto cuesta más tiempo y recursos.",
+   "gemela": "pm2-019",
+   "id": "p1-041"
+  },
+  {
+   "subtema": "1.1.1",
+   "tipo": "caso",
+   "pregunta": "Un experimento mostró que el nuevo formulario redujo los registros, al revés de lo esperado. ¿Qué haría un investigador con diseño explicativo secuencial?",
+   "opciones": [
+    "Repetir el experimento con otro formulario hasta obtener el resultado esperado",
+    "Entrevistar a usuarios que usaron el nuevo formulario para entender el resultado",
+    "Descartar el resultado porque contradice la hipótesis",
+    "Cambiar la hipótesis para que coincida con el resultado"
+   ],
+   "correcta": 1,
+   "explicacion": "Lo inesperado se explica escuchando a los participantes; no se descarta ni se acomoda.",
+   "gemela": "pm2-020",
+   "id": "p1-042"
+  },
+  {
+   "subtema": "1.1.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué se necesita para que un estudio que usa números y palabras sea realmente mixto?",
+   "opciones": [
+    "Que tenga al menos una pregunta abierta en el cuestionario",
+    "Que ambos tipos de datos respondan a la misma pregunta y se integren",
+    "Que las entrevistas se transcriban y se cuenten las palabras",
+    "Que la parte cuantitativa tenga más participantes que la cualitativa"
+   ],
+   "correcta": 1,
+   "explicacion": "Una pregunta abierta en un cuestionario no vuelve mixto un estudio.",
+   "gemela": "pm2-021",
+   "id": "p1-043"
+  },
+  {
    "subtema": "1.2",
    "tipo": "opcion_multiple",
-   "pregunta": "¿Qué etapa viene justo después del planteamiento del problema?",
+   "pregunta": "¿Qué significa que el proceso cuantitativo sea secuencial, pero no rígido?",
    "opciones": [
-    "La recolección de los datos con el instrumento",
-    "La revisión de la literatura y el marco teórico",
+    "Que se sigue en orden, aunque se puede regresar a ajustar una etapa anterior",
+    "Que se sigue en orden estricto y nunca se puede regresar a una etapa anterior",
+    "Que el orden es libre mientras al final estén todas las etapas",
+    "Que las etapas se hacen al mismo tiempo y se revisan al final"
+   ],
+   "correcta": 0,
+   "explicacion": "El orden importa, pero se vale volver atrás, por ejemplo a afinar el planteamiento.",
+   "gemela": "pm3-001",
+   "id": "p1-044"
+  },
+  {
+   "subtema": "1.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué etapas forman el momento de «planear»?",
+   "opciones": [
+    "Idea, planteamiento y literatura",
+    "Recolección, análisis y reporte",
+    "Planteamiento, alcance, hipótesis y diseño",
+    "Hipótesis y variables, diseño y muestra"
+   ],
+   "correcta": 3,
+   "explicacion": "Planear son las etapas cinco, seis y siete.",
+   "gemela": "pm3-002",
+   "id": "p1-045"
+  },
+  {
+   "subtema": "1.2",
+   "tipo": "caso",
+   "pregunta": "Una estudiante calcula que necesita ciento sesenta y nueve participantes de una población de trescientos. ¿En qué etapa está?",
+   "opciones": [
+    "En la octava, la recolección de los datos",
+    "En la sexta, el diseño de la investigación",
+    "En la séptima, la selección de la muestra",
+    "En la novena, el análisis de los datos"
+   ],
+   "correcta": 2,
+   "explicacion": "Calcular el tamaño de la muestra es parte de la etapa siete.",
+   "gemela": "pm3-003",
+   "id": "p1-046"
+  },
+  {
+   "subtema": "1.2",
+   "tipo": "caso",
+   "pregunta": "Un equipo eligió su muestra antes de definir su planteamiento. ¿Qué riesgo corre?",
+   "opciones": [
+    "Que la muestra resulte demasiado grande para hacer el análisis estadístico",
+    "Que la muestra no corresponda a las personas a las que se refiere el problema",
+    "Que tenga que cambiar de enfoque cuantitativo a cualitativo",
+    "Ninguno, porque la muestra se puede elegir en cualquier momento"
+   ],
+   "correcta": 1,
+   "explicacion": "La muestra depende de a quiénes se refiere el problema, que se define en el planteamiento.",
+   "gemela": "pm3-004",
+   "id": "p1-047"
+  },
+  {
+   "subtema": "1.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué etapa va entre la revisión de la literatura y las hipótesis?",
+   "opciones": [
     "La selección de la muestra",
-    "El reporte de resultados"
+    "La elección del diseño",
+    "La recolección de los datos",
+    "La definición del alcance"
    ],
-   "correcta": 1,
-   "explicacion": "Etapa uno la idea, dos el planteamiento, tres la literatura."
+   "correcta": 3,
+   "explicacion": "Literatura es la tres, alcance la cuatro e hipótesis la cinco.",
+   "gemela": "pm3-005",
+   "id": "p1-048"
   },
   {
-   "id": "p1-026",
    "subtema": "1.2",
-   "tipo": "opcion_multiple",
-   "pregunta": "¿En qué etapa se formulan las hipótesis y se definen las variables?",
+   "tipo": "caso",
+   "pregunta": "Un estudiante escribe «la definición operacional de la satisfacción será el promedio de cinco afirmaciones». ¿A qué etapa pertenece?",
    "opciones": [
-    "Etapa uno",
-    "Etapa cinco",
-    "Etapa ocho",
-    "Etapa diez"
+    "A la octava, la recolección de los datos",
+    "A la novena, el análisis de los datos",
+    "A la tercera, el marco teórico",
+    "A la quinta, hipótesis y variables"
    ],
-   "correcta": 1,
-   "explicacion": "Hipótesis y variables son la etapa cinco, al inicio del momento de planear."
+   "correcta": 3,
+   "explicacion": "Definir las variables es parte de la etapa cinco, aunque luego guíe el instrumento.",
+   "gemela": "pm3-006",
+   "id": "p1-049"
   },
   {
-   "id": "p1-027",
    "subtema": "1.2",
    "tipo": "verdadero_falso",
-   "pregunta": "En el proceso cuantitativo se puede regresar a una etapa anterior para ajustarla.",
+   "pregunta": "Si al buscar literatura descubres que tu tema ya se estudió igual en tu ciudad, conviene regresar a la etapa uno o dos y ajustar tu idea.",
    "opciones": [
     "Verdadero",
     "Falso"
    ],
    "correcta": 0,
-   "explicacion": "Es secuencial, pero se puede volver atrás a corregir, por ejemplo el planteamiento."
+   "explicacion": "Volver atrás para afinar es parte del proceso.",
+   "gemela": "pm3-007",
+   "id": "p1-050"
   },
   {
-   "id": "p1-028",
    "subtema": "1.2",
    "tipo": "caso",
-   "pregunta": "El proceso de investigación se parece a un proyecto de software. ¿Con qué se corresponde el momento de «pensar»?",
+   "pregunta": "Si el proceso de investigación fuera un proyecto de software, ¿con qué se corresponderían las etapas de recolección, análisis y reporte?",
    "opciones": [
-    "Con la implementación del código en el servidor",
-    "Con las pruebas en producción",
-    "Con el análisis de requerimientos",
-    "Con el mantenimiento del sistema"
+    "Con el análisis de requerimientos y el diseño",
+    "Con la definición del alcance del proyecto",
+    "Con la implementación, las pruebas y la entrega",
+    "Con la elección del lenguaje de programación"
    ],
    "correcta": 2,
-   "explicacion": "Pensar es definir qué se quiere saber, como el análisis define qué debe hacer el sistema."
+   "explicacion": "Hacer es ejecutar lo planeado, revisarlo y entregar.",
+   "gemela": "pm3-008",
+   "id": "p1-051"
   },
   {
-   "id": "p1-029",
-   "subtema": "1.3",
+   "subtema": "1.2",
    "tipo": "opcion_multiple",
-   "pregunta": "¿Cuáles son las cuatro preguntas del embudo para delimitar un tema?",
+   "pregunta": "¿Qué producto concreto deja la etapa uno?",
    "opciones": [
-    "Quién, cuánto, por qué y para qué",
-    "Cómo, cuánto, con qué y para quién",
-    "Qué exactamente, con quiénes, dónde y cuándo",
-    "Qué, por qué, cuánto cuesta, quién paga y para cuándo"
+    "Un tema delimitado, listo para plantear como problema",
+    "Los objetivos y las preguntas de investigación del estudio",
+    "Una lista de referencias en formato APA",
+    "La hipótesis con sus variables"
+   ],
+   "correcta": 0,
+   "explicacion": "Objetivos y preguntas son de la etapa dos; referencias, de la tres; hipótesis, de la cinco.",
+   "gemela": "pm3-009",
+   "id": "p1-052"
+  },
+  {
+   "subtema": "1.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué etapa produce las tablas, las medias y las gráficas?",
+   "opciones": [
+    "La décima, el reporte de resultados",
+    "La octava, la recolección de los datos",
+    "La séptima, la selección de la muestra",
+    "La novena, el análisis de los datos"
+   ],
+   "correcta": 3,
+   "explicacion": "El reporte presenta lo que se analizó en la etapa nueve.",
+   "gemela": "pm3-010",
+   "id": "p1-053"
+  },
+  {
+   "subtema": "1.2",
+   "tipo": "caso",
+   "pregunta": "Un estudiante decide que aplicará su encuesta una sola vez, sin cambiar nada. ¿Qué decidió y en qué etapa?",
+   "opciones": [
+    "Una muestra probabilística simple, en la etapa siete",
+    "Un alcance descriptivo, en la etapa cuatro",
+    "Un diseño no experimental transversal, en la etapa seis",
+    "Un instrumento cerrado, en la etapa ocho"
    ],
    "correcta": 2,
-   "explicacion": "Con esas cuatro preguntas el tema se cierra hasta poder investigarse."
+   "explicacion": "Cuántas veces se mide y si se interviene es decisión de diseño.",
+   "gemela": "pm3-011",
+   "id": "p1-054"
   },
   {
-   "id": "p1-030",
-   "subtema": "1.3",
-   "tipo": "caso",
-   "pregunta": "¿Qué le falta a este tema? «El abandono del carrito de los clientes de una tienda en línea de Campeche.»",
-   "opciones": [
-    "El con quiénes",
-    "El cuándo",
-    "El qué",
-    "El dónde"
-   ],
-   "correcta": 1,
-   "explicacion": "Dice qué, con quiénes y dónde, pero no el periodo."
-  },
-  {
-   "id": "p1-031",
-   "subtema": "1.3",
-   "tipo": "caso",
-   "pregunta": "¿Qué le falta a este tema? «El uso de contraseñas débiles durante febrero de 2027.»",
-   "opciones": [
-    "Solo el cuándo",
-    "Solo el qué",
-    "Nada, ya está completo y se puede investigar",
-    "El con quiénes y el dónde"
-   ],
-   "correcta": 3,
-   "explicacion": "Tiene el qué y el cuándo, pero no dice de quiénes ni en qué lugar."
-  },
-  {
-   "id": "p1-032",
-   "subtema": "1.3",
-   "tipo": "caso",
-   "pregunta": "Una idea es muy interesante, pero no podrás conseguir los datos. ¿Qué criterio no cumple?",
-   "opciones": [
-    "Que sea novedosa para la comunidad",
-    "Que te motive durante el curso",
-    "Que sirva para algo",
-    "Que sea posible de estudiar"
-   ],
-   "correcta": 3,
-   "explicacion": "Sin acceso a los datos, el estudio no es viable."
-  },
-  {
-   "id": "p1-033",
-   "subtema": "1.3",
+   "subtema": "1.2",
    "tipo": "opcion_multiple",
-   "pregunta": "¿Cuál es un tema demasiado amplio para siete semanas?",
+   "pregunta": "¿Qué tienen en común las etapas uno a cuatro?",
    "opciones": [
-    "Los hábitos de contraseñas de los alumnos de octavo del ITES en febrero",
-    "El tiempo de carga de la página de una papelería en marzo",
-    "Los errores de captura en la plataforma escolar durante enero",
-    "La ciberseguridad en México"
+    "Definen qué se quiere saber y por qué, antes de planear cómo averiguarlo",
+    "Definen con quiénes, cuántos y con qué instrumento se estudiará el problema",
+    "Recogen y analizan los datos de la muestra elegida",
+    "Sirven para escribir el reporte final del estudio"
    ],
-   "correcta": 3,
-   "explicacion": "Un país entero y todo un campo de estudio no caben en un curso."
+   "correcta": 0,
+   "explicacion": "El qué y el porqué van antes del cómo.",
+   "gemela": "pm3-012",
+   "id": "p1-055"
   },
   {
-   "id": "p1-034",
-   "subtema": "1.3",
+   "subtema": "1.2",
    "tipo": "verdadero_falso",
-   "pregunta": "Una idea puede ser novedosa aunque su tema ya se haya estudiado, si cambia el lugar o la población.",
+   "pregunta": "La recolección de los datos se hace antes de elegir la muestra, para saber cuántas personas hay.",
    "opciones": [
     "Verdadero",
     "Falso"
    ],
-   "correcta": 0,
-   "explicacion": "Estudiar algo conocido en otro lugar o con otra población sí aporta."
+   "correcta": 1,
+   "explicacion": "La muestra es la etapa siete; se recoge en la ocho, ya sabiendo a quiénes medir.",
+   "gemela": "pm3-013",
+   "id": "p1-056"
   },
   {
-   "id": "p1-035",
-   "subtema": "1.3",
+   "subtema": "1.2",
    "tipo": "opcion_multiple",
-   "pregunta": "¿De dónde pueden salir las ideas de investigación?",
+   "pregunta": "¿Por qué la revisión de la literatura se hace después del planteamiento y no antes?",
    "opciones": [
-    "Solo de los artículos científicos más citados",
-    "De la experiencia, lecturas, conversaciones, observaciones y teorías",
-    "Solo de lo que sugiere el maestro de la materia al inicio del curso, nada más",
-    "Solo de los temas que están de moda en redes"
+    "Porque el planteamiento dice qué buscar, aunque algo se revise desde la idea",
+    "Porque antes del planteamiento no está permitido leer nada sobre el tema",
+    "Porque la literatura solo sirve para escribir las conclusiones del estudio",
+    "Porque así lo exige el formato APA para ordenar las referencias"
+   ],
+   "correcta": 0,
+   "explicacion": "Se revisa literatura desde la idea, pero la revisión formal se orienta por el planteamiento.",
+   "gemela": "pm3-014",
+   "id": "p1-057"
+  },
+  {
+   "subtema": "1.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Por qué un estudio sobre cómo usan los estudiantes una plataforma escolar es investigación social?",
+   "opciones": [
+    "Porque la plataforma tiene funciones de red social para los alumnos",
+    "Porque estudia el comportamiento de personas, aunque el objeto sea tecnológico",
+    "Porque se publicará en una revista de ciencias sociales de la región",
+    "Porque se hace con entrevistas a fondo a los alumnos y no con datos numéricos"
    ],
    "correcta": 1,
-   "explicacion": "Las ideas salen de muchas fuentes; lo importante es precisarlas."
+   "explicacion": "Lo social es el comportamiento humano, se mida con números o con palabras.",
+   "gemela": "pm3-015",
+   "id": "p1-058"
   },
   {
-   "id": "p1-036",
-   "subtema": "1.3",
+   "subtema": "1.2",
    "tipo": "caso",
-   "pregunta": "«La contraseña de mi amigo Pedro el martes pasado.» ¿Qué problema tiene este tema?",
+   "pregunta": "Un estudiante tiene su planteamiento y su marco teórico, y ya escribe su hipótesis. ¿Qué etapa le falta revisar antes?",
    "opciones": [
-    "Es demasiado amplio para un curso",
-    "Le falta decir el cuándo",
-    "Está bien delimitado, tiene las cuatro partes y está listo para investigar",
-    "Es demasiado estrecho y no le sirve a nadie más"
-   ],
-   "correcta": 3,
-   "explicacion": "Un tema justo es pequeño para estudiarse, pero interesante para otros."
-  },
-  {
-   "id": "p1-037",
-   "subtema": "1.3.1",
-   "tipo": "opcion_multiple",
-   "pregunta": "¿Cuáles son los cinco elementos del planteamiento del problema?",
-   "opciones": [
-    "Título, índice, introducción, desarrollo, conclusión y anexos del documento final",
-    "Hipótesis, variables, diseño, muestra y análisis",
-    "Objetivos, preguntas, justificación, viabilidad y deficiencias en el conocimiento",
-    "Tema, autores, fechas, páginas y referencias"
-   ],
-   "correcta": 2,
-   "explicacion": "Son los cinco elementos del paso dos de «Mi protocolo»."
-  },
-  {
-   "id": "p1-038",
-   "subtema": "1.3.1",
-   "tipo": "caso",
-   "pregunta": "¿Cuál objetivo está bien escrito?",
-   "opciones": [
-    "Conocer qué piensan todos los clientes de la tienda en línea de la papelería del centro",
-    "Saber si a los clientes les gusta comprar en internet en Campeche",
-    "Determinar en qué paso de la compra abandonan los clientes de la tienda en marzo",
-    "Entender mejor la tecnología que usan las tiendas en línea"
-   ],
-   "correcta": 2,
-   "explicacion": "Usa un verbo que se comprueba y los datos del tema."
-  },
-  {
-   "id": "p1-039",
-   "subtema": "1.3.1",
-   "tipo": "opcion_multiple",
-   "pregunta": "¿Por qué «conocer» no sirve como verbo de un objetivo?",
-   "opciones": [
-    "Porque no se puede comprobar cuándo ya se logró",
-    "Porque es un verbo demasiado largo y difícil de escribir bien",
-    "Porque solo se usa en el enfoque cuantitativo",
-    "Porque no está en infinitivo"
+    "El alcance, porque decide si el estudio lleva hipótesis",
+    "La muestra, porque la hipótesis depende de cuántos participarán",
+    "El diseño, porque la hipótesis se escribe después del diseño",
+    "Ninguna: de la literatura se pasa directo a la hipótesis"
    ],
    "correcta": 0,
-   "explicacion": "Un objetivo debe poder comprobarse: al final dices «sí, lo hice» o «no»."
+   "explicacion": "Un estudio exploratorio no lleva hipótesis; por eso el alcance va antes.",
+   "gemela": "pm3-016",
+   "id": "p1-059"
   },
   {
-   "id": "p1-040",
-   "subtema": "1.3.1",
-   "tipo": "opcion_multiple",
-   "pregunta": "¿Qué relación hay entre el objetivo general y los objetivos específicos?",
+   "subtema": "1.2",
+   "tipo": "caso",
+   "pregunta": "Un equipo diseñó un estudio que ya se había hecho igual en su ciudad el año pasado. ¿Qué etapa hicieron mal?",
    "opciones": [
-    "Los específicos repiten el general con otras palabras",
-    "Los específicos son los pasos para llegar al general",
-    "El general se escribe después de terminar el estudio",
-    "No tienen relación, cada uno es un estudio aparte"
+    "La selección de la muestra",
+    "La definición del alcance",
+    "La revisión de la literatura",
+    "La elección del diseño"
+   ],
+   "correcta": 2,
+   "explicacion": "Revisar la literatura evita repetir lo que ya existe.",
+   "gemela": "pm3-017",
+   "id": "p1-060"
+  },
+  {
+   "subtema": "1.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿De quiénes es el proceso de diez etapas que sigue tu protocolo?",
+   "opciones": [
+    "Hernández Sampieri, Fernández y Baptista",
+    "Kuhn, Popper y Lakatos",
+    "Creswell, Plano Clark y Tashakkori",
+    "Taylor, Bogdan y DeVault"
+   ],
+   "correcta": 0,
+   "explicacion": "El proceso del curso sigue el libro de Hernández Sampieri y colaboradores.",
+   "gemela": "pm3-018",
+   "id": "p1-061"
+  },
+  {
+   "subtema": "1.2",
+   "tipo": "caso",
+   "pregunta": "Un estudiante aplica su cuestionario a diez compañeros para ver qué preguntas no se entienden. ¿En qué etapa está?",
+   "opciones": [
+    "En la séptima, la selección de la muestra, porque eligió a diez compañeros",
+    "En la octava, recolección de los datos, haciendo la prueba piloto",
+    "En la novena, el análisis, porque revisa las respuestas",
+    "En la sexta, el diseño, porque prueba cómo será el estudio"
    ],
    "correcta": 1,
-   "explicacion": "El general dice a dónde llegar; los específicos, cómo llegar."
+   "explicacion": "Probar el instrumento antes de aplicarlo es parte de la etapa ocho.",
+   "gemela": "pm3-019",
+   "id": "p1-062"
   },
   {
-   "id": "p1-041",
-   "subtema": "1.3.1",
-   "tipo": "caso",
-   "pregunta": "¿Cuál es la mejor pregunta de investigación?",
+   "subtema": "1.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué parte del proceso NO queda completa en el protocolo de este curso?",
    "opciones": [
-    "¿Qué porcentaje de las sesiones usa la búsqueda y en qué dispositivos?",
-    "¿Los usuarios usan la búsqueda?",
-    "¿Les gusta la aplicación a los usuarios?",
-    "¿La búsqueda de la aplicación es buena o es mala para todos los usuarios?"
+    "El análisis de todos los datos y el reporte de resultados",
+    "La hipótesis y las variables del estudio, con sus definiciones",
+    "La selección de la muestra y el cálculo de su tamaño",
+    "El instrumento, con los cambios de su prueba piloto"
    ],
    "correcta": 0,
-   "explicacion": "No se responde con sí o no y dice qué se va a medir."
+   "explicacion": "El protocolo queda listo para aplicarse; el análisis completo y el reporte vienen después.",
+   "gemela": "pm3-020",
+   "id": "p1-063"
   },
   {
-   "id": "p1-042",
-   "subtema": "1.3.1",
+   "subtema": "1.3",
    "tipo": "opcion_multiple",
-   "pregunta": "¿Cuántas preguntas de investigación conviene escribir?",
+   "pregunta": "Un tema ya dice qué, con quiénes y dónde. ¿Qué pregunta del embudo falta responder?",
    "opciones": [
-    "Una sola para todo el estudio, siempre",
-    "Tantas como se te ocurran, sin límite",
-    "Una por cada objetivo específico",
-    "Diez, que es el número que pide la norma"
+    "Cuándo: el periodo del estudio",
+    "Por qué: la justificación del estudio",
+    "Cómo: el instrumento que se usará",
+    "Para qué: la utilidad de los resultados"
+   ],
+   "correcta": 0,
+   "explicacion": "Por qué, cómo y para qué se responden en otras etapas; el embudo pide cuándo.",
+   "gemela": "pm4-001",
+   "id": "p1-064"
+  },
+  {
+   "subtema": "1.3",
+   "tipo": "caso",
+   "pregunta": "¿Qué le falta a este tema? «Los hábitos de contraseñas de los estudiantes durante febrero de 2027.»",
+   "opciones": [
+    "El qué: qué aspecto de las contraseñas",
+    "El con quiénes: de qué estudiantes",
+    "El dónde: en qué escuela o lugar",
+    "Nada: ya tiene las cuatro partes"
    ],
    "correcta": 2,
-   "explicacion": "Cada objetivo específico se responde con su pregunta."
+   "explicacion": "Dice qué, con quiénes y cuándo, pero no en qué lugar.",
+   "gemela": "pm4-002",
+   "id": "p1-065"
   },
   {
-   "id": "p1-043",
-   "subtema": "1.3.1",
+   "subtema": "1.3",
    "tipo": "caso",
-   "pregunta": "«Los resultados permitirán al dueño decidir qué parte del sistema corregir primero.» ¿Qué criterio de justificación es?",
+   "pregunta": "«El tiempo de carga de la plataforma del ITES durante marzo.» ¿Qué parte del embudo falta?",
    "opciones": [
-    "Valor teórico",
-    "Utilidad metodológica del estudio",
-    "Relevancia social",
-    "Implicaciones prácticas"
+    "El dónde, porque no dice el nombre de la ciudad",
+    "El cuándo, porque un mes no es un periodo preciso",
+    "Con quiénes o con qué casos se medirá",
+    "Nada, porque es un tema técnico de rendimiento"
+   ],
+   "correcta": 2,
+   "explicacion": "Aunque mida algo técnico, el tema debe decir qué casos se estudiarán.",
+   "gemela": "pm4-003",
+   "id": "p1-066"
+  },
+  {
+   "subtema": "1.3",
+   "tipo": "caso",
+   "pregunta": "Un estudiante quiere estudiar los registros de errores de un banco, pero el banco no da permiso. ¿Qué criterio falla y qué conviene hacer?",
+   "opciones": [
+    "La viabilidad; conviene buscar un caso donde sí tenga acceso a los datos",
+    "La novedad; conviene buscar un tema que nadie haya estudiado",
+    "La motivación; conviene elegir un tema que le guste más",
+    "La utilidad; conviene explicar mejor para qué le sirve el estudio al banco"
+   ],
+   "correcta": 0,
+   "explicacion": "Sin acceso a los datos el estudio no se puede hacer, por interesante que sea.",
+   "gemela": "pm4-004",
+   "id": "p1-067"
+  },
+  {
+   "subtema": "1.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuál de estos temas está mejor delimitado para un protocolo de siete semanas?",
+   "opciones": [
+    "El uso de la inteligencia artificial en la educación superior de México durante los últimos años",
+    "La seguridad de las aplicaciones bancarias de América Latina en la actualidad",
+    "El uso del modo oscuro entre los estudiantes de octavo de Programación del ITES en febrero de 2027",
+    "El impacto de las redes sociales en los jóvenes programadores de todo el país"
+   ],
+   "correcta": 2,
+   "explicacion": "Solo el primero precisa qué, con quiénes, dónde y cuándo a una escala alcanzable.",
+   "gemela": "pm4-005",
+   "id": "p1-068"
+  },
+  {
+   "subtema": "1.3",
+   "tipo": "caso",
+   "pregunta": "Ya existen estudios sobre el abandono del carrito en grandes tiendas de Estados Unidos. ¿Sigue siendo novedoso estudiarlo en comercios pequeños de Campeche?",
+   "opciones": [
+    "No, porque el tema ya está estudiado y no aporta nada nuevo",
+    "Sí, porque cambia la población y el contexto, y eso puede dar resultados distintos",
+    "No, porque solo es novedoso lo que nunca se ha estudiado en ningún lugar",
+    "Sí, pero solo si usa exactamente el mismo cuestionario que los estudios anteriores"
+   ],
+   "correcta": 1,
+   "explicacion": "La novedad puede venir del lugar, la población o la tecnología.",
+   "gemela": "pm4-006",
+   "id": "p1-069"
+  },
+  {
+   "subtema": "1.3",
+   "tipo": "caso",
+   "pregunta": "Un estudiante nota en sus prácticas que los clientes siempre llaman para preguntar lo mismo sobre el sistema. ¿De qué fuente salió su idea?",
+   "opciones": [
+    "De una teoría que leyó en un artículo científico",
+    "De su experiencia y de la observación de un problema real",
+    "De una conversación con su maestro de metodología de la investigación",
+    "De una tendencia que vio en las redes sociales"
+   ],
+   "correcta": 1,
+   "explicacion": "Las experiencias y observaciones cotidianas son fuentes válidas de ideas.",
+   "gemela": "pm4-007",
+   "id": "p1-070"
+  },
+  {
+   "subtema": "1.3",
+   "tipo": "caso",
+   "pregunta": "«El tiempo que tardó mi computadora en abrir el navegador ayer en la tarde.» ¿Qué problema tiene como tema de investigación?",
+   "opciones": [
+    "Es tan estrecho que sus resultados no le sirven a nadie más",
+    "Es demasiado amplio para medirse en siete semanas",
+    "No se puede medir con números",
+    "Le falta decir en qué ciudad y en qué escuela está la computadora"
+   ],
+   "correcta": 0,
+   "explicacion": "Un caso único y trivial no aporta conocimiento útil.",
+   "gemela": "pm4-008",
+   "id": "p1-071"
+  },
+  {
+   "subtema": "1.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "Una idea es novedosa, útil y viable, pero al estudiante no le interesa. ¿Por qué es un problema?",
+   "opciones": [
+    "No es un problema: la motivación no es un criterio para elegir una idea",
+    "Porque el maestro no aceptará un tema que al alumno no le guste",
+    "Porque sin motivación la idea deja de ser viable de forma automática para el curso",
+    "Porque trabajará con ella todo el curso y la falta de motivación afecta el trabajo"
    ],
    "correcta": 3,
-   "explicacion": "Ayuda a resolver un problema real y a tomar una decisión."
+   "explicacion": "La motivación es uno de los cuatro criterios: sostiene el trabajo de semanas.",
+   "gemela": "pm4-009",
+   "id": "p1-072"
   },
   {
-   "id": "p1-044",
+   "subtema": "1.3",
+   "tipo": "verdadero_falso",
+   "pregunta": "Si una idea llega vaga, es señal de que no sirve para investigar y hay que descartarla.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 1,
+   "explicacion": "Casi todas llegan vagas; el embudo sirve para precisarlas.",
+   "gemela": "pm4-010",
+   "id": "p1-073"
+  },
+  {
+   "subtema": "1.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Por qué conviene delimitar el tema antes de escribir los objetivos?",
+   "opciones": [
+    "Porque los objetivos repiten los datos del tema delimitado: qué, con quiénes, dónde y cuándo",
+    "Porque los objetivos solo llevan el verbo y no necesitan los datos del tema delimitado",
+    "Porque delimitar el tema es parte del marco teórico",
+    "Porque el tema delimitado es la hipótesis del estudio"
+   ],
+   "correcta": 0,
+   "explicacion": "Un tema bien delimitado hace casi automáticos los datos de los objetivos.",
+   "gemela": "pm4-011",
+   "id": "p1-074"
+  },
+  {
+   "subtema": "1.3",
+   "tipo": "caso",
+   "pregunta": "Un estudiante tiene el tema «el uso de la tecnología en las escuelas». Si tuviera que empezar mañana, ¿qué le pasaría?",
+   "opciones": [
+    "Podría empezar sin problema, porque el tema es muy claro",
+    "No sabría a qué escuela ir, a quién preguntar ni qué registrar",
+    "Solo le faltaría elegir el cuestionario adecuado",
+    "Solo le faltaría buscar más referencias sobre la tecnología educativa"
+   ],
+   "correcta": 1,
+   "explicacion": "La prueba final revela que el tema sigue demasiado amplio.",
+   "gemela": "pm4-012",
+   "id": "p1-075"
+  },
+  {
+   "subtema": "1.3",
+   "tipo": "caso",
+   "pregunta": "¿Qué versión de «las contraseñas» pasó correctamente por las cuatro preguntas del embudo?",
+   "opciones": [
+    "Los hábitos de manejo de contraseñas de los estudiantes universitarios de todo México",
+    "Los hábitos de manejo de contraseñas de los estudiantes de licenciatura del ITES durante febrero de 2027",
+    "La seguridad de las contraseñas en los sistemas escolares del estado durante 2027",
+    "Las contraseñas débiles y fuertes que usan los jóvenes estudiantes en sus redes sociales cada día"
+   ],
+   "correcta": 1,
+   "explicacion": "Solo la primera dice qué, con quiénes, dónde y cuándo.",
+   "gemela": "pm4-013",
+   "id": "p1-076"
+  },
+  {
+   "subtema": "1.3",
+   "tipo": "caso",
+   "pregunta": "Un estudiante tiene tres ideas y no sabe cuál elegir. Una le encanta, pero no tiene acceso a los datos. ¿Qué conviene?",
+   "opciones": [
+    "Elegir la que le encanta y esperar conseguir los datos más adelante",
+    "Elegir otra idea que le interese y sí sea viable, o cambiar el caso",
+    "Juntar las tres ideas en un solo estudio para no perder ninguna de ellas",
+    "Elegir la que tenga más referencias, aunque no le interese mucho"
+   ],
+   "correcta": 1,
+   "explicacion": "La viabilidad no se negocia; a veces basta con cambiar el caso o el lugar.",
+   "gemela": "pm4-014",
+   "id": "p1-077"
+  },
+  {
+   "subtema": "1.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Por qué conviene revisar literatura desde la etapa de la idea?",
+   "opciones": [
+    "Para copiar el tema de un estudio que ya esté aprobado",
+    "Para no tener que hacer el marco teórico más adelante",
+    "Para saber si ya se investigó y qué aspecto podría ser nuevo",
+    "Para elegir la idea que tenga más citas en Google Académico"
+   ],
+   "correcta": 2,
+   "explicacion": "Una primera revisión evita repetir y ayuda a encontrar lo novedoso.",
+   "gemela": "pm4-015",
+   "id": "p1-078"
+  },
+  {
+   "subtema": "1.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "En el tema «Los errores de captura de los maestros de una secundaria de Campeche en enero de 2027», ¿qué responde «los maestros»?",
+   "opciones": [
+    "Qué exactamente",
+    "Dónde",
+    "Cuándo",
+    "Con quiénes"
+   ],
+   "correcta": 3,
+   "explicacion": "Los maestros son las personas del estudio.",
+   "gemela": "pm4-016",
+   "id": "p1-079"
+  },
+  {
+   "subtema": "1.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué equilibrio busca un tema bien delimitado?",
+   "opciones": [
+    "Que sea lo más amplio posible para que los resultados sean generales para todos",
+    "Que sea lo más estrecho posible para terminar rápido",
+    "Que tenga la mayor cantidad de referencias disponibles",
+    "Que quepa en el tiempo del curso y que sus resultados le importen a alguien más"
+   ],
+   "correcta": 3,
+   "explicacion": "Ni tan amplio que no quepa, ni tan estrecho que no sirva.",
+   "gemela": "pm4-017",
+   "id": "p1-080"
+  },
+  {
+   "subtema": "1.3",
+   "tipo": "caso",
+   "pregunta": "Un estudiante dice: «Quiero estudiar las redes sociales en los alumnos del ITES en febrero». ¿Qué le falta precisar todavía?",
+   "opciones": [
+    "Con quiénes, porque «los alumnos del ITES» es un grupo demasiado preciso",
+    "Dónde, porque el ITES no cuenta como un lugar delimitado para estudiar",
+    "Nada, el tema ya pasa por las cuatro preguntas del embudo",
+    "Qué aspecto exactamente: tiempo de uso, qué redes o para qué las usan"
+   ],
+   "correcta": 3,
+   "explicacion": "«Las redes sociales» sigue siendo un qué muy amplio.",
+   "gemela": "pm4-018",
+   "id": "p1-081"
+  },
+  {
+   "subtema": "1.3",
+   "tipo": "caso",
+   "pregunta": "Tema: «La satisfacción de los estudiantes de licenciatura del ITES con la plataforma de control escolar durante febrero de 2027». ¿Cuál sería su población?",
+   "opciones": [
+    "Los estudiantes de licenciatura del ITES que usan la plataforma en febrero de 2027",
+    "Todos los estudiantes universitarios de Campeche que usan plataformas escolares",
+    "Los estudiantes que contesten el cuestionario en línea en febrero",
+    "Los programadores que desarrollaron y mantienen la plataforma"
+   ],
+   "correcta": 0,
+   "explicacion": "El tema delimitado ya describe la población.",
+   "gemela": "pm4-019",
+   "id": "p1-082"
+  },
+  {
+   "subtema": "1.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuál de estas situaciones hace NO viable un estudio de siete semanas?",
+   "opciones": [
+    "Aplicar un cuestionario a ciento cincuenta estudiantes del ITES",
+    "Revisar los registros de un mes de una tienda que dio permiso",
+    "Entrevistar a seis programadores de una empresa conocida",
+    "Medir el efecto de una app durante un año completo de uso"
+   ],
+   "correcta": 3,
+   "explicacion": "Un seguimiento de un año no cabe en el tiempo del curso.",
+   "gemela": "pm4-020",
+   "id": "p1-083"
+  },
+  {
+   "subtema": "1.3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuál de estos NO es un elemento del planteamiento del problema?",
+   "opciones": [
+    "La hipótesis con sus variables",
+    "La viabilidad del estudio",
+    "Las deficiencias en el conocimiento",
+    "La justificación"
+   ],
+   "correcta": 0,
+   "explicacion": "La hipótesis es de la etapa cinco; los otros tres sí forman el planteamiento.",
+   "gemela": "pm5-001",
+   "id": "p1-084"
+  },
+  {
    "subtema": "1.3.1",
    "tipo": "caso",
-   "pregunta": "«Casi no hay datos de comercios del sureste de México sobre este tema.» ¿Qué criterio de justificación es?",
+   "pregunta": "¿Cuál objetivo general es más adecuado para un estudio cuantitativo?",
+   "opciones": [
+    "Determinar qué porcentaje de los estudiantes de octavo del ITES usa un asistente para programar en febrero",
+    "Conocer la opinión de los estudiantes de octavo del ITES sobre los asistentes de inteligencia artificial",
+    "Comprender cómo viven los estudiantes de octavo del ITES el uso de asistentes de inteligencia artificial",
+    "Analizar de manera general la inteligencia artificial en la enseñanza de la programación en el ITES"
+   ],
+   "correcta": 0,
+   "explicacion": "«Conocer» no se comprueba, «comprender» es cualitativo y el último es vago.",
+   "gemela": "pm5-002",
+   "id": "p1-085"
+  },
+  {
+   "subtema": "1.3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué comparten los verbos «conocer», «entender» y «saber» que los hace débiles para un objetivo?",
+   "opciones": [
+    "Que no están escritos en infinitivo",
+    "Que no indican una acción cuyo logro se pueda comprobar",
+    "Que solo se usan en los estudios cualitativos",
+    "Que son demasiado específicos para un objetivo general"
+   ],
+   "correcta": 1,
+   "explicacion": "Están en infinitivo, pero no dicen qué se hará de manera verificable.",
+   "gemela": "pm5-003",
+   "id": "p1-086"
+  },
+  {
+   "subtema": "1.3.1",
+   "tipo": "caso",
+   "pregunta": "Objetivo general: «Determinar qué factores se relacionan con el abandono del carrito». ¿Cuál es un buen objetivo específico?",
+   "opciones": [
+    "Relacionar el tiempo de carga de cada paso con el porcentaje de abandono",
+    "Determinar qué factores se relacionan con el abandono del carrito en la tienda",
+    "Diseñar una nueva tienda en línea con menos pasos de compra",
+    "Conocer la opinión de los clientes sobre la tienda en línea"
+   ],
+   "correcta": 0,
+   "explicacion": "El específico es un paso concreto hacia el general; no lo repite ni cambia de propósito.",
+   "gemela": "pm5-004",
+   "id": "p1-087"
+  },
+  {
+   "subtema": "1.3.1",
+   "tipo": "caso",
+   "pregunta": "¿Cuál pregunta de investigación está mejor formulada?",
+   "opciones": [
+    "¿Cuántos minutos tardan los usuarios nuevos en completar el registro en la aplicación?",
+    "¿El registro de la aplicación es fácil o difícil para los usuarios nuevos?",
+    "¿Los usuarios nuevos completan el registro de la aplicación?",
+    "¿Qué opinan los usuarios nuevos del registro y, en general, de toda la aplicación?"
+   ],
+   "correcta": 0,
+   "explicacion": "La primera es precisa y medible; las otras se responden con sí o no, o son vagas.",
+   "gemela": "pm5-005",
+   "id": "p1-088"
+  },
+  {
+   "subtema": "1.3.1",
+   "tipo": "caso",
+   "pregunta": "Un estudiante escribió dos objetivos específicos y seis preguntas de investigación. ¿Qué problema tiene?",
+   "opciones": [
+    "Ninguno, porque más preguntas hacen el estudio más completo",
+    "Que debería escribir seis objetivos generales",
+    "Sobran preguntas que no corresponden a ningún objetivo",
+    "Que las preguntas solo se escriben en la parte cualitativa"
+   ],
+   "correcta": 2,
+   "explicacion": "Lo práctico es una pregunta por objetivo específico.",
+   "gemela": "pm5-006",
+   "id": "p1-089"
+  },
+  {
+   "subtema": "1.3.1",
+   "tipo": "caso",
+   "pregunta": "«El estudio propondrá un formato para registrar el abandono paso por paso que otros podrán usar.» ¿Qué criterio de justificación es?",
    "opciones": [
     "Implicaciones prácticas",
+    "Valor teórico",
+    "Utilidad metodológica",
+    "Conveniencia"
+   ],
+   "correcta": 2,
+   "explicacion": "Aporta una forma nueva de medir o recoger datos.",
+   "gemela": "pm5-007",
+   "id": "p1-090"
+  },
+  {
+   "subtema": "1.3.1",
+   "tipo": "caso",
+   "pregunta": "«Los resultados beneficiarán a los comercios pequeños que empiezan a vender en línea.» ¿Qué criterio de justificación es?",
+   "opciones": [
+    "Relevancia social",
+    "Valor teórico",
+    "Utilidad metodológica",
+    "Conveniencia"
+   ],
+   "correcta": 0,
+   "explicacion": "Dice a quién beneficia el estudio en la sociedad.",
+   "gemela": "pm5-008",
+   "id": "p1-091"
+  },
+  {
+   "subtema": "1.3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué distingue a la justificación de la motivación personal para elegir un tema?",
+   "opciones": [
+    "La justificación habla del investigador y la motivación habla del problema",
+    "No hay diferencia: las dos se escriben juntas en la misma sección del protocolo",
+    "La justificación dice para qué sirve el estudio; la motivación, por qué te interesa",
+    "La motivación es un criterio de la justificación, el que se llama conveniencia"
+   ],
+   "correcta": 2,
+   "explicacion": "La conveniencia es para qué sirve el estudio, no cuánto te gusta.",
+   "gemela": "pm5-009",
+   "id": "p1-092"
+  },
+  {
+   "subtema": "1.3.1",
+   "tipo": "caso",
+   "pregunta": "Un estudiante escribe en la viabilidad: «El tema es muy importante para la sociedad». ¿Qué problema tiene?",
+   "opciones": [
+    "Ninguno, porque la importancia social hace viable cualquier estudio",
+    "Que debió escribirlo en el marco teórico, junto con los antecedentes",
+    "Que le falta citar a un autor que respalde que el tema es importante",
+    "Eso es justificación; la viabilidad dice si hay tiempo, acceso y permisos"
+   ],
+   "correcta": 3,
+   "explicacion": "Viabilidad es si se puede hacer, no si vale la pena.",
+   "gemela": "pm5-010",
+   "id": "p1-093"
+  },
+  {
+   "subtema": "1.3.1",
+   "tipo": "verdadero_falso",
+   "pregunta": "Si los registros de un sistema no incluyen nombres, ya no hace falta pedir permiso a la empresa para usarlos.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 1,
+   "explicacion": "Quitar datos personales es necesario, pero el permiso de la empresa también.",
+   "gemela": "pm5-011",
+   "id": "p1-094"
+  },
+  {
+   "subtema": "1.3.1",
+   "tipo": "caso",
+   "pregunta": "Los estudios sobre el tema son de grandes tiendas de la Ciudad de México. ¿Cómo se escribe la deficiencia en el conocimiento?",
+   "opciones": [
+    "No hay estudios sobre comercios pequeños del sureste, que es lo que aporta este estudio",
+    "El investigador todavía no conoce bien el tema de las tiendas en línea de la región",
+    "Los estudios de la Ciudad de México tienen errores de método",
+    "No se sabe si los resultados de la encuesta serán positivos"
+   ],
+   "correcta": 0,
+   "explicacion": "La deficiencia es el hueco de la literatura, no lo que ignora el investigador.",
+   "gemela": "pm5-012",
+   "id": "p1-095"
+  },
+  {
+   "subtema": "1.3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Por qué se dice que el planteamiento es el corazón del protocolo?",
+   "opciones": [
+    "Porque es la sección más larga del documento",
+    "Porque es la única parte que evalúa el maestro",
+    "Porque se escribe al final, cuando ya se tienen los datos",
+    "Porque de él dependen el método, la muestra y el instrumento"
+   ],
+   "correcta": 3,
+   "explicacion": "Todo lo demás se construye para responder lo que se planteó.",
+   "gemela": "pm5-013",
+   "id": "p1-096"
+  },
+  {
+   "subtema": "1.3.1",
+   "tipo": "verdadero_falso",
+   "pregunta": "Todo verbo en infinitivo sirve para un objetivo de investigación, porque lo único que se exige es la forma del verbo.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 1,
+   "explicacion": "Además de estar en infinitivo, debe poder comprobarse.",
+   "gemela": "pm5-014",
+   "id": "p1-097"
+  },
+  {
+   "subtema": "1.3.1",
+   "tipo": "caso",
+   "pregunta": "Corrige: «Analizar la tecnología en la escuela». ¿Cuál es la mejor versión?",
+   "opciones": [
+    "Analizar a profundidad toda la tecnología que existe en la escuela y sus usos posibles",
+    "Analizar la tecnología de la escuela y su gran importancia para el futuro de los alumnos",
+    "Conocer la tecnología de la escuela desde los distintos puntos de vista de la comunidad",
+    "Identificar qué herramientas digitales usan los maestros de la secundaria en febrero de 2027"
+   ],
+   "correcta": 3,
+   "explicacion": "La mejor precisa qué, con quiénes, dónde y cuándo, con un verbo comprobable.",
+   "gemela": "pm5-015",
+   "id": "p1-098"
+  },
+  {
+   "subtema": "1.3.1",
+   "tipo": "caso",
+   "pregunta": "«¿Los estudiantes usan la plataforma?» ¿Cómo la mejorarías?",
+   "opciones": [
+    "¿Los estudiantes de octavo usan mucho la plataforma durante el mes de febrero?",
+    "¿Es verdad que los estudiantes de octavo usan la plataforma todos los días del mes?",
+    "¿Los estudiantes de octavo usan la plataforma o prefieren otras herramientas digitales gratuitas?",
+    "¿Con qué frecuencia y para qué tareas usan la plataforma los estudiantes de octavo en febrero?"
+   ],
+   "correcta": 3,
+   "explicacion": "Las otras siguen respondiéndose con sí o no, o con una elección simple.",
+   "gemela": "pm5-016",
+   "id": "p1-099"
+  },
+  {
+   "subtema": "1.3.1",
+   "tipo": "caso",
+   "pregunta": "«Cuento con cuatro semanas, un formulario gratuito y permiso del coordinador para aplicar en tres grupos.» ¿A qué elemento pertenece?",
+   "opciones": [
+    "Justificación, criterio de conveniencia",
+    "Deficiencias en el conocimiento",
+    "Objetivos específicos",
+    "Viabilidad"
+   ],
+   "correcta": 3,
+   "explicacion": "Describe tiempo, recursos y permisos.",
+   "gemela": "pm5-017",
+   "id": "p1-100"
+  },
+  {
+   "subtema": "1.3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué hace más fuerte una justificación?",
+   "opciones": [
+    "Mencionar los cinco criterios, aunque sea en una sola línea cada uno",
+    "Citar a muchos autores aunque no hablen del caso",
+    "Repetir que el tema es muy importante para la sociedad",
+    "Argumentar bien dos o tres criterios con razones concretas del caso"
+   ],
+   "correcta": 3,
+   "explicacion": "Calidad del argumento, no cantidad de criterios.",
+   "gemela": "pm5-018",
+   "id": "p1-101"
+  },
+  {
+   "subtema": "1.3.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué verbo corresponde mejor a un objetivo correlacional?",
+   "opciones": [
+    "Describir",
+    "Identificar",
+    "Relacionar",
+    "Explorar"
+   ],
+   "correcta": 2,
+   "explicacion": "Relacionar o asociar dos variables es propio del alcance correlacional.",
+   "gemela": "pm5-019",
+   "id": "p1-102"
+  },
+  {
+   "subtema": "1.3.1",
+   "tipo": "caso",
+   "pregunta": "«Determinar el tiempo de carga.» ¿Qué le falta a este objetivo?",
+   "opciones": [
+    "Un verbo que se pueda comprobar, porque «determinar» es débil",
+    "Una hipótesis que diga cuánto tiempo se espera",
+    "Decir de qué páginas o sistema, en qué lugar y en qué periodo",
+    "Una cita de un autor que respalde el objetivo"
+   ],
+   "correcta": 2,
+   "explicacion": "El verbo es bueno; faltan los datos del tema.",
+   "gemela": "pm5-020",
+   "id": "p1-103"
+  },
+  {
+   "subtema": "1.3.1",
+   "tipo": "caso",
+   "pregunta": "Objetivo general: «Comparar la satisfacción con la plataforma entre estudiantes de celular y de computadora». ¿Cuál objetivo específico le corresponde?",
+   "opciones": [
+    "Rediseñar la plataforma para que funcione igual de bien en los dos dispositivos",
+    "Medir la satisfacción de los estudiantes que usan la plataforma desde el celular",
+    "Conocer la historia de la plataforma escolar del ITES",
+    "Explicar por qué los estudiantes prefieren el celular"
+   ],
+   "correcta": 1,
+   "explicacion": "Para comparar, primero hay que medir cada grupo; los demás cambian el propósito.",
+   "gemela": "pm5-021",
+   "id": "p1-104"
+  },
+  {
+   "subtema": "1.3.1",
+   "tipo": "caso",
+   "pregunta": "Un estudiante diseñó un cuestionario muy completo, pero sus preguntas no responden a sus objetivos. ¿Dónde está el problema de origen?",
+   "opciones": [
+    "En el cuestionario, que debería tener más preguntas",
+    "En la muestra, que debería ser más grande y elegida al azar",
+    "En el análisis, que debería usar otras medidas",
+    "En el planteamiento: el instrumento sale de los objetivos"
+   ],
+   "correcta": 3,
+   "explicacion": "Si el instrumento no sigue los objetivos, no responderá al problema.",
+   "gemela": "pm5-022",
+   "id": "p1-105"
+  },
+  {
+   "subtema": "1.3.1",
+   "tipo": "caso",
+   "pregunta": "«La tienda dejará de perder ventas en el proceso de compra.» ¿Qué criterio de justificación expresa mejor?",
+   "opciones": [
     "Conveniencia",
     "Valor teórico",
-    "Utilidad metodológica"
-   ],
-   "correcta": 2,
-   "explicacion": "Llena un hueco en el conocimiento."
-  },
-  {
-   "id": "p1-045",
-   "subtema": "1.3.1",
-   "tipo": "caso",
-   "pregunta": "Un estudiante escribe: «Elegí este tema porque me gustan los videojuegos». ¿Es una justificación?",
-   "opciones": [
-    "No, porque no dice para qué le sirve el estudio a otras personas",
-    "Sí, porque la motivación personal es lo más importante de todo el protocolo",
-    "Sí, porque explica el origen de la idea",
-    "No, porque los videojuegos no se pueden investigar"
+    "Utilidad metodológica",
+    "Relevancia social"
    ],
    "correcta": 0,
-   "explicacion": "Gustarte el tema ayuda a elegirlo, pero la justificación explica su utilidad para otros."
+   "explicacion": "Dice para qué sirve el estudio en ese caso concreto.",
+   "gemela": "pm5-023",
+   "id": "p1-106"
   },
   {
-   "id": "p1-046",
-   "subtema": "1.3.1",
-   "tipo": "opcion_multiple",
-   "pregunta": "¿Qué revisa la viabilidad de un estudio?",
-   "opciones": [
-    "Si el tema es el más interesante del grupo",
-    "Si el estudio ya se hizo en otro país",
-    "Si hay tiempo, dinero, acceso a los datos y permisos",
-    "Si el maestro está de acuerdo con la hipótesis que propone el estudiante"
-   ],
-   "correcta": 2,
-   "explicacion": "Un estudio viable se puede hacer con los recursos que tienes."
-  },
-  {
-   "id": "p1-047",
-   "subtema": "1.3.1",
-   "tipo": "verdadero_falso",
-   "pregunta": "Para estudiar los datos de un sistema de una empresa, basta con tener acceso técnico; no hace falta pedir permiso.",
-   "opciones": [
-    "Verdadero",
-    "Falso"
-   ],
-   "correcta": 1,
-   "explicacion": "Se necesita permiso y cuidar que no haya datos personales expuestos."
-  },
-  {
-   "id": "p1-048",
    "subtema": "1.3.2",
    "tipo": "opcion_multiple",
-   "pregunta": "¿Para qué sirve la revisión de la literatura?",
+   "pregunta": "¿Cuál NO es una función de la revisión de la literatura?",
    "opciones": [
-    "Para copiar la introducción de un artículo parecido y ahorrar mucho tiempo",
-    "Para llenar páginas del protocolo con citas",
-    "Para demostrar que el tema es muy fácil",
-    "Para saber qué ya se investigó, cómo se midió y qué falta por saber"
-   ],
-   "correcta": 3,
-   "explicacion": "Evita repetir estudios, enseña métodos y muestra el hueco."
-  },
-  {
-   "id": "p1-049",
-   "subtema": "1.3.2",
-   "tipo": "caso",
-   "pregunta": "¿Dónde buscarías fuentes confiables para tu marco teórico?",
-   "opciones": [
-    "Foros y grupos de redes sociales",
-    "Los primeros resultados de cualquier buscador",
-    "Videos cortos de tecnología",
-    "Redalyc, SciELO y Dialnet"
-   ],
-   "correcta": 3,
-   "explicacion": "Son bases con revistas académicas revisadas por expertos."
-  },
-  {
-   "id": "p1-050",
-   "subtema": "1.3.2",
-   "tipo": "caso",
-   "pregunta": "Encontraste en un blog de tecnología justo el dato que necesitas. ¿Qué haces?",
-   "opciones": [
-    "Lo tomo como pista y busco un artículo académico que lo respalde",
-    "Lo cito en mi marco teórico tal como aparece en el blog, con su enlace",
-    "Lo descarto y cambio de tema para no complicarme",
-    "Lo copio sin citar, porque un blog no tiene autor"
+    "Demostrar que la hipótesis del estudio es verdadera",
+    "Evitar repetir un estudio que ya se hizo igual",
+    "Aprender cómo se ha medido el tema en otros estudios",
+    "Encontrar lo que todavía no se sabe del tema"
    ],
    "correcta": 0,
-   "explicacion": "Un blog no pasa por revisión de expertos; sirve como pista."
+   "explicacion": "La literatura orienta, pero la hipótesis se prueba con los datos.",
+   "gemela": "pm6-001",
+   "id": "p1-107"
   },
   {
-   "id": "p1-051",
    "subtema": "1.3.2",
-   "tipo": "opcion_multiple",
-   "pregunta": "En una base de datos académica, ¿qué hace escribir \"comercio electrónico\" AND abandono?",
+   "tipo": "caso",
+   "pregunta": "¿Qué tienen en común Redalyc, SciELO y Dialnet?",
    "opciones": [
-    "Busca cualquiera de las dos palabras por separado, aunque falte la otra",
-    "Busca la frase exacta y exige que aparezcan los dos conceptos",
-    "Ordena los resultados del más reciente al más antiguo",
-    "Excluye los artículos que hablen de abandono"
+    "Son buscadores generales, como cualquier navegador de internet",
+    "Reúnen publicaciones académicas, sobre todo revistas con revisión de expertos",
+    "Solo tienen artículos en inglés publicados en Estados Unidos",
+    "Publican cualquier texto que suban sus usuarios registrados, sin revisarlo antes"
    ],
    "correcta": 1,
-   "explicacion": "Las comillas buscan la frase completa y AND une los conceptos."
+   "explicacion": "Por eso son fuentes confiables para el marco teórico.",
+   "gemela": "pm6-002",
+   "id": "p1-108"
   },
   {
-   "id": "p1-052",
+   "subtema": "1.3.2",
+   "tipo": "caso",
+   "pregunta": "Una nota de periódico resume un estudio universitario sobre el uso de inteligencia artificial en las escuelas. ¿Qué conviene citar?",
+   "opciones": [
+    "El estudio original, después de encontrarlo y leerlo",
+    "La nota de periódico, porque ya resume lo más importante",
+    "Las dos, para que el marco teórico tenga más referencias",
+    "Ninguna, porque los periódicos no son fuentes académicas"
+   ],
+   "correcta": 0,
+   "explicacion": "La nota es una pista; se cita la fuente original.",
+   "gemela": "pm6-003",
+   "id": "p1-109"
+  },
+  {
+   "subtema": "1.3.2",
+   "tipo": "caso",
+   "pregunta": "Una búsqueda con \"seguridad informática\" AND contraseñas da pocos resultados. ¿Qué cambio ampliaría la búsqueda sin perder el tema?",
+   "opciones": [
+    "Quitar las comillas y escribir la pregunta completa en el buscador de la base",
+    "Agregar más conceptos con AND para precisar todavía más",
+    "Cambiar de base y buscar en foros de programadores",
+    "Agregar sinónimos con OR, por ejemplo ciberseguridad OR \"seguridad informática\""
+   ],
+   "correcta": 3,
+   "explicacion": "OR acepta cualquiera de los sinónimos; más AND reduce aún más los resultados.",
+   "gemela": "pm6-004",
+   "id": "p1-110"
+  },
+  {
    "subtema": "1.3.2",
    "tipo": "opcion_multiple",
-   "pregunta": "¿Qué campo de la ficha de lectura dice cómo usarás la fuente en tu protocolo?",
+   "pregunta": "¿Qué campo de la ficha de lectura guarda lo más importante que encontró el estudio, con tus palabras?",
    "opciones": [
     "El hallazgo principal",
-    "La referencia en formato APA",
-    "Para qué me sirve",
-    "El método del estudio"
-   ],
-   "correcta": 2,
-   "explicacion": "Ese campo conecta la fuente con tu estudio."
-  },
-  {
-   "id": "p1-053",
-   "subtema": "1.3.2",
-   "tipo": "opcion_multiple",
-   "pregunta": "¿Cómo se escribe bien un marco teórico?",
-   "opciones": [
-    "Organizado por ideas, juntando a los autores que coinciden",
-    "Poniendo un resumen de cada artículo, uno detrás del otro, en orden de fecha",
-    "Copiando las conclusiones de los artículos más citados",
-    "Con una sola fuente, para no confundir al lector"
+    "La cita útil",
+    "El objetivo del estudio",
+    "Para qué me sirve"
    ],
    "correcta": 0,
-   "explicacion": "Se organiza por ideas y se escribe con palabras propias, citando a cada autor."
+   "explicacion": "La cita útil es textual; el hallazgo se parafrasea.",
+   "gemela": "pm6-005",
+   "id": "p1-111"
   },
   {
-   "id": "p1-054",
    "subtema": "1.3.2",
    "tipo": "caso",
-   "pregunta": "¿Cuál cita dentro del texto está en formato APA?",
+   "pregunta": "¿Cuál fragmento muestra un marco teórico mejor escrito?",
    "opciones": [
-    "(García, 2021)",
-    "(García Juan, página web, 2021)",
-    "[García - 21]",
-    "(Artículo de García del 2021)"
+    "Varios estudios coinciden en que el registro obligatorio aumenta el abandono (García, 2021; López, 2022)",
+    "García (2021) estudió el abandono. López (2022) también estudió el abandono. Pérez (2023) lo estudió",
+    "El abandono es un tema muy interesante que muchos autores han estudiado",
+    "Según internet, el registro obligatorio es la principal causa del abandono"
    ],
    "correcta": 0,
-   "explicacion": "En APA, la cita parentética lleva el apellido y el año."
+   "explicacion": "Junta a los autores por idea; el segundo es una lista, el tercero vago y el cuarto sin fuente.",
+   "gemela": "pm6-006",
+   "id": "p1-112"
   },
   {
-   "id": "p1-055",
    "subtema": "1.3.2",
-   "tipo": "opcion_multiple",
-   "pregunta": "En una referencia APA de un artículo de revista, ¿qué va en cursiva?",
+   "tipo": "caso",
+   "pregunta": "¿Cuál es la cita entre paréntesis correcta de un artículo de Méndez, Ruiz y Vega de 2023?",
    "opciones": [
-    "El título completo del artículo y su subtítulo",
-    "El nombre del autor",
-    "El año de publicación",
-    "El nombre de la revista y su volumen"
+    "(Méndez, Ruiz y Vega et al., 2023)",
+    "(Méndez et al., 2023)",
+    "(Méndez y otros autores, 2023)",
+    "(M. Méndez, 2023, et al.)"
    ],
-   "correcta": 3,
-   "explicacion": "En APA séptima edición, la revista y el volumen van en cursiva."
+   "correcta": 1,
+   "explicacion": "Desde tres autores: primer apellido y et al.",
+   "gemela": "pm6-007",
+   "id": "p1-113"
   },
   {
-   "id": "p1-056",
+   "subtema": "1.3.2",
+   "tipo": "caso",
+   "pregunta": "¿Qué orden siguen las partes de una referencia APA de artículo de revista?",
+   "opciones": [
+    "Título del artículo, autores, revista, año, volumen, número, páginas y DOI",
+    "Autores, año, título del artículo, revista, volumen, número, páginas y DOI",
+    "Revista, año, autores, título del artículo, volumen y páginas",
+    "Autores, título del artículo, año, DOI, revista, número y páginas"
+   ],
+   "correcta": 1,
+   "explicacion": "Autor y año van primero; luego título, revista con volumen y número, páginas y DOI.",
+   "gemela": "pm6-008",
+   "id": "p1-114"
+  },
+  {
    "subtema": "1.3.2",
    "tipo": "verdadero_falso",
-   "pregunta": "Si escribes una idea de un autor con tus propias palabras, ya no necesitas citarlo.",
+   "pregunta": "Usar la idea de otro autor sin citarlo es plagio, aunque no se copien sus palabras exactas.",
    "opciones": [
     "Verdadero",
     "Falso"
    ],
-   "correcta": 1,
-   "explicacion": "Parafrasear también requiere cita: la idea sigue siendo del autor."
+   "correcta": 0,
+   "explicacion": "El plagio es apropiarse de ideas, no solo de palabras.",
+   "gemela": "pm6-009",
+   "id": "p1-115"
   },
   {
-   "id": "p1-057",
-   "subtema": "1.3.3",
+   "subtema": "1.3.2",
    "tipo": "opcion_multiple",
-   "pregunta": "¿Cuáles son los cuatro alcances de una investigación?",
+   "pregunta": "¿Qué diferencia hay entre el marco teórico y la lista de referencias?",
    "opciones": [
-    "Exploratorio, descriptivo, correlacional y explicativo",
-    "Corto, mediano, largo y permanente",
-    "Local, estatal, nacional, internacional y mundial",
-    "Teórico, práctico, técnico y social"
+    "Ninguna: el marco teórico es la lista de referencias, solo que ordenada por temas",
+    "El marco teórico va al final del protocolo y las referencias van al principio",
+    "El marco teórico explica el tema con citas; las referencias son la lista de lo citado",
+    "Las referencias incluyen todo lo que leíste, aunque no lo hayas citado en el texto"
+   ],
+   "correcta": 2,
+   "explicacion": "Cada cita del texto tiene su referencia, y cada referencia se cita.",
+   "gemela": "pm6-010",
+   "id": "p1-116"
+  },
+  {
+   "subtema": "1.3.2",
+   "tipo": "caso",
+   "pregunta": "Tema: el uso de asistentes de inteligencia artificial para programar. ¿Cuál es la mejor búsqueda?",
+   "opciones": [
+    "\"inteligencia artificial\" AND \"enseñanza de la programación\"",
+    "¿qué opinan los estudiantes de usar inteligencia artificial para programar en la escuela?",
+    "inteligencia artificial",
+    "\"inteligencia artificial\" OR programación OR estudiantes OR escuela"
    ],
    "correcta": 0,
-   "explicacion": "Dicen hasta dónde quiere llegar el estudio."
+   "explicacion": "La segunda es una frase larga; la tercera, muy amplia; la cuarta, OR con todo trae demasiado.",
+   "gemela": "pm6-011",
+   "id": "p1-117"
   },
   {
-   "id": "p1-058",
-   "subtema": "1.3.3",
-   "tipo": "caso",
-   "pregunta": "«Relacionar el tiempo de carga de la página con el porcentaje de abandono.» ¿Qué alcance tiene?",
+   "subtema": "1.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué tipo de fuente es una revisión que resume y compara cincuenta estudios sobre el tema?",
    "opciones": [
-    "Descriptivo",
-    "Exploratorio",
-    "Explicativo",
-    "Correlacional"
+    "Secundaria",
+    "Primaria",
+    "Terciaria",
+    "No académica"
    ],
-   "correcta": 3,
-   "explicacion": "Mide dos variables y busca si van juntas."
+   "correcta": 0,
+   "explicacion": "Resume y analiza estudios de otros; la primaria presenta datos propios.",
+   "gemela": "pm6-012",
+   "id": "p1-118"
   },
   {
-   "id": "p1-059",
-   "subtema": "1.3.3",
+   "subtema": "1.3.2",
    "tipo": "caso",
-   "pregunta": "«Evaluar el efecto de una capacitación en los errores de captura.» ¿Qué alcance tiene?",
+   "pregunta": "¿Cuál es la cita narrativa correcta de un artículo de Pérez de 2022?",
    "opciones": [
-    "Descriptivo",
-    "Explicativo",
-    "Exploratorio",
-    "Correlacional"
+    "Pérez (2022) encontró que la mitad de las escuelas no tiene conexión estable",
+    "(Pérez) en 2022 encontró que la mitad de las escuelas no tiene conexión estable",
+    "Pérez, L., 2022, encontró que la mitad de las escuelas no tiene conexión",
+    "El autor Pérez, en su artículo de la revista, encontró que la mitad…"
+   ],
+   "correcta": 0,
+   "explicacion": "En la cita narrativa, el apellido va en la oración y el año entre paréntesis.",
+   "gemela": "pm6-013",
+   "id": "p1-119"
+  },
+  {
+   "subtema": "1.3.2",
+   "tipo": "caso",
+   "pregunta": "Un estudiante copia una frase exacta de un artículo y la cita como (García, 2021). ¿Qué le falta?",
+   "opciones": [
+    "Las comillas y el número de página",
+    "El título del artículo entre paréntesis",
+    "El nombre completo del autor",
+    "El enlace del artículo en la misma cita"
+   ],
+   "correcta": 0,
+   "explicacion": "Una cita textual lleva comillas y página.",
+   "gemela": "pm6-014",
+   "id": "p1-120"
+  },
+  {
+   "subtema": "1.3.2",
+   "tipo": "caso",
+   "pregunta": "Un asistente de inteligencia artificial te da la referencia «Ramírez (2020), Revista Mexicana de Software». No la encuentras en ninguna base. ¿Qué haces?",
+   "opciones": [
+    "La uso, porque el asistente la tomó de alguna parte",
+    "No la uso: si no la encuentro, para mi protocolo no existe",
+    "La uso, pero sin poner la referencia al final",
+    "La cambio por otra del mismo autor que sí aparezca en Google"
    ],
    "correcta": 1,
-   "explicacion": "Busca si la capacitación causa un cambio."
+   "explicacion": "Citar algo que no se verificó puede ser citar algo inventado.",
+   "gemela": "pm6-015",
+   "id": "p1-121"
   },
   {
-   "id": "p1-060",
+   "subtema": "1.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué formato tiene la lista de referencias en APA?",
+   "opciones": [
+    "Orden de aparición en el texto, con números entre corchetes",
+    "Orden por año, con viñetas",
+    "Orden alfabético por apellido, con sangría francesa",
+    "Orden alfabético por título del artículo, sin sangría"
+   ],
+   "correcta": 2,
+   "explicacion": "Los números entre corchetes son de otros estilos.",
+   "gemela": "pm6-016",
+   "id": "p1-122"
+  },
+  {
+   "subtema": "1.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué conexión hay entre el final del marco teórico y el planteamiento?",
+   "opciones": [
+    "El marco teórico termina con las conclusiones del estudio",
+    "El final del marco teórico repite el objetivo general completo del estudio",
+    "No hay conexión: son partes independientes del protocolo",
+    "El hueco de la literatura respalda las deficiencias en el conocimiento"
+   ],
+   "correcta": 3,
+   "explicacion": "Lo que falta saber, según la literatura, es lo que el estudio aporta.",
+   "gemela": "pm6-017",
+   "id": "p1-123"
+  },
+  {
+   "subtema": "1.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Por qué conviene poner el DOI en una referencia cuando existe?",
+   "opciones": [
+    "Porque reemplaza al autor y al año en la referencia",
+    "Porque indica que el artículo es confiable",
+    "Porque lo exige la cita dentro del texto",
+    "Porque es un enlace permanente al artículo"
+   ],
+   "correcta": 3,
+   "explicacion": "El DOI no cambia; un enlace común puede romperse.",
+   "gemela": "pm6-018",
+   "id": "p1-124"
+  },
+  {
+   "subtema": "1.3.2",
+   "tipo": "caso",
+   "pregunta": "¿Qué haces con un artículo de una enciclopedia en línea que explica bien tu tema?",
+   "opciones": [
+    "Lo cito como fuente principal, porque está muy bien escrito y es claro",
+    "Lo copio en mi marco teórico y pongo la enciclopedia en la lista de referencias",
+    "Lo leo para ubicarme y reviso sus referencias para encontrar fuentes académicas",
+    "Lo ignoro por completo, porque no tiene ningún valor para investigar"
+   ],
+   "correcta": 2,
+   "explicacion": "Es un buen punto de partida, pero no una fuente para citar.",
+   "gemela": "pm6-019",
+   "id": "p1-125"
+  },
+  {
+   "subtema": "1.3.2",
+   "tipo": "caso",
+   "pregunta": "Encontraste cuarenta artículos. ¿Qué conviene hacer para no perder tiempo?",
+   "opciones": [
+    "Leer los cuarenta artículos completos antes de decidir",
+    "Leer título y resumen y quedarme con los que hablan de mi tema",
+    "Quedarme con los cinco más recientes sin revisar de qué tratan",
+    "Quedarme con los que tengan más páginas y más referencias"
+   ],
+   "correcta": 1,
+   "explicacion": "El resumen permite filtrar rápido.",
+   "gemela": "pm6-020",
+   "id": "p1-126"
+  },
+  {
+   "subtema": "1.3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Por qué conviene hacer fichas de lectura en lugar de solo guardar los artículos?",
+   "opciones": [
+    "Porque las fichas reemplazan a las referencias en formato APA",
+    "Porque el maestro califica solo las fichas y no el marco teórico",
+    "Porque al escribir tienes lo esencial de cada fuente sin releerla",
+    "Porque así ya no hace falta citar a los autores en el texto"
+   ],
+   "correcta": 2,
+   "explicacion": "Como documentar una función: se escribe una vez y ahorra trabajo después.",
+   "gemela": "pm6-021",
+   "id": "p1-127"
+  },
+  {
+   "subtema": "1.3.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué decide el alcance de un estudio?",
+   "opciones": [
+    "Hasta dónde quiere llegar el estudio",
+    "El número de personas que participarán",
+    "El lugar donde se aplicará el instrumento",
+    "El tiempo que durará la recolección"
+   ],
+   "correcta": 0,
+   "explicacion": "Muestra, lugar y tiempo se deciden en otras etapas.",
+   "gemela": "pm7-001",
+   "id": "p1-128"
+  },
+  {
    "subtema": "1.3.3",
    "tipo": "caso",
-   "pregunta": "«Indagar cómo perciben los adultos mayores las aplicaciones de banca, tema casi sin estudiar en la región.» ¿Qué alcance tiene?",
+   "pregunta": "«Comparar si los usuarios de celular y de computadora califican distinto la facilidad de uso.» ¿Qué alcance tiene?",
+   "opciones": [
+    "Explicativo, porque compara a dos grupos distintos de usuarios entre sí con números",
+    "Descriptivo, porque solo reporta las calificaciones de los usuarios",
+    "Correlacional, porque asocia la calificación con el dispositivo sin intervenir",
+    "Exploratorio, porque el tema de los dispositivos es nuevo en la escuela"
+   ],
+   "correcta": 2,
+   "explicacion": "Comparar grupos sin intervenir es relacionar; explicar exigiría manipular.",
+   "gemela": "pm7-002",
+   "id": "p1-129"
+  },
+  {
+   "subtema": "1.3.3",
+   "tipo": "caso",
+   "pregunta": "«Determinar si mostrar el costo de envío desde el inicio reduce el abandono del carrito.» ¿Qué alcance tiene?",
+   "opciones": [
+    "Explicativo, porque busca si un cambio causa un efecto",
+    "Correlacional, porque relaciona el costo con el abandono",
+    "Descriptivo, porque usa el verbo determinar",
+    "Exploratorio, porque el costo de envío es poco estudiado"
+   ],
+   "correcta": 0,
+   "explicacion": "«Determinar» aparece en varios alcances; aquí lo que cuenta es que busca un efecto.",
+   "gemela": "pm7-003",
+   "id": "p1-130"
+  },
+  {
+   "subtema": "1.3.3",
+   "tipo": "caso",
+   "pregunta": "Casi no hay estudios sobre cómo usan las apps de pago los vendedores de los mercados de Campeche. ¿Qué alcance es más sensato para empezar?",
+   "opciones": [
+    "Explicativo, para encontrar de una vez las causas",
+    "Correlacional, para relacionar la edad con el uso",
+    "Exploratorio, porque se sabe muy poco del tema",
+    "Descriptivo con hipótesis, para pronosticar el porcentaje de uso"
+   ],
+   "correcta": 2,
+   "explicacion": "Sin conocimiento previo no hay base para relacionar ni explicar.",
+   "gemela": "pm7-004",
+   "id": "p1-131"
+  },
+  {
+   "subtema": "1.3.3",
+   "tipo": "caso",
+   "pregunta": "«Cuantificar cuántos minutos tardan los maestros en capturar calificaciones y en qué pantalla se detienen más.» ¿Qué alcance tiene?",
+   "opciones": [
+    "Descriptivo",
+    "Correlacional",
+    "Explicativo",
+    "Exploratorio"
+   ],
+   "correcta": 0,
+   "explicacion": "Mide y describe cómo es algo, sin relacionar variables ni buscar causas.",
+   "gemela": "pm7-005",
+   "id": "p1-132"
+  },
+  {
+   "subtema": "1.3.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuándo lleva hipótesis un estudio descriptivo?",
+   "opciones": [
+    "Solo cuando pronostica un dato, como un porcentaje o una cifra",
+    "Siempre, porque todo estudio cuantitativo lleva una hipótesis",
+    "Nunca, porque solo los explicativos llevan hipótesis",
+    "Solo cuando el tema es poco estudiado"
+   ],
+   "correcta": 0,
+   "explicacion": "Por ejemplo: «más de la mitad lo usa a diario».",
+   "gemela": "pm7-006",
+   "id": "p1-133"
+  },
+  {
+   "subtema": "1.3.3",
+   "tipo": "caso",
+   "pregunta": "Las escuelas con más computadoras tienen mejores calificaciones. Un director concluye que comprar computadoras sube las calificaciones. ¿Qué error comete?",
+   "opciones": [
+    "Ninguno, porque la relación entre las dos variables es clara y positiva",
+    "Confunde correlación con causa: puede haber una tercera variable",
+    "Que debió usar la mediana de las calificaciones y no la media",
+    "Que el estudio debió ser cualitativo y no cuantitativo para concluir eso"
+   ],
+   "correcta": 1,
+   "explicacion": "Escuelas con más recursos pueden tener más computadoras y mejores resultados por otras razones.",
+   "gemela": "pm7-007",
+   "id": "p1-134"
+  },
+  {
+   "subtema": "1.3.3",
+   "tipo": "caso",
+   "pregunta": "Los usuarios que activan las notificaciones usan más la app. ¿Cuál es una explicación alternativa a «las notificaciones causan más uso»?",
+   "opciones": [
+    "Que las notificaciones no se pueden medir de forma confiable en la app",
+    "Que los usuarios más interesados en la app son los que activan las notificaciones",
+    "Que los usuarios no saben cómo desactivar las notificaciones desde la configuración",
+    "Que la relación en realidad es negativa aunque parezca positiva"
+   ],
+   "correcta": 1,
+   "explicacion": "La causa puede ir al revés: el interés lleva a activar notificaciones.",
+   "gemela": "pm7-008",
+   "id": "p1-135"
+  },
+  {
+   "subtema": "1.3.3",
+   "tipo": "caso",
+   "pregunta": "Un estudio primero describe el uso de la plataforma y después relaciona la edad con la frecuencia de uso. ¿Qué alcance declara?",
+   "opciones": [
+    "Descriptivo, porque empieza describiendo",
+    "Descriptivo y correlacional por separado, como dos estudios",
+    "Exploratorio, porque combina dos alcances",
+    "Correlacional, porque es el más alto al que llega"
+   ],
+   "correcta": 3,
+   "explicacion": "Se declara el alcance más alto que alcanza.",
+   "gemela": "pm7-009",
+   "id": "p1-136"
+  },
+  {
+   "subtema": "1.3.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué verbo NO corresponde a un objetivo exploratorio?",
+   "opciones": [
+    "Indagar a fondo",
+    "Evaluar el efecto",
+    "Explorar un tema",
+    "Identificar qué hay"
+   ],
+   "correcta": 1,
+   "explicacion": "Evaluar el efecto busca causas: es explicativo.",
+   "gemela": "pm7-010",
+   "id": "p1-137"
+  },
+  {
+   "subtema": "1.3.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué papel juega la revisión de la literatura al elegir el alcance?",
+   "opciones": [
+    "Con pocos estudios, el alcance suele ser exploratorio; con muchos, puede ir más lejos",
+    "Ninguno: el alcance se elige solo por el gusto y el interés personal del investigador",
+    "Si hay muchos estudios previos, el alcance debe ser siempre exploratorio",
+    "El alcance se elige al final, después de recoger y analizar los datos"
+   ],
+   "correcta": 0,
+   "explicacion": "Lo que ya se sabe del tema determina hasta dónde conviene llegar.",
+   "gemela": "pm7-011",
+   "id": "p1-138"
+  },
+  {
+   "subtema": "1.3.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué diseño corresponde de forma natural a un alcance explicativo?",
+   "opciones": [
+    "Un experimento, con grupos de comparación",
+    "Una encuesta aplicada una sola vez",
+    "Una revisión de los registros de un mes completo",
+    "Una serie de entrevistas abiertas"
+   ],
+   "correcta": 0,
+   "explicacion": "Para hablar de causa se manipula la variable y se compara.",
+   "gemela": "pm7-012",
+   "id": "p1-139"
+  },
+  {
+   "subtema": "1.3.3",
+   "tipo": "verdadero_falso",
+   "pregunta": "Un estudio correlacional puede concluir que dos variables se relacionan, aunque no pueda afirmar cuál causa cuál.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Es exactamente lo que permite su alcance.",
+   "gemela": "pm7-013",
+   "id": "p1-140"
+  },
+  {
+   "subtema": "1.3.3",
+   "tipo": "caso",
+   "pregunta": "«Identificar qué herramientas digitales usan los comercios de una colonia donde nadie ha estudiado el tema.» ¿Qué alcance tiene?",
    "opciones": [
     "Descriptivo",
     "Exploratorio",
@@ -829,75 +2097,427 @@
     "Explicativo"
    ],
    "correcta": 1,
-   "explicacion": "Tema poco estudiado y verbo indagar: se abre camino."
+   "explicacion": "Tema sin estudiar: abre camino, aunque también «identifique».",
+   "gemela": "pm7-014",
+   "id": "p1-141"
   },
   {
-   "id": "p1-061",
    "subtema": "1.3.3",
    "tipo": "caso",
-   "pregunta": "«Determinar qué porcentaje de los estudiantes usa un asistente de inteligencia artificial para programar.» ¿Qué alcance tiene?",
+   "pregunta": "Un estudio cambió de alcance descriptivo a correlacional. ¿Qué también debe cambiar en el análisis?",
    "opciones": [
-    "Descriptivo",
-    "Exploratorio",
-    "Correlacional",
-    "Explicativo"
-   ],
-   "correcta": 0,
-   "explicacion": "Cuantifica cómo es algo, sin relacionar variables."
-  },
-  {
-   "id": "p1-062",
-   "subtema": "1.3.3",
-   "tipo": "opcion_multiple",
-   "pregunta": "¿Qué tipo de estudio no lleva hipótesis?",
-   "opciones": [
-    "El exploratorio",
-    "El correlacional",
-    "El explicativo",
-    "Todos llevan hipótesis siempre"
-   ],
-   "correcta": 0,
-   "explicacion": "Se sabe tan poco del tema que no hay base para pronosticar."
-  },
-  {
-   "id": "p1-063",
-   "subtema": "1.3.3",
-   "tipo": "caso",
-   "pregunta": "Un estudio encuentra que quienes usan más el asistente de inteligencia artificial tienen calificaciones más bajas. ¿Qué puede concluir?",
-   "opciones": [
-    "Que usar el asistente hace que los estudiantes aprendan menos",
-    "Que los estudiantes con calificaciones bajas no deberían programar",
-    "Que las dos cosas se relacionan, pero no que una cause la otra",
-    "Que el asistente debe prohibirse en todas las escuelas"
+    "Solo el título del estudio, porque el análisis sigue siendo el mismo",
+    "Debe dejar de usar medias y porcentajes para describir cada una de las variables",
+    "Debe calcular también la relación entre variables, por ejemplo con una correlación",
+    "Debe cambiar a un análisis cualitativo por categorías y temas"
    ],
    "correcta": 2,
-   "explicacion": "Correlación no es causa: haría falta un estudio explicativo."
+   "explicacion": "El alcance más alto exige análisis que correspondan.",
+   "gemela": "pm7-015",
+   "id": "p1-142"
   },
   {
-   "id": "p1-064",
+   "subtema": "1.3.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué pregunta de investigación corresponde a un alcance descriptivo?",
+   "opciones": [
+    "¿Se relaciona el tiempo de carga con el abandono del carrito?",
+    "¿Qué porcentaje de los usuarios abandona el carrito en cada paso?",
+    "¿El nuevo formulario reduce el abandono del carrito?",
+    "¿Qué ideas tienen los usuarios sobre el carrito, tema sin estudiar?"
+   ],
+   "correcta": 1,
+   "explicacion": "Describir cuánto; las otras relacionan, explican o exploran.",
+   "gemela": "pm7-016",
+   "id": "p1-143"
+  },
+  {
    "subtema": "1.3.3",
    "tipo": "caso",
-   "pregunta": "Los programadores con teclado mecánico cometen menos errores. ¿Qué explicación alternativa hay?",
+   "pregunta": "Tema: la inteligencia artificial para programar. ¿Qué objetivo tendría alcance explicativo?",
    "opciones": [
-    "Que los más experimentados son los que compran teclados mecánicos",
-    "Que el teclado mecánico corrige los errores de escritura automáticamente",
-    "Que los errores no se pueden medir en la programación",
-    "Que los teclados normales tienen las teclas en otro orden"
+    "Relacionar el tiempo de uso del asistente con la calificación que obtienen en las prácticas",
+    "Evaluar el efecto de un taller sobre revisar el código sugerido en los errores de las prácticas",
+    "Cuantificar qué porcentaje de los estudiantes usa el asistente",
+    "Explorar qué ideas tienen los estudiantes sobre el asistente"
    ],
-   "correcta": 0,
-   "explicacion": "Una tercera variable, la experiencia, podría explicar las dos cosas."
+   "correcta": 1,
+   "explicacion": "Solo el primero busca un efecto; los demás son correlacional, descriptivo y exploratorio.",
+   "gemela": "pm7-017",
+   "id": "p1-144"
   },
   {
-   "id": "p1-065",
    "subtema": "1.3.3",
+   "tipo": "caso",
+   "pregunta": "Para que «comparar celular y computadora» fuera explicativo, ¿qué tendría que hacer el estudio?",
+   "opciones": [
+    "Asignar al azar a los usuarios a cada dispositivo y medir el efecto",
+    "Encuestar a más usuarios de cada dispositivo para tener más datos",
+    "Calcular la media y la mediana de cada grupo de usuarios",
+    "Entrevistar a cinco usuarios de cada dispositivo sobre su experiencia"
+   ],
+   "correcta": 0,
+   "explicacion": "Para hablar de causa hay que manipular la variable y controlar los grupos.",
+   "gemela": "pm7-018",
+   "id": "p1-145"
+  },
+  {
+   "subtema": "1.3.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué alcance es más común en los estudios cualitativos?",
+   "opciones": [
+    "Explicativo, porque buscan las causas de las experiencias",
+    "Correlacional, porque relacionan categorías",
+    "Ninguno: los estudios cualitativos no tienen alcance",
+    "Exploratorio o descriptivo, porque buscan comprender a fondo"
+   ],
+   "correcta": 3,
+   "explicacion": "Comprender y describir a fondo es lo propio de lo cualitativo.",
+   "gemela": "pm7-019",
+   "id": "p1-146"
+  },
+  {
+   "subtema": "1.3.3",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué hipótesis corresponde a un alcance correlacional?",
+   "opciones": [
+    "El nuevo formulario aumentará los registros",
+    "Más de la mitad de los usuarios abandona el carrito",
+    "A mayor tiempo de carga, mayor porcentaje de abandono",
+    "No se plantea hipótesis porque el tema es nuevo"
+   ],
+   "correcta": 2,
+   "explicacion": "Relaciona dos variables; la segunda es explicativa, la tercera descriptiva y la cuarta exploratoria.",
+   "gemela": "pm7-020",
+   "id": "p1-147"
+  },
+  {
+   "subtema": "1.3.3",
+   "tipo": "caso",
+   "pregunta": "En verano suben las ventas de helado y también las de ventiladores. ¿Qué explica la relación?",
+   "opciones": [
+    "Que comprar helado causa que la gente compre ventiladores",
+    "Una tercera variable, el calor, que mueve a las dos",
+    "Que comprar ventiladores causa que la gente compre helado",
+    "Que la relación es casualidad y no tiene explicación"
+   ],
+   "correcta": 1,
+   "explicacion": "Un ejemplo clásico de tercera variable.",
+   "gemela": "pm7-021",
+   "id": "p1-148"
+  },
+  {
+   "subtema": "1.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué comparten el planteamiento cualitativo y el cuantitativo?",
+   "opciones": [
+    "Los dos se fijan antes de recoger los datos y ya no se pueden cambiar",
+    "Los dos parten de variables que se van a medir con instrumentos cerrados",
+    "Los dos llevan objetivos, preguntas, justificación, viabilidad y deficiencias",
+    "Los dos llevan una hipótesis que se pone a prueba con estadística"
+   ],
+   "correcta": 2,
+   "explicacion": "Los elementos son los mismos; cambia que el cualitativo es abierto y flexible.",
+   "gemela": "pm8-001",
+   "id": "p1-149"
+  },
+  {
+   "subtema": "1.4",
+   "tipo": "caso",
+   "pregunta": "¿Cuál es un objetivo cualitativo bien escrito?",
+   "opciones": [
+    "Medir la satisfacción de los adultos mayores con la banca en línea",
+    "Determinar el porcentaje de adultos mayores de Campeche que usa la banca en línea",
+    "Comprender cómo viven los adultos mayores de Campeche el uso de la banca en línea",
+    "Relacionar la edad con la frecuencia de uso de la banca en línea"
+   ],
+   "correcta": 2,
+   "explicacion": "Los otros tres miden, cuantifican o relacionan: son cuantitativos.",
+   "gemela": "pm8-002",
+   "id": "p1-150"
+  },
+  {
+   "subtema": "1.4",
+   "tipo": "caso",
+   "pregunta": "Durante su inmersión, una estudiante descubre que el problema no es la app, sino la falta de señal. ¿Qué hace en la ruta cualitativa?",
+   "opciones": [
+    "Mantiene el planteamiento original, porque ya fue aprobado",
+    "Cambia al enfoque cuantitativo para medir la señal",
+    "Descarta lo que descubrió porque no estaba en sus objetivos",
+    "Ajusta su planteamiento con lo que descubrió"
+   ],
+   "correcta": 3,
+   "explicacion": "Ajustar el planteamiento es propio de la ruta cualitativa.",
+   "gemela": "pm8-003",
+   "id": "p1-151"
+  },
+  {
+   "subtema": "1.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Para qué NO sirve la inmersión inicial?",
+   "opciones": [
+    "Para confirmar que el lugar y las personas son adecuados",
+    "Para probar estadísticamente una hipótesis",
+    "Para ganar la confianza de los participantes",
+    "Para afinar el planteamiento del estudio"
+   ],
+   "correcta": 1,
+   "explicacion": "La inmersión es cualitativa: observa y escucha.",
+   "gemela": "pm8-004",
+   "id": "p1-152"
+  },
+  {
+   "subtema": "1.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué implica que en la ruta cualitativa el investigador sea el instrumento?",
+   "opciones": [
+    "Que sus opiniones personales son los datos principales del estudio",
+    "Que no necesita pedir permiso a nadie",
+    "Que debe cuidar separar lo que observa de lo que interpreta",
+    "Que puede prescindir de las notas de campo"
+   ],
+   "correcta": 2,
+   "explicacion": "Si el investigador recoge los datos, su rigor está en registrar con cuidado.",
+   "gemela": "pm8-005",
+   "id": "p1-153"
+  },
+  {
+   "subtema": "1.4",
+   "tipo": "caso",
+   "pregunta": "¿Cuál es una nota de campo bien escrita?",
+   "opciones": [
+    "Durante la reunión, tres programadores hicieron bromas y la líder sonrió dos veces",
+    "El equipo trabaja muy bien y todos se ven muy contentos durante toda la reunión",
+    "Me pareció que la empresa tiene un ambiente de trabajo excelente",
+    "La reunión fue buena y productiva, como siempre pasa en esa empresa"
+   ],
+   "correcta": 0,
+   "explicacion": "Describe hechos observables; las otras mezclan opinión e impresiones.",
+   "gemela": "pm8-006",
+   "id": "p1-154"
+  },
+  {
+   "subtema": "1.4",
+   "tipo": "caso",
+   "pregunta": "«El programador nuevo parecía nervioso.» ¿Dónde va esta frase en una nota de campo?",
+   "opciones": [
+    "En la parte de hechos observados",
+    "En el libro de códigos del estudio",
+    "En la justificación del protocolo",
+    "En la parte de interpretaciones"
+   ],
+   "correcta": 3,
+   "explicacion": "«Parecía nervioso» es una interpretación; el hecho sería lo que hizo o dijo.",
+   "gemela": "pm8-007",
+   "id": "p1-155"
+  },
+  {
+   "subtema": "1.4",
+   "tipo": "caso",
+   "pregunta": "Un estudiante quiere observar a un equipo de desarrollo, pero nadie lo conoce. ¿Qué paso de la entrada al campo le falta?",
+   "opciones": [
+    "Aplicar un cuestionario cerrado para romper el hielo",
+    "Calcular el tamaño de la muestra de programadores",
+    "Conseguir un portero que lo presente con el equipo",
+    "Escribir su hipótesis antes de entrar"
+   ],
+   "correcta": 2,
+   "explicacion": "El portero abre la puerta y genera confianza.",
+   "gemela": "pm8-008",
+   "id": "p1-156"
+  },
+  {
+   "subtema": "1.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuál es el orden adecuado para entrar al campo?",
+   "opciones": [
+    "Pedir permiso, aplicar el cuestionario, elegir el ambiente y escribir notas",
+    "Observar sin permiso, escribir notas y después pedir permiso",
+    "Elegir el ambiente, conseguir portero, pedir permiso, observar y escribir notas",
+    "Elegir el ambiente, aplicar entrevistas cerradas y calcular la muestra"
+   ],
+   "correcta": 2,
+   "explicacion": "Es el flujo del compendio.",
+   "gemela": "pm8-009",
+   "id": "p1-157"
+  },
+  {
+   "subtema": "1.4",
+   "tipo": "caso",
+   "pregunta": "Un estudiante dice que su estudio es cualitativo porque aplicará un cuestionario de opción múltiple a veinte personas. ¿Qué error comete?",
+   "opciones": [
+    "Un cuestionario cerrado es cuantitativo, aunque la muestra sea pequeña",
+    "Ninguno, porque veinte personas ya es una muestra cualitativa",
+    "Que debió aplicar el cuestionario a más de cien personas",
+    "Que le falta una hipótesis para que el estudio pueda ser cualitativo"
+   ],
+   "correcta": 0,
+   "explicacion": "Lo cualitativo no depende del tamaño de la muestra, sino del tipo de datos.",
+   "gemela": "pm8-010",
+   "id": "p1-158"
+  },
+  {
+   "subtema": "1.4",
+   "tipo": "caso",
+   "pregunta": "¿Cuál es una pregunta de investigación cualitativa?",
+   "opciones": [
+    "¿Qué porcentaje de adultos mayores hace transferencias desde su celular?",
+    "¿Se relaciona la edad con el número de transferencias al mes?",
+    "¿Cuántos minutos tardan los adultos mayores en hacer una transferencia?",
+    "¿Qué sienten los adultos mayores al hacer una transferencia desde su celular?"
+   ],
+   "correcta": 3,
+   "explicacion": "Las otras piden porcentajes, relaciones o tiempos: son cuantitativas.",
+   "gemela": "pm8-011",
+   "id": "p1-159"
+  },
+  {
+   "subtema": "1.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Por qué las notas de campo se escriben el mismo día de la visita?",
+   "opciones": [
+    "Porque así lo exige el formato APA",
+    "Porque el maestro las revisa a diario",
+    "Porque al día siguiente ya no se puede entrar",
+    "Porque los detalles se olvidan pronto"
+   ],
+   "correcta": 3,
+   "explicacion": "Como el registro de una sesión de depuración: en orden y pronto.",
+   "gemela": "pm8-012",
+   "id": "p1-160"
+  },
+  {
+   "subtema": "1.4",
+   "tipo": "caso",
+   "pregunta": "Un estudiante graba una reunión de una empresa sin decirle a nadie «para que actúen natural». ¿Qué problema tiene?",
+   "opciones": [
+    "Ninguno, porque así obtiene datos más auténticos de la reunión",
+    "Que la grabación debería durar más tiempo para tener más datos",
+    "Falta ética: debe pedir permiso y explicar para qué es el estudio",
+    "Que debió grabar también otras reuniones de la misma empresa"
+   ],
+   "correcta": 2,
+   "explicacion": "Sin consentimiento, el estudio no es ético.",
+   "gemela": "pm8-013",
+   "id": "p1-161"
+  },
+  {
+   "subtema": "1.4",
+   "tipo": "caso",
+   "pregunta": "Tema: cómo aprenden las reglas del equipo los programadores novatos. ¿Cuál es el ambiente adecuado?",
+   "opciones": [
+    "Una empresa de desarrollo donde trabajen programadores novatos",
+    "Un salón de clases de primer semestre de la licenciatura en Programación",
+    "Una tienda de computadoras del centro de la ciudad",
+    "Un foro en línea de preguntas de programación"
+   ],
+   "correcta": 0,
+   "explicacion": "El ambiente es donde ocurre el fenómeno.",
+   "gemela": "pm8-014",
+   "id": "p1-162"
+  },
+  {
+   "subtema": "1.4",
+   "tipo": "caso",
+   "pregunta": "Un diseño mixto empieza por la parte cualitativa. ¿Para qué más le sirve la inmersión inicial?",
+   "opciones": [
+    "Para reemplazar por completo la parte cuantitativa del estudio",
+    "Para calcular el tamaño de la muestra de la parte cuantitativa",
+    "Para construir después el cuestionario de la parte cuantitativa",
+    "Para probar la hipótesis antes de aplicar la encuesta"
+   ],
+   "correcta": 2,
+   "explicacion": "Es el diseño exploratorio secuencial.",
+   "gemela": "pm8-015",
+   "id": "p1-163"
+  },
+  {
+   "subtema": "1.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué partes conviene separar en una nota de campo?",
+   "opciones": [
+    "Datos de la visita, lo observado, lo interpretado y lo pendiente",
+    "Introducción, desarrollo, conclusión y referencias de la visita",
+    "Hipótesis, variables, resultados y discusión de lo observado",
+    "Título, resumen, palabras clave y referencias de la visita"
+   ],
+   "correcta": 0,
+   "explicacion": "Así se distinguen hechos e impresiones.",
+   "gemela": "pm8-016",
+   "id": "p1-164"
+  },
+  {
+   "subtema": "1.4",
+   "tipo": "caso",
+   "pregunta": "En su primera visita, un estudiante corrige a los programadores sobre cómo deberían nombrar sus ramas. ¿Qué error comete?",
+   "opciones": [
+    "Ninguno, porque así gana su confianza",
+    "Que debió corregirlos por escrito",
+    "Juzga e interviene en lugar de observar y escuchar",
+    "Que debió aplicar primero un cuestionario cerrado al equipo"
+   ],
+   "correcta": 2,
+   "explicacion": "En la inmersión se observa sin juzgar.",
+   "gemela": "pm8-017",
+   "id": "p1-165"
+  },
+  {
+   "subtema": "1.4",
    "tipo": "verdadero_falso",
-   "pregunta": "En el protocolo se declara el alcance más alto al que llega el estudio.",
+   "pregunta": "La inmersión inicial es opcional en la ruta cualitativa, porque el planteamiento ya está definido desde el inicio.",
    "opciones": [
     "Verdadero",
     "Falso"
    ],
+   "correcta": 1,
+   "explicacion": "La inmersión sirve precisamente para afinar un planteamiento que es flexible.",
+   "gemela": "pm8-018",
+   "id": "p1-166"
+  },
+  {
+   "subtema": "1.4",
+   "tipo": "caso",
+   "pregunta": "«Comprender cómo viven los maestros la falta de internet y medir cuántos la padecen.» ¿Qué ruta es?",
+   "opciones": [
+    "Mixta, porque combina comprender experiencias y medir cuántos",
+    "Cualitativa, porque empieza con el verbo comprender y habla de experiencias",
+    "Cuantitativa, porque pide medir cuántos maestros",
+    "Experimental, porque compara con y sin internet"
+   ],
    "correcta": 0,
-   "explicacion": "Un estudio correlacional también describe, pero se declara correlacional."
+   "explicacion": "Tiene una parte que se comprende y otra que se mide.",
+   "gemela": "pm8-019",
+   "id": "p1-167"
+  },
+  {
+   "subtema": "1.4",
+   "tipo": "caso",
+   "pregunta": "¿Qué está mal en esta nota? «La líder es muy estricta y el equipo le tiene miedo.»",
+   "opciones": [
+    "Presenta interpretaciones como si fueran hechos",
+    "Nada, describe con claridad lo que pasó",
+    "Le falta el nombre completo de la líder del equipo",
+    "Debería estar escrita en tiempo futuro"
+   ],
+   "correcta": 0,
+   "explicacion": "«Estricta» y «miedo» son interpretaciones; hay que registrar lo que se vio y oyó.",
+   "gemela": "pm8-020",
+   "id": "p1-168"
+  },
+  {
+   "subtema": "1.4",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué NO se espera en un protocolo cualitativo?",
+   "opciones": [
+    "La descripción del ambiente donde se hará el estudio de campo",
+    "El plan de la inmersión inicial y de la entrada al campo",
+    "El cálculo de la muestra con nivel de confianza y margen de error",
+    "Un planteamiento abierto, con sus objetivos y sus preguntas"
+   ],
+   "correcta": 2,
+   "explicacion": "El tamaño se decide por saturación, no con fórmulas.",
+   "gemela": "pm8-021",
+   "id": "p1-169"
   }
  ]
 }

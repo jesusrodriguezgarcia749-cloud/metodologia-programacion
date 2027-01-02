@@ -1,0 +1,275 @@
+{
+ "bloque": "Etapa nueve: el análisis de la información",
+ "reactivos": [
+  {
+   "id": "pm16-001",
+   "subtema": "3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Con qué empieza el análisis?",
+   "opciones": [
+    "Releyendo los objetivos y las preguntas",
+    "Calculando todo",
+    "Haciendo muchas gráficas",
+    "Escribiendo conclusiones"
+   ],
+   "correcta": 0,
+   "explicacion": "El análisis responde lo planteado."
+  },
+  {
+   "id": "pm16-002",
+   "subtema": "3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué dicen las medidas de tendencia central?",
+   "opciones": [
+    "Qué tan distintos son",
+    "Cuántos no contestaron",
+    "Alrededor de qué valor se concentran los datos",
+    "Qué gráfica usar"
+   ],
+   "correcta": 2,
+   "explicacion": "Media, mediana y moda."
+  },
+  {
+   "id": "pm16-003",
+   "subtema": "3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es el rango?",
+   "opciones": [
+    "El valor mayor menos el menor",
+    "El promedio",
+    "El del centro",
+    "El más repetido"
+   ],
+   "correcta": 0,
+   "explicacion": "Una medida de variabilidad."
+  },
+  {
+   "id": "pm16-004",
+   "subtema": "3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué indica una desviación estándar pequeña?",
+   "opciones": [
+    "Que son muy distintos",
+    "Que hay errores",
+    "Que casi todos los datos se parecen",
+    "Que no hay datos"
+   ],
+   "correcta": 2,
+   "explicacion": "Se alejan poco de la media."
+  },
+  {
+   "id": "pm16-005",
+   "subtema": "3.2",
+   "tipo": "verdadero_falso",
+   "pregunta": "Reportar solo promedios, sin ver la variabilidad, es un error común.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "El promedio puede engañar."
+  },
+  {
+   "id": "pm16-006",
+   "subtema": "3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué gráfica muestra cuántos hay en cada categoría?",
+   "opciones": [
+    "Líneas",
+    "Barras",
+    "Dispersión",
+    "Histograma"
+   ],
+   "correcta": 1,
+   "explicacion": "Por ejemplo, sugerencias."
+  },
+  {
+   "id": "pm16-007",
+   "subtema": "3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué gráfica muestra si dos variables numéricas van juntas?",
+   "opciones": [
+    "Pastel",
+    "Barras",
+    "Dispersión",
+    "Líneas"
+   ],
+   "correcta": 2,
+   "explicacion": "Un punto por caso."
+  },
+  {
+   "id": "pm16-008",
+   "subtema": "3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué gráfica es para partes de un todo con pocas categorías?",
+   "opciones": [
+    "Dispersión",
+    "Histograma",
+    "Líneas",
+    "Pastel"
+   ],
+   "correcta": 3,
+   "explicacion": "Como Android contra iPhone."
+  },
+  {
+   "id": "pm16-009",
+   "subtema": "3.2",
+   "tipo": "verdadero_falso",
+   "pregunta": "El eje de las cantidades de una gráfica debe empezar en cero.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Para no exagerar diferencias."
+  },
+  {
+   "id": "pm16-010",
+   "subtema": "3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Entre qué valores va el coeficiente de correlación?",
+   "opciones": [
+    "Entre cero y cien",
+    "Entre menos uno y uno",
+    "Entre uno y cinco",
+    "Entre cero y diez"
+   ],
+   "correcta": 1,
+   "explicacion": "El signo dice la dirección."
+  },
+  {
+   "id": "pm16-011",
+   "subtema": "3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué indica un coeficiente cerca de cero?",
+   "opciones": [
+    "Que no hay relación lineal",
+    "Relación muy fuerte",
+    "Relación negativa fuerte",
+    "Que hay un error"
+   ],
+   "correcta": 0,
+   "explicacion": "Las variables no van juntas."
+  },
+  {
+   "id": "pm16-012",
+   "subtema": "3.2",
+   "tipo": "verdadero_falso",
+   "pregunta": "Una correlación fuerte prueba que una variable causa la otra.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 1,
+   "explicacion": "Correlación no es causa."
+  },
+  {
+   "id": "pm16-013",
+   "subtema": "3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es el valor p?",
+   "opciones": [
+    "La probabilidad de encontrar una diferencia así si en realidad no hubiera ninguna",
+    "El promedio de los datos",
+    "El número de personas",
+    "El porcentaje de error de captura"
+   ],
+   "correcta": 0,
+   "explicacion": "Dice si la diferencia podría ser casualidad."
+  },
+  {
+   "id": "pm16-014",
+   "subtema": "3.2",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Cuándo se dice que una diferencia es estadísticamente significativa?",
+   "opciones": [
+    "Cuando es mayor a uno",
+    "Cuando la media es alta",
+    "Cuando hay gráficas",
+    "Cuando el valor p es menor a cero punto cero cinco"
+   ],
+   "correcta": 3,
+   "explicacion": "Por convención."
+  },
+  {
+   "id": "pm16-015",
+   "subtema": "3.2",
+   "tipo": "verdadero_falso",
+   "pregunta": "Sacar el promedio del tipo de usuario o del sistema operativo es un error.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "No son variables numéricas."
+  },
+  {
+   "id": "pm16-016",
+   "subtema": "3.2.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué son los datos en la ruta cualitativa?",
+   "opciones": [
+    "Palabras, observaciones e imágenes",
+    "Solo números",
+    "Solo gráficas",
+    "Solo porcentajes"
+   ],
+   "correcta": 0,
+   "explicacion": "Transcripciones, notas, fotos."
+  },
+  {
+   "id": "pm16-017",
+   "subtema": "3.2.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es un código en el análisis cualitativo?",
+   "opciones": [
+    "Una etiqueta breve que resume lo que dice un fragmento",
+    "Un número de una escala",
+    "Un programa",
+    "Una contraseña"
+   ],
+   "correcta": 0,
+   "explicacion": "De dos a cuatro palabras."
+  },
+  {
+   "id": "pm16-018",
+   "subtema": "3.2.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es la saturación?",
+   "opciones": [
+    "Cuando hay cien entrevistas",
+    "Cuando se acaba el tiempo",
+    "Cuando las entrevistas nuevas ya no aportan códigos nuevos",
+    "Cuando todos dicen sí"
+   ],
+   "correcta": 2,
+   "explicacion": "Se puede dejar de entrevistar."
+  },
+  {
+   "id": "pm16-019",
+   "subtema": "3.2.1",
+   "tipo": "verdadero_falso",
+   "pregunta": "En el análisis cualitativo, cada categoría debe poder respaldarse con citas textuales.",
+   "opciones": [
+    "Verdadero",
+    "Falso"
+   ],
+   "correcta": 0,
+   "explicacion": "Dar orden sin traicionar la voz."
+  },
+  {
+   "id": "pm16-020",
+   "subtema": "3.2.1",
+   "tipo": "opcion_multiple",
+   "pregunta": "¿Qué es la credibilidad en el análisis cualitativo?",
+   "opciones": [
+    "Que los participantes se reconozcan en lo que escribiste",
+    "Que tenga muchas gráficas",
+    "Que la media sea alta",
+    "Que la muestra sea grande"
+   ],
+   "correcta": 0,
+   "explicacion": "Es una forma de rigor."
+  }
+ ]
+}
