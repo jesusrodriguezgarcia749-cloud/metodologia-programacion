@@ -6,8 +6,8 @@ import { calcularParcial, calcularCuatrimestreRedondeado, NOMBRES_PARCIAL, NOMBR
 
 export const ESCUELA = {
   nombre: 'Instituto Tecnológico y de Estudios Superiores René Descartes',
-  carrera: 'Programación',
-  asignatura: 'Metodología de la Investigación · Clave 0740 · Séptimo cuatrimestre',
+  carrera: 'Ingeniería en Programación y Webmaster',
+  asignatura: 'Métodos de la investigación · Clave 0837 · Octavo cuatrimestre',
   docente: 'Jesús Rodríguez García',
   logo: 'https://jesusrodriguezgarcia749-cloud.github.io/assets/escudo.png',
 };
@@ -128,7 +128,7 @@ async function logoComoDataUrl() {
 }
 
 function columnasParcial(parcial) {
-  if (finalEspecial(parcial)) return ['Alumno', 'Examen<br>/40', 'Ensayo<br>/40', 'Tareas y<br>Particip. /15', 'Asist.<br>/5', 'Total<br>/100', 'Calif.'];
+  if (finalEspecial(parcial)) return ['Alumno', 'Examen<br>/40', 'Protocolo<br>/40', 'Tareas y<br>Particip. /15', 'Asist.<br>/5', 'Total<br>/100', 'Calif.'];
   const T = TOPES[parcial] || {};
   if (T.proyecto) return ['Alumno', `Examen<br>/${T.examen}`, `Protocolo<br>/${T.proyecto}`, 'Tareas<br>/25', 'Particip.<br>/25', 'Asist.<br>/5', 'Unif.<br>/5', 'Total<br>/100', 'Calif.'];
   return ['Alumno', 'Examen<br>/40', 'Tareas<br>/25', 'Particip.<br>/25', 'Asist.<br>/5', 'Unif.<br>/5', 'Total<br>/100', 'Calif.'];
@@ -236,8 +236,7 @@ export async function reporteGrupo({ nombreGrupo, grupoId, alumnos, parciales })
       <div class="datos"><div class="dato"><div class="dato-etq">Grupo</div><div class="dato-val">${esc(nombreGrupo)}</div></div><div class="dato"><div class="dato-etq">Docente</div><div class="dato-val">${esc(ESCUELA.docente)}</div></div><div class="dato"><div class="dato-etq">Alumnos</div><div class="dato-val">${alumnos.length}</div></div><div class="dato"><div class="dato-etq">Emitido</div><div class="dato-val">${hoy()}</div></div></div>
       <h2>Desglose por rubro</h2>
       <table><thead><tr>${columnasParcial(p).map((c, ci) => `<th class="${ci > 0 ? 'num' : ''}">${c}</th>`).join('')}</tr></thead><tbody>${filas}</tbody></table>
-      ${finalEspecial(p) ? `<p style="font-size:.68rem;color:#5C544A;margin-top:10px;">Proyecto "Pienso, luego investigo" = Entrega 1: tesis y esquema (15) + Entrega 2: borrador (15) + Entrega final: ensayo (10).</p>` : ''}
-      ${p === 'p1' ? `<p style="font-size:.68rem;color:#5C544A;margin-top:10px;">Los renglones con guiones corresponden a la calificación del Parcial 1 entregada por el docente del primer bloque.</p>` : ''}
+      ${finalEspecial(p) ? `<p style="font-size:.68rem;color:#5C544A;margin-top:10px;">Protocolo de investigación = Avance 1: etapas uno a cuatro (15) + Avance 2: etapas cinco a ocho (15) + Entrega final: análisis y reporte (10).</p>` : ''}
       <div class="leyenda" style="margin-top:14px;"><span><i class="lg" style="background:#4A5D3C"></i> 8.0 o más</span><span><i class="lg" style="background:#C9A22C"></i> Entre 6.0 y 7.9 — en riesgo</span><span><i class="lg" style="background:#A63D2F"></i> Menor a 6.0 — reprobado</span></div>
       <p style="font-size:.64rem;color:#5C544A;margin:4px 0 0;">Calif. = calificación redondeada: reprobatoria baja; .50 o menos baja; .60 o más sube; entre .51 y .59 lo decide el docente.</p>
       ${FIRMAS}${pie()}</div>`;
@@ -257,7 +256,7 @@ export async function reporteAlumno({ nombreGrupo, alumno, datos }) {
     const r = resultados[p];
     let extra = '';
     if (finalEspecial(p)) {
-      extra = `<table style="margin-top:8px;"><thead><tr><th>Entrega del ensayo</th><th class="num">Calificación</th><th class="num">Puntos</th></tr></thead><tbody>
+      extra = `<table style="margin-top:8px;"><thead><tr><th>Entrega del protocolo</th><th class="num">Calificación</th><th class="num">Puntos</th></tr></thead><tbody>
         ${Object.entries(r.proyecto.detalle).map(([key, d]) => `<tr><td>${esc(NOMBRES_ENTREGA_PROYECTO[key])}</td><td class="num">${d.calificacion !== null ? d.calificacion.toFixed(1) : '—'}</td><td class="num">${d.pts.toFixed(1)} / ${d.tope}</td></tr>`).join('')}
       </tbody></table>`;
     }

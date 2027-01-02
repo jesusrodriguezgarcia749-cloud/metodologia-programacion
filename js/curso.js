@@ -209,7 +209,7 @@ async function renderRubricas() {
       <h2>${esc(r.nombre)}</h2>
       <div class="tabla-wrap"><table class="tabla-rubrica">
         <thead><tr><th>Criterio</th><th class="n3">Excelente (10)</th><th class="n2">Suficiente (7–8)</th><th class="n1">Insuficiente (5 o menos)</th></tr></thead>
-        <tbody>${r.criterios.map(c => `<tr>${c.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody>
+        <tbody>${r.criterios.map(c => `<tr>${c.map((x, i) => `<td data-nivel="${['Criterio', 'Excelente (10)', 'Suficiente (7–8)', 'Insuficiente (5 o menos)'][i]}" class="${['', 'n3', 'n2', 'n1'][i]}">${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody>
       </table></div>
     </section>`).join('') +
     `<p class="rubrica-nota">Cada criterio se califica en la escala de su columna y la calificación del producto es el promedio de los criterios. Las rúbricas son públicas para que sepas, antes de entregar, exactamente qué se espera de ti.</p>`;

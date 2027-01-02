@@ -609,7 +609,7 @@
 
     proyecto: d => `
       <div class="marca">Proyecto del curso</div>
-      <h2>${esc(d.titulo || "Pienso, luego investigo")}</h2>
+      <h2>${esc(d.titulo || "Tu protocolo de investigación")}</h2>
       ${(d.preguntas || []).map(p => `<div class="pr"><span class="num">${p.numero === "·" ? "Avance" : "Pregunta " + esc(p.numero)}</span><span class="txt">${esc(p.texto)}</span></div>`).join("")}`,
 
     cierre: d => `

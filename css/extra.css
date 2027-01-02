@@ -361,3 +361,24 @@ html[data-theme="dark"] :is(#cl-form, #ma-form, #act-form-login, #form-login, #f
 .ej-preg{margin:10px 0 4px}
 .ej-resp{margin:0 0 10px 18px}.ej-resp summary{cursor:pointer;font-weight:700;color:#8C5A00}.ej-resp p{margin:6px 0 0}
 [data-theme="dark"] .mc-rama,[data-theme="dark"] .fl-flujo li{background:#1c2233}
+
+/* ===== Acceso con grupo, nombre y PIN: el mismo diseño en todas las páginas (Mi protocolo, Panel, etc.) ===== */
+.login-card form{display:flex; flex-direction:column; gap:12px;}
+.login-card form input:not([type=checkbox]):not([type=radio]), .login-card form select{
+  width:100%; box-sizing:border-box; padding:13px 14px; border-radius:10px; border:1.5px solid var(--line);
+  font-family:var(--font-body); font-size:1rem; background:#fff; color:var(--ink);
+}
+.login-card form input:focus, .login-card form select:focus{outline:none; border-color:var(--saffron-dark, #C8862C); box-shadow:0 0 0 3px rgba(200,134,44,.18);}
+.login-card form .btn{width:100%; justify-content:center;}
+
+/* ===== Rúbricas en el celular: cada criterio como tarjeta, con sus tres niveles uno debajo del otro ===== */
+@media (max-width: 640px){
+  .tabla-rubrica, .tabla-rubrica tbody, .tabla-rubrica tr, .tabla-rubrica td{display:block; width:auto !important; min-width:0 !important; max-width:none !important;}
+  .tabla-rubrica thead{display:none;}
+  .tabla-wrap{overflow:visible !important; box-shadow:none !important; background:none !important;}
+  .tabla-rubrica tr{background:var(--cream); border-radius:var(--radius); box-shadow:var(--shadow-card); margin:0 0 14px; overflow:hidden;}
+  .tabla-rubrica td{border:0 !important; padding:10px 16px !important;}
+  .tabla-rubrica td:first-child{font-weight:800; font-size:1.05rem; padding-top:14px !important; border-bottom:1.5px solid var(--line) !important;}
+  .tabla-rubrica td:not(:first-child)::before{content:attr(data-nivel); display:block; font-size:.74rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; margin-bottom:2px;}
+  .tabla-rubrica td.n3::before{color:#3F7A4F;} .tabla-rubrica td.n2::before{color:#B7862A;} .tabla-rubrica td.n1::before{color:#A63D2F;}
+}

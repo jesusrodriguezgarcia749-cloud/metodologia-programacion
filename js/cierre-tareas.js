@@ -1,16 +1,15 @@
 import { MATERIA, PARCIALES_M, NOMBRE_P, parcialDeFecha, finalEspecial } from './materia.js';
 // cierre-tareas.js — Reglas de apertura de las tareas digitales que se califican.
-// · Desde el 19 de noviembre de 2026, cada tarea cierra sola a las 23:59 del día de su clase,
+// · Desde el 4 de enero de 2027, cada tarea cierra sola a las 23:59 del día de su clase,
 //   salvo que el docente ponga otra fecha (o la deje vacía) en el panel: grupos/{g}.tareasDig.{id}.cierre.
 // · El docente puede reabrirle una tarea a un alumno (falta justificada): grupos/{g}.tareasDig.{id}.extra.{alumnoId} = fecha límite.
 // · Las tareas de esas clases entran solas al catálogo (las agrega el panel docente al abrirse);
 //   si el docente quita una del catálogo, queda marcada con noCat y ya no se vuelve a agregar.
 export const AUTO_DESDE = '2027-01-06';
-export const FIN_P2 = '2026-11-23';             // clases hasta esta fecha cuentan para el Parcial 2; después, para el Final
 export const parcialDe = fecha => parcialDeFecha(fecha);
 export const esAuto = a => !!(a && a.fecha && a.fecha >= AUTO_DESDE);
-// Reapertura general (7 de diciembre de 2026): las tareas del bloque del Examen Final se abren otra vez
-// para todo el grupo hasta el martes 8 de diciembre a las 17:00. Pasada esa hora, todo vuelve a sus reglas.
+// Reapertura general: si hace falta, pon aquí una fecha y hora para abrir otra vez las tareas del bloque del Examen Final
+// a todo el grupo. Con la fecha del año 2000 no hay reapertura.
 export const REAPERTURA = { hasta: '2000-01-01T00:00' };
 export const enReapertura = (a, ahora = Date.now()) => !!(a && a.fecha && parcialDe(a.fecha) === 'final' && ahora < Date.parse(REAPERTURA.hasta));
 const tiene = (o, k) => !!o && Object.prototype.hasOwnProperty.call(o, k);
